@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept: School name</title>
+<style>
+:root{
+  --ink:#1A1216;
+  --muted:#3A4254;
+  --canvas:#FFF7FA;
+  --surface:#FFFFFF;
+  --accent:#C81E5C;
+  --line:#F0C9D6;
+  --font:"Inter Tight","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font:400 18px/1.5 var(--font);
+  -webkit-font-smoothing:antialiased;
+}
+@media (max-width:700px){body{font-size:17px}}
+img{display:block;max-width:100%;height:auto;background:var(--surface)}
+h1,h2,p,figure,figcaption{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-48px;background:var(--surface);color:var(--ink);padding:8px 16px;z-index:10}
+.skip:focus{top:16px}
+.wrap{max-width:1440px;margin:0 auto;padding:32px 24px 64px}
+@media (max-width:700px){.wrap{padding:24px 16px 48px}}
+header.mast{margin-bottom:32px;max-width:40rem}
+h1{font-size:40px;line-height:1.1;letter-spacing:-0.03em;font-weight:700}
+@media (max-width:700px){h1{font-size:32px}}
+.lede{margin-top:12px;color:var(--ink);max-width:36rem}
+.board{margin:40px 0 0;padding:0}
+.board h2{font-size:18px;font-weight:600;margin-bottom:12px}
+@media (max-width:700px){.board h2{font-size:17px}}
+.frame{margin:0;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.frame img{width:100%;height:auto}
+figcaption{margin-top:8px;color:var(--muted);font-size:15px}
+footer.note{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink);max-width:40rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#concept">Skip to concept</a>
+<div class="wrap" id="concept">
+  <header class="mast" data-feeling="close">
+    <h1>School name</h1>
+    <p class="lede">A concept for a clean, modern school website, built so parents can find news, events, and key announcements on a phone first.</p>
+  </header>
+
+  <section class="board" aria-labelledby="desktop-label" data-feeling="curious">
+    <h2 id="desktop-label">Desktop</h2>
+    <figure class="frame">
+      <img
+        src="proofs/desktop-1440.jpg"
+        width="1440"
+        height="2811"
+        alt="Desktop concept for the school website: a parent at morning drop-off, a clear enquiry action, news, events, a gallery, and a simple enquiry form."
+        fetchpriority="high"
+      >
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="phone-label" data-feeling="sure">
+    <h2 id="phone-label">Phone</h2>
+    <figure class="frame">
+      <img
+        src="proofs/phone-720.jpg"
+        width="720"
+        height="6209"
+        alt="Phone concept for the same school website, laid out for parents who look on a phone first."
+        loading="lazy"
+      >
+    </figure>
+  </section>
+
+  <footer class="note" data-feeling="ready">
+    <p>The photographs on this page are concept images, not the school's photographs.</p>
+  </footer>
+</div>
+</body>
+</html>
