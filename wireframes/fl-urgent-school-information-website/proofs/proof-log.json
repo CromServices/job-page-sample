@@ -1,0 +1,26 @@
+{
+  "export_scale": "1x",
+  "api_2x": false,
+  "note": "export_shape has no scale argument. 1x PNGs are the canonical proofs. A 720px phone JPEG is used on the concept page, lazy-loaded, so the first view stays under 300 KB.",
+  "desktop_png": {
+    "file": "desktop-1440.png",
+    "width": 1440,
+    "height": 2811
+  },
+  "phone_png": {
+    "file": "phone-390.png",
+    "width": 390,
+    "height": 3363
+  },
+  "desktop_jpg": {
+    "file": "desktop-1440.jpg",
+    "bytes": 174940
+  },
+  "phone_720_jpg": {
+    "file": "phone-720.jpg",
+    "bytes": 247276,
+    "width": 720,
+    "height": 6209,
+    "loading": "lazy"
+  }
+}
