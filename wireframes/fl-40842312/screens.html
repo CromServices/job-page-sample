@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Made Simple Guides — PILOT Body Corporate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #464846;
+      --paper: #f2f3f0;
+      --white: #ffffff;
+      --charcoal: #161616;
+      --lime: #99ff00;
+      --line: #d4d6d1;
+      --space: 8px;
+      --s2: 16px;
+      --s3: 24px;
+      --s4: 40px;
+      --s5: 64px;
+      --body: 18px;
+      --small: 14px;
+      --lede: 20px;
+      --h2: 28px;
+      --h1: 56px;
+      --nav: 64px;
+      --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-size: var(--body);
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--ink); }
+    a:focus-visible, button:focus-visible, .cta:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--charcoal);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 8px 16px;
+      z-index: 20;
+    }
+    .skip:focus { left: 8px; top: 8px; }
+    nav.top {
+      height: var(--nav);
+      background: var(--charcoal);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav.top .brand img { height: 28px; width: auto; }
+    nav.top .brand { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    nav.top ul {
+      list-style: none;
+      display: flex;
+      gap: 4px 16px;
+      flex: 1;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      align-items: center;
+    }
+    nav.top a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: var(--small);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    nav.top a[aria-current="page"] { color: var(--lime); }
+    nav.top .quote {
+      margin-left: auto;
+      flex-shrink: 0;
+      background: var(--lime);
+      color: var(--charcoal);
+      text-decoration: none;
+      font-size: var(--small);
+      font-weight: 700;
+      padding: 8px 16px;
+    }
+    nav.top .more { display: none; }
+    /* HOME HERO */
+    .hero {
+      height: calc(100vh - var(--nav));
+      max-height: calc(900px - var(--nav));
+      display: flex;
+      flex-direction: row;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .hero figure {
+      margin: 0;
+      width: 820px;
+      max-width: 820px;
+      flex: 0 0 820px;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .hero figure img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      object-position: 50% 70%;
+    }
+    .spine { width: 8px; flex: 0 0 8px; background: var(--lime); }
+    .hero-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 48px 48px 32px 40px;
+    }
+    h1 {
+      font-size: var(--h1);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .lede {
+      margin-top: 24px;
+      font-size: var(--lede);
+      line-height: 1.45;
+      color: var(--ink);
+      max-width: 28em;
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 24px;
+      background: var(--charcoal);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 14px 24px;
+      width: fit-content;
+    }
+    .cta:hover { background: #000; }
+    .trust {
+      margin-top: 24px;
+      font-size: var(--small);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .hero-groups {
+      list-style: none;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-groups li { margin: 0; padding: 8px 0; }
+    .hero-groups a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .hero-groups a:hover { text-decoration: underline; }
+    .group-note {
+      margin-top: 16px;
+      font-size: var(--small);
+      color: var(--muted);
+    }
+    /* Below-fold home */
+    .band {
+      padding: 64px 48px;
+      background: var(--white);
+    }
+    .band-inner { max-width: 1100px; margin: 0 auto; }
+    .band h2 {
+      font-size: var(--h2);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .band p { max-width: 40em; }
+    .awards {
+      margin-top: 40px;
+      width: 520px;
+      max-width: 100%;
+    }
+    /* GUIDANCE HUB */
+    .page { background: var(--paper); scroll-margin-top: var(--nav); }
+    .hub-top {
+      display: flex;
+      align-items: stretch;
+      min-height: 0;
+      border-top: 8px solid var(--lime);
+    }
+    .hub-copy {
+      flex: 1 1 52%;
+      padding: 48px 48px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .hub-copy h1 { font-size: 48px; }
+    .hub-still {
+      flex: 0 0 560px;
+      width: 560px;
+      height: 400px;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .hub-still img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 60%;
+    }
+    .sections { padding: 0 48px 64px; max-width: 1180px; }
+    .group {
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+    }
+    .group h2 {
+      font-size: var(--h2);
+      margin-bottom: 16px;
+    }
+    .guides { list-style: none; }
+    .guides li { padding: 16px 0; border-top: 1px solid var(--line); }
+    .guides li:first-child { border-top: 0; padding-top: 0; }
+    .guides a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    .guides a:hover { text-decoration: underline; }
+    .guides p {
+      margin-top: 8px;
+      color: var(--ink);
+      max-width: 46em;
+    }
+    /* GUIDE PAGE */
+    .guide-wrap {
+      display: grid;
+      grid-template-columns: 1fr 560px;
+      gap: 0;
+      border-top: 8px solid var(--lime);
+      min-height: 0;
+    }
+    .guide-photo {
+      height: 720px;
+    }
+    .guide-body { padding: 64px 48px 80px; max-width: 760px; }
+    .guide-body .kicker-plain {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .guide-body h1 { font-size: 44px; margin-bottom: 24px; }
+    .guide-body .updated { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .guide-body p { margin-bottom: 16px; }
+    .guide-body ul { margin: 0 0 16px 20px; }
+    .guide-body li { margin-bottom: 8px; }
+    .guide-photo {
+      width: 560px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .guide-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+    .contact-block {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    footer {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 40px 48px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    footer a { color: var(--white); }
+    footer strong { font-weight: 700; }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1180px;
+    }
+    @media (max-width: 900px) {
+      :root {
+        --body: 17px;
+        --h1: 36px;
+        --h2: 24px;
+        --lede: 17px;
+        --nav: 56px;
+      }
+      body { font-size: 17px; }
+      nav.top { padding: 0 16px; gap: 12px; }
+      nav.top ul { display: none; }
+      nav.top .more { display: block; position: relative; }
+      nav.top .more summary {
+        list-style: none;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--white);
+      }
+      nav.top .more summary::-webkit-details-marker { display: none; }
+      nav.top .more[open] ul {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        right: 0;
+        top: 36px;
+        background: var(--charcoal);
+        padding: 16px;
+        gap: 12px;
+        min-width: 180px;
+        overflow: visible;
+      }
+      .hero {
+        flex-direction: column;
+        height: auto;
+        max-height: none;
+        min-height: 0;
+      }
+      .hero figure,
+      .hero figure.phone-first {
+        width: 100%;
+        max-width: none;
+        flex: 0 0 auto;
+        height: 300px;
+      }
+      .spine { width: 100%; height: 8px; flex: 0 0 8px; }
+      .hero-copy { padding: 24px 16px 32px; justify-content: flex-start; }
+      .hero-copy h1 { font-size: 36px; }
+      .hero-groups, .hero-copy .group-note { display: none; }
+      .cta { font-size: 17px; }
+      .band, .hub-copy, .sections, .guide-body, footer { padding-left: 16px; padding-right: 16px; }
+      .band { padding-top: 40px; padding-bottom: 40px; }
+      .hub-top { flex-direction: column-reverse; min-height: 0; }
+      .hub-still { width: 100%; flex: 0 0 auto; height: 260px; }
+      .hub-copy { padding-top: 24px; padding-bottom: 16px; }
+      .hub-copy h1 { font-size: 32px; }
+      .sections { padding-bottom: 40px; }
+      .group { padding: 24px 0; }
+      .guides a { font-size: 18px; }
+      .guide-wrap { display: flex; flex-direction: column-reverse; grid-template-columns: 1fr; }
+      .guide-photo { width: 100%; height: 240px; }
+      .guide-body { padding-top: 24px; }
+      .guide-body h1 { font-size: 32px; }
+      .foot-grid { grid-template-columns: 1fr; gap: 24px; }
+      footer { padding: 32px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="top" aria-label="Primary">
+    <a class="brand" href="#home"><img src="assets/logo-pilot-white.png" alt="PILOT"></a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#home">About</a></li>
+      <li><a href="#home">Services</a></li>
+      <li><a href="#home">Latest</a></li>
+      <li><a href="#home">Case studies</a></li>
+      <li><a href="#guidance" aria-current="page">Guidance</a></li>
+      <li><a href="#home">Forms</a></li>
+      <li><a href="#home">Contact</a></li>
+    </ul>
+    <details class="more">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#home">About</a></li>
+        <li><a href="#home">Services</a></li>
+        <li><a href="#home">Latest</a></li>
+        <li><a href="#home">Case studies</a></li>
+        <li><a href="#guidance">Guidance</a></li>
+        <li><a href="#home">Forms</a></li>
+        <li><a href="#home">Contact</a></li>
+      </ul>
+    </details>
+    <a class="quote" href="#home">Request a quote</a>
+  </nav>
+
+  <main id="main">
+    <section class="page" id="home" aria-label="Home" data-feeling="sure">
+      <header class="hero">
+        <figure>
+          <img
+            src="assets/building-office-lime-hero.jpg"
+            srcset="assets/building-office-lime-phone.jpg 900w, assets/building-office-lime-hero.jpg 1800w"
+            sizes="(max-width: 900px) 100vw, 820px"
+            alt="A PILOT-managed office building with lime facade panels and glazing under a clear sky, photographed from the car park."
+            width="1800" height="1350">
+        </figure>
+        <div class="spine" aria-hidden="true"></div>
+        <div class="hero-copy" data-feeling="calm">
+          <h1>Feel sure about the building you look after</h1>
+          <p class="lede">PILOT’s Made Simple Guides put the levy, the insurance and the repair in plain English, so you can walk into the next meeting knowing what to ask.</p>
+          <a class="cta" href="#guidance">Read the Made Simple Guides</a>
+          <p class="trust">Award winning · 2026 SCA VIC · 2025 SCA Australasia. Body corporate management across the Mornington Peninsula, Frankston, Cranbourne and South-East Melbourne.</p>
+          <ul class="hero-groups">
+            <li><a href="#guidance">Fees and valuations</a></li>
+            <li><a href="#guidance">Insurance and the law</a></li>
+            <li><a href="#guidance">Building upgrades</a></li>
+            <li><a href="#guidance">Compliance and your manager</a></li>
+          </ul>
+          <p class="group-note">Suggested grouping, easy to change.</p>
+        </div>
+      </header>
+      <aside class="band">
+        <div class="band-inner">
+          <h2>PILOT is independent, transparent and award winning</h2>
+          <p>PILOT has spent 14+ years managing Victorian owners corporations, with 1400+ lots under management and 95%+ client retention, year on year. Zero commission, guaranteed.</p>
+          <img class="awards" src="assets/pilot-awards.jpg" alt="PILOT award marks: SCA Strata Community Management Small Business winner 2023 and 2024, SCA Australasia Awards 2024–2025 winner, and Pillar Awards 2025 winner." width="520" height="352" loading="lazy">
+        </div>
+      </aside>
+    </section>
+
+    <section class="page" id="guidance" aria-label="Guidance" data-feeling="clear">
+      <header class="hub-top">
+        <div class="hub-copy">
+          <h1>Made Simple Guides</h1>
+          <p class="lede">Eight handouts for lot owners and committees, written so the next decision is easier to make. We have grouped them into four sections, each opening a page built from the same template. The grouping is a suggestion and is easy to change.</p>
+        </div>
+        <figure class="hub-still">
+          <img src="assets/building-courtyard-entry.jpg" alt="The shared courtyard entrance of a white and blue-grey townhouse development managed by PILOT, with glass doors and morning light on the upper windows." width="1400" height="788" loading="lazy">
+        </figure>
+      </header>
+      <div class="sections">
+        <article class="group">
+          <h2>Fees and valuations</h2>
+          <ul class="guides">
+            <li>
+              <a href="#guide">What do Body Corporate fees cover?</a>
+              <p>The primary purpose of the fees is to pay for the costs of maintaining, operating, and safeguarding the shared or common property areas.</p>
+            </li>
+            <li>
+              <a href="#guide">Building valuations for owners corporations</a>
+              <p>Any shortfalls are the responsibility of the owners corporation.</p>
+            </li>
+          </ul>
+        </article>
+        <article class="group">
+          <h2>Insurance and the law</h2>
+          <ul class="guides">
+            <li>
+              <a href="#guide">Victorian building laws, warranty, and VMIA insurance</a>
+              <p>Building laws in Victoria, Australia requires builders and tradespeople to follow certain rules when working on residential buildings. Builders have important obligations to owners corporations.</p>
+            </li>
+            <li>
+              <a href="#guide">Underinsurance and how to avoid it</a>
+              <p>Avoiding underinsurance in your body corporate means protecting yourself from out-of-pocket costs when your building sum insured doesn’t cover your loss.</p>
+            </li>
+          </ul>
+        </article>
+        <article class="group">
+          <h2>Building upgrades</h2>
+          <ul class="guides">
+            <li>
+              <a href="#guide">EV charging in your apartment building</a>
+              <p>Are you considering adding electric vehicle (EV) charging stations in your building?</p>
+            </li>
+            <li>
+              <a href="#guide">Replace Flexi Hoses to Prevent Water Damage</a>
+              <p>Flexible water hoses connecting your taps, toilets, washing machines, and dishwashers to the water supply should be replaced every seven years to prevent catastrophic water damage in your body corporate building.</p>
+            </li>
+          </ul>
+        </article>
+        <article class="group">
+          <h2>Compliance and your manager</h2>
+          <ul class="guides">
+            <li>
+              <a href="#guide">Victorian Plumbing compliance</a>
+              <p>Plumbing insurance is a type of insurance that a licensed plumber is required to have by law. Plumbers have important obligations to your owners corporation where they worked on your building.</p>
+            </li>
+            <li>
+              <a href="#guide">How to change body corporate managers</a>
+              <p>As a lot owner, you have the legal right to propose changing your strata manager, even if you're not on the committee. This process requires calling a general meeting and getting majority support from other owners.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="guide" aria-label="Guide page" data-feeling="ready">
+      <header class="guide-wrap">
+        <div class="guide-body">
+          <h1>What do Body Corporate fees cover?</h1>
+          <p class="updated">Last updated 1/5/2023. <a href="#guidance">Back to Made Simple Guides</a></p>
+          <p>The primary purpose of the fees is to pay for the costs of maintaining, operating, and safeguarding the shared or common property areas.</p>
+          <p>Body Corporate fees, Owners Corporation fees and Strata levies are common terms that you might hear in different regions. These are fees or levies that property owners pay who are part of a shared or joint property agreement, like:</p>
+          <ul>
+            <li>Townhouses and apartments</li>
+            <li>Industrial warehouses</li>
+            <li>Community title land subdivisions.</li>
+          </ul>
+          <p>Body Corporate fees are collected throughout Australia, although the terminology used differs in each State. In Victoria they are called Owners Corporation fees, but the concept remains the same in all cases.</p>
+          <p>The Body Corporate or Owners Corporation has the responsibility to manage and maintain various common areas, such as building structures, including roofs; foyers, lifts and hallways; and any other shared facilities.</p>
+          <p>It is essential to recognise that common property and private lot property classification can vary based on the property. Maintaining and managing these facilities requires funds from the Body Corporate and Owners Corporation fees. Individual property owners who pay these fees will pool their funds together to cover the expenses associated with these facilities.</p>
+          <p>The owners might have to bear different costs, such as utility bills, insurance, administrative fees, cleaning, repairs, and much more. These charges are also calculated according to the lot liability assigned to every property within the shared property arrangement.</p>
+          <p>If you are unable to pay Body Corporate or Owners Corporation fees, it can also lead to penalty interest, additional fees and legal action. Therefore, property owners need to keep this expenditure in their mind and pay them on time.</p>
+          <div class="contact-block">
+            <p>For more information, contact:</p>
+            <p>Luke Woollard<br>Managing Director PILOT®<br>(03) 5976 1273<br><a href="mailto:mail@pilotrealestate.com.au">mail@pilotrealestate.com.au</a></p>
+          </div>
+        </div>
+        <figure class="guide-photo">
+          <img src="assets/PILOT0015_Fees.jpg" alt="Looking over a balcony rail into a shared courtyard of townhouses, the photograph used on PILOT’s fees guide." width="827" height="484" loading="lazy">
+        </figure>
+      </header>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <p><strong>PILOT® Body Corporate</strong></p>
+        <p>Independent. Transparent. Award winning. Making a positive difference to the lives of people across the Mornington Peninsula and South-East Melbourne.</p>
+      </div>
+      <div>
+        <p>3/24 Carbine Way<br>Mornington VIC<br>(by appointment only)</p>
+        <p>(03) 5976 1273</p>
+      </div>
+      <div>
+        <p>PILOT® Body Corporate acknowledges and pays respect to the past, present and future Traditional Custodians and Elders of this nation and the continuation of cultural, spiritual and educational practices of Aboriginal and Torres Strait Islander peoples.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var v = new URLSearchParams(location.search).get("view");
+      if (!v) return;
+      document.querySelectorAll("section.page").forEach(function (s) {
+        if (s.id !== v) s.setAttribute("hidden", "");
+      });
+    })();
+  </script>
+</body>
+</html>
