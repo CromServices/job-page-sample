@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Telltale: a homepage hero that shows the gift</title>
+<style>
+:root{--night:#0E1A3A;--ink:#121826;--muted:#3A4254;--cran:#B5173F;--rose:#F9DCE5;--frost:#DCE7FA;--line:#D5DCEA;--tint:#F3F6FC;
+--display:"Plus Jakarta Sans","DM Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font:"DM Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+@media (max-width:700px){body{font-size:17px}}
+img{display:block;max-width:100%;height:auto;background:var(--tint)}
+h1,h2,h3,p,figure,figcaption,ul,ol{margin:0}
+a{color:var(--cran)}
+:focus-visible{outline:3px solid var(--cran);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-48px;background:#fff;color:var(--ink);padding:8px 16px;z-index:10}
+.skip:focus{top:16px}
+.top{background:var(--night);color:#fff}
+.wrap{max-width:1440px;margin:0 auto;padding:40px 32px}
+@media (max-width:700px){.wrap{padding:28px 16px}}
+.eyebrow{font:700 15px/1.3 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+h1{font:800 56px/1.04 var(--display);letter-spacing:-.02em;margin-top:10px;max-width:16ch}
+@media (max-width:700px){h1{font-size:36px}}
+.lede{margin-top:14px;max-width:40rem;color:var(--frost)}
+.lead{margin-top:28px;border-radius:14px;overflow:hidden}
+h2{font:800 36px/1.12 var(--display);letter-spacing:-.01em}
+@media (max-width:700px){h2{font-size:28px}}
+.sub{margin-top:10px;color:var(--muted);max-width:44rem}
+section.band{padding:56px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.pair.phones{grid-template-columns:repeat(2,minmax(0,390px));justify-content:start}
+@media (max-width:900px){.pair{grid-template-columns:1fr}.pair.phones{grid-template-columns:1fr 1fr;gap:12px}}
+figure.frame{margin:0}
+figure.frame img{border:1px solid var(--line);border-radius:10px}
+figcaption{margin-top:8px;color:var(--muted);font-size:16px}
+.tag{display:inline-block;font:700 14px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;margin-bottom:10px}
+.t-now{background:var(--tint);color:var(--ink)}.t-new{background:var(--cran);color:#fff}
+.calls{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px;padding:0;list-style:none}
+@media (max-width:900px){.calls{grid-template-columns:1fr}}
+.call{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:#fff}
+.call.first{border-left:6px solid var(--cran)}
+.call.later{border-left:6px solid var(--night);background:var(--tint)}
+.call h3{font:700 21px/1.25 var(--display);margin-bottom:8px}
+.call p+p{margin-top:8px}
+.call b{color:var(--ink)}
+.memo{display:grid;grid-template-columns:390px 1fr;gap:40px;align-items:start;margin-top:24px}
+@media (max-width:900px){.memo{grid-template-columns:1fr}.memo figure{max-width:390px}}
+.memo ul{padding-left:1.2em}.memo li+li{margin-top:10px}
+.steps{margin-top:20px;padding-left:1.3em}.steps li+li{margin-top:8px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#hero">Skip to the redesigned hero</a>
+<div class="top" data-feeling="longing">
+  <div class="wrap">
+    <p class="eyebrow">Telltale homepage</p>
+    <h1>Show them the page, before they read a word.</h1>
+    <p class="lede">A redesigned homepage hero for Telltale. A father and daughter open the book on Christmas Eve, and a real page sits on top of the moment: an old photo, a caption in their own words, and one of the questions. Buyers see the gift and feel the ending first.</p>
+    <figure class="lead" id="hero">
+      <picture>
+        <source media="(max-width:700px)" srcset="assets/new-hero-phone.jpg" width="780" height="2368">
+        <img src="assets/new-hero-desktop.jpg" width="2880" height="1880" fetchpriority="high"
+          alt="Redesigned Telltale hero: on a deep midnight background, the headline The stories you always wanted to hear, two choice cards for Life Story and First Year at $80, was $99, a Christmas Eve reassurance line, and a keepsake page with a 1970s wedding photo laid over a photo of a father and daughter reading the book by the tree.">
+      </picture>
+    </figure>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="band" aria-labelledby="side" data-feeling="recognition">
+    <h2 id="side">Your hero today, and redesigned</h2>
+    <p class="sub">Same promise, same prices, same words from your site. The change is what a December visitor sees in the first five seconds.</p>
+    <div class="pair">
+      <figure class="frame"><span class="tag t-now">Today</span>
+        <img src="assets/current-hero-desktop.jpg" width="2880" height="1800" loading="lazy" alt="Telltale's current homepage hero on desktop: a family photo on the left and a cream panel with the headline A gift they'll open again and again and two dark green buttons.">
+        <figcaption>Desktop 1440, today</figcaption></figure>
+      <figure class="frame"><span class="tag t-new">Redesigned</span>
+        <img src="assets/new-hero-desktop.jpg" width="2880" height="1880" loading="lazy" alt="The redesigned desktop hero with the keepsake page and two choice cards.">
+        <figcaption>Desktop 1440, redesigned</figcaption></figure>
+    </div>
+    <div class="pair phones">
+      <figure class="frame"><span class="tag t-now">Today</span>
+        <img src="assets/current-hero-phone.jpg" width="780" height="1688" loading="lazy" alt="Telltale's current hero on a phone: photo, headline, two dark buttons, then the description.">
+        <figcaption>Phone 390, today</figcaption></figure>
+      <figure class="frame"><span class="tag t-new">Redesigned</span>
+        <img src="assets/new-hero-phone.jpg" width="780" height="2368" loading="lazy" alt="The redesigned phone hero: photo with the keepsake page, headline, description, two choice cards with prices, and the Christmas Eve line.">
+        <figcaption>Phone 390, redesigned</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="audit" data-feeling="trust">
+    <h2 id="audit">What we found on the homepage</h2>
+    <p class="sub">Three things we'd fix first, because they decide whether a December buyer understands the gift and chooses one. Two we'd flag for later.</p>
+    <ul class="calls">
+      <li class="call first"><span class="tag t-new">Fix first</span><h3>The first view never shows the book</h3>
+        <p><b>What we found:</b> the photo is warm, but visitors don't see the gift itself: the pages, the old photos, the captions in their words.</p>
+        <p><b>The fix:</b> put a real page of the book in the hero. It answers "what is it?" at a glance, and it's the moment that makes people tear up.</p></li>
+      <li class="call first"><span class="tag t-new">Fix first</span><h3>Two identical buttons, and no price yet</h3>
+        <p><b>What we found:</b> "Give a Life Story book" and "Give a First Year book" look the same, and $80 (was $99) only appears further down the page.</p>
+        <p><b>The fix:</b> two choice cards with who it's for, a photo and the price, so choosing and seeing the price happen together. Life Story leads.</p></li>
+      <li class="call first"><span class="tag t-new">Fix first</span><h3>"It isn't too late" is hidden at the bottom</h3>
+        <p><b>What we found:</b> "Giving it on Christmas Eve? It isn't too late. The gift code comes the moment you pay." is the most reassuring line for a late buyer, and it's the last thing on the page.</p>
+        <p><b>The fix:</b> bring it up under the choice cards, right where the worry happens.</p></li>
+      <li class="call later"><span class="tag t-now">Flag for later</span><h3>Two offers at once</h3>
+        <p><b>What we found:</b> the "Black Friday deal: 20% off, applied at checkout" strip sits above "$80, was $99" on the products, so it's not clear what the buyer will actually pay.</p>
+        <p><b>Later:</b> settle on one clear price message once the holiday sale is over.</p></li>
+      <li class="call later"><span class="tag t-now">Flag for later</span><h3>Let families speak for you</h3>
+        <p><b>What we found:</b> the homepage shows a lovely sample page, but no words from families who finished a book.</p>
+        <p><b>Later:</b> add a few real lines from customers, with their permission, near the choice cards.</p></li>
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="memoir" data-feeling="tenderness">
+    <h2 id="memoir">The guided memoir: one question, made easier to answer</h2>
+    <p class="sub">Your site promises "one question at a time, with help when they're stuck." This is how one question step could keep that promise for a mom or dad who isn't a writer.</p>
+    <div class="memo">
+      <figure class="frame"><span class="tag t-new">Redesigned step</span>
+        <img src="assets/memoir-step-phone.jpg" width="780" height="1960" loading="lazy" alt="Improved guided memoir step on a phone: progress bar, the question What do you hope your children remember about you over a warm photo, three suggestion prompts, the answer box, an attached photo with its caption, and a large Save and go to the next question button.">
+        <figcaption>Phone 390, one question step</figcaption></figure>
+      <div>
+        <ul>
+          <li><b>The question gets the whole stage.</b> Big type over a warm photo, so it feels like a conversation, not a form.</li>
+          <li><b>Help is visible, not hidden.</b> "Stuck? Start with one of these" gives three gentle starting points.</li>
+          <li><b>Short answers are welcome.</b> "Short is fine. A line or two and a photo is enough." takes the pressure off.</li>
+          <li><b>The photo and its caption sit with the answer,</b> because, as your site says, pictures are half the story.</li>
+          <li><b>Progress and a way out.</b> "Each answer becomes a page in your book" and "Save and finish later" are always in reach.</li>
+        </ul>
+        <p class="sub">We worked from what your homepage shows about the question step. We'd walk the live flow with you before changing anything.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="walk" data-feeling="confidence">
+    <h2 id="walk">How we'd walk your team through it</h2>
+    <ol class="steps">
+      <li>The five-second test: what a December visitor understands from today's hero, and from the new one.</li>
+      <li>The three fixes, in order, and why each one comes first.</li>
+      <li>The question step, and what we'd want to see in the live flow next.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>The photographs in this concept are concept images, not Telltale's own photographs. Prices and wording come from telltalestories.com.</p>
+  </footer>
+</div>
+</body>
+</html>
