@@ -2,10 +2,10 @@
  "desktop-1440": {
   "size": [
    2880,
-   11832
+   11740
   ],
   "dpr": 2,
-  "first_view_bytes": 288470,
+  "first_view_bytes": 286812,
   "first_view_files": [
    "screens.html",
    "new-hero-desktop.jpg"
@@ -15,10 +15,10 @@
  "phone-390": {
   "size": [
    780,
-   14802
+   14820
   ],
   "dpr": 2,
-  "first_view_bytes": 174119,
+  "first_view_bytes": 179409,
   "first_view_files": [
    "screens.html",
    "new-hero-phone.jpg"

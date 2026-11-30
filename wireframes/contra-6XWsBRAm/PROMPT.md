@@ -1,4 +1,15 @@
-# Design prompt: Telltale homepage hero (Contra 6XWsBRAm)
+# Design prompt: Telltale homepage hero (Contra 6XWsBRAm), v3 real material
+
+## Direction update (v3, 30 Nov 08:45 AWST)
+The staged Christmas Eve scene read as fake, so it's gone, along with every other staged image. v3 uses only Telltale's own material from telltalestories.com: their sample book spread (pages 42–43, "What do you hope your children remember about you?"), their own photos, the Life Story book cover, their wording and their prices.
+
+- **Signature, v3: "Open the book in the hero."** Telltale's real sample spread sits right in the first view, so a visitor sees the 1956 farmhouse-table photo, the caption "Dad always saved me the heel of the bread," and the question before they read anything else. The feeling comes from real words on a real page, not a mood scene.
+- **Layout:** a clean white copy column on the left (eyebrow, headline, subhead, two choice cards, the "It isn't too late" line) and an evergreen panel on the right holding the open book, with the Life Story cover tucked against it. On phone, the book comes first under the nav, then the copy and the cards.
+- **Colour:** closer to their brand. Evergreen `#10352B`, garnet `#A3193A` for the one action and the offer strip, white, mist `#EEF4F1`, ink `#14201B`. No cream, beige or brown in our UI. Sans only.
+- **Card thumbnails:** their own "For your mom or dad" and "For a new or expecting mom" photos. **Memoir step:** their farmhouse-table photo behind the question, and their porch photo with its caption.
+
+---
+
 
 Written before any building. No section library, no composer layout. This page is designed from this prompt only.
 
@@ -7,37 +18,11 @@ Written before any building. No section library, no composer layout. This page i
 - **Partners, friends and family of a new or expecting mom.** The feeling is protective and sweet: the first laugh, the long nights, the moments she'll never want to forget, kept on a shelf instead of outgrown.
 - Both buyers arrive in December wondering three things: *What is it, really? Who is it for? Will it arrive in time?* The hero must answer all three in the first view.
 
-## Signature concept
-**"Show them the page."** The hero shows the gift itself: a real-looking keepsake page — an old snapshot, a caption in their own words, and one of the guided questions — laid over the Christmas-Eve moment a father and daughter open the book together. The buyer sees the finished gift and feels the ending before they read a word.
-
-## The hero, element by element (desktop 1440)
-1. **Offer strip** (cranberry, white text): their current wording, "Black Friday deal: 20% off, applied at checkout".
-2. **Nav** on midnight: wordmark "Telltale" left; right: "How the gift works", "Redeem a gift code", "Sign in".
-3. **Full-bleed photo** on the right ~60%: father and daughter on the sofa, open photo book, tree lights, snow at the window. A midnight gradient melts the photo into the copy column so it reads as one scene.
-4. **Copy column** (left, 560 wide): eyebrow "Gifts for the holidays" → headline "The stories you always wanted to hear." (their own line, promoted from the Life Story card) → sub "Their story, in their own words and photos, printed as a beautiful book for the whole family."
-5. **Two choice cards instead of two identical buttons** — each with a small photo, who it's for, the price as their site shows it ("$80, was $99, includes their printed book"), and an arrow. Life Story (for your mom or dad) is first and visually primary; First Year (for a new or expecting mom) is second.
-6. **Reassurance line** under the cards: "Giving it on Christmas Eve? It isn't too late. The gift code comes the moment you pay." (their wording, moved up from the bottom of the page).
-7. **Signature keepsake page**: a white page card, slightly rotated, overlapping the photo's lower left: the 1970s wedding snapshot, caption "Our wedding day, October 1974.", rule, the question "What do you hope your children remember about you?", page number "42". Real text, not part of the photo.
-
-**Phone 390**: offer strip, nav (wordmark + Sign in), photo 390×300 with the keepsake page overlapping its bottom edge, then eyebrow, headline, sub, the two choice cards stacked, and the reassurance line. Choosing a book is visible without scrolling far.
-
-## Type
-- No serif anywhere. Display: a warm geometric sans (Plus Jakarta Sans / Outfit, falling back to DM Sans), 72/76 desktop, 40/44 phone, weight 700, tight tracking.
-- Body: DM Sans, 18px desktop / 17px phone, 1.5 line height. Captions 15–16px only on the keepsake page.
-
-## Colour (no browns, tan, sand, beige or cream)
-- Midnight `#0E1A3A` (night sky, base), Snow `#FFFFFF`, Frost `#DCE7FA` (secondary text on midnight, AA), Cranberry `#B5173F` (one action colour and the strip), Rose `#F9DCE5` (soft card tint), Ink `#121826` on white.
-- Warmth comes from cranberry, rose, skin tones and the tree lights, not from paper colours.
-- All text pairs checked for WCAG AA.
-
-## Imagery
-- One matched concept set, different people in every frame, no readable text: father and daughter at Christmas (hero), a 1970s wedding snapshot (keepsake page), a new mom with her newborn (First Year card), a grandmother laughing at an old photo (Life Story card and memoir step). Concept imagery only, never presented as Telltale's own photographs.
-
 ## Copy (from telltalestories.com, not invented)
-- "Gifts for the holidays", "The stories you always wanted to hear.", "Their story, in their own words and photos, printed as a beautiful book for the whole family.", "For your mom or dad", "For a new or expecting mom", "$80, was $99, includes their printed book", "Giving it on Christmas Eve? It isn't too late.", "The gift code comes the moment you pay", "Our wedding day, October 1974.", "What do you hope your children remember about you?", "One question at a time, with help when they're stuck."
+- "Gifts for the holidays", "The stories you always wanted to hear.", "Their story, in their own words and photos, printed as a beautiful book for the whole family.", "For your mom or dad", "For a new or expecting mom", "$80, was $99, includes their printed book", "Giving it on Christmas Eve? It isn't too late.", "The gift code comes the moment you pay", "Breakfast at the farmhouse table, 1956. Dad always saved me the heel of the bread.", "Grandpa's porch, every Sunday after church.", "What do you hope your children remember about you?", "One question at a time, with help when they're stuck."
 
 ## The build
-Built bespoke for this page, with new layout code written for it (`scripts/build_telltale.js`). Library code was used only for mechanics: the image upload and export.
+Built bespoke, with new layout code written for this page only. No template layouts were used.
 
 ### Scope notes
 - "Auditing the homepage and identifying key opportunities for improvement" → four audit callouts: what we found, fix first and why, flag for later.
@@ -62,7 +47,7 @@ Client wants customers to feel the tender, slightly urgent love of giving a pare
 
 **Headline feeling: These are the stories you always wanted to hear, and there is still time to hear them.**
 
-**Register: tender and warm, never sentimental.** A Christmas Eve midnight scene with one cranberry action colour and a real page of the book on top. Not cream paper, not a template, not a sale banner.
+**Register: tender and warm, never sentimental.** White and Telltale evergreen, one garnet action colour, and their real book page in the first view. Not a staged mood scene, not cream paper, not a template.
 
 **Sell / hook**
 - Desire: an adult child who wants their mom's or dad's stories kept, in their own words, for the whole family.
@@ -73,8 +58,8 @@ Client wants customers to feel the tender, slightly urgent love of giving a pare
 
 #### Arrive — longing
 - Feeling word: longing
-- Inner voice: "That could be me and Dad, by the tree."
-- Design levers: full-bleed Christmas Eve photo melting into midnight, the keepsake page with an old wedding snapshot and the question "What do you hope your children remember about you?"
+- Inner voice: "That could be Dad, at our kitchen table."
+- Design levers: Telltale's own sample spread in the first view: the 1956 farmhouse-table photo, "Dad always saved me the heel of the bread," and the question "What do you hope your children remember about you?"
 
 #### Look — recognition
 - Feeling word: recognition
@@ -94,11 +79,13 @@ Client wants customers to feel the tender, slightly urgent love of giving a pare
 #### Act — confidence
 - Feeling word: confidence
 - Inner voice: "I'll give the Life Story book."
-- Design levers: one cranberry choice, a short walkthrough plan for the team.
+- Design levers: one garnet choice, a short walkthrough plan for the team.
 
 Never feel: a stock template, earth or paper colours, a serif heading, invented reviews or prices, or a pushy sale.
 
 ## Notes for this pack
 
-- Boards were exported at 2x through the file's own export, so proofs are DPR 2.
+- v3 uses only Telltale's own imagery. Every image is downloaded from telltalestories.com (public files) or cropped from a render of their public homepage.
+- Boards were exported at 2x from code, so proofs are DPR 2.
 - Today's hero screenshots are a headless browser render of the public homepage at 1440x900 and 390x844 (DPR 2), viewed only.
+- No design-tool links are included.
