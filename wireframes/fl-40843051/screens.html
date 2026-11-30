@@ -1,0 +1,239 @@
+<!--
+  FL 40843051 Jewellery Brand Story Website.
+  Built from modules/wireframe/skeleton, filled fresh from the job card.
+  Wordmark, process labels and boutique rows are suggested, not the client's.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vela — Feel chosen the moment they open the box</title>
+  <link rel="preload" href="fonts/sora-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/hero-gift-phone.jpg" media="(max-width: 700px)">
+  <link rel="preload" as="image" href="assets/hero-gift.jpg" media="(min-width: 701px)">
+  <link rel="stylesheet" href="skeleton.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body data-layout="locket-hero" data-active-view="home">
+  <header class="site-nav" role="navigation">
+    <div data-slot="brand">
+      <a class="wordmark" href="?view=home">Vela
+        <span class="wordmark-hint">Suggested name, easy to change</span>
+      </a>
+    </div>
+    <nav data-slot="links" aria-label="Suggested site menu">
+      <a href="?view=home#story">The story</a>
+      <a href="?view=home#instagram">Instagram</a>
+      <a href="?view=home#films">Films</a>
+      <a href="?view=locator" data-view-link="locator">Stores</a>
+    </nav>
+  </header>
+
+  <main class="canvas" id="top">
+    <article class="view-panel" data-view-panel="home">
+      <section class="hero">
+        <div class="hero-stage">
+          <div class="hero-media" data-slot="hero-media">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/hero-gift-phone.jpg">
+              <img src="assets/hero-gift.jpg" width="1280" height="720" alt="A woman by a cool window, face lighting up as she opens a pale grey box and sees a silver pendant necklace inside.">
+            </picture>
+          </div>
+          <div class="hero-copy" data-slot="headline-block">
+            <h1 data-slot="headline">Feel chosen the moment they open the box</h1>
+            <p class="lede" data-slot="lede">A piece made to keep, with a story you can tell, and a boutique nearby when you want to hold it in your hands.</p>
+            <div class="cta-row">
+              <span data-slot="primary"><a href="?view=locator">Find your nearest boutique</a></span>
+              <span data-slot="secondary"><a href="#story">Read the story</a></span>
+            </div>
+          </div>
+          <div class="hero-cameo" aria-hidden="true">
+            <img src="assets/pendant-light.jpg" width="1280" height="720" alt="">
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block heritage" id="story">
+        <div class="heritage-copy">
+          <h2>The story behind the piece</h2>
+          <p class="suggest">Suggested brand story and process labels for layout. Swap in your own heritage, names and steps.</p>
+          <p>Someone will wear this long after the day they unwrap it. The work is slow on purpose: a drawing, then the making, then a finish meant to catch the light for years, not a season.</p>
+          <div class="process-row">
+            <div class="process-step">
+              <h3>Draw</h3>
+              <p>The first line, taken from a person rather than a trend.</p>
+            </div>
+            <div class="process-step">
+              <h3>Make</h3>
+              <p>Formed and set by hand in a quiet studio.</p>
+            </div>
+            <div class="process-step">
+              <h3>Finish</h3>
+              <p>Polished until the metal holds a clean, cool light.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="heritage-media">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/lifestyle-wearing-phone.jpg">
+            <img src="assets/lifestyle-wearing.jpg" width="1280" height="720" alt="The same silver bracelet worn later, catching cool city light as she gets ready to go out." loading="lazy">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="section-block instagram" id="instagram">
+        <div class="section-head">
+          <h2>From our Instagram</h2>
+          <p class="suggest">Suggested layout for a live feed. This grid is meant to update when your team posts. The pictures here are mood frames for the layout, not your live posts.</p>
+        </div>
+        <div class="ig-grid">
+          <figure class="ig-shot">
+            <img src="assets/crop-box.jpg" srcset="assets/crop-box-phone.jpg 480w, assets/crop-box.jpg 720w" sizes="(max-width: 700px) 48vw, 16vw" width="461" height="382" alt="A pale grey gift box open on a silver circular pendant." loading="lazy">
+          </figure>
+          <figure class="ig-shot">
+            <img src="assets/crop-worn-face.jpg" srcset="assets/crop-worn-face-phone.jpg 480w, assets/crop-worn-face.jpg 720w" sizes="(max-width: 700px) 48vw, 16vw" width="717" height="446" alt="A quiet lowered gaze, the pendant just in frame." loading="lazy">
+          </figure>
+          <figure class="ig-shot">
+            <img src="assets/crop-wrist.jpg" srcset="assets/crop-wrist-phone.jpg 480w, assets/crop-wrist.jpg 720w" sizes="(max-width: 700px) 48vw, 16vw" width="563" height="375" alt="A slim silver bracelet catching light on a wrist." loading="lazy">
+          </figure>
+          <figure class="ig-shot">
+            <img src="assets/crop-pendant.jpg" srcset="assets/crop-pendant-phone.jpg 480w, assets/crop-pendant.jpg 720w" sizes="(max-width: 700px) 48vw, 16vw" width="665" height="490" alt="A hand resting on a circular platinum pendant at the collarbone." loading="lazy">
+          </figure>
+          <figure class="ig-shot">
+            <img src="assets/crop-out.jpg" srcset="assets/crop-out-phone.jpg 480w, assets/crop-out.jpg 720w" sizes="(max-width: 700px) 48vw, 16vw" width="640" height="561" alt="Dressed to go out, a private smile in cool window light." loading="lazy">
+          </figure>
+          <figure class="ig-shot">
+            <img src="assets/crop-joy.jpg" srcset="assets/crop-joy-phone.jpg 480w, assets/crop-joy.jpg 720w" sizes="(max-width: 700px) 48vw, 16vw" width="563" height="432" alt="The first look at the gift, face open with surprise and joy." loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block films" id="films">
+        <div class="section-head">
+          <h2>Short films from your Instagram</h2>
+          <p class="suggest">Placeholders for the short ads you already run. They play here, in place, once you add the files. No campaign titles are invented.</p>
+        </div>
+        <div class="film-row">
+          <figure class="film-shot">
+            <img src="assets/film-gift.jpg" srcset="assets/film-gift-phone.jpg 480w, assets/film-gift.jpg 720w" sizes="(max-width: 700px) 100vw, 32vw" width="720" height="900" alt="A still from a short film of the gift being opened." loading="lazy">
+            <button type="button" class="play" aria-label="Play this film once your file is added">Play</button>
+          </figure>
+          <figure class="film-shot">
+            <img src="assets/film-pendant.jpg" srcset="assets/film-pendant-phone.jpg 480w, assets/film-pendant.jpg 720w" sizes="(max-width: 700px) 100vw, 32vw" width="720" height="900" alt="A still from a short film of the pendant catching the light." loading="lazy">
+            <button type="button" class="play" aria-label="Play this film once your file is added">Play</button>
+          </figure>
+          <figure class="film-shot">
+            <img src="assets/film-wearing.jpg" srcset="assets/film-wearing-phone.jpg 480w, assets/film-wearing.jpg 720w" sizes="(max-width: 700px) 100vw, 32vw" width="720" height="900" alt="A still from a short film of the piece worn on the way out." loading="lazy">
+            <button type="button" class="play" aria-label="Play this film once your file is added">Play</button>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block locator-preview" id="stores">
+        <div class="section-head">
+          <h2>Find a boutique near you</h2>
+          <p class="suggest">Suggested locator layout. Boutique names, streets and hours come from your list and are not invented here.</p>
+        </div>
+        <div class="locator-split">
+          <form class="locator-search" action="?view=locator" method="get" role="search">
+            <label for="home-area">Search by area or postcode</label>
+            <div class="search-row">
+              <input id="home-area" name="area" type="search" placeholder="Area or postcode" autocomplete="off">
+              <button type="submit">Search</button>
+            </div>
+          </form>
+          <div class="map-frame" aria-label="Suggested map layout. Pins are added from your boutique list.">
+            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <rect width="640" height="360" fill="#e8eef2"/>
+              <path d="M0 80h640M0 160h640M0 240h640M0 300h640M80 0v360M200 0v360M320 0v360M440 0v360M560 0v360" stroke="#c9d2d9" stroke-width="2"/>
+              <path d="M40 200h560" stroke="#9aa6b0" stroke-width="6"/>
+              <path d="M260 20v320" stroke="#9aa6b0" stroke-width="6"/>
+              <circle cx="320" cy="188" r="14" fill="#c2004a"/>
+              <circle cx="320" cy="188" r="5" fill="#fff"/>
+            </svg>
+            <p class="map-note">Map pins and streets come from your boutique list.</p>
+          </div>
+          <ul class="store-list">
+            <li>
+              <h3>Flagship</h3>
+              <p>Name, street and hours come from your list.</p>
+              <a href="?view=locator">Directions</a>
+            </li>
+            <li>
+              <h3>Atelier counter</h3>
+              <p>Name, street and hours come from your list.</p>
+              <a href="?view=locator">Directions</a>
+            </li>
+          </ul>
+        </div>
+        <p><a class="text-link" href="?view=locator">Open the full store locator</a></p>
+      </section>
+
+      <p class="site-end">Vela is a suggested wordmark for Freelancer 40843051, because the brief did not name the brand. The photographs are generated mood images. Nothing here is published.</p>
+    </article>
+
+    <article class="view-panel" data-view-panel="locator">
+      <section class="locator-page">
+        <div class="locator-intro">
+          <h2>Find the boutique that can place it in your hands</h2>
+          <p class="suggest">Suggested locator layout. Search, map and the list all take their places and hours from your boutique list. Nothing is invented.</p>
+          <form class="locator-search" action="?view=locator" method="get" role="search">
+            <label for="page-area">Search by area or postcode</label>
+            <div class="search-row">
+              <input id="page-area" name="area" type="search" placeholder="Area or postcode" autocomplete="off">
+              <button type="submit">Search</button>
+            </div>
+          </form>
+        </div>
+        <div class="locator-split locator-split-page">
+          <div class="map-frame" aria-label="Suggested map layout. Pins are added from your boutique list.">
+            <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <rect width="640" height="420" fill="#e8eef2"/>
+              <path d="M0 90h640M0 180h640M0 270h640M0 350h640M90 0v420M210 0v420M330 0v420M450 0v420M560 0v420" stroke="#c9d2d9" stroke-width="2"/>
+              <path d="M30 230h580" stroke="#9aa6b0" stroke-width="6"/>
+              <path d="M270 20v380" stroke="#9aa6b0" stroke-width="6"/>
+              <circle cx="330" cy="220" r="14" fill="#c2004a"/>
+              <circle cx="330" cy="220" r="5" fill="#fff"/>
+            </svg>
+            <p class="map-note">Map pins and streets come from your boutique list.</p>
+          </div>
+          <ul class="store-list">
+            <li>
+              <h3>Flagship</h3>
+              <p>Name, street and hours come from your list.</p>
+              <a href="#directions">Directions</a>
+            </li>
+            <li>
+              <h3>Atelier counter</h3>
+              <p>Name, street and hours come from your list.</p>
+              <a href="#directions">Directions</a>
+            </li>
+            <li>
+              <h3>Partner boutique</h3>
+              <p>Name, street and hours come from your list.</p>
+              <a href="#directions">Directions</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <a class="wa-launch" href="#chat" id="chat">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path fill="currentColor" d="M12 3a8 8 0 0 0-6.9 12.1L4 21l6-1.1A8 8 0 1 0 12 3zm.1 2.2a5.8 5.8 0 0 1 5.7 5.8 5.8 5.8 0 0 1-8.4 5.2l-.4-.2-3.2.6.6-3.1-.2-.4A5.8 5.8 0 0 1 12.1 5.2zm-1.9 3.3c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1 0 1.2 1 2.5 1.1 2.6.1.2 1.8 2.9 4.5 3.9 2.2.9 2.6.7 3.1.7.5 0 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3 0-.1-.2-.1-.5-.3l-1.7-.8c-.2-.1-.3-.1-.5 0l-.7.8c-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.7-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.8c-.2-.4-.3-.4-.5-.4h-.5z"/>
+    </svg>
+    Chat on WhatsApp
+    <span class="wa-note">The number comes from you</span>
+  </a>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var view = params.get("view") || "home";
+      document.body.setAttribute("data-active-view", view);
+    })();
+  </script>
+</body>
+</html>
