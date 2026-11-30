@@ -1,0 +1,161 @@
+<!--
+  FL 40842655 product page (also the store home for a single signature oil).
+  Built from modules/wireframe/skeleton, filled fresh from the job card.
+  Wordmark, suggested ingredient stories, and review wording are not the client's.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signature hair oil — Hair that stays soft long after you leave the house</title>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/hero-bottle-phone.jpg" media="(max-width: 700px)">
+  <link rel="preload" as="image" href="assets/hero-bottle.jpg" media="(min-width: 701px)">
+  <link rel="stylesheet" href="skeleton.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body data-layout="split-hero" data-active-view="home">
+  <header class="site-nav" role="navigation">
+    <div data-slot="brand">
+      <a class="wordmark" href="#top">Signature oil
+        <span class="wordmark-hint">Suggested name, easy to change</span>
+      </a>
+    </div>
+    <nav data-slot="links" aria-label="Sections">
+      <a href="#how-to">How to use</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#buy">Buy</a>
+    </nav>
+  </header>
+
+  <main class="canvas" id="top">
+    <article class="view-panel" data-view-panel="home">
+      <section class="hero" data-feeling="sure">
+        <div class="hero-media" data-slot="hero-media">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/hero-bottle-phone.jpg">
+            <img src="assets/hero-bottle.jpg" width="1280" height="720" alt="A clear glass dropper bottle of hair oil standing on a cool white surface.">
+          </picture>
+        </div>
+        <div class="hero-copy" data-feeling="calm">
+          <h1 data-slot="headline">Hair that stays soft long after you leave the house</h1>
+          <p class="lede" data-slot="lede">A few drops through mid-lengths and ends, so the softness is still there when you get home. This is the product page for your signature hair oil.</p>
+          <div class="cta-row">
+            <span data-slot="primary"><a href="#buy">Choose a bottle or gift set</a></span>
+            <span data-slot="secondary"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="how-to">
+        <h2>How to use the oil</h2>
+        <div class="howto">
+          <div class="howto-steps">
+            <p><strong>First,</strong> warm two or three drops in your palms. That is enough for most hair; add a drop more only if the ends still feel dry.</p>
+            <p><strong>Then</strong> work the oil through mid-lengths and ends. Keep it off the roots unless your scalp is part of the routine you write here.</p>
+            <p><strong>Leave it in.</strong> There is no rinse. Comb through and go — the point is hair that still feels soft later in the day.</p>
+          </div>
+          <figure class="video-slot">
+            <button type="button" aria-label="Your how-to video sits here. We can hook this to a Shopify video block or a hosted file.">
+              <picture>
+                <source media="(max-width: 700px)" srcset="assets/how-to-hair-phone.jpg">
+                <img src="assets/how-to-hair.jpg" width="1280" height="720" alt="A person working a few drops of hair oil through long dark hair." loading="lazy">
+              </picture>
+              <span class="play-mark">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"></path></svg>
+                Your how-to video sits here
+              </span>
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block" id="ingredients" data-feeling="clear">
+        <h2>What is in the bottle</h2>
+        <p class="suggest">Suggested ingredient stories for layout only. Replace the names and benefits with your formula when you send copy.</p>
+        <div class="ingredients">
+          <div class="ingredient">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s5 5.2 5 9a5 5 0 1 1-10 0c0-3.8 5-9 5-9z"></path></svg>
+            <div>
+              <h3>Jojoba oil</h3>
+              <p>A light plant oil that sits on the hair without a heavy coat, so softness does not tip into grease.</p>
+            </div>
+          </div>
+          <div class="ingredient">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c4-1 6.5-4.5 7-10 3 3 6 3.5 8 3-1 6-5 10-10 11-2-1.5-4-2.5-5-4z"></path></svg>
+            <div>
+              <h3>Rosemary leaf oil</h3>
+              <p>Often used in hair oils for scalp comfort. Keep or drop this once you confirm what is actually in the blend.</p>
+            </div>
+          </div>
+          <div class="ingredient">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><path d="M12 8v8M8 12h8"></path></svg>
+            <div>
+              <h3>Vitamin E</h3>
+              <p>A common addition that helps a small-batch oil stay stable on the shelf. Swap this for your real supporting ingredients.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="reviews">
+        <h2>What people notice after a week</h2>
+        <p class="suggest">The notes below are sample content, written so you can see a Judge.me or Loox-style block sitting just above add to cart. Swap them for real reviews and result photos when the app is connected.</p>
+        <div class="quotes">
+          <blockquote>
+            <p>I still want to touch my hair at six o'clock, which I never did with the heavier oils I used before.</p>
+            <footer>Aisha R., three weeks of use</footer>
+          </blockquote>
+          <blockquote>
+            <p>Less snap when I brush, and the shine holds in daylight without looking wet.</p>
+            <footer>Mei L., daily on mid-lengths</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section-block buy" id="buy" data-feeling="ready">
+        <form action="#buy" method="get">
+          <fieldset>
+            <legend>Choose a bottle or a gift set</legend>
+            <p class="suggest">Variant setup for Shopify: one bottle, or a two-bottle gift set. Both pictures use the same bottle so the set matches.</p>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="variant" value="bottle" checked>
+                <span>
+                  <h3>Single bottle</h3>
+                  <p>Your signature oil, one bottle. Price is pulled from the Shopify catalogue once you set it.</p>
+                  <span class="choice-visual">
+                    <img src="assets/hero-bottle-phone.jpg" width="720" height="405" alt="" loading="lazy">
+                  </span>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="variant" value="gift">
+                <span>
+                  <h3>Gift set of two</h3>
+                  <p>Two of the same bottle, packed together. Use this layout for a bundle or a gift option.</p>
+                  <span class="choice-visual">
+                    <img src="assets/hero-bottle-phone.jpg" width="720" height="405" alt="" loading="lazy">
+                    <img src="assets/hero-bottle-phone.jpg" width="720" height="405" alt="" loading="lazy">
+                  </span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="buy-actions">
+            <label class="qty">Qty
+              <input type="number" name="qty" value="1" min="1" max="9">
+            </label>
+            <button class="btn-buy" type="submit">Add to cart</button>
+          </div>
+          <p class="trust">Secure Shopify checkout. Shipping rates, taxes and returns are set in your store. This sentence is suggested and easy to change.</p>
+        </form>
+      </section>
+
+      <p class="site-end">Single-product store layout for Freelancer 40842655. No client photos were supplied, so the two photographs are generated mood images. Nothing here is published.</p>
+    </article>
+  </main>
+</body>
+</html>
