@@ -1,0 +1,272 @@
+<!--
+  FL 40843185 Complete Digital Setup for Mutual Fund Business.
+  Built from modules/wireframe/skeleton, filled fresh from the job card.
+  Wordmark treatment is suggested (logo not attached). Service names and
+  groupings are suggested. SM PRIME CAPITAL and ARN-369135 are the client's.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SM PRIME CAPITAL — Watch them grow, knowing tomorrow is planned</title>
+  <link rel="preload" href="fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/hero-family-phone.jpg" media="(max-width: 700px)">
+  <link rel="preload" as="image" href="assets/hero-family.jpg" media="(min-width: 701px)">
+  <link rel="stylesheet" href="skeleton.css">
+  <link rel="stylesheet" href="theme.css">
+<style>@media (max-width:480px){nav[data-slot="links"] a{font-size:14px} nav[data-slot="links"]{gap:10px;flex-wrap:nowrap}}</style>
+</head>
+<body data-layout="arch-hero" data-active-view="home">
+  <header class="site-nav" role="navigation">
+    <div data-slot="brand">
+      <a class="wordmark" href="?view=home">SM PRIME CAPITAL
+      </a>
+    </div>
+    <nav data-slot="links" aria-label="Site menu">
+      <a href="?view=home" data-view-link="home">Home</a>
+      <a href="?view=about" data-view-link="about">About</a>
+      <a href="?view=services" data-view-link="services">Services</a>
+      <a href="?view=contact" data-view-link="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="canvas" id="top">
+    <article class="view-panel" data-view-panel="home">
+      <section class="hero">
+        <div class="hero-stage">
+          <div class="hero-media" data-slot="hero-media">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/hero-family-phone.jpg">
+              <img src="assets/hero-family.jpg" width="1280" height="720" alt="A family in their Ahmedabad apartment, smiling at each other on the sofa as late daylight fills the room.">
+            </picture>
+          </div>
+          <div class="hero-copy" data-slot="headline-block">
+            <p class="eyebrow">AMFI-registered distributor · Ahmedabad</p>
+            <h1 data-slot="headline">Watch them grow, knowing tomorrow is planned</h1>
+            <p class="lede" data-slot="lede">A local AMFI-registered distributor in Ahmedabad who will sit with you, explain a SIP in plain language, and help you start when you are ready — without pressure.</p>
+            <div class="cta-row">
+              <span data-slot="primary"><a href="#chat">Start a SIP chat on WhatsApp</a></span>
+              <span data-slot="secondary"><a href="?view=services">See how we can help</a></span>
+            </div>
+          </div>
+          <div class="hero-cameo" aria-hidden="true">
+            <img src="assets/future-school.jpg" width="1280" height="720" alt="">
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="services">
+        <h2>Four ways we can help you start</h2>
+        <ul class="service-grid">
+          <li class="service-card">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/tile-school-phone.jpg">
+              <img src="assets/tile-school.jpg" width="640" height="569" alt="A mother walking her daughter through the school gates in the morning." loading="lazy">
+            </picture>
+            <h3>Start a SIP</h3>
+            <p>Put a little aside each month for her education, or for the retirement you want, at a pace you can keep.</p>
+          </li>
+          <li class="service-card">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/tile-couple-phone.jpg">
+              <img src="assets/tile-couple.jpg" width="640" height="500" alt="A young couple talking over chai in their kitchen, city light behind them." loading="lazy">
+            </picture>
+            <h3>Invest a lump sum</h3>
+            <p>When a bonus or a gift arrives, place it with a plan, not in a rush.</p>
+          </li>
+          <li class="service-card">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/tile-family-phone.jpg">
+              <img src="assets/tile-family.jpg" width="640" height="502" alt="The same family sitting together, at ease in their living room." loading="lazy">
+            </picture>
+            <h3>Plan a goal</h3>
+            <p>Name the thing you are saving for. We will map a path you can follow in plain language.</p>
+          </li>
+          <li class="service-card">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/tile-chai-phone.jpg">
+              <img src="assets/tile-chai.jpg" width="640" height="469" alt="Two cups of chai on a kitchen counter, mid-conversation." loading="lazy">
+            </picture>
+            <h3>Review a portfolio</h3>
+            <p>Sit down over tea and look at what you hold, then decide what to do next — only when you are ready.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section-block" id="why">
+        <div class="why-split">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/tile-daughter-phone.jpg">
+            <img src="assets/tile-daughter.jpg" width="640" height="605" alt="The daughter looking up at her parents, smiling, in the cool light of their home." loading="lazy">
+          </picture>
+          <div>
+            <h2>A registered person you can actually reach</h2>
+            <p>You should be able to see who you are trusting. SM PRIME CAPITAL is an AMFI-registered Mutual Fund Distributor in Ahmedabad, ARN-369135. We explain the paperwork, we do not hide behind jargon, and we will not push you into a scheme.</p>
+            <ul class="fact-list">
+              <li><strong>Registered with AMFI</strong> ARN-369135, so you can look the registration up.</li>
+              <li><strong>Based in Ahmedabad</strong> A local conversation, in the language you use at home.</li>
+              <li><strong>Plain talk, no pressure</strong> We start when you are ready, including on WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-band" id="chat">
+        <div class="chat-inner">
+          <div>
+            <h2>Start the conversation on WhatsApp</h2>
+            <p>Ask about a SIP, a school goal, or a first review. You will get a clear reply, not a script, and you can write in the language that feels easiest.</p>
+            <a class="wa-main" href="#chat">Message us on WhatsApp</a>
+          </div>
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/tile-couple-phone.jpg">
+            <img src="assets/couple-kitchen.jpg" width="1280" height="720" alt="A young couple at the window, mid-conversation over chai." loading="lazy">
+          </picture>
+        </div>
+      </section>
+
+      <section class="section-block" id="location">
+        <h2>Find us in Ahmedabad</h2>
+        <div class="locate-split">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/tile-city-phone.jpg">
+            <img src="assets/tile-city.jpg" width="640" height="605" alt="A cool daylight view over a modern Indian city, used as a mood image for Ahmedabad." loading="lazy">
+          </picture>
+          <div>
+            <p><strong>SM PRIME CAPITAL</strong><br>Ahmedabad, Gujarat</p>
+            <p>Phone, email and the exact street go here from your letterhead.</p>
+            <div class="map-frame" aria-label="Map">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <rect width="640" height="360" fill="#e4f1f3"/>
+                <path d="M0 80h640M0 160h640M0 240h640M0 300h640M80 0v360M200 0v360M320 0v360M440 0v360M560 0v360" stroke="#c5d6d9" stroke-width="2"/>
+                <path d="M20 200h600" stroke="#8eacb1" stroke-width="7"/>
+                <path d="M300 20v320" stroke="#8eacb1" stroke-width="6"/>
+                <circle cx="318" cy="196" r="16" fill="#00d4b8"/>
+                <circle cx="318" cy="196" r="6" fill="#083238"/>
+              </svg>
+              <p class="map-note">Map pin and streets come from your address in Ahmedabad.</p>
+            </div>
+            <p><a href="?view=contact">Open the contact page</a></p>
+          </div>
+        </div>
+      </section>
+
+      <p class="disclaimer">Mutual fund investments are subject to market risks, read all scheme related documents carefully. SM PRIME CAPITAL is an AMFI-registered Mutual Fund Distributor, ARN-369135.</p>
+    </article>
+
+    <article class="view-panel" data-view-panel="about">
+      <section class="page-hero">
+        <h1>A local distributor who will stay in the conversation</h1>
+      </section>
+      <section class="section-block">
+        <div class="page-split">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/hero-family-phone.jpg">
+            <img src="assets/hero-family.jpg" width="1280" height="720" alt="The family at home in Ahmedabad, the kind of calm the practice is here to protect." loading="lazy">
+          </picture>
+          <div>
+            <p>SM PRIME CAPITAL is an AMFI-registered Mutual Fund Distributor in Ahmedabad, ARN-369135. The work is to help a family or a young professional start investing for a real goal — a child's education, a home, a retirement — without jargon and without pressure.</p>
+            <p>Your story, years in the market and languages spoken belong in this column, in your own words. Until then the space stays honest and ready to swap.</p>
+            <p><a href="?view=contact">Talk to us on WhatsApp</a></p>
+          </div>
+        </div>
+      </section>
+      <p class="disclaimer">Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+    </article>
+
+    <article class="view-panel" data-view-panel="services">
+      <section class="page-hero">
+        <h1>Help that starts with the goal, not the product</h1>
+      </section>
+      <section class="section-block">
+        <ul class="service-grid">
+          <li class="service-card">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/tile-school-phone.jpg">
+              <img src="assets/tile-school.jpg" width="640" height="569" alt="A mother and daughter walking into school together." loading="lazy">
+            </picture>
+            <h3>Start a SIP</h3>
+            <p>A monthly amount you can live with, pointed at one clear goal. We will walk through how a SIP works in ordinary language before you begin.</p>
+          </li>
+          <li class="service-card">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/tile-couple-phone.jpg">
+              <img src="assets/tile-couple.jpg" width="640" height="500" alt="A young couple at the kitchen window." loading="lazy">
+            </picture>
+            <h3>Invest a lump sum</h3>
+            <p>For money that arrives all at once. We help you decide whether to invest now, stage it, or wait — and we will say so plainly.</p>
+          </li>
+          <li class="service-card">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/tile-family-phone.jpg">
+              <img src="assets/tile-family.jpg" width="640" height="502" alt="Parents and their daughter together on the sofa." loading="lazy">
+            </picture>
+            <h3>Plan a goal</h3>
+            <p>Education, a house, retirement, or something you have not named yet. We write the goal down first, then look at the schemes that could serve it.</p>
+          </li>
+          <li class="service-card">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/tile-chai-phone.jpg">
+              <img src="assets/tile-chai.jpg" width="640" height="469" alt="Chai cups on the counter during a review conversation." loading="lazy">
+            </picture>
+            <h3>Review a portfolio</h3>
+            <p>Bring what you already hold. We will look at it with you, explain it, and only then talk about a change.</p>
+          </li>
+        </ul>
+      </section>
+      <p class="disclaimer">Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+    </article>
+
+    <article class="view-panel" data-view-panel="contact">
+      <section class="page-hero">
+        <h1>Write to us when you are ready</h1>
+      </section>
+      <section class="section-block">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p><strong>SM PRIME CAPITAL</strong><br>AMFI-registered Mutual Fund Distributor<br>ARN-369135<br>Ahmedabad, Gujarat</p>
+            <p>Phone, email and the street address go here from your letterhead.</p>
+            <p><a href="#chat">Start a WhatsApp enquiry</a></p>
+            <div class="map-frame" aria-label="Map">
+              <svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <rect width="640" height="320" fill="#e4f1f3"/>
+                <path d="M0 70h640M0 140h640M0 210h640M0 270h640M80 0v320M210 0v320M340 0v320M470 0v320M580 0v320" stroke="#c5d6d9" stroke-width="2"/>
+                <circle cx="340" cy="168" r="16" fill="#00d4b8"/>
+                <circle cx="340" cy="168" r="6" fill="#083238"/>
+              </svg>
+              <p class="map-note">The pin is added from your address in Ahmedabad.</p>
+            </div>
+          </div>
+          <form class="enquiry" action="#chat" method="get">
+            <p>Send us a message here, or reach us on WhatsApp if that is easier.</p>
+            <label for="ename">Name</label>
+            <input id="ename" name="name" type="text" autocomplete="name">
+            <label for="ephone">Phone or WhatsApp</label>
+            <input id="ephone" name="phone" type="tel" autocomplete="tel">
+            <label for="enote">What would you like to start?</label>
+            <textarea id="enote" name="note" rows="4"></textarea>
+            <button type="submit">Send the enquiry</button>
+          </form>
+        </div>
+      </section>
+      <p class="disclaimer">Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+    </article>
+  </main>
+
+  <a class="wa-launch" href="#chat" id="wa">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path fill="currentColor" d="M12 3a8 8 0 0 0-6.9 12.1L4 21l6-1.1A8 8 0 1 0 12 3zm.1 2.2a5.8 5.8 0 0 1 5.7 5.8 5.8 5.8 0 0 1-8.4 5.2l-.4-.2-3.2.6.6-3.1-.2-.4A5.8 5.8 0 0 1 12.1 5.2zm-1.9 3.3c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1 0 1.2 1 2.5 1.1 2.6.1.2 1.8 2.9 4.5 3.9 2.2.9 2.6.7 3.1.7.5 0 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3 0-.1-.2-.1-.5-.3l-1.7-.8c-.2-.1-.3-.1-.5 0l-.7.8c-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.7-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.8c-.2-.4-.3-.4-.5-.4h-.5z"/>
+    </svg>
+    Chat on WhatsApp
+  </a>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var view = params.get("view") || "home";
+      document.body.setAttribute("data-active-view", view);
+    })();
+  </script>
+</body>
+</html>
