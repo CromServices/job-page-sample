@@ -1,0 +1,202 @@
+<!--
+  FL 40842990 Professional Shopify store redesign.
+  Built from modules/wireframe/skeleton, filled fresh from the job card.
+  Category, wordmark, collections and product names are suggested, not the client's.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northform — Find the one you wanted in a single look</title>
+  <link rel="preload" href="fonts/outfit-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/outfit-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/hero-unbox-phone.jpg" media="(max-width: 700px)">
+  <link rel="preload" as="image" href="assets/hero-unbox.jpg" media="(min-width: 701px)">
+  <link rel="stylesheet" href="skeleton.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body data-layout="collage-hero" data-active-view="home">
+  <header class="site-nav" role="navigation">
+    <div data-slot="brand">
+      <a class="wordmark" href="?view=home">Northform
+        <span class="wordmark-hint">Suggested name, easy to change</span>
+      </a>
+    </div>
+    <nav data-slot="links" aria-label="Suggested store menu">
+      <a href="?view=home#new-in">New in</a>
+      <a href="?view=home#outer">Outer</a>
+      <a href="?view=home#knit">Knit</a>
+      <a href="?view=product" data-view-link="product">A product</a>
+      <a href="?view=cart" data-view-link="cart">Cart</a>
+    </nav>
+  </header>
+
+  <main class="canvas" id="top">
+    <article class="view-panel" data-view-panel="home">
+      <section class="hero">
+        <div class="hero-collage">
+          <div class="hero-media" data-slot="hero-media">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/hero-unbox-phone.jpg">
+              <img src="assets/hero-unbox.jpg" width="1280" height="720" alt="A woman sitting on a cool white floor, laughing as she holds up a cobalt overshirt just taken from its box.">
+            </picture>
+          </div>
+          <div class="hero-overlap" aria-hidden="true">
+            <img src="assets/lifestyle-heading-out.jpg" width="1280" height="720" alt="" loading="eager">
+          </div>
+          <div class="hero-copy hero-slab" data-slot="headline-block">
+            <h1 data-slot="headline">Find the one you wanted in a single look</h1>
+            <p class="lede" data-slot="lede">Coats, knits and everyday pieces, easy to find, with shipping and returns shown before you check out.</p>
+            <div class="cta-row">
+              <span data-slot="primary"><a href="#collections">Shop the suggested collections</a></span>
+              <span data-slot="secondary"><a href="?view=product">Open a product page</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block collections" id="collections">
+        <div class="section-head">
+          <h2>Featured collections</h2>
+          <p class="suggest">Suggested groupings for a contemporary apparel store, easy to rename or swap for your own catalogue.</p>
+        </div>
+        <div class="collection-row">
+          <a class="collection" id="new-in" href="?view=product">
+            <img src="assets/crop-new.jpg" srcset="assets/crop-new-phone.jpg 480w, assets/crop-new.jpg 720w" sizes="(max-width: 700px) 100vw, 32vw" width="720" height="633" alt="Walking out the door in a cobalt coat, already sure of the piece.">
+            <h3>New in</h3>
+            <p>What just arrived, shown first so it is found without a hunt.</p>
+          </a>
+          <a class="collection" id="outer" href="?view=product">
+            <img src="assets/crop-outer.jpg" srcset="assets/crop-outer-phone.jpg 480w, assets/crop-outer.jpg 720w" sizes="(max-width: 700px) 100vw, 32vw" width="720" height="653" alt="Close view of a cobalt wool overshirt." loading="lazy">
+            <h3>Outer</h3>
+            <p>Coats and overshirts, grouped so a visitor can go straight to a layer.</p>
+          </a>
+          <a class="collection" id="knit" href="?view=product">
+            <img src="assets/crop-knit.jpg" srcset="assets/crop-knit-phone.jpg 480w, assets/crop-knit.jpg 720w" sizes="(max-width: 700px) 100vw, 32vw" width="665" height="576" alt="A soft grey knit worn in a bright room." loading="lazy">
+            <h3>Knit</h3>
+            <p>Everyday knits, kept in one place rather than mixed through the catalogue.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-block story" id="story">
+        <div class="story-copy">
+          <h2>Why the shop should feel this clear</h2>
+          <p class="suggest">Suggested brand story for layout only. Replace this with your own words.</p>
+          <p>People give a store a few seconds. If the pictures feel real, the type is calm, and the menu points at a few clear groups, they stay. That is the refresh: less noise, a path they can follow, and a cart that does not hide the practical facts.</p>
+        </div>
+        <figure class="story-media">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/lifestyle-heading-out-phone.jpg">
+            <img src="assets/lifestyle-heading-out.jpg" width="1280" height="720" alt="The same woman leaving her building in the cobalt piece, looking back with an easy smile." loading="lazy">
+          </picture>
+        </figure>
+      </section>
+
+      <p class="site-end">Apparel is a stand-in category for Freelancer 40842990, because the brief did not name a store or product type. The two photographs are generated mood images. Nothing here is published.</p>
+    </article>
+
+    <article class="view-panel" data-view-panel="product">
+      <section class="product">
+        <div class="gallery">
+          <div class="gallery-main">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/hero-unbox-phone.jpg">
+              <img src="assets/hero-unbox.jpg" width="1280" height="720" alt="The cobalt overshirt held up in daylight, just out of its box.">
+            </picture>
+          </div>
+          <div class="gallery-thumbs">
+            <img src="assets/crop-outer-phone.jpg" width="480" height="435" alt="Fabric and pocket detail of the overshirt.">
+            <img src="assets/lifestyle-heading-out-phone.jpg" width="720" height="405" alt="The piece worn on the way out the door.">
+            <img src="assets/crop-knit-phone.jpg" width="480" height="416" alt="A knit that can sit beside this overshirt in a recommendation row.">
+          </div>
+        </div>
+        <div class="product-copy">
+          <p class="suggest">Suggested product for the layout. Name, fabric and fit notes are easy to swap for a catalogue entry.</p>
+          <h1>Cobalt boxy overshirt</h1>
+          <p class="price">Price comes from your Shopify catalogue once you set it. It is not invented here.</p>
+          <p>A structured wool-blend overshirt in cobalt, cut boxy so it sits clean over a knit or a tee. This is the information hierarchy: what it is, how it feels, then the facts that make a first order feel safe.</p>
+          <form class="buy-block" action="?view=cart" method="get">
+            <input type="hidden" name="view" value="cart">
+            <label class="qty">Qty
+              <input type="number" name="qty" value="1" min="1" max="9">
+            </label>
+            <button class="btn-buy" type="submit">Add to cart</button>
+          </form>
+          <ul class="reasons">
+            <li>
+              <strong>Shipping in view.</strong>
+              Rates come from your Shopify shipping settings and can be shown before checkout.
+            </li>
+            <li>
+              <strong>Returns in view.</strong>
+              Suggested line you can replace: send it back within a window you set, without hunting for the policy.
+            </li>
+            <li>
+              <strong>Secure Shopify pay.</strong>
+              Checkout stays on your store, with the payment methods you already enable.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-block also" id="also">
+        <h2>You may also like</h2>
+        <p class="suggest">Suggested recommendation row, ready for Shopify’s native related-products block or a lightweight app.</p>
+        <div class="also-row">
+          <a class="also-item" href="?view=product">
+            <img src="assets/crop-knit-phone.jpg" width="480" height="416" alt="A grey everyday knit." loading="lazy">
+            <h3>Everyday crew knit</h3>
+            <p>Suggested companion piece. Price from your catalogue.</p>
+          </a>
+          <a class="also-item" href="?view=product">
+            <img src="assets/crop-new-phone.jpg" width="480" height="422" alt="A cobalt coat worn on a city stoop." loading="lazy">
+            <h3>City swing coat</h3>
+            <p>Suggested companion piece. Price from your catalogue.</p>
+          </a>
+          <a class="also-item" href="?view=product">
+            <img src="assets/crop-outer-phone.jpg" width="480" height="435" alt="Cobalt overshirt fabric close up." loading="lazy">
+            <h3>Soft work trouser</h3>
+            <p>Suggested companion piece. Price from your catalogue.</p>
+          </a>
+        </div>
+      </section>
+    </article>
+
+    <article class="view-panel" data-view-panel="cart">
+      <section class="cart">
+        <ol class="progress" aria-label="Checkout progress">
+          <li class="is-now">Cart</li>
+          <li>Details</li>
+          <li>Pay</li>
+        </ol>
+        <div class="cart-facts">
+          <h2>Shipping and returns, before you pay</h2>
+          <p class="suggest">Suggested wording, placed at the top of the cart so it is not buried under a pay button.</p>
+          <p><strong>Shipping.</strong> Your Shopify rates sit here, including any free-shipping threshold you set in the admin.</p>
+          <p><strong>Returns.</strong> A short policy line belongs here too — for example the window and how a return starts — so nobody reaches payment still unsure.</p>
+        </div>
+        <div class="cart-line">
+          <img src="assets/crop-outer-phone.jpg" width="480" height="435" alt="Cobalt boxy overshirt.">
+          <div>
+            <h2>Cobalt boxy overshirt</h2>
+            <p>Qty 1. Price comes from your Shopify catalogue.</p>
+            <p class="suggest">Suggested line item for the layout.</p>
+          </div>
+        </div>
+        <a class="btn-buy" href="?view=cart">Continue to details</a>
+        <p class="cart-note">Styled checkout is the next two steps, Details then Pay, using the same visual identity. This screen stops at the cart so the progress and the shipping facts can be reviewed.</p>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var view = params.get("view") || "home";
+      document.body.setAttribute("data-active-view", view);
+    })();
+  </script>
+</body>
+</html>
