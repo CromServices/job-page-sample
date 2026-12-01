@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Eye Clinic — see clearly again (sample concept)</title>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Jakarta";src:url(fonts/plus-jakarta-sans-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--night:#060A1C;--deep:#0B1433;--ultra:#2C4BFF;--glow:#7FE9FF;--ice:#EEF4FF;--mist:#B4C3EA;--slate:#1A2550}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ice);font:400 18px/1.6 Manrope,system-ui,sans-serif}
+a{color:inherit}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 64px;background:linear-gradient(180deg,rgba(6,10,28,.85),rgba(6,10,28,0))}
+.brand{font:500 17px Jakarta,sans-serif;letter-spacing:.32em;text-transform:uppercase;text-decoration:none}
+.nav ul{display:flex;gap:34px;list-style:none;padding:0;font-size:16px;color:var(--mist)}
+.nav a{text-decoration:none}
+.book{display:inline-block;background:var(--glow);color:var(--night);font:700 17px Manrope,sans-serif;padding:17px 32px;border-radius:999px;text-decoration:none;box-shadow:0 0 0 1px rgba(127,233,255,.6),0 0 32px 4px rgba(127,233,255,.45),0 0 90px 10px rgba(44,75,255,.45);transition:box-shadow .4s}
+.book:hover{box-shadow:0 0 0 1px #fff,0 0 44px 8px rgba(127,233,255,.6),0 0 120px 16px rgba(44,75,255,.55)}
+/* Hero: poster frame standing in for the clinic's own film clip (video slots in here, still frame kept as the phone fallback) */
+.hero{position:relative;max-width:1280px;margin:0 auto;padding-top:76px}
+.frame{position:relative;height:720px;overflow:hidden;border-radius:0 0 28px 28px}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;animation:focus 1s cubic-bezier(.2,.7,.2,1) both;will-change:transform,filter}
+@keyframes focus{from{filter:blur(16px) brightness(.7);transform:scale(1.08)}to{filter:none;transform:scale(1)}}
+.frame::after{content:"";position:absolute;inset:auto 0 0 0;height:220px;background:linear-gradient(180deg,rgba(6,10,28,0),var(--night));pointer-events:none}
+.copy{position:absolute;z-index:3;left:64px;top:112px;width:640px}
+h1{font:200 84px/.96 Jakarta,sans-serif;letter-spacing:-.035em;text-shadow:0 2px 24px rgba(6,10,28,.5)}
+h1 b{font-weight:600;color:#fff}
+h1 span{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+h1 span:nth-child(2){animation-delay:.12s}
+h1 span:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.lede{margin:150px 0 28px;max-width:470px;color:var(--ice);font-size:19px}
+.hero .note{position:absolute;z-index:3;left:64px;bottom:34px;font-size:15px;color:var(--mist)}
+main{position:relative}
+.glide{will-change:transform,opacity}
+h2{font:300 60px/1.04 Jakarta,sans-serif;letter-spacing:-.03em}
+h2 b{font-weight:600}
+.small{font-size:15px;color:var(--mist)}
+/* Clear view: parallax film strip */
+.clear{position:relative;height:760px;overflow:hidden;max-width:1440px;margin:60px auto 0}
+.clear img{position:absolute;left:0;top:-80px;width:100%;height:920px;object-fit:cover;object-position:40% 50%}
+.clear::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,10,28,.88) 0,rgba(6,10,28,.55) 34%,rgba(6,10,28,0) 60%)}
+.clear .txt{position:absolute;z-index:2;left:max(64px,calc(50% - 576px));top:200px;max-width:520px}
+.clear p{margin-top:22px;color:var(--ice)}
+.wrap{max-width:1152px;margin:0 auto;padding:120px 40px}
+.treat{display:block}.treat h2{max-width:760px}.treat .list{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:48px;border-top:0}.treat .list li:nth-child(-n+2){border-top:1px solid var(--slate)}
+.list{list-style:none;padding:0;border-top:1px solid var(--slate)}
+.list li{display:grid;grid-template-columns:40px 1fr;gap:6px 18px;padding:24px 0;border-bottom:1px solid var(--slate)}
+.list em{width:18px;height:18px;margin-top:6px;border-radius:50%;border:1px solid var(--glow);box-shadow:0 0 14px rgba(127,233,255,.5),inset 0 0 6px rgba(127,233,255,.6)}
+.list b{font:500 24px Jakarta,sans-serif;letter-spacing:-.01em}
+.list p{grid-column:2;color:var(--mist);font-size:17px}
+.wrap.moment{padding-top:24px}
+.moment{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}.moment>div{padding-top:8px}
+.moment picture{display:block}
+.moment img{width:100%;height:auto;border-radius:24px;display:block}
+.moment p{margin-top:20px;color:var(--mist)}
+.little{list-style:none;padding:0;margin:18px 0 30px}.little li{font:300 24px/1.3 Jakarta,sans-serif;padding:12px 0 12px 28px;border-bottom:1px solid var(--slate);position:relative}.little li::before{content:"";position:absolute;left:0;top:24px;width:9px;height:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px var(--glow)}
+.wrap.moment{padding-bottom:56px}
+.doctor{background:linear-gradient(160deg,var(--deep),var(--night));border-top:1px solid var(--slate);border-bottom:1px solid var(--slate)}
+.doctor .wrap{display:grid;grid-template-columns:320px 1fr;gap:72px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:160px 160px 24px 24px;background:radial-gradient(circle at 50% 35%,rgba(127,233,255,.28),rgba(44,75,255,.12) 45%,var(--deep) 75%);border:1px solid rgba(127,233,255,.3);display:grid;place-items:end center;padding:24px;color:var(--mist);font-size:15px;text-align:center}
+.doctor h2{margin-bottom:22px}
+.doctor p{max-width:600px}
+.doctor .small{margin-top:20px}
+.visit{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}.vp{margin:22px 0 30px;color:var(--mist)}
+.steps{list-style:none;padding:0;margin-top:8px}
+.steps li{position:relative;padding:0 0 38px 64px}
+.steps li::before{content:attr(data-n);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--glow);color:var(--glow);display:grid;place-items:center;font:600 16px Jakarta,sans-serif}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:20px;top:48px;bottom:8px;width:1px;background:var(--slate)}
+.steps b{display:block;font:500 22px Jakarta,sans-serif;margin-bottom:4px}
+.steps p{color:var(--mist)}
+.bookit{max-width:1152px;margin:0 auto 120px;padding:72px;border-radius:32px;background:radial-gradient(120% 140% at 85% 0,rgba(44,75,255,.55),rgba(11,20,51,.9) 55%,var(--deep));display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.bookit p{margin-top:18px;color:var(--mist)}
+form{display:grid;gap:14px}
+label{font-size:15px;color:var(--mist);display:grid;gap:6px}
+input,select{font:400 18px Manrope,sans-serif;color:var(--ice);background:rgba(6,10,28,.6);border:1px solid #3A4A86;border-radius:14px;padding:15px 16px}
+form .book{border:0;cursor:pointer;margin-top:8px;justify-self:start}
+.sticky{position:fixed;right:28px;bottom:28px;z-index:30;opacity:0;transform:translateY(16px);transition:.4s;pointer-events:none}
+.sticky.on{opacity:1;transform:none;pointer-events:auto}
+footer{padding:40px;text-align:center;color:var(--mist);font-size:15px;border-top:1px solid var(--slate)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:700px){
+ body{font-size:17px}
+ .nav{padding:14px 20px}
+ .nav ul{display:none}
+ .brand{font-size:14px}
+ .hero{padding-top:0}
+ .frame{height:auto;border-radius:0}
+ .frame img{position:relative;height:430px;object-position:62% 45%}
+ .frame::after{height:150px}
+ .copy{position:relative;left:auto;top:auto;width:auto;padding:0 20px;margin-top:-64px}
+ h1{font-size:46px;line-height:1.02}
+ .lede{margin:16px 0 20px;font-size:17px}
+ .hero .note{display:none}
+ h2{font-size:36px}
+ .clear{height:620px;margin-top:40px}
+ .clear img{height:700px;top:-40px;object-position:46% 30%}
+ .clear::before{background:linear-gradient(0deg,rgba(6,10,28,.95) 0,rgba(6,10,28,.6) 38%,rgba(6,10,28,0) 60%)}
+ .clear .txt{left:20px;right:20px;top:auto;bottom:40px}
+ .wrap{padding:72px 20px}
+ .wrap.moment{padding-top:16px}
+ .treat .list,.visit,.moment,.doctor .wrap,.bookit{grid-template-columns:1fr;gap:32px}
+ .treat .list{gap:0}.treat .list li:nth-child(2){border-top:0}
+ .doctor .wrap{gap:28px}
+ .portrait{max-width:240px}
+ .bookit{margin:0 12px 96px;padding:32px 20px}
+ .sticky{left:16px;right:16px;bottom:14px}
+ .sticky .book{display:block;text-align:center}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#home">Your Eye Clinic</a>
+  <ul><li><a href="#treatments">Treatments</a></li><li><a href="#doctor">Your doctor</a></li><li><a href="#visit">Your visit</a></li><li><a href="#book">Book</a></li></ul>
+</nav>
+<header class="hero" id="home" data-view="home" data-feeling="awed">
+  <div class="frame">
+    <picture>
+      <source media="(max-width:700px)" srcset="assets/eye-720.jpg">
+      <img src="assets/eye-1280.jpg" width="1280" height="720" alt="A calm blue-grey eye in close-up, catching a bright streak of morning light" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="copy">
+    <h1><span>Wake up and</span><span><b>see clearly</b></span><span>again.</span></h1>
+    <p class="lede">Unhurried, expert care for your eyes, from the first conversation to the day the world looks sharp again.</p>
+    <a class="book" href="#book">Book a consultation</a>
+  </div>
+</header>
+<main>
+  <section class="clear" data-feeling="calm" aria-label="Clear sight">
+    <picture><source media="(max-width:700px)" srcset="assets/lake-720.jpg"><img class="para" src="assets/lake-1280.jpg" width="1280" height="720" loading="lazy" alt="A mother and her teenage daughter at a still alpine lake, the daughter pointing out the far peaks"></picture>
+    <div class="txt glide">
+      <h2>Every peak, <b>sharp to the far shore.</b></h2>
+      <p>Picture pointing out the mountains together, and seeing each ridge she sees. That's the conversation we start with.</p>
+    </div>
+  </section>
+  <section id="treatments" class="wrap treat" data-feeling="understood">
+    <div class="glide"><h2>Care shaped around <b>how you want to see.</b></h2><p class="small" style="margin-top:20px">Not sure which fits? That is exactly what your consultation is for.</p></div>
+    <ol class="list glide">
+      <li><em aria-hidden="true"></em><b>Laser vision correction</b><p>For distance, reading or both, if your eyes suit it.</p></li>
+      <li><em aria-hidden="true"></em><b>Cataract surgery</b><p>Bring back colour and brightness that has slowly faded.</p></li>
+      <li><em aria-hidden="true"></em><b>Lens replacement</b><p>An option to talk through when reading glasses start to rule your day.</p></li>
+      <li><em aria-hidden="true"></em><b>Dry and tired eyes</b><p>Comfort for screens, flights and long evenings.</p></li>
+      <li><em aria-hidden="true"></em><b>Full eye health check</b><p>A clear picture of your eyes today, explained in plain words.</p></li>
+      <li><em aria-hidden="true"></em><b>Second opinions</b><p>A calm, unhurried second look at a plan you've been given.</p></li>
+    </ol>
+  </section>
+  <section class="wrap moment" data-feeling="hopeful">
+    <picture><source media="(max-width:700px)" srcset="assets/near-720.jpg"><img class="glide" src="assets/near-1280.jpg" width="1280" height="720" loading="lazy" alt="A grandfather laughing as he reads a small card from his granddaughter at a cafe window at night"></picture>
+    <div class="glide"><h2>Read her card <b>at arm's length.</b></h2><p>The little things matter most.</p><ul class="little"><li>A note in her handwriting</li><li>The menu by candlelight</li><li>Street signs on the drive home</li><li>Her face across the room</li></ul><a class="book" href="#book">Book a consultation</a></div>
+  </section>
+  <section id="doctor" class="doctor" data-feeling="trusting">
+    <div class="wrap">
+      <div class="portrait glide" role="img" aria-label="Portrait of Dr. [Name]">Dr. [Name]<br>portrait</div>
+      <div class="glide"><h2>One doctor, <b>with you at every step.</b></h2>
+        <p>Dr. [Name] meets you personally, looks at your eyes in detail and explains every option in plain words, so you leave knowing exactly what fits your life.</p>
+        <p class="small">Qualifications and memberships: in Dr. [Name]'s own words.</p></div>
+    </div>
+  </section>
+  <section id="visit" class="wrap visit" data-feeling="reassured">
+    <div class="glide"><h2>Your consultation, <b>calm and clear.</b></h2><p class="vp">About an hour, at your pace. Bring your glasses or lenses, and any questions you have been saving up.</p><a class="book" href="#book">Book a consultation</a></div>
+    <ol class="steps glide">
+      <li data-n="1"><b>Tell us what you'd love to see</b><p>Book online and share what's bothering you, in your own words.</p></li>
+      <li data-n="2"><b>A detailed look at your eyes</b><p>Gentle scans and checks, with time for every question.</p></li>
+      <li data-n="3"><b>Your options, explained</b><p>Dr. [Name] walks you through what suits you, with no pressure to decide on the day.</p></li>
+    </ol>
+  </section>
+  <section id="book" class="bookit" data-feeling="ready">
+    <div><h2>Start seeing <b>clearly.</b></h2><p>Choose a time that suits you. The clinic confirms your consultation by phone or email.</p></div>
+    <form onsubmit="return false">
+      <label>Your name<input autocomplete="name"></label>
+      <label>Phone or email<input autocomplete="email"></label>
+      <label>What would you like help with?<select><option>Not sure yet</option><option>Laser vision correction</option><option>Cataracts</option><option>Lens replacement</option><option>Dry or tired eyes</option><option>Eye health check</option><option>Second opinion</option></select></label>
+      <button class="book" type="submit">Book a consultation</button>
+    </form>
+  </section>
+</main>
+<footer>Your Eye Clinic · Book a consultation with Dr. [Name]</footer>
+<div class="sticky" id="sticky"><a class="book" href="#book">Book a consultation</a></div>
+<script>
+/* Scroll motion sketch; the build uses GSAP ScrollTrigger + Lenis for the same timeline */
+(function(){
+ var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var st=document.getElementById('sticky'),hero=document.querySelector('.frame img'),para=document.querySelector('.para');
+ var gl=[].slice.call(document.querySelectorAll('.glide')),moved=false;
+ function tick(){
+  var y=scrollY,vh=innerHeight;
+  st.classList.toggle('on',y>vh*.6&&document.getElementById('book').getBoundingClientRect().top>vh*.8);
+  if(rm)return;
+  if(hero&&y<vh*1.2&&y>0){hero.style.transform='translateY('+(y*.25)+'px) scale('+(1+y/4000)+')';hero.style.opacity=Math.max(0,1-y/900)}
+  if(para){var r=para.closest('.clear').getBoundingClientRect();para.style.transform='translateY('+(-(r.top)*.15)+'px)'}
+  if(moved)gl.forEach(function(el){var t=el.getBoundingClientRect().top;var p=Math.min(1,Math.max(0,(vh-t)/(vh*.45)));el.style.opacity=.15+.85*p;el.style.transform='translateY('+((1-p)*48)+'px)'});
+ }
+ addEventListener('scroll',function(){moved=true;requestAnimationFrame(tick)},{passive:true});
+ addEventListener('load',function(){tick();setTimeout(function(){[].forEach.call(document.querySelectorAll('img[loading=lazy]'),function(i){i.loading='eager'})},300)});tick();
+})();
+</script>
+</body>
+</html>
