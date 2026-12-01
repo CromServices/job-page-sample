@@ -1,0 +1,52 @@
+{
+ "score": 20,
+ "threshold": 40,
+ "pass": true,
+ "hard_fail": [],
+ "points": {
+  "C-CARDS": 12,
+  "C-HIGHLIGHT-SPAN": 4,
+  "O-SPACING-SCALE": 4
+ },
+ "counts": {
+  "C-HIGHLIGHT-SPAN": 1,
+  "O-SPACING-SCALE": 1
+ },
+ "metrics": {
+  "content_sha256": "add5a1c848c3ad161346673deba4ec1c2b9fa7dafedbb5ef011098a7d56cc90f",
+  "checker_version": "1",
+  "headings_h1_h2": 4,
+  "eyebrow_ratio": 0.0,
+  "sections": 3,
+  "three_up_grids": 0,
+  "boxed_block_ratio": 0.48,
+  "slogan_ratio": 0.0,
+  "pills": 2,
+  "sample_mentions": 0,
+  "font_families": [
+   "onest"
+  ],
+  "distinct_spacing_values": 27,
+  "distinct_font_sizes": 11
+ },
+ "hits": [
+  {
+   "id": "C-HIGHLIGHT-SPAN",
+   "severity": "minor",
+   "source": "contra",
+   "where": "h1 span.hl",
+   "evidence": "More booked cleans, back to the ad that won it. each one traced"
+  },
+  {
+   "id": "O-SPACING-SCALE",
+   "severity": "minor",
+   "source": "ours",
+   "where": "css",
+   "evidence": "27 distinct spacing values"
+  }
+ ],
+ "score_original": 20,
+ "override_verified": false,
+ "override_proposed_ids": [],
+ "override_effective_ids": []
+}
