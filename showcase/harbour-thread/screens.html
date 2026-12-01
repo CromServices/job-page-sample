@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Thread — Your shop, open and taking orders tonight (Sample store by Crom Services)</title>
+<style>
+@font-face{font-family:Familjen;src:url(fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--navy:#0B1C2C;--sea:#D8E6E8;--paper:#F2F6F7;--ink:#102536;--slate:#2C4450;--signal:#8EC4D0;--chrome:#163044}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--sea);color:var(--ink);overflow-x:hidden}
+body{font-family:Figtree,system-ui,sans-serif;font-size:18px;line-height:1.5;font-weight:400}
+a{color:var(--ink)}
+a:focus-visible,button:focus-visible,video:focus-visible,.cta:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.hero{background:var(--navy);color:var(--paper);padding:0 0 40px}
+.hero-bar{display:flex;align-items:center;min-height:52px}
+.wordmark{font-family:Familjen,system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.03em;color:var(--paper)}
+.hero-stage{padding-top:8px}
+.device{background:var(--chrome);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);max-width:820px;margin:0 auto}
+.chrome{display:flex;align-items:center;gap:12px;height:32px;padding:0 14px;background:var(--chrome)}
+.dots{display:flex;gap:6px}
+.dots i{display:block;width:8px;height:8px;border-radius:50%;background:#C5D9DC}
+.chrome-title{font-size:13px;letter-spacing:.02em;color:#C5D9DC}
+.screen{position:relative;aspect-ratio:1440/900;background:#111}
+.screen img,.screen video{display:block;width:100%;height:100%;object-fit:cover}
+.screen video{position:absolute;inset:0}
+.screen video:not([data-ready]){opacity:0;pointer-events:none}
+.screen video[data-ready]{opacity:1}
+.hero-copy{padding-top:24px}
+.hero-copy h1{font-family:Familjen,system-ui,sans-serif;font-weight:650;font-size:40px;line-height:1.08;letter-spacing:-0.04em}
+.hero-copy .lead{color:#C5D9DC;max-width:40em;margin-top:10px}
+.cta{display:inline-block;margin-top:16px;padding:12px 20px;background:var(--paper);color:var(--navy);font-weight:600;font-size:17px;line-height:1.3;border-radius:4px;text-decoration:none;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+a.cta:hover{background:var(--signal);color:var(--navy)}
+a.cta:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.request .cta{margin-top:0}
+.lookbook{padding:36px 0 0}
+.lookbook > .intro{font-family:Familjen,system-ui,sans-serif;font-weight:600;font-size:30px;letter-spacing:-0.03em;max-width:28em;margin:0 0 20px;color:var(--ink)}
+.row-block{margin:0 0 56px} .row-block:last-child{margin-bottom:0}
+.row-block h3{font-family:Familjen,system-ui,sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.03em;margin:0 0 6px}
+.row-block .note{color:var(--slate);margin:0 0 14px;max-width:32em}
+.row{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:stretch}
+.row figure{margin:0;overflow:hidden;background:#C5D9DC}
+img{max-width:100%} .row img{width:100%;height:auto;display:block}
+.request{background:var(--navy);color:var(--paper);padding:56px 0 64px}
+.request .contact{color:#C5D9DC;margin-top:14px;max-width:36em}
+@media (max-width:899px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .hero{padding:0 0 24px}
+  .hero-bar{min-height:44px}
+  .hero-stage.wrap{padding:0;margin:0;width:100%;max-width:none}
+  .device{border-radius:0;max-width:none}
+  .screen{aspect-ratio:624/800}
+  .hero-copy{display:block;padding-top:16px}
+  .hero-copy h1{font-size:32px;line-height:1.08}
+  .hero-copy .lead{margin-top:8px}
+  .cta{margin-top:10px;padding:10px 16px}
+  .lookbook{padding:48px 0 8px}
+  .lookbook > .intro{font-size:28px;margin:0 0 36px}
+  .row-block{margin:0 0 48px}
+  .row{grid-template-columns:1fr;gap:12px}
+  .shot-desk{display:none}
+}
+@media (min-width:900px){
+  .hero{min-height:900px}
+  .shot-phone{position:relative;min-height:0}
+  .shot-phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+}
+</style>
+</head>
+<body>
+<section class="hero" id="home" data-feeling="sure">
+  <div class="hero-bar wrap">
+    <span class="wordmark">Harbour Thread</span>
+  </div>
+  <div class="hero-stage wrap" id="clip">
+    <div class="device">
+      <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-title">Harbour Thread</span></div>
+      <div class="screen">
+        <picture>
+          <source media="(min-width:900px)" srcset="assets/harbour-poster.jpg">
+          <img class="poster" src="assets/harbour-poster-phone.jpg" width="780" height="1000" alt="The Hold Tee in Chalk, hanging pressed, with CLEAR AIR on the front and the colour and type choices beside it.">
+        </picture>
+        <video id="hero-clip" muted loop playsinline preload="none" poster="assets/harbour-poster-phone.jpg"></video>
+      </div>
+    </div>
+  </div>
+  <div class="hero-copy wrap">
+    <h1>Your shop, open and taking orders tonight.</h1>
+    <div>
+      <p class="lead">Colour photographs that swap when you choose Ink or Chalk. A front customiser on the Hold Tee. Prices in Australian dollars, and a bag that remembers every choice.</p>
+      <p><a class="cta" href="mailto:cromservices@gmail.com?subject=Harbour%20Thread%20store%20walk-through">Ask for a walk-through of the live store</a></p>
+    </div>
+  </div>
+</section>
+<main>
+<section class="lookbook wrap" id="shop" data-feeling="calm">
+  <p class="intro">Walk through the shop — eight garments, each in Ink and Chalk, sizes XS to XL.</p>
+  <div class="row-block" data-feeling="proud">
+    <h3>Home</h3>
+    <p class="note">The first page, with the Hold Tee hanging ready.</p>
+    <div class="row">
+      <figure class="shot-desk">
+        <img class="desk-shot" data-src="assets/shot-home-desktop.jpg" width="1440" height="900" alt="Harbour Thread home page on a desktop screen: the Hold Tee in Ink hanging pressed, with the words Cloth you can feel in the hand." loading="lazy">
+      </figure>
+      <figure class="shot-phone">
+        <img class="phone-shot" data-src="assets/shot-home-phone.jpg" width="780" height="1688" alt="Harbour Thread home page on a phone: the Hold Tee in Ink hanging pressed, then the words Cloth you can feel in the hand." loading="lazy">
+      </figure>
+    </div>
+  </div>
+  <div class="row-block">
+    <h3>Crews</h3>
+    <p class="note">Two tees, priced in Australian dollars.</p>
+    <div class="row">
+      <figure class="shot-desk">
+        <img class="desk-shot" data-src="assets/shot-crews-desktop.jpg" width="1440" height="900" alt="The Crews collection on a desktop screen, showing the Slope Tee at 64.00 AUD and the Hold Tee at 68.00 AUD, both hanging pressed in Ink." loading="lazy">
+      </figure>
+      <figure class="shot-phone">
+        <img class="phone-shot" data-src="assets/shot-crews-phone.jpg" width="780" height="1688" alt="The Crews collection on a phone, starting with the Slope Tee at 64.00 AUD, hanging pressed in Ink." loading="lazy">
+      </figure>
+    </div>
+  </div>
+  <div class="row-block" data-feeling="convinced">
+    <h3>The Hold Tee</h3>
+    <p class="note">Choose Ink or Chalk and the photograph swaps.</p>
+    <div class="row">
+      <figure class="shot-desk">
+        <img class="desk-shot" data-src="assets/shot-product-desktop.jpg" width="1440" height="900" alt="The Hold Tee product page on a desktop screen, in Ink, with Chalk available, size M selected, priced 68.00 AUD." loading="lazy">
+      </figure>
+      <figure class="shot-phone">
+        <img class="phone-shot" data-src="assets/shot-product-phone.jpg" width="780" height="1688" alt="The Hold Tee product page on a phone, in Ink, with Chalk available, size M selected, priced 68.00 AUD." loading="lazy">
+      </figure>
+    </div>
+  </div>
+  <div class="row-block">
+    <h3>A line on the front</h3>
+    <p class="note">A mark, or a short line of type, up to sixteen characters.</p>
+    <div class="row">
+      <figure class="shot-desk">
+        <img class="desk-shot" data-src="assets/shot-customiser-desktop.jpg" width="1440" height="900" alt="The Hold Tee customiser on a desktop screen: Chalk selected, CLEAR AIR typed on the front of the hanging pressed garment." loading="lazy">
+      </figure>
+      <figure class="shot-phone">
+        <img class="phone-shot" data-src="assets/shot-customiser-phone.jpg" width="780" height="1688" alt="The Hold Tee customiser on a phone: Chalk selected, CLEAR AIR typed on the front of the hanging pressed garment." loading="lazy">
+      </figure>
+    </div>
+  </div>
+  <div class="row-block">
+    <h3>In the bag</h3>
+    <p class="note">Colour, size and front stay with the line.</p>
+    <div class="row">
+      <figure class="shot-desk">
+        <img class="desk-shot" data-src="assets/shot-bag-desktop.jpg" width="1440" height="900" alt="The Harbour Thread bag drawer on a desktop screen, holding one Hold Tee in Ink, size M, subtotal 68 AUD." loading="lazy">
+      </figure>
+      <figure class="shot-phone">
+        <img class="phone-shot" data-src="assets/shot-bag-phone.jpg" width="780" height="1688" alt="The Harbour Thread bag drawer on a phone, holding one Hold Tee in Ink, size M, subtotal 68 AUD." loading="lazy">
+      </figure>
+    </div>
+  </div>
+  <div class="row-block">
+    <h3>About</h3>
+    <p class="note">A quiet label, in two colours.</p>
+    <div class="row">
+      <figure class="shot-desk">
+        <img class="desk-shot" data-src="assets/shot-about-desktop.jpg" width="1440" height="900" alt="The Harbour Thread About page on a desktop screen, describing the clothing label in Ink and Chalk." loading="lazy">
+      </figure>
+      <figure class="shot-phone">
+        <img class="phone-shot" data-src="assets/shot-about-phone.jpg" width="780" height="1688" alt="The Harbour Thread About page on a phone, describing the clothing label in Ink and Chalk." loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="request" id="request" data-feeling="ready">
+  <div class="wrap">
+    <p><a class="cta" href="mailto:cromservices@gmail.com?subject=Harbour%20Thread%20store%20walk-through">Ask for a walk-through of the live store</a></p>
+    <p class="contact">Crom Services · get in touch through the proposal</p>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+  var phone = window.matchMedia("(max-width:899px)").matches;
+  var video = document.getElementById("hero-clip");
+  if(video){
+    video.poster = phone ? "assets/harbour-poster-phone.jpg" : "assets/harbour-poster.jpg";
+    function loadClip(){
+      if(video.getAttribute("data-ready")) return;
+      video.src = phone ? "assets/harbour-clip-phone.mp4" : "assets/harbour-clip.mp4";
+      video.addEventListener("canplay", function(){ video.setAttribute("data-ready","1"); video.play().catch(function(){}); }, {once:true});
+      video.load();
+    }
+    var poster = document.querySelector(".poster");
+    if(poster && poster.complete){ setTimeout(loadClip, 50); }
+    else if(poster){ poster.addEventListener("load", function(){ setTimeout(loadClip, 50); }, {once:true}); }
+    else { setTimeout(loadClip, 200); }
+  }
+  function unveil(img){
+    var src=img.getAttribute("data-src");
+    if(src && img.getAttribute("src")!==src) img.src=src;
+  }
+  function unveilAll(){
+    document.querySelectorAll("img[data-src]").forEach(unveil);
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ unveil(e.target); io.unobserve(e.target); }
+      });
+    }, {rootMargin:"240px"});
+    document.querySelectorAll("img[data-src]").forEach(function(i){ io.observe(i); });
+  } else {
+    unveilAll();
+  }
+  setTimeout(unveilAll, 5000);
+})();
+</script>
+</body>
+</html>
