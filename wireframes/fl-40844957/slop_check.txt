@@ -1,0 +1,53 @@
+{
+ "score": 21,
+ "threshold": 40,
+ "pass": true,
+ "hard_fail": [],
+ "points": {
+  "C-CARDS": 13,
+  "C-HIGHLIGHT-SPAN": 4,
+  "O-SPACING-SCALE": 4
+ },
+ "counts": {
+  "C-HIGHLIGHT-SPAN": 1,
+  "O-SPACING-SCALE": 1
+ },
+ "metrics": {
+  "content_sha256": "ab725b91b76df56adcedbbb3013c24f045252ee5d2fba6db861ebf1fbffe2425",
+  "checker_version": "1",
+  "headings_h1_h2": 5,
+  "eyebrow_ratio": 0.0,
+  "sections": 4,
+  "three_up_grids": 0,
+  "boxed_block_ratio": 0.53,
+  "slogan_ratio": 0.0,
+  "pills": 0,
+  "sample_mentions": 1,
+  "font_families": [
+   "dm sans",
+   "urbanist"
+  ],
+  "distinct_spacing_values": 27,
+  "distinct_font_sizes": 9
+ },
+ "hits": [
+  {
+   "id": "C-HIGHLIGHT-SPAN",
+   "severity": "minor",
+   "source": "contra",
+   "where": "h1 span.hl",
+   "evidence": "Wake up to orders overnight. your store won back"
+  },
+  {
+   "id": "O-SPACING-SCALE",
+   "severity": "minor",
+   "source": "ours",
+   "where": "css",
+   "evidence": "27 distinct spacing values"
+  }
+ ],
+ "score_original": 21,
+ "override_verified": false,
+ "override_proposed_ids": [],
+ "override_effective_ids": []
+}
