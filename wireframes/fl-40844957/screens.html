@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumi Candle Co. — welcome and cart emails (Sample store by Crom Services)</title>
+<link rel="preload" href="fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Urbanist";src:url(fonts/urbanist.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#24174F;--soft:#4A3F75;--violet:#5B3DF5;--lav:#E9E4FF;--mist:#F7F5FF;--line:#D9D1FA;--mint:#086B4D;--mintbg:#DDF7EC;--gold:#FFC94D;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--mist);color:var(--ink);font:400 18px/1.6 "DM Sans",system-ui,sans-serif}
+a{color:inherit}
+.top{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px 48px}
+.brand{font:700 20px Urbanist,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:20px;border-radius:50% 50% 45% 45%;background:linear-gradient(180deg,#FFF4CC,var(--gold) 55%,#FF9F1C);box-shadow:0 0 18px 4px rgba(255,201,77,.7)}
+.top nav{display:flex;gap:30px;font-size:16px;color:var(--soft)}
+.top nav a{text-decoration:none}
+.hero{max-width:1280px;margin:0 auto;padding:8px 48px 40px;display:grid;grid-template-columns:500px 1fr;gap:40px;align-items:center}
+h1{font:800 66px/1.02 Urbanist,sans-serif;letter-spacing:-.025em}
+h1 .hl{color:var(--violet)}
+.lede{margin:22px 0 28px;color:var(--soft);font-size:19px;max-width:470px}
+.cta{display:inline-block;background:var(--violet);color:#fff;font-weight:700;font-size:17px;padding:16px 28px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(91,61,245,.3)}
+.ticks{list-style:none;padding:0;margin-top:26px;display:grid;gap:8px;font-size:16px;color:var(--soft)}
+.ticks li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-right:10px}
+.stage{position:relative;height:640px}
+.stage .photo{position:absolute;right:0;top:0;width:100%;max-width:700px;height:600px;object-fit:cover;object-position:62% 50%;border-radius:32px}
+/* phone mockup, built in HTML */
+.device{position:absolute;left:0;bottom:0;width:272px;height:556px;border-radius:44px;background:#16102F;padding:12px;box-shadow:0 30px 70px rgba(36,23,79,.4),0 0 0 2px #3A2F6B inset;z-index:3}
+.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--mist)}
+.scr{position:absolute;inset:0;padding:44px 16px 16px;opacity:0;transition:opacity .5s}
+.scr.on{opacity:1}
+.notch{position:absolute;top:10px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#16102F;z-index:5}
+.lock{background:linear-gradient(180deg,#3B2A8C,#6B54E8 60%,#B9A8FF)}
+.lock .clock{color:#fff;text-align:center;font:700 54px/1 Urbanist,sans-serif;margin-top:22px}
+.lock .day{color:#E9E4FF;text-align:center;font-size:14px;margin-bottom:26px}
+.note{background:rgba(255,255,255,.92);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.4;color:var(--ink)}
+.note b{display:block;font-size:13px;color:var(--soft);font-weight:700}
+.note strong{display:block;font-size:15px;margin:2px 0}
+.mailhead{font:700 15px Urbanist,sans-serif;display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px;border:1px solid var(--line)}
+.jar{width:58px;height:58px;border-radius:12px;background:linear-gradient(180deg,#FFE7A3 0,#FFE7A3 18%,#EDE8FF 18%,#CFC4FF 100%);flex:none}
+.item p{font-size:14px;line-height:1.35}
+.item small{color:var(--soft);font-size:13px}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.pay{margin-top:14px;background:var(--violet);color:#fff;border-radius:12px;text-align:center;font-weight:700;font-size:15px;padding:12px}
+.done{text-align:center;padding-top:56px}
+.done .ok{width:74px;height:74px;border-radius:50%;background:var(--mintbg);margin:0 auto 16px;display:grid;place-items:center}
+.done h3{font:800 24px/1.1 Urbanist,sans-serif}
+.done p{font-size:14px;color:var(--soft);margin-top:8px}
+.stop{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mint);font-weight:700}
+.replay{position:absolute;left:290px;bottom:12px;z-index:4;background:#fff;border:1px solid var(--line);color:var(--ink);font:600 15px "DM Sans",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+section{max-width:1184px;margin:0 auto;padding:96px 48px}
+h2{font:800 46px/1.06 Urbanist,sans-serif;letter-spacing:-.02em}
+.kicker{color:var(--soft);margin-top:16px;max-width:620px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split picture{display:block}.split img{width:100%;height:auto;border-radius:28px;display:block}
+.wsplit{align-items:stretch;margin-top:8px}.wl{display:flex;flex-direction:column}.wl .kicker{margin:0 0 24px}#welcome picture{flex:1;min-height:300px}#welcome picture img{height:100%;object-fit:cover}
+.email{background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(36,23,79,.12);overflow:hidden;border:1px solid var(--line)}
+.email .bar{display:flex;justify-content:space-between;padding:14px 22px;font-size:14px;color:var(--soft);border-bottom:1px solid var(--line)}
+.email .band{background:linear-gradient(135deg,#3B2A8C,var(--violet));color:#fff;padding:30px 28px}
+.email .band h3{font:800 32px/1.1 Urbanist,sans-serif}
+.email .body{padding:24px 28px 28px}
+.email .body p{color:var(--soft);font-size:17px}
+.email .gift{margin:18px 0;background:var(--lav);border-radius:16px;padding:16px 18px;font-weight:700}
+.email .btn{display:inline-block;background:var(--violet);color:#fff;font-weight:700;padding:13px 22px;border-radius:12px;text-decoration:none;font-size:16px}
+.cart .split{align-items:stretch}.cart picture{height:100%}.cart picture img{height:100%;object-fit:cover;object-position:35% 50%}
+.cart{background:var(--lav);border-radius:40px;max-width:1240px;padding:96px 72px}
+.trap{margin-top:30px;background:#fff;border-radius:20px;padding:22px 24px;border-left:6px solid var(--violet)}
+.trap b{display:block;font:700 20px Urbanist,sans-serif;margin-bottom:6px}
+.seq{list-style:none;padding:0;margin-top:26px;display:grid;gap:14px}
+.seq li{background:#fff;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start;border:1px solid var(--line)}
+.seq .when{font:800 18px Urbanist,sans-serif;color:var(--violet)}
+.seq .stopped{border-color:#9FE3C7;background:var(--mintbg)}
+.seq .stopped .when{color:var(--mint)}
+.seq p{font-size:17px}
+.seq small{display:block;color:var(--soft);font-size:15px}
+/* flow diagram */
+.flows{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-top:44px}
+.flow{background:#fff;border-radius:28px;padding:28px;border:1px solid var(--line)}
+.flow h3{font:800 24px Urbanist,sans-serif;margin-bottom:18px}
+.node{text-align:center;border-radius:16px;padding:14px 16px;font-size:17px;font-weight:600;background:var(--mist);border:1px solid var(--line)}
+.node small{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.node.mail{background:var(--violet);color:#fff;border-color:var(--violet)}
+.node.mail small{color:#E9E4FF}
+.node.check{background:#FFF6DB;border-color:#FFD97A}
+.node.end{background:var(--mintbg);border-color:#9FE3C7;color:var(--mint)}
+.arrow{height:34px;display:flex;align-items:center;justify-content:center}
+.arrow svg{width:16px;height:34px}
+.wait{font-size:15px;color:var(--soft);text-align:center;margin:-4px 0}
+.fork{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.fork>div{display:flex;flex-direction:column}.fork>div>.node.end{flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.col{display:grid;gap:20px;align-content:start}.side{display:grid;gap:20px}.side p{color:var(--soft);font-size:17px}.side h3{margin-bottom:8px}
+.fork .lab{font-size:15px;font-weight:700;color:var(--soft);text-align:center;margin:8px 0}
+.setup{display:block}.setup h2{max-width:760px}.setup ul{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:36px}.setup li:nth-child(-n+2){border-top:1px solid var(--line)}
+.setup ul{list-style:none;padding:0}
+.setup li{padding:18px 0;border-bottom:1px solid var(--line)}
+.setup li b{display:block;font:700 20px Urbanist,sans-serif}
+.setup li span{color:var(--soft);font-size:17px}
+.setup .cta{margin-top:28px}
+footer{text-align:center;padding:40px;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.scr{transition:none}}
+@media (max-width:760px){
+ body{font-size:17px}
+ .top{padding:14px 20px}.top nav{display:none}.brand{font-size:18px}
+ .hero{grid-template-columns:1fr;padding:0 0 24px;gap:18px}
+ .stage{order:-1;height:360px}
+ .stage .photo{height:330px;border-radius:0 0 28px 28px;object-position:82% 50%}
+ .device{left:16px;right:auto;bottom:-10px;width:150px;height:300px;border-radius:26px;padding:7px}
+ .screen{border-radius:20px}
+ .device .scr{transform:scale(.55);transform-origin:0 0;width:182%;height:182%}
+ .notch{width:46px;height:12px;margin-left:-23px;top:6px}
+ .replay{display:none}
+ .copy{padding:0 20px}
+ h1{font-size:40px}
+ .lede{font-size:17px;margin:14px 0 20px}
+ .ticks{display:none}
+ section{padding:64px 20px}
+ h2{font-size:32px}
+ .split,.flows,.setup ul{grid-template-columns:1fr;gap:28px}
+ .setup ul{gap:0}.setup li:nth-child(2){border-top:0}
+ .cart{border-radius:28px;padding:56px 18px;margin:0 8px}
+ .seq li{grid-template-columns:1fr;gap:4px}
+ .cart picture,.cart picture img{height:auto}
+ .flow{padding:20px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><i aria-hidden="true"></i>Lumi Candle Co.</a>
+  <nav aria-label="Main"><a href="#welcome">Welcome email</a><a href="#cart">Cart reminders</a><a href="#flows">How the flows run</a><a href="#setup">Setup</a></nav>
+</header>
+<main>
+<div class="hero" id="home" data-view="home" data-feeling="relieved">
+  <div class="copy">
+    <h1>Wake up to orders <span class="hl">your store won back</span> overnight.</h1>
+    <p class="lede">Every new subscriber gets a warm hello, every forgotten cart gets a gentle nudge, and the reminders stop the moment someone pays.</p>
+    <a class="cta" href="#flows">See how the follow-ups run</a>
+    <ul class="ticks"><li>Shopify Email or Klaviyo, installed and branded</li><li>Welcome email plus a 2-step cart reminder</li><li>Never chases a shopper who already paid</li></ul>
+  </div>
+  <div class="stage">
+    <picture><source media="(max-width:760px)" srcset="assets/sleep-720.jpg"><img class="photo" src="assets/sleep-1280.jpg" width="1280" height="720" alt="A shop owner asleep and smiling in a lavender bedroom, a small lamp glowing beside her phone" fetchpriority="high"></picture>
+    <div class="device" aria-label="Phone showing a cart reminder, then checkout, then a completed order" role="img">
+      <div class="screen"><span class="notch"></span>
+        <div class="scr lock on" id="s1">
+          <p class="clock">1:14</p><p class="day">Tuesday night</p>
+          <div class="note"><b>LUMI CANDLE CO. · now</b><strong>Your candle is still waiting</strong>Midnight Fig is saved in your cart. Tap to finish when you're ready.</div>
+        </div>
+        <div class="scr" id="s2">
+          <p class="mailhead"><i class="brandmark"></i>Checkout</p>
+          <div class="item"><span class="jar"></span><p>Midnight Fig candle<br><small>Saved from your cart · 1</small></p></div>
+          <div class="row"><span>Shipping</span><span>Calculated</span></div>
+          <div class="row"><span>Pay with</span><span>Shop Pay</span></div>
+          <div class="pay">Complete order</div>
+        </div>
+        <div class="scr" id="s3">
+          <div class="done"><div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#086B4D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Order placed</h3><p>Thanks, Sam. Your Midnight Fig is on its way.</p>
+          <p class="stop">Cart reminders stopped</p><div class="item" style="margin-top:14px;text-align:left"><span class="jar"></span><p>Midnight Fig candle · 1<br><small>Came back from reminder 1</small></p></div></div>
+        </div>
+      </div>
+    </div>
+    <button class="replay" type="button" id="replay">Play it again</button>
+  </div>
+</div>
+
+<section id="welcome" data-feeling="proud">
+  <h2>A welcome that sounds like you.</h2>
+  <div class="split wsplit">
+  <div class="wl">
+    <p class="kicker">The moment someone joins your list, they get a branded hello in your colours and your voice, with a small first-order thank-you if you'd like one.</p>
+    <picture><source media="(max-width:760px)" srcset="assets/morning-720.jpg"><img src="assets/morning-1280.jpg" width="1280" height="720" loading="lazy" alt="A shop owner laughing at her phone in a sunlit lilac kitchen, gift boxes with violet ribbon beside her"></picture>
+  </div>
+  <div class="email" role="img" aria-label="Welcome email from Lumi Candle Co.">
+    <div class="bar"><span>From: Lumi Candle Co.</span><span>Just now</span></div>
+    <div class="band"><h3>Welcome in, Sam.</h3><p style="margin-top:8px;color:#E9E4FF">Hand-poured candles for slow evenings.</p></div>
+    <div class="body">
+      <p>Thanks for joining us. We make small-batch candles in quiet scents, and you'll be first to hear when a new one is poured.</p>
+      <p class="gift">A little thank-you: free shipping on your first order.</p>
+      <a class="btn" href="#home">Find your scent</a>
+      <p style="margin-top:18px;font-size:15px">Your offer, wording and colours go in during setup.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="cart" class="cart" data-feeling="reassured">
+  <div class="split">
+    <div>
+      <h2>Two gentle reminders, then it stops</h2>
+      <ol class="seq">
+        <li><span class="when">1 hour</span><p>"Your candle is still waiting"<small>A friendly nudge with the item and a button straight back to checkout.</small></p></li>
+        <li><span class="when">24 hours</span><p>"Still thinking it over?"<small>One last note, only if no order has come in yet.</small></p></li>
+        <li class="stopped"><span class="when">Paid</span><p>Reminders stop straight away<small>The flow checks for an order before every send.</small></p></li>
+      </ol>
+      <div class="trap"><b>The mistake we set it up to avoid</b>A reminder landing in the inbox of someone who has already paid. It feels careless and costs trust, so each step checks for a placed order first.</div>
+    </div>
+    <picture><source media="(max-width:760px)" srcset="assets/sofa-720.jpg"><img src="assets/sofa-1280.jpg" width="1280" height="720" loading="lazy" alt="A shopper smiling at his phone on a sofa under a lilac blanket, a candle glowing on the side table"></picture>
+  </div>
+</section>
+
+<section id="flows" data-feeling="assured">
+  <h2>Both flows, at a glance.</h2>
+  <p class="kicker">This is what runs inside Shopify Email or Klaviyo once setup is done.</p>
+  <div class="flows">
+    <div class="col"><div class="flow">
+      <h3>Welcome</h3>
+      <div class="node">Someone joins your list<small>Signup form, popup or checkout tick box</small></div>
+      <div class="arrow"><svg viewBox="0 0 16 34" aria-hidden="true"><path d="M8 0v28M2 22l6 7 6-7" fill="none" stroke="#5B3DF5" stroke-width="2"/></svg></div>
+      <div class="node mail">Welcome email<small>Sent straight away</small></div>
+      <div class="arrow"><svg viewBox="0 0 16 34" aria-hidden="true"><path d="M8 0v28M2 22l6 7 6-7" fill="none" stroke="#5B3DF5" stroke-width="2"/></svg></div>
+      <div class="node end">Done. They're on your list</div>
+    </div>
+    <div class="side">
+      <div class="flow"><h3>Timing you control</h3><p>One hour and 24 hours are the starting points. Timing, wording and any first-order thank-you can be changed later in plain settings.</p></div>
+      <div class="flow"><h3>Both, in the right order</h3><p>Someone who joins your list and then leaves a cart gets the welcome first, then the reminders, and nothing after they pay.</p></div>
+    </div></div>
+    <div class="flow">
+      <h3>Abandoned cart</h3>
+      <div class="node">A shopper leaves items in the cart<small>Checkout started, not finished</small></div>
+      <div class="arrow"><svg viewBox="0 0 16 34" aria-hidden="true"><path d="M8 0v28M2 22l6 7 6-7" fill="none" stroke="#5B3DF5" stroke-width="2"/></svg></div>
+      <p class="wait">wait 1 hour</p>
+      <div class="arrow"><svg viewBox="0 0 16 34" aria-hidden="true"><path d="M8 0v28M2 22l6 7 6-7" fill="none" stroke="#5B3DF5" stroke-width="2"/></svg></div>
+      <div class="node check">Have they ordered?</div>
+      <div class="fork">
+        <div><p class="lab">Yes</p><div class="node end">Stop. No reminder</div></div>
+        <div><p class="lab">Not yet</p><div class="node mail">Reminder 1<small>Item and a link back to checkout</small></div>
+          <p class="wait" style="margin-top:10px">wait 24 hours</p>
+          <div class="node check" style="margin-top:10px">Ordered now?</div>
+          <div class="fork" style="margin-top:10px"><div><p class="lab">Yes</p><div class="node end">Stop</div></div><div><p class="lab">Not yet</p><div class="node mail">Reminder 2<small>Last note, then stop</small></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="setup" data-feeling="confident">
+  <div><h2>Set up once, then it just runs.</h2><p class="kicker">You keep your evenings. Your store keeps the conversation going.</p><a class="cta" href="#flows">Review the flows</a></div>
+  <ul>
+    <li><b>Install and connect</b><span>Shopify Email or Klaviyo, linked to your store, products and customer list.</span></li>
+    <li><b>Land in the inbox</b><span>Sending set up on your own domain, so emails arrive from you, not a spam folder.</span></li>
+    <li><b>Branded templates</b><span>Your logo, colours and voice in the welcome email and both reminders.</span></li>
+    <li><b>Tested with real orders</b><span>We place test carts and orders to prove the reminders stop once someone pays.</span></li>
+    <li><b>Handed over clearly</b><span>A short walkthrough, so you can change wording or timing any time.</span></li>
+    <li><b>Checked after launch</b><span>We look over the first real welcome and reminder sends with you.</span></li>
+  </ul>
+</section>
+</main>
+<footer>Lumi Candle Co. is a fictional store by Crom Services.</footer>
+<script>
+(function(){
+ var s=[document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3')],t=[];
+ function show(i){s.forEach(function(e,j){e.classList.toggle('on',j===i)})}
+ function play(){t.forEach(clearTimeout);show(0);t=[setTimeout(function(){show(1)},1300),setTimeout(function(){show(2)},2600)]}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){play()}else{show(2)}
+ document.getElementById('replay').addEventListener('click',play);
+ addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[loading=lazy]'),function(i){i.loading='eager'})},300)});
+})();
+</script>
+</body>
+</html>
