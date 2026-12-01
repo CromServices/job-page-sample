@@ -1,0 +1,59 @@
+{
+ "score": 10,
+ "threshold": 40,
+ "pass": true,
+ "hard_fail": [],
+ "points": {
+  "O-GRADIENT-BLOB": 6,
+  "O-SPACING-SCALE": 4
+ },
+ "counts": {
+  "O-GRADIENT-BLOB": 2,
+  "O-SPACING-SCALE": 1
+ },
+ "metrics": {
+  "content_sha256": "05a50eb3dfc312e543567dd56f83a793d91e4cd1877c48ed9554d9fec37a3bef",
+  "checker_version": "1",
+  "headings_h1_h2": 7,
+  "eyebrow_ratio": 0.0,
+  "sections": 6,
+  "three_up_grids": 0,
+  "boxed_block_ratio": 0.0,
+  "slogan_ratio": 0.0,
+  "pills": 0,
+  "sample_mentions": 1,
+  "font_families": [
+   "jakarta",
+   "manrope"
+  ],
+  "distinct_spacing_values": 27,
+  "distinct_font_sizes": 7
+ },
+ "hits": [
+  {
+   "id": "O-GRADIENT-BLOB",
+   "severity": "minor",
+   "source": "ours",
+   "where": ".portrait",
+   "evidence": "4/5 160px 160px 24px 24px radial-gradient(circle at 50% 35%,rgba(127,233,255,.28),rgba(44,75,255,.12"
+  },
+  {
+   "id": "O-GRADIENT-BLOB",
+   "severity": "minor",
+   "source": "ours",
+   "where": ".bookit",
+   "evidence": "1152px 0 auto 120px 72px 32px radial-gradient(120% 140% at 85% 0,rgba(44,75,255,.55),rgba(11,20,51,."
+  },
+  {
+   "id": "O-SPACING-SCALE",
+   "severity": "minor",
+   "source": "ours",
+   "where": "css",
+   "evidence": "27 distinct spacing values"
+  }
+ ],
+ "score_original": 10,
+ "override_verified": false,
+ "override_proposed_ids": [],
+ "override_effective_ids": []
+}
