@@ -1,0 +1,15 @@
+{
+  "job": "fl-40842655 signature hair oil",
+  "brand": "SIGNATURE OIL",
+  "headline": "Turn your head. Let your hair do the talking.",
+  "lede": "A few warm drops of our signature oil tonight, and tomorrow your hair moves softer, shines brighter and smells like you meant it.",
+  "primary": "Shop the signature oil",
+  "secondary": "See real results",
+  "fontName": {"family": "Inter", "style": "Regular"},
+  "fontNameBold": {"family": "Space Grotesk", "style": "Bold"},
+  "gradientStops": [{"pos": 0, "color": "#0A1530"}, {"pos": 1, "color": "#1B2A6B"}],
+  "palette": {"ink": "#0A1530", "indigo": "#1B2A6B", "coral": "#FF4F6D", "aqua": "#7FE7E0", "cloud": "#F6F7FB", "mist": "#C9D2F0"},
+  "nav": [{"label": "Shop", "view": "shop"}, {"label": "How to use", "view": "how"}, {"label": "Ingredients", "view": "ingredients"}, {"label": "Reviews", "view": "reviews"}],
+  "columnA": "Single bottle or gift set — choose before you add to cart.",
+  "columnB": "How to use, what's inside and real buyer results, all above the buy button."
+}
