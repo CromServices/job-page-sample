@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JanRinse — more booked cleans you can trace to the ad (concept by Crom Services)</title>
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Onest";src:url(fonts/onest.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--ink:#06343A;--teal:#0A6E6C;--sea:#0E8C88;--lime:#C8F25A;--limed:#4E7A00;--sky:#EAF8FB;--line:#CFE9EC;--soft:#3D5F63;--white:#fff;--alert:#B42318;--alertbg:#FFEDEB}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:400 18px/1.6 Onest,system-ui,sans-serif}
+a{color:inherit}
+.top{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 48px}
+.brand{font:800 22px Onest,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--sea)}
+.top nav{display:flex;gap:30px;font-size:16px;color:var(--soft)}
+.top nav a{text-decoration:none}
+.hero{max-width:1280px;margin:0 auto;padding:6px 48px 48px;display:grid;grid-template-columns:520px 1fr;gap:44px;align-items:center}
+h1{font:800 56px/1.04 Onest,sans-serif;letter-spacing:-.03em}
+h1 .hl{background:linear-gradient(180deg,transparent 62%,var(--lime) 62%)}
+.lede{margin:22px 0 28px;color:var(--soft);font-size:19px}
+.cta{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:17px;padding:16px 28px;border-radius:12px;text-decoration:none}
+.found{margin-top:26px;font-size:16px;color:var(--soft);border-left:4px solid var(--lime);padding-left:14px;max-width:440px}
+.stage{position:relative;height:640px}
+.stage .photo{position:absolute;right:0;top:0;width:100%;max-width:720px;height:600px;object-fit:cover;object-position:55% 50%;border-radius:28px}
+.device{position:absolute;left:0;top:30px;width:268px;height:548px;border-radius:42px;background:#0B1F22;padding:11px;box-shadow:0 30px 70px rgba(6,52,58,.35);z-index:3}
+.screen{position:relative;height:100%;border-radius:32px;overflow:hidden;background:#fff}
+.notch{position:absolute;top:9px;left:50%;width:80px;height:20px;margin-left:-40px;border-radius:12px;background:#0B1F22;z-index:5}
+.scr{position:absolute;inset:0;padding:40px 14px 14px;opacity:0;transition:opacity .45s;font-size:13px;line-height:1.4}
+.scr.on{opacity:1}
+.fb{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fb i{width:28px;height:28px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff;font:800 13px Onest;font-style:normal}
+.fb b{font-size:13px}.fb small{display:block;color:var(--soft);font-size:11px}
+.adimg{width:100%;height:200px;object-fit:cover;border-radius:10px;display:block}
+.adbar{display:flex;justify-content:space-between;align-items:center;background:var(--sky);padding:9px 10px;border-radius:0 0 10px 10px;margin-top:-4px}
+.adbar b{font-size:13px}.btn-s{background:var(--ink);color:#fff;border-radius:8px;padding:7px 10px;font-weight:700;font-size:12px}
+.tap{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(200,242,90,.55);border:2px solid var(--limed);right:30px;top:318px;animation:tap 1.2s ease-out infinite}
+@keyframes tap{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.lp h4{font:800 20px/1.15 Onest;margin:6px 0 8px}.lp p{color:var(--soft)}
+.svc{display:grid;gap:8px;margin:12px 0}.svc span{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-weight:600}
+.svc span.sel{border-color:var(--sea);background:var(--sky)}
+.big{display:block;background:var(--ink);color:#fff;text-align:center;border-radius:10px;padding:11px;font-weight:700;font-size:14px;margin-top:10px}
+.field{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}.field small{display:block;color:var(--soft);font-size:11px}
+.ok{text-align:center;padding-top:60px}.ok .tick{width:70px;height:70px;border-radius:50%;background:var(--lime);margin:0 auto 14px;display:grid;place-items:center}
+.ok h4{font:800 22px Onest}.ok p{color:var(--soft);margin-top:6px}
+.rail{position:absolute;left:290px;bottom:0;z-index:4;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 16px 40px rgba(6,52,58,.16);list-style:none;display:grid;gap:6px;font-size:15px;min-width:250px;max-width:300px}
+.rail li{display:flex;align-items:center;gap:10px;color:var(--soft)}
+.rail li i{width:12px;height:12px;border-radius:50%;background:#C9D9DB;transition:.3s}
+.rail li.lit{color:var(--ink);font-weight:600}.rail li.lit i{background:var(--lime);box-shadow:0 0 0 3px rgba(78,122,0,.25),0 0 14px var(--lime)}
+.rail h5{font:700 13px Onest;color:var(--teal);letter-spacing:.04em}
+section{max-width:1184px;margin:0 auto;padding:96px 48px}
+h2{font:800 44px/1.08 Onest,sans-serif;letter-spacing:-.025em}
+.kick{color:var(--soft);margin-top:14px;max-width:660px}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;position:relative}
+.stage-f{position:relative;padding:26px 22px 24px;background:var(--sky);border:1px solid var(--line)}
+.stage-f:first-child{border-radius:22px 0 0 22px}.stage-f:last-child{border-radius:0 22px 22px 0;background:#F4FCE3;border-color:#DCEFAE}
+.stage-f b{display:block;font:800 22px Onest;margin-bottom:6px}
+.stage-f p{font-size:16px;color:var(--soft)}
+.stage-f svg{position:absolute;right:-14px;top:30px;z-index:2}
+.leak{margin-top:14px;background:var(--alertbg);color:var(--alert);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
+.fix{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.fix div{border:2px solid var(--ink);border-radius:20px;padding:22px 24px}
+.fix b{display:block;font:800 20px Onest;margin-bottom:6px}.fix em{font-style:normal;color:var(--limed);font-weight:700;font-size:15px;display:block;margin-bottom:4px}
+.fix p{color:var(--soft);font-size:17px}
+.ads{background:var(--sky);border-radius:36px;max-width:1240px;padding:96px 72px}
+.adgrid{display:grid;grid-template-columns:1.1fr .8fr 1.1fr;gap:28px;margin-top:40px;align-items:start}
+.ad{background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden;box-shadow:0 14px 40px rgba(6,52,58,.08)}
+.ad .head{display:inline-flex;gap:10px;align-items:center;padding:12px 14px}
+.ad .head i{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:800 15px Onest;font-style:normal}
+.ad .head small{display:block;color:var(--soft);font-size:13px}.ad .head .more{margin-left:auto;font-weight:800;color:var(--soft);font-size:20px;letter-spacing:.1em}
+.ad .txt{padding:0 14px 12px;font-size:16px}
+.ad img{display:block;width:100%;height:auto}
+.ad .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--sky)}
+.ad .foot b{font-size:16px;line-height:1.3}.ad .foot small{display:block;color:var(--soft);font-size:13px;font-weight:400}
+.ad .go{background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.story{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;max-height:560px}
+.story img{width:100%;height:100%;object-fit:cover}
+.story .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,52,58,.55) 0,rgba(6,52,58,0) 34%,rgba(6,52,58,0) 58%,rgba(6,52,58,.8) 100%);color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.story .ov b{font:800 28px/1.08 Onest}
+.story .swipe{background:var(--lime);color:var(--ink);text-align:center;border-radius:12px;padding:12px;font-weight:800}
+.gsearch{background:#fff;border-radius:18px;border:1px solid var(--line);padding:22px;box-shadow:0 14px 40px rgba(6,52,58,.08)}
+.gsearch .q{border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--soft);font-size:16px;margin-bottom:18px}
+.gsearch small{font-size:14px;color:var(--soft)}
+.gsearch h4{color:#1A0DAB;font:500 21px/1.3 Onest;margin:4px 0 6px}
+.gsearch p{font-size:16px;color:#3c4043}
+.gsearch .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:#1A0DAB;font-size:15px}
+.adlabel{font:700 15px Onest;color:var(--teal);margin-bottom:10px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:3px solid var(--ink)}
+.plan div{padding:24px 26px 0 0}
+.plan em{font-style:normal;font:800 34px Onest;color:var(--sea);display:block}
+.plan b{display:block;font:800 21px Onest;margin:6px 0}
+.plan p{color:var(--soft);font-size:17px}
+.tools{margin-top:34px;color:var(--soft);font-size:16px}
+footer{text-align:center;padding:40px;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.scr,.rail li i{transition:none}.tap{animation:none}}
+@media (max-width:760px){
+ body{font-size:17px}
+ .top{padding:14px 20px}.top nav{display:none}
+ .hero{grid-template-columns:1fr;padding:0 0 28px;gap:18px}
+ .stage{order:-1;height:380px}
+ .stage .photo{height:340px;border-radius:0 0 26px 26px;object-position:60% 50%}
+ .device{left:16px;top:24px;width:160px;height:328px;border-radius:26px;padding:7px}
+ .screen{border-radius:20px}.notch{width:46px;height:12px;margin-left:-23px;top:6px}
+ .device .scr{transform:scale(.6);transform-origin:0 0;width:166.7%;height:166.7%}
+ .rail{left:auto;right:12px;bottom:0;min-width:0;padding:10px 12px;font-size:13px;gap:4px}
+ .rail h5{display:none}.rail .x{display:none}.rail{max-width:196px}
+ .copy{padding:0 20px}
+ h1{font-size:38px}
+ .lede{font-size:17px;margin:14px 0 20px}
+ .found{font-size:15px}
+ section{padding:64px 20px}
+ h2{font-size:31px}
+ .funnel{grid-template-columns:1fr}
+ .stage-f:first-child{border-radius:20px 20px 0 0}.stage-f:last-child{border-radius:0 0 20px 20px}
+ .stage-f svg{right:auto;left:30px;top:auto;bottom:-16px;transform:rotate(90deg)}
+ .fix,.adgrid,.plan{grid-template-columns:1fr}
+ .adgrid{margin-top:20px}.ads{border-radius:26px;padding:56px 16px;margin:0 8px}
+ .story{max-width:300px}
+ .plan div{padding:22px 0 0;border-bottom:1px solid var(--line);padding-bottom:20px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">Jan<span>Rinse</span></a>
+  <nav aria-label="Main"><a href="#funnel">Where bookings leak</a><a href="#ads">Ad ideas</a><a href="#plan">30/60/90 plan</a></nav>
+</header>
+<main>
+<div class="hero" id="home" data-view="home" data-feeling="clear">
+  <div class="copy">
+    <h1>More booked cleans, <span class="hl">each one traced</span> back to the ad that won it.</h1>
+    <p class="lede">SEO, Google Ads and Meta ads built around one thing: bookings you can see, from the first tap to a confirmed clean.</p>
+    <a class="cta" href="#funnel">See where bookings leak today</a>
+    <p class="found">From a quick read of janrinse.com's public pages on 1 Dec 2026: no Google tag, Tag Manager or Meta pixel loads, so neither ad platform can see a booking.</p>
+  </div>
+  <div class="stage">
+    <picture><source media="(max-width:760px)" srcset="assets/office-720.jpg"><img class="photo" src="assets/office-1280.jpg" width="1280" height="720" alt="A spotless, sunlit open-plan office with gleaming floors and a teal cleaning cart parked by the glass meeting room" fetchpriority="high"></picture>
+    <div class="device" role="img" aria-label="Phone showing a Meta ad tap, a landing page, a booking form and a confirmed cleaning booking">
+      <div class="screen"><span class="notch"></span>
+        <div class="scr on" id="s1">
+          <div class="fb"><i>J</i><div><b>JanRinse</b><small>Sponsored</small></div></div>
+          <p style="margin-bottom:8px">Walk into a spotless office on Monday. Book your commercial clean online.</p>
+          <img class="adimg" src="assets/glass-720.jpg" width="720" height="720" alt="">
+          <div class="adbar"><b>Office cleaning, booked online</b><span class="btn-s">Book now</span></div>
+          <span class="tap" aria-hidden="true"></span>
+        </div>
+        <div class="scr lp" id="s2">
+          <p style="color:var(--teal);font-weight:700">janrinse.com</p>
+          <h4>Office cleaning near you</h4>
+          <p>Pick what you need and choose a time.</p>
+          <div class="svc"><span class="sel">Office cleaning</span><span>Windows and glass</span><span>Floor care</span></div>
+          <span class="big">Choose a time</span>
+        </div>
+        <div class="scr" id="s3">
+          <p style="font:800 18px Onest">Your booking</p>
+          <div class="field"><small>Service</small>Office cleaning</div>
+          <div class="field"><small>Date</small>Monday, 7:00 am</div>
+          <div class="field"><small>Work email</small>you@company.com</div>
+          <span class="big">Confirm booking</span>
+        </div>
+        <div class="scr ok" id="s4">
+          <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#06343A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>Clean booked</h4><p>Office cleaning · Monday 7:00 am</p>
+          <div class="field" style="text-align:left;margin-top:18px"><small>Came from</small>Meta ad · Office cleaning</div>
+          <div class="field" style="text-align:left"><small>Next</small>Confirmation sent to your work email</div>
+          <span class="big">Add to calendar</span>
+        </div>
+      </div>
+    </div>
+    <ul class="rail" aria-label="What the tracking records">
+      <li><h5>TRACKED AT EACH STEP</h5></li>
+      <li id="t1"><i></i>Ad click</li>
+      <li id="t2"><i></i>Landing page view</li>
+      <li id="t3"><i></i>Booking started</li>
+      <li id="t4"><i></i><span>Booking confirmed<span class="x">, sent to Google and Meta</span></span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="funnel" data-feeling="understood">
+  <h2>Where bookings leak today, and what we fix first.</h2>
+  <p class="kick">Four steps from ad to clean. Today the money goes in at the first step, and the proof of a booking never makes it back.</p>
+  <div class="funnel">
+    <div class="stage-f"><b>Ad</b><p>Someone taps a Google or Meta ad for office cleaning.</p><div class="leak">No Google tag or Meta pixel found, so the ad platforms can't see what happens next.</div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#06343A"/><path d="M10 8l7 6-7 6" fill="none" stroke="#C8F25A" stroke-width="2.6"/></svg></div>
+    <div class="stage-f"><b>Landing page</b><p>They land on a service or city page and decide whether to stay.</p><div class="leak">JanRinse's own counter logs the visit and its source, but not which ad or keyword.</div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#06343A"/><path d="M10 8l7 6-7 6" fill="none" stroke="#C8F25A" stroke-width="2.6"/></svg></div>
+    <div class="stage-f"><b>Booking form</b><p>They pick a service, a time and their details.</p><div class="leak">In the code we read, no event marks a finished booking.</div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#06343A"/><path d="M10 8l7 6-7 6" fill="none" stroke="#C8F25A" stroke-width="2.6"/></svg></div>
+    <div class="stage-f"><b>Booked clean</b><p>A confirmed clean, and the signal that tells Google and Meta which ads to back.</p></div>
+  </div>
+  <div class="fix">
+    <div><em>Fix first</em><b>Tracking, end to end</b><p>Google tag and GA4, the Meta pixel with the Conversions API, and one "booking confirmed" event sent to both, with UTM tags on every ad.</p></div>
+    <div><em>Then</em><b>The pages closest to a booking</b><p>The booking form and the service and city pages ads land on: faster, clearer, with the book button always in reach.</p></div>
+  </div>
+</section>
+
+<section id="ads" class="ads" data-feeling="fresh">
+  <h2>Ad ideas for Meta and Google.</h2>
+  <p class="kick">Starting creatives for the first tests. Copy speaks to the person booking a clean; no prices, ratings or promises we can't back.</p>
+  <div class="adgrid">
+    <div><p class="adlabel">Meta feed</p>
+      <div class="ad"><div class="head"><i>J</i><div><b>JanRinse</b><small>Sponsored · janrinse.com</small></div></div>
+        <p class="txt">Walk into a spotless office on Monday. Find a commercial cleaner near you and book online.</p>
+        <img src="assets/glass-720.jpg" width="720" height="720" loading="lazy" alt="A gloved hand wiping a glass office wall to a streak-free shine with a green cloth">
+        <div class="foot"><b>Office cleaning, booked online<small>janrinse.com</small></b><span class="go">Book now</span></div></div></div>
+    <div><p class="adlabel">Meta and Instagram story</p>
+      <div class="story"><img src="assets/lobby-story.jpg" width="480" height="720" loading="lazy" alt="A bright lobby with a polished white floor and a cleaner guiding a floor scrubber in the distance">
+        <div class="ov"><b>Your lobby, shining before the first visitor.</b><span class="swipe">Book a clean</span></div></div></div>
+    <div><p class="adlabel">Google search</p>
+      <div class="gsearch"><p class="q">commercial cleaning near me</p>
+        <small><b>Sponsored</b> · janrinse.com/directory</small>
+        <h4>Commercial Cleaning Near You | Compare and Book Online | JanRinse</h4>
+        <p>Find local commercial cleaning companies, see what each one offers and book your next office clean online.</p>
+        <div class="links"><span>Office cleaning</span><span>Janitorial</span><span>Floor care</span><span>Windows</span></div></div>
+      <div class="gsearch" style="margin-top:20px"><p class="q">janitorial services for offices</p>
+        <small><b>Sponsored</b> · janrinse.com</small>
+        <h4>Janitorial Services for Offices | Book a Walkthrough | JanRinse</h4>
+        <p>Tell us about your building, compare cleaning companies and set up a walkthrough when it suits you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" data-feeling="confident">
+  <h2>The first 90 days.</h2>
+  <p class="kick">Audit first, then ads on top of tracking you can trust, then more of what books. A weekly report shows bookings by source the whole way through.</p>
+  <div class="plan">
+    <div><em>30</em><b>Audit and tracking</b><p>A short audit of quick wins and longer fixes, then Google tag, GA4, Meta pixel and the booking event live and tested, and the booking form and top landing pages fixed.</p></div>
+    <div><em>60</em><b>First ads, first pages</b><p>Google Search ads on high-intent cleaning searches, Meta tests with these creatives, a social calendar that points back to the booking form, and a keyword roadmap for service and city pages.</p></div>
+    <div><em>90</em><b>Back what books</b><p>Move budget to the ads and keywords with traced bookings, roll city and region pages out as a repeatable set, and build links to the guides that bring in searchers.</p></div>
+  </div>
+  <p class="tools">Tools: Google Analytics 4, Search Console, Google Ads, Meta Ads Manager, and SEMrush or Ahrefs.</p>
+</section>
+</main>
+<footer>Concept by Crom Services for JanRinse · get in touch through our Freelancer proposal</footer>
+<script>
+(function(){
+ var s=[1,2,3,4].map(function(i){return document.getElementById('s'+i)}),t=[1,2,3,4].map(function(i){return document.getElementById('t'+i)}),q=[];
+ function show(i){s.forEach(function(e,j){e.classList.toggle('on',j===i)});t.forEach(function(e,j){e.classList.toggle('lit',j<=i)})}
+ function play(){q.forEach(clearTimeout);show(0);q=[setTimeout(function(){show(1)},900),setTimeout(function(){show(2)},1800),setTimeout(function(){show(3)},2700)]}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(3)}else{play();setInterval(play,9000)}
+ addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[loading=lazy]'),function(i){i.loading='eager'})},300)});
+})();
+</script>
+</body>
+</html>
