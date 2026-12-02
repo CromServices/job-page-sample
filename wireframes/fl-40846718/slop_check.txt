@@ -1,0 +1,32 @@
+{
+ "score": 18,
+ "threshold": 40,
+ "pass": true,
+ "hard_fail": [],
+ "points": {
+  "C-CARDS": 12,
+  "O-SPACING-SCALE": 4,
+  "O-THREE-UP": 2
+ },
+ "counts": {
+  "O-THREE-UP": 1,
+  "O-SPACING-SCALE": 1
+ },
+ "metrics": {
+  "content_sha256": "564bd5878eab70a0e4228119ef74e143e6b15e33fb5150cac49a0253baa77561",
+  "checker_version": "1",
+  "headings_h1_h2": 17,
+  "eyebrow_ratio": 0.0,
+  "sections": 15,
+  "three_up_grids": 1,
+  "boxed_block_ratio": 0.46,
+  "slogan_ratio": 0.0,
+  "pills": 0,
+  "sample_mentions": 1,
+  "font_families": [
+   "outfit"
+  ],
+  "distinct_spacing_values": 30,
+  "distinct_font_sizes": 10
+ }
+}
