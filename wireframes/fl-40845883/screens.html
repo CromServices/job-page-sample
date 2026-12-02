@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virgin Gorda Car Rental · sample homepage and FAQ</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#062F3F;--sea:#0A5C7A;--deep:#04212D;--turq:#19C3C9;--foam:#E6F8F9;--sun:#FFC83D;--wa:#25D366;--line:#0B3A4C;--white:#fff;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Outfit",system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1280px,100% - 2*var(--s6));margin-inline:auto}
+/* header */
+.nav{position:sticky;top:0;z-index:20;background:var(--white);box-shadow:0 1px 0 rgba(6,47,63,.12)}
+.nav .wrap{display:flex;align-items:center;gap:var(--s5);height:76px}
+.brand{display:flex;align-items:center;gap:var(--s3);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em;margin-right:auto}
+.brand img{width:40px;height:40px}
+.links{display:flex;align-items:center;gap:var(--s5);list-style:none}
+.links a{text-decoration:none;font-weight:500}
+.links a:hover{color:var(--sea)}
+.wa-line{display:inline-flex;align-items:center;gap:var(--s2);font-weight:600;text-decoration:none;color:var(--ink)}
+.wa-line svg{width:24px;height:24px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:52px;padding:0 var(--s5);border-radius:999px;font:600 18px/1 "Outfit",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#FFD866}
+.btn-sea{background:var(--sea);color:var(--white)}
+.menu{display:none}
+.waBar{display:none}
+/* hero carousel */
+.hero{position:relative;background:var(--deep);color:var(--white)}
+.slide{display:none;position:relative;min-height:620px}
+.slide.on{display:block}
+.slide picture,.slide>img{position:absolute;inset:0}
+.slide img.bg{width:100%;height:100%;object-fit:cover}
+.slide .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,33,45,.92) 0%,rgba(4,33,45,.72) 34%,rgba(4,33,45,0) 62%)}
+.slide .copy{position:relative;z-index:2;padding:var(--s9) 0 160px;max-width:600px}
+.slide.light{color:var(--ink)}
+.slide.light .shade{background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.3) 38%,rgba(255,255,255,0) 52%)}
+.slide.light .copy{padding:var(--s7) 0 0;max-width:820px}
+.slide.light p{color:var(--ink);margin:var(--s4) 0 var(--s5);font-weight:500}
+.slide.light .dot{color:var(--sea)}
+.slide h1,.slide h2{font-size:64px;line-height:1.02;letter-spacing:-.02em;font-weight:700}
+.slide p{font-size:22px;margin:var(--s5) 0 var(--s6);color:#E9FBFC}
+.slide .dot{color:var(--sun);padding:0 var(--s2)}
+.ctrl{position:absolute;z-index:3;left:max(var(--s6),(100% - 1280px)/2);bottom:80px;display:flex;gap:var(--s2)}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(4,33,45,.45);color:var(--white);font:600 22px/1 "Outfit",sans-serif;cursor:pointer}
+.pips{position:absolute;z-index:3;left:calc(max(var(--s6),(100% - 1280px)/2) + 120px);bottom:98px;display:flex;gap:var(--s2)}
+.pips button{width:12px;height:12px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer}
+.pips button.on{background:var(--sun);width:32px;border-radius:8px}
+/* booking box */
+.book{position:relative;z-index:5;margin-top:-56px}
+.book form{background:var(--white);border-radius:var(--r);box-shadow:0 24px 48px rgba(4,33,45,.28);padding:var(--s5) var(--s6) var(--s6)}
+.book h2{font-size:24px;font-weight:700;margin-bottom:var(--s4)}
+.book h2 span{font-weight:500;color:var(--sea)}
+.book h2 span::before{content:"· "}
+.grid{display:grid;grid-template-columns:1.3fr 1fr .8fr 1.3fr 1fr .8fr;gap:var(--s3) var(--s4);align-items:end}
+label{display:block;font-size:16px;font-weight:600;margin-bottom:var(--s1)}
+input,select,textarea{width:100%;min-height:52px;padding:0 var(--s3);font:500 18px "Outfit",sans-serif;color:var(--ink);background:var(--white);border:2px solid var(--line);border-radius:10px}
+textarea{padding:var(--s3);min-height:120px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--turq);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 2fr auto;gap:var(--s4);align-items:end;margin-top:var(--s4)}
+/* banner strip */
+.strip{padding:var(--s8) 0 var(--s7)}
+.strip ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4)}
+.tile{position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:var(--white);background:var(--deep);font:inherit}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.05)}
+.tile span{position:absolute;inset:auto 0 0 0;padding:var(--s8) var(--s4) var(--s4);background:linear-gradient(0deg,rgba(4,33,45,.95) 45%,rgba(4,33,45,0));font-weight:600;font-size:20px;line-height:1.2}
+.tile span small{display:block;font-weight:500;font-size:16px;color:var(--sun);margin-top:var(--s2)}
+.tile.on{outline:4px solid var(--sun);outline-offset:3px}
+/* why direct */
+.why{background:var(--foam);padding:var(--s9) 0}
+.why .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--s8);align-items:center}
+.why h2,.fleet h2,.talk h2{font-size:44px;line-height:1.08;letter-spacing:-.015em;font-weight:700;margin-bottom:var(--s6)}
+.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--s4) var(--s6)}
+.ticks li{display:flex;gap:var(--s3);align-items:flex-start;font-weight:500}
+.ticks svg{flex:none;width:28px;height:28px;margin-top:-1px}
+.why figure img{border-radius:200px 200px var(--r) var(--r);aspect-ratio:1/1;object-fit:cover;width:100%}
+/* fleet */
+.fleet{padding:var(--s9) 0}
+.fleet .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:var(--s8);align-items:start}
+.fleet .lead{max-width:640px;margin:calc(-1*var(--s4)) 0 var(--s6)}
+.fleet table{width:100%;border-collapse:collapse}
+.fleet th,.fleet td{text-align:left;padding:var(--s4) var(--s3);border-bottom:1px solid rgba(6,47,63,.16)}
+.fleet th{font-size:16px;color:var(--sea)}
+.fleet td:first-child{font-weight:700;font-size:20px}
+/* talk */
+.talk{background:var(--sea);color:var(--white);padding:var(--s9) 0}
+.talk .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8)}
+.people{list-style:none}
+.people li{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.people b{display:block;font-size:20px}
+.people .who{margin-right:auto}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--white)}
+.ico svg{width:26px;height:26px}
+.talk form{background:var(--white);color:var(--ink);border-radius:var(--r);padding:var(--s6)}
+.talk form h3{font-size:24px;margin-bottom:var(--s4)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4);margin-bottom:var(--s3)}
+.robot{display:flex;align-items:center;gap:var(--s3);justify-content:space-between;border:2px solid var(--line);border-radius:10px;padding:var(--s3) var(--s4);margin:var(--s4) 0;max-width:340px;background:#F7FBFC}
+.robot label{display:flex;align-items:center;gap:var(--s3);margin:0;font-size:18px;font-weight:500;cursor:pointer}
+.robot input{width:28px;height:28px;min-height:0;accent-color:var(--sea)}
+.robot svg{width:32px;height:32px}
+.talkpic{margin-top:var(--s6);border-radius:var(--r);width:100%;aspect-ratio:21/9;object-fit:cover}
+.news{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;padding-top:var(--s6);border-top:1px solid rgba(255,255,255,.25)}
+.talk .news form{background:none;padding:0;border-radius:0}
+.news h3{font-size:24px}
+.news .nrow{display:flex;gap:var(--s3);flex-wrap:nowrap;align-items:center;flex:1;justify-content:flex-end}
+.news input[type=email]{max-width:380px;flex:1;border-color:var(--white)}
+.news .robot{flex:none}
+.news .btn{flex:none}
+.news .robot{background:var(--white);color:var(--ink);margin:0}
+footer{background:var(--deep);color:#CFEFF2;padding:var(--s6) 0;font-size:16px}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap}
+/* floating whatsapp */
+.wa-float{position:fixed;right:var(--s5);bottom:var(--s5);z-index:40;width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(4,33,45,.35);animation:nudge 2.4s ease-in-out 1.2s 2}
+.wa-float svg{width:32px;height:32px}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* faq view */
+.faq{display:none}
+body.v-faq .home{display:none}
+body.v-faq .faq{display:block}
+.faq-top{position:relative;min-height:380px;color:var(--white);background:var(--deep)}
+.faq-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.faq-top .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,33,45,.9) 0%,rgba(4,33,45,.55) 45%,rgba(4,33,45,0) 75%)}
+.faq-top .copy{position:relative;z-index:2;padding:var(--s9) 0 var(--s8);max-width:620px}
+.faq-top h2{font-size:56px;line-height:1.04;letter-spacing:-.02em}
+.faq-top p{font-size:22px;margin-top:var(--s4)}
+.qa{padding:var(--s8) 0 var(--s9)}
+.qa .wrap{display:grid;grid-template-columns:2fr 1fr;gap:var(--s8);align-items:start}
+details{border-bottom:2px solid rgba(6,47,63,.14);padding:var(--s5) 0}
+summary{font-size:24px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s4)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sea);font-weight:500}
+details[open] summary::after{content:"\2013"}
+details p,details ul{margin-top:var(--s3);max-width:720px}
+details ul{padding-left:var(--s5)}
+.aside{position:sticky;top:100px;background:var(--foam);border-radius:var(--r);padding:var(--s6)}
+.aside h3{font-size:24px;line-height:1.2;margin-bottom:var(--s3)}
+.aside .btn{width:100%;margin-top:var(--s3)}
+.wa-btn{background:var(--white);color:var(--ink);border:2px solid var(--line)}
+.wa-btn svg{width:24px;height:24px}
+@media (max-width:1100px){.grid{grid-template-columns:1fr 1fr 1fr}.links li.hide{display:none}}
+@media (max-width:760px){
+body{font-size:17px}
+.wrap{width:calc(100% - 2*var(--s5))}
+.links{display:none}
+.menu{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:10px;background:var(--white)}
+.nav .wrap{height:64px}
+.nav .btn{display:none}
+.brand{font-size:18px}.brand img{width:34px;height:34px}
+.waBar{display:block;background:var(--deep);color:var(--white);text-align:center;padding:var(--s2) 0;font-size:16px}
+.waBar .wa-line{color:var(--white)}
+.slide{min-height:0}
+.slide picture,.slide>img{position:static}
+.slide img.bg{height:auto;aspect-ratio:720/449}
+.slide .shade{display:none}
+.slide .copy{padding:var(--s5) 0 128px}
+.slide h1,.slide h2{font-size:36px}
+.slide p{font-size:19px;margin:var(--s3) 0 var(--s5)}
+.slide .btn{width:100%}
+.ctrl{display:none}
+.pips{bottom:84px}
+.book{margin-top:-64px}
+.book form{padding:var(--s5)}
+.book h2{font-size:22px}
+.book h2 span{display:block;font-size:18px}
+.book h2 span::before{content:none}
+.slide.light{color:var(--white)}
+.slide.light p{color:#E9FBFC}
+.slide.light .dot{color:var(--sun)}
+.slide.light .copy{padding:var(--s5) 0 128px}
+.grid{grid-template-columns:1fr 1fr}
+.grid .wide{grid-column:1/-1}
+.row2{grid-template-columns:1fr}
+.row2 .btn{width:100%}
+.strip{padding:var(--s7) 0}
+.strip ol{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s1)}
+.strip li{scroll-snap-align:start}
+.why,.fleet,.talk{padding:var(--s8) 0}
+.why .wrap,.talk .wrap,.qa .wrap,.fleet .wrap{grid-template-columns:1fr;gap:var(--s6)}
+.why h2,.fleet h2,.talk h2{font-size:32px}
+.ticks{grid-template-columns:1fr 1fr;gap:var(--s4) var(--s3)}
+.ticks svg{width:24px;height:24px}
+.pips{left:50%;transform:translateX(-50%);bottom:84px}
+.fleet th:nth-child(3),.fleet td:nth-child(3){display:none}
+.f2{grid-template-columns:1fr}
+.news .nrow{flex-wrap:wrap;justify-content:flex-start}
+.news input[type=email]{max-width:none;flex:1 1 100%}
+.talk form{padding:var(--s5)}
+.faq-top{min-height:0}
+.faq-top img{position:static;height:auto;aspect-ratio:720/471}
+.faq-top .shade{display:none}
+.faq-top .copy{padding:var(--s5) 0 var(--s6)}
+.faq-top h2{font-size:36px}
+.faq-top p{font-size:19px}
+summary{font-size:20px}
+.aside{position:static}
+.wa-float{width:52px;height:52px;right:var(--s4);bottom:var(--s4)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.1-4.1-.3-.4c-1-1.6-1.6-3.5-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></symbol>
+<symbol id="tick" viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#0A5C7A"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#FFC83D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+<symbol id="shield" viewBox="0 0 32 32"><path d="M16 3l10 4v8c0 7-4.4 11.6-10 14-5.6-2.4-10-7-10-14V7z" fill="#0A5C7A"/><path d="M11 16l3.5 3.5L21 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="waBar"><a class="wa-line" href="https://wa.me/12845402222?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20renting%20a%20vehicle%20on%20Virgin%20Gorda."><svg style="color:#25D366" aria-hidden="true"><use href="#wa"/></svg>WhatsApp or Call: +1 (284) 540-2222</a></div>
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="screens.html"><img src="assets/favicon.svg" alt="" width="40" height="40">Virgin Gorda Car Rental</a>
+  <ul class="links">
+   <li class="hide"><a href="screens.html">Home</a></li>
+   <li><a href="screens.html#fleet">Our Fleet</a></li>
+   <li><a href="screens.html?view=faq">FAQ</a></li>
+   <li><a class="wa-line" href="https://wa.me/12845402222?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20renting%20a%20vehicle%20on%20Virgin%20Gorda."><svg style="color:#1DA851" aria-hidden="true"><use href="#wa"/></svg>WhatsApp or Call: +1 (284) 540-2222</a></li>
+  </ul>
+  <a class="btn btn-sun" href="screens.html#book">Book a car</a>
+  <button class="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#062F3F" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+ </div>
+</header>
+
+<main class="home" data-view="home">
+<section class="hero" id="home" aria-roledescription="carousel" data-feeling="welcomed">
+ <div class="slide" data-i="0">
+  <picture><source media="(max-width:760px)" data-srcset="assets/harbour-720.jpg"><img class="bg" data-src="assets/harbour-1280.jpg" alt="Water taxi and yacht in a turquoise Virgin Gorda bay"></picture>
+  <div class="shade"></div>
+  <div class="wrap"><div class="copy"><h2>Location, Location, Location</h2><p>Arriving by Ferry, Water Taxi, Ship, Yacht or Plane? We’ve Got You Covered</p><a class="btn btn-sun" href="screens.html?view=faq">Learn More</a></div></div>
+ </div>
+ <div class="slide light on" data-i="1">
+  <picture><source media="(max-width:760px)" srcset="assets/hero-phone-720.jpg"><img class="bg" src="assets/hero-1280.jpg" alt="Ferry pulling into the Virgin Gorda dock with a white 4x4 parked and waiting" fetchpriority="high"></picture>
+  <div class="shade"></div>
+  <div class="wrap"><div class="copy"><h1>Late-Night &amp; Early-Morning Travel Covered</h1><p>Book in 5 Simple Steps<span class="dot">•</span>Your Car at port on Arrival</p><a class="btn btn-sun" href="#book">Reserve Your Vehicle Today</a></div></div>
+ </div>
+ <div class="slide" data-i="2">
+  <picture><source media="(max-width:760px)" data-srcset="assets/lookout-720.jpg"><img class="bg" data-src="assets/lookout-1280.jpg" alt="White 4x4 at a hilltop lookout above turquoise bays"></picture>
+  <div class="shade"></div>
+  <div class="wrap"><div class="copy"><h2>Explore Virgin Gorda Your Way</h2><p>AWD, 4x4 &amp; spacious options seating up to 8 adults.</p><a class="btn btn-sun" href="#fleet">View Our Fleet</a></div></div>
+ </div>
+ <div class="slide" data-i="3">
+  <picture><source media="(max-width:760px)" data-srcset="assets/baths-720.jpg"><img class="bg" data-src="assets/baths-1280.jpg" alt="Granite boulders and clear water at The Baths"></picture>
+  <div class="shade"></div>
+  <div class="wrap"><div class="copy"><h2>You Relax. We'll Come to You!</h2><p>Rosewood Little Dix<span class="dot">•</span>Leverick Bay<span class="dot">•</span>Mango Bay<span class="dot">•</span>Mahoe Bay<span class="dot">•</span>Nail Bay<span class="dot">•</span>Guavaberry Spring Bay<span class="dot">•</span>The Baths</p><a class="btn btn-sun" href="#book">Check Availability Now</a></div></div>
+ </div>
+ <div class="slide" data-i="4">
+  <picture><source media="(max-width:760px)" data-srcset="assets/dawn-phone-720.jpg"><img class="bg" data-src="assets/dawn-1280.jpg" alt="Sunrise at the ferry dock with a 4x4 waiting, headlights on"></picture>
+  <div class="shade"></div>
+  <div class="wrap"><div class="copy"><h2>Questions About Booking, Getting the Car, and Much More?</h2><p>Visit our Frequently Asked Questions and book with confidence.</p><a class="btn btn-sun" href="screens.html?view=faq">Read FAQs</a></div></div>
+ </div>
+ <div class="pips" role="tablist" aria-label="Choose a banner"></div>
+ <div class="ctrl"><button class="prev" aria-label="Previous banner">‹</button><button class="next" aria-label="Next banner">›</button></div>
+</section>
+
+<section class="book" id="book" data-feeling="reassured">
+ <div class="wrap">
+  <form onsubmit="return false">
+   <h2>Reserve now, pay on arrival <span>your car waits at the port</span></h2>
+   <div class="grid">
+    <div class="wide"><label for="pl">Pick-up location</label><select id="pl"><option>Spanish Town Ferry Dock</option><option>Virgin Gorda Airport</option><option>Leverick Bay</option><option>My villa or hotel</option></select></div>
+    <div><label for="pd">Pick-up date</label><input id="pd" value="Fri 18 Dec"></div>
+    <div><label for="pt">Time</label><input id="pt" value="1:40 PM"></div>
+    <div class="wide"><label for="rl">Return location</label><select id="rl"><option>Spanish Town Ferry Dock</option><option>Virgin Gorda Airport</option><option>Leverick Bay</option><option>Any port</option></select></div>
+    <div><label for="rd">Return date</label><input id="rd" value="Tue 22 Dec"></div>
+    <div><label for="rt">Time</label><input id="rt" value="6:30 AM"></div>
+   </div>
+   <div class="row2">
+    <div><label for="ab">Arriving by</label><select id="ab"><option>Ferry</option><option>Water taxi</option><option>Flight</option><option>Yacht or ship</option></select></div>
+    <div><label for="ad">Ferry company and departure time</label><input id="ad" placeholder="e.g. Speedy’s Ferry, departing Beef Island 1:00 PM"></div>
+    <button class="btn btn-sea" type="submit">Check Availability Now</button>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="strip" aria-label="All banners">
+ <div class="wrap">
+  <ol>
+   <li><button class="tile" data-go="0"><img loading="lazy" src="assets/harbour-720.jpg" alt=""><span>Location, Location, Location<small>Learn More</small></span></button></li>
+   <li><button class="tile on" data-go="1"><img loading="lazy" src="assets/hero-720.jpg" alt=""><span>Late-Night &amp; Early-Morning Travel Covered<small>Reserve Your Vehicle Today</small></span></button></li>
+   <li><button class="tile" data-go="2"><img loading="lazy" src="assets/lookout-720.jpg" alt=""><span>Explore Virgin Gorda Your Way<small>View Our Fleet</small></span></button></li>
+   <li><button class="tile" data-go="3"><img loading="lazy" src="assets/baths-720.jpg" alt=""><span>You Relax. We'll Come to You!<small>Check Availability Now</small></span></button></li>
+   <li><button class="tile" data-go="4"><img loading="lazy" src="assets/dawn-720.jpg" alt=""><span>Questions About Booking, Getting the Car, and Much More?<small>Read FAQs</small></span></button></li>
+  </ol>
+ </div>
+</section>
+
+<section class="why" id="why" data-feeling="reassured">
+ <div class="wrap">
+  <div>
+   <h2>Why Book Direct with Virgin Gorda Car Rental?</h2>
+   <ul class="ticks">
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Island-Wide Pickup &amp; Drop-Off</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Optional Affordable Insurance</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Lower prices from Commission-Free Rates</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Car on Arrival – No Shuttle</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Unlimited Mileage</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Arriving Late or Leaving Early – (Covered)</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Price Match Guarantee</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Return cars at any port</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>Reserve Now, Pay on Arrival</li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg>We’re On WhatsApp</li>
+   </ul>
+  </div>
+  <figure><img loading="lazy" src="assets/lookout-720.jpg" srcset="assets/lookout-720.jpg 720w, assets/lookout-1280.jpg 1280w" sizes="(max-width:760px) 90vw, 560px" alt="4x4 parked above the bays of Virgin Gorda"></figure>
+ </div>
+</section>
+
+<section class="fleet" id="fleet" data-feeling="free">
+ <div class="wrap">
+  <div><h2>Explore Virgin Gorda Your Way</h2>
+  <p class="lead">AWD, 4x4 &amp; spacious options seating up to 8 adults. Every car is ready at the port when your boat comes in.</p>
+  <a class="btn btn-sun" href="#book">Check Availability Now</a></div>
+  <table>
+   <thead><tr><th>Vehicle</th><th>Seats</th><th>Luggage</th><th>Doors</th></tr></thead>
+   <tbody>
+    <tr><td>Mini SUV</td><td>4</td><td>2 suitcases with 2 people</td><td>2</td></tr>
+    <tr><td>Compact SUV</td><td>5</td><td>3–4 large suitcases with 5 people</td><td>4</td></tr>
+    <tr><td>Midsize SUV</td><td>5</td><td>4 suitcases, 2 bags</td><td>4</td></tr>
+    <tr><td>Light Van</td><td>8</td><td>2 suitcases, 2 bags</td><td>4</td></tr>
+    <tr><td>Minivan</td><td>8</td><td>4 suitcases, 2 bags</td><td>4</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="talk" id="contact" data-feeling="cared">
+ <div class="wrap">
+  <div>
+   <h2>Call or WhatsApp us, day or night</h2>
+   <ul class="people">
+    <li><span class="who"><b>Pick-up and drop-off</b>284-540-2319</span><a class="ico" href="tel:+12845402319" aria-label="Call pick-up and drop-off"><svg style="color:#0A5C7A"><use href="#phone"/></svg></a><a class="ico" href="https://wa.me/12845402319" aria-label="WhatsApp pick-up and drop-off"><svg style="color:#1DA851"><use href="#wa"/></svg></a></li>
+    <li><span class="who"><b>Make, change or cancel a reservation</b>284-540-2222</span><a class="ico" href="tel:+12845402222" aria-label="Call reservations"><svg style="color:#0A5C7A"><use href="#phone"/></svg></a><a class="ico" href="https://wa.me/12845402222" aria-label="WhatsApp reservations"><svg style="color:#1DA851"><use href="#wa"/></svg></a></li>
+    <li><span class="who"><b>Reservations</b>284-541-1122</span><a class="ico" href="tel:+12845411122" aria-label="Call reservations"><svg style="color:#0A5C7A"><use href="#phone"/></svg></a><a class="ico" href="https://wa.me/12845411122" aria-label="WhatsApp reservations"><svg style="color:#1DA851"><use href="#wa"/></svg></a></li>
+   </ul>
+   <img class="talkpic" loading="lazy" src="assets/baths-720.jpg" alt="The Baths, a short drive from the ferry dock">
+  </div>
+  <form onsubmit="return false">
+   <h3>Car Rental Quote Request</h3>
+   <div class="f2">
+    <div><label for="qn">Name</label><input id="qn"></div>
+    <div><label for="qe">Email</label><input id="qe" type="email"></div>
+   </div>
+   <label for="qa">Arrival details</label><input id="qa" placeholder="Ferry, flight or yacht, and the time">
+   <div style="margin-top:var(--s3)"><label for="qm">Message</label><textarea id="qm"></textarea></div>
+   <div class="robot"><label><input type="checkbox">I'm not a robot</label><span class="rb"><svg aria-hidden="true"><use href="#shield"/></svg></span></div>
+   <button class="btn btn-sea">Send my quote request</button>
+  </form>
+  <div class="news">
+    <h3>Island news and offers by email</h3>
+    <form class="nrow" onsubmit="return false">
+     <label for="ne" style="position:absolute;left:-9999px">Email</label><input id="ne" type="email" placeholder="you@email.com">
+     <div class="robot"><label><input type="checkbox">I'm not a robot</label><span class="rb"><svg aria-hidden="true"><use href="#shield"/></svg></span></div>
+     <button class="btn btn-sun">Subscribe</button>
+    </form>
+   </div>
+ </div>
+</section>
+</main>
+
+<main class="faq" data-view="faq">
+ <section class="faq-top" data-feeling="reassured">
+  <picture><source media="(max-width:760px)" data-srcset="assets/dawn-phone-720.jpg"><img data-src="assets/dawn-1280.jpg" alt="Sunrise at the ferry dock with a 4x4 waiting"></picture>
+  <div class="shade"></div>
+  <div class="wrap"><div class="copy"><h2>Frequently Asked Questions</h2><p>Questions About Booking, Getting the Car, and Much More? Book with confidence.</p></div></div>
+ </section>
+ <section class="qa">
+  <div class="wrap">
+   <div>
+    <details open><summary>How You’ll Get Your Car (no shuttle needed)</summary>
+     <p>Whether you are arriving by ferry, flight, or yacht, Virgin Gorda Car Rental will have your car delivered on arrival. Our central location in Spanish Town makes it easy.</p>
+     <p>When you book online, tell us how you are travelling and when you leave, for example “Speedy’s Ferry, departing Beef Island 1:00 PM”. From that we know when your ferry reaches Virgin Gorda. Our agent will be waiting with your name and our logo at the ferry terminal, just after the security gates.</p></details>
+    <details><summary>Returning Cars? (no shuttle needed)</summary><p>Depending on your port of departure, our agent will explain on arrival how to return the car to the port you choose.</p></details>
+    <details><summary>Leverick Bay Pickup/Return: how does it work?</summary><p>Tell us what time you want the van delivered to Leverick Bay. Wait for us in the parking lot outside the resort at that time. We bring the van, you fill out the paperwork, and we leave. When you are finished, place the keys in the van no more than 2 hours before the agreed pickup time and we collect it, night or day. Drop-off and pickup together cost $65.00. Please don’t leave the keys in the van overnight.</p></details>
+    <details><summary>What is the Loss Damage Waiver (optional)?</summary><p>Optional cover for the rental car that includes third-party liability. You are responsible for the first $1,000.00 of any accident or incident, which is standard across the British Virgin Islands. It costs $15 per day, and you can add it or decline it.</p></details>
+    <details><summary>Rental Requirements</summary><ul><li>A valid driver’s license from your country.</li><li>A valid credit card: Visa, MasterCard, American Express or Discover.</li><li>Drivers 25 or older with at least 2 years of driving experience.</li><li>A security deposit of usually $200 to $400 is held on your card and released after you return the car.</li></ul></details>
+   </div>
+   <aside class="aside">
+    <h3>Still wondering about something?</h3>
+    <p>Message us and a real person on the island answers.</p>
+    <a class="btn btn-sun" href="screens.html#book">Reserve Your Vehicle Today</a>
+    <a class="btn wa-btn" href="https://wa.me/12845402222?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20renting%20a%20vehicle%20on%20Virgin%20Gorda."><svg style="color:#1DA851" aria-hidden="true"><use href="#wa"/></svg>WhatsApp us</a>
+   </aside>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap"><span>©2013 - 2027 Vacation (BVI) Ltd dba Virgin Gorda Car Rental · Lee Road, Spanish Town, Virgin Gorda</span><span>Concept by Crom Services · get in touch through our Freelancer proposal</span></div></footer>
+
+<a class="wa-float" href="https://wa.me/12845402222?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20renting%20a%20vehicle%20on%20Virgin%20Gorda." aria-label="Chat with us on WhatsApp"><svg style="color:#fff" aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+(function(){
+ var faq=/view=faq/.test(location.search)||location.hash=='#faq';
+ function load(root){root.querySelectorAll('[data-src]').forEach(function(i){i.src=i.dataset.src;i.removeAttribute('data-src')});root.querySelectorAll('[data-srcset]').forEach(function(s){s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')})}
+ if(faq){document.body.classList.add('v-faq');load(document.querySelector('.faq'));return}
+ var slides=[].slice.call(document.querySelectorAll('.slide')),tiles=[].slice.call(document.querySelectorAll('.tile')),pips=document.querySelector('.pips'),cur=1;
+ slides.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Banner '+(i+1));b.onclick=function(){go(i)};pips.appendChild(b)});
+ function go(i){cur=(i+slides.length)%slides.length;slides.forEach(function(s,k){s.classList.toggle('on',k==cur);if(k==cur)load(s)});tiles.forEach(function(t,k){t.classList.toggle('on',k==cur)});[].forEach.call(pips.children,function(p,k){p.classList.toggle('on',k==cur)})}
+ tiles.forEach(function(t){t.onclick=function(){go(+t.dataset.go);document.getElementById('home').scrollIntoView()}});
+ document.querySelector('.prev').onclick=function(){go(cur-1)};document.querySelector('.next').onclick=function(){go(cur+1)};
+ go(1);
+ addEventListener('load',function(){setTimeout(function(){slides.forEach(load)},1500)});
+})();
+</script>
+</body>
+</html>
