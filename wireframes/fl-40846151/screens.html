@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Class, sample store by Crom Services</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody-800x.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anybody";src:url(fonts/anybody-800x.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(fonts/bigshouldersdisplay.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Urbanist";src:url(fonts/urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--ink:#1A0B3B;--violet:#5424D0;--lilac:#E9E0FB;--lilac2:#D6C6F6;--lime:#C8F23A;--white:#FFFFFF;--muted:#463A66;--line:#C9B8F0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--lilac)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+[data-view]{display:none}
+[data-view].show{display:block}
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:32px;max-width:1280px;margin:0 auto;padding:16px 32px;background:var(--lilac)}
+.mark{font-family:"Anybody",sans-serif;font-weight:800;font-size:28px;letter-spacing:-.02em;text-decoration:none;color:var(--violet)}
+.nav{display:flex;gap:24px;flex:1}
+.nav a{text-decoration:none;font-size:16px;font-weight:600}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline;text-underline-offset:6px}
+.tools{display:flex;gap:8px}
+.icon-btn{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;border:0;border-radius:24px;background:transparent;cursor:pointer;color:var(--ink)}
+.icon-btn svg{width:24px;height:24px}
+.bag-count{position:absolute;top:4px;right:2px;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--lime);font-size:14px;font-weight:700;line-height:22px;text-align:center}
+/* cover */
+.cover{position:relative;max-width:1280px;margin:0 auto;padding:0 32px 32px;overflow:hidden}
+.giant{position:absolute;left:32px;right:32px;top:-8px;margin:0;font-family:"Anybody",sans-serif;font-weight:800;font-size:156px;line-height:.86;letter-spacing:-.03em;color:var(--lilac2);white-space:nowrap;pointer-events:none;user-select:none}
+.cover-grid{position:relative;display:grid;grid-template-columns:520px 390px 1fr;gap:40px;align-items:end;padding-top:72px}
+.cover-copy{padding-bottom:24px;align-self:center}
+h1{font-family:"Anybody",sans-serif;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;margin:0 0 24px;color:var(--ink)}
+.lede{margin:0 0 32px;color:var(--muted);max-width:28em}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:28px;background:var(--lime);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.cta:hover,.cta:focus-visible{background:var(--ink);color:var(--lime)}
+.pay-line{display:flex;align-items:center;gap:8px;margin:32px 0 0;font-size:16px;color:var(--muted)}
+.pay-line svg{width:20px;height:20px}
+.cover + .sec{padding-top:40px}
+.text-link{display:inline-block;margin-left:24px;font-weight:600;text-underline-offset:6px}
+.cover-photo{margin:0;border-radius:230px 230px 24px 24px;overflow:hidden;background:var(--lilac2);height:min(640px,calc(100vh - 216px));min-height:520px;box-shadow:0 32px 64px -32px rgba(26,11,59,.45)}
+.cover-photo{position:relative}
+.cover-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%}
+.picks{padding-bottom:24px}
+.picks h2{font-size:16px;font-weight:700;margin:0 0 16px;font-family:"Instrument Sans",sans-serif}
+.pick{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
+.pick img{border-radius:16px;width:88px;height:88px;object-fit:cover}
+.pick b{display:block;font-size:16px;line-height:1.3}
+.pick span{font-size:16px;color:var(--muted)}
+/* sections */
+.sec{padding:80px 0}
+h2.big{font-family:"Anybody",sans-serif;font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;max-width:18em}
+.sec-lede{margin:0 0 48px;color:var(--muted);max-width:36em}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cat{position:relative;display:block;border-radius:24px;overflow:hidden;text-decoration:none;background:var(--white)}
+.cat img{width:100%;aspect-ratio:1;object-fit:cover}
+.cat span{display:block;padding:16px 24px;font-weight:700;font-size:18px}
+.cat:hover span,.cat:focus-visible span{background:var(--ink);color:var(--lime)}
+.look{background:var(--violet);color:var(--white)}
+.look-grid{display:grid;grid-template-columns:520px 1fr;gap:64px;align-items:center}
+.look-grid img{border-radius:24px;width:100%}
+.look-list img{border-radius:12px}
+.look h2.big{color:var(--white)}
+.look .sec-lede{color:#E9E0FB}
+.look-list{list-style:none;margin:0 0 32px;padding:0}
+.look-list li{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.35);font-size:18px}
+.look-list img{width:72px;height:72px;border-radius:12px}
+.look-list li:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.look .cta{border-color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px}
+.prod-img{display:block;border-radius:24px;overflow:hidden;background:var(--white)}
+.prod-img img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .3s}
+.prod-img:hover img{transform:scale(1.03)}
+.prod-meta{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-weight:700}
+.prod-name{text-decoration:none}
+.prod-note{margin:0 0 16px;font-size:16px;color:var(--muted)}
+.quick{min-height:48px;padding:0 24px;border-radius:24px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:16px;cursor:pointer}
+.quick:hover,.quick:focus-visible{background:var(--ink);color:var(--lime)}
+.sec-lede-tight{margin-bottom:24px}
+.head-cta{margin-bottom:48px}
+.new-head{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start}
+.new-cats{display:flex;flex-direction:column;gap:8px;padding:24px 32px;border-radius:24px;background:var(--white)}
+.new-cats p{margin:0 0 8px;font-weight:700;font-size:16px;color:var(--muted)}
+.new-cats a{font-weight:700;font-size:22px;text-underline-offset:6px}
+/* runs it */
+.runs{background:var(--ink);color:var(--white)}
+.runs-grid{display:grid;grid-template-columns:1fr 360px;gap:64px;align-items:center}
+.runs h2.big{color:var(--white)}
+.runs .sec-lede{color:#D6C6F6}
+.runs-steps{list-style:none;margin:0 0 32px;padding:0}
+.runs-steps li{padding:16px 0 16px 48px;position:relative;border-top:1px solid rgba(255,255,255,.2)}
+.runs-steps li svg{position:absolute;left:0;top:18px;width:28px;height:28px;color:var(--lime)}
+.runs-steps b{display:block;font-size:18px}
+.runs-steps span{color:#D6C6F6;font-size:16px}
+/* skins */
+.skins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skin{display:block;border-radius:24px;overflow:hidden;text-decoration:none}
+.skin-bar{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;font-size:14px}
+.skin-nav{display:flex;gap:16px}
+.skin-body{position:relative}
+.skin-body img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.skin-copy{position:absolute;left:0;right:0;bottom:0;padding:24px}
+.skin-head{margin:0 0 16px}
+.skin-btn{display:inline-block;padding:12px 24px;font-weight:700;font-size:16px}
+.s-court{background:#0B0F1E;color:#FFFFFF}
+.s-court .skin-copy{background:rgba(11,15,30,.86)}
+.s-pool{background:#E4FBF6;color:#072F33}
+.s-pool .skin-copy{background:rgba(228,251,246,.9)}
+.s-index{background:#FFFFFF;color:#0A0A0A;border:2px solid #0A0A0A}
+.s-index .skin-copy{background:rgba(255,255,255,.9)}
+.fonts-on .s-court .skin-mark,.fonts-on .s-court .skin-head{font-family:"Big Shoulders Display",sans-serif}
+.s-court .skin-mark{font-weight:900;font-size:22px;letter-spacing:.04em}
+.s-court .skin-head{font-weight:800;font-size:40px;line-height:1;text-transform:uppercase}
+.s-court .skin-btn{background:#D4141F;color:#FFFFFF}
+.fonts-on .s-pool .skin-mark,.fonts-on .s-pool .skin-head,.fonts-on .s-pool .skin-btn{font-family:"Urbanist",sans-serif}
+.s-pool .skin-mark{font-weight:800;font-size:22px}
+.s-pool .skin-head{font-weight:800;font-size:36px;line-height:1.05}
+.s-pool .skin-btn{background:#FF6F61;color:#072F33;border-radius:999px}
+.fonts-on .s-index .skin-mark,.fonts-on .s-index .skin-head,.fonts-on .s-index .skin-btn{font-family:"Space Grotesk",sans-serif}
+.s-index .skin-mark{font-weight:700;font-size:20px}
+.s-index .skin-head{font-weight:500;font-size:34px;line-height:1.05;letter-spacing:-.02em}
+.s-index .skin-btn{background:#0A0A0A;color:#FFFFFF}
+.ten{display:block;margin-top:48px}
+.ten>*{margin-right:24px;vertical-align:middle}
+.dots{display:inline-flex;gap:8px;margin-bottom:16px}
+.ten-txt{font-weight:600}
+.ten .text-link{margin-left:0}
+.dot{width:28px;height:28px;border-radius:14px;border:2px solid var(--ink)}
+.d0{background:var(--violet);box-shadow:0 0 0 3px var(--lime)}.d1{background:#D4141F}.d2{background:#FF6F61}.d3{background:#0A0A0A}.d4{background:#0FA3A3}.d5{background:#FFD23F}.d6{background:#2B59FF}.d7{background:#FF4FA3}.d8{background:#13A35B}.d9{background:#FFFFFF}
+/* footer */
+.foot{background:var(--ink);color:#E9E0FB;padding:48px 0}
+.foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;font-size:16px}
+.foot a{color:#FFFFFF}
+.foot .mark{color:var(--lime)}
+/* shop */
+.page-head{padding:48px 0 32px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{min-height:48px;padding:0 24px;border-radius:24px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:16px;cursor:pointer}
+.tab span{font-weight:400}
+.tab.on{background:var(--ink);color:var(--lime)}
+.filters{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 0;margin-bottom:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16px}
+.filters select{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--muted);background:var(--white);font:inherit;font-size:16px;color:var(--ink)}
+.filters .sort{margin-left:auto}
+/* product */
+.pdp{display:grid;grid-template-columns:1fr 440px;gap:64px;padding-top:48px;padding-bottom:96px}
+.gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:16px;align-self:start}
+.gallery img{border-radius:24px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.gallery .wide{grid-row:1/3;aspect-ratio:3/4;height:100%}
+.buy h1{font-size:40px}
+.price{font-size:28px;font-weight:700;margin:0 0 24px}
+.opt{margin:0 0 24px;border:0;padding:0}
+.opt legend{font-weight:700;margin-bottom:8px;font-size:16px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.size{min-width:56px;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--white);font-weight:700;cursor:pointer}
+.size.on{background:var(--ink);color:var(--lime)}
+.size[disabled]{opacity:1;color:#6B5F8A;border-color:#8F82B0;text-decoration:line-through;cursor:not-allowed;background:transparent}
+.swatches{display:flex;gap:16px}
+.sw{width:48px;height:48px;border-radius:24px;border:2px solid var(--ink);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--lilac),0 0 0 5px var(--ink)}
+.add-row{display:flex;gap:16px;align-items:center;margin:32px 0}
+.add-row .cta{flex:1}
+.size-msg{min-height:24px;font-size:16px;color:var(--violet);font-weight:600;margin:0}
+.details{border-top:1px solid var(--line)}
+.details p{margin:16px 0;font-size:16px;color:var(--muted)}
+.with{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.with a{text-decoration:none;font-size:14px;font-weight:600}
+.with img{border-radius:16px;margin-bottom:8px}
+/* phones */
+.frames{display:flex;gap:48px;justify-content:center;align-items:flex-start;padding:16px 0 96px;flex-wrap:wrap}
+.phone{width:340px;border-radius:48px;padding:12px;background:var(--ink);box-shadow:0 40px 80px -40px rgba(26,11,59,.6)}
+.phone-screen{border-radius:36px;background:var(--white);padding:24px 20px;min-height:640px;color:var(--ink);font-size:16px}
+.app-top,.ck-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:14px;font-weight:700}
+.ck-top .app-mark{font-size:16px}
+.ck-top svg{width:16px;height:16px;vertical-align:-3px}
+.app-mark{font-family:"Anybody",sans-serif;color:var(--violet);font-size:18px}
+.app-hi{color:var(--muted)}
+.app-back{color:var(--violet)}
+.app-h{font-family:"Anybody",sans-serif;font-size:22px;line-height:1.15;margin:0 0 16px}
+.center-txt{text-align:center}
+.app-p{margin:0 0 16px;color:var(--muted);text-align:center;font-size:16px}
+.stock-list{list-style:none;margin:0 0 24px;padding:0}
+.stock-list li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #E3DAF7}
+.stock-list img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.stock-list b{display:block;font-size:14px}
+.stock-list label{font-size:14px;color:var(--muted)}
+.stock-list input{width:64px;border:1px solid #B9AADD;border-radius:8px;padding:2px 8px;font-size:14px;margin-left:4px}
+.stock-list .off img{opacity:.5}
+.sold{font-size:14px;color:var(--muted)}
+.step{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:24px}
+.step button{width:36px;height:36px;border:0;background:transparent;font-size:18px;font-weight:700;cursor:pointer}
+.step output{min-width:24px;text-align:center;font-weight:700}
+.step.big button{width:44px;height:44px}
+.step.sm button{width:32px;height:32px}
+.app-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:26px;background:var(--lime);color:var(--ink);border:2px solid var(--ink);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;margin-top:8px}
+.app-ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:26px;background:transparent;border:2px solid var(--ink);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;margin-top:12px}
+.photo-drop{position:relative;border-radius:20px;overflow:hidden;margin-bottom:16px}
+.photo-drop img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.snap{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--ink);color:var(--white);font-weight:700;font-size:14px;cursor:pointer}
+.snap svg{width:20px;height:20px}
+.fld{display:block;font-size:14px;font-weight:700;margin-bottom:16px}
+.fld input{display:block;width:100%;margin-top:4px;min-height:44px;border:1px solid #B9AADD;border-radius:12px;padding:0 12px;font-size:16px;font-weight:400}
+.fld .step{margin-top:4px}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:14px;cursor:pointer}
+.chip.on{background:var(--violet);border-color:var(--violet);color:var(--white)}
+.done-badge{width:88px;height:88px;margin:48px auto 24px;border-radius:44px;background:var(--lime);display:grid;place-items:center;border:2px solid var(--ink)}
+.done-badge svg{width:44px;height:44px}
+.done-card{display:flex;gap:16px;align-items:center;padding:16px;border-radius:20px;background:var(--lilac);margin-bottom:16px}
+.done-card img{width:64px;height:64px;border-radius:12px}
+.done-card b{display:block}
+.done-card span{font-size:14px;color:var(--muted)}
+.ck-items{list-style:none;margin:0 0 16px;padding:0}
+.ck-items li{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:12px 0;border-top:1px solid #E3DAF7}
+.ck-items img{width:72px;height:72px;border-radius:12px;object-fit:cover}
+.ck-items b{display:block;font-size:14px}
+.ck-items span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.ck-price{font-weight:700}
+.ck-sum{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 16px;font-size:16px}
+.ck-sum dd{margin:0}
+.ck-sum .tot{font-weight:700;font-size:18px;padding-top:8px;border-top:1px solid #E3DAF7}
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wal{min-height:48px;border-radius:12px;border:0;background:#0A0A0A;color:#FFFFFF;font-weight:700;font-size:15px;cursor:pointer}
+.or{text-align:center;color:var(--muted);font-size:14px;margin:16px 0}
+.card-in{position:relative;display:block}
+.cards{position:absolute;right:10px;top:50%;transform:translateY(-30%);display:flex;gap:4px}
+.cards i{display:block;width:30px;height:20px;border-radius:4px;border:1px solid #B9AADD}
+.cv{background:linear-gradient(90deg,#1A1F71 50%,#F7B600 50%)}
+.cm{background:radial-gradient(circle at 35% 50%,#EB001B 40%,transparent 41%),radial-gradient(circle at 65% 50%,#F79E1B 40%,transparent 41%)}
+.frame-label{width:100%;text-align:left}
+/* bag drawer */
+.drawer{position:fixed;inset:0;z-index:40;display:none}
+.drawer.open{display:block}
+.drawer-bg{position:absolute;inset:0;background:rgba(26,11,59,.5)}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--white);padding:32px;overflow:auto}
+.drawer-panel h2{font-family:"Anybody",sans-serif;margin:0 0 24px;font-size:28px}
+.drawer-items{list-style:none;padding:0;margin:0 0 24px}
+.drawer-items li{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E3DAF7;font-size:16px}
+.drawer-items img{width:72px;height:72px;border-radius:12px}
+.drawer-close{position:absolute;top:16px;right:16px}
+.empty{color:var(--muted)}
+/* looks */
+.looks-big .skin-head{font-size:44px}
+/* phone */
+@media (max-width:900px){
+ body{font-size:17px}
+ .wrap{padding:0 20px}
+ .top{padding:8px 20px;gap:16px}
+ .nav{display:none}
+ .tools{margin-left:auto}
+ .mark{font-size:24px}
+ .cover{padding:0 0 24px}
+ .giant{display:none}
+ .cover-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:0;min-height:0}
+ .cover-photo{order:-1;border-radius:0 0 32px 32px;height:auto;min-height:0;aspect-ratio:20/21;box-shadow:none}
+ .cover-photo img{object-position:50% 30%}
+ .cover-copy{padding:0 20px}
+ h1{font-size:30px;margin-bottom:16px}
+ .lede{margin-bottom:24px}
+ .text-link{display:block;margin:16px 0 0}
+ .picks{padding:0 20px}
+ .picks-row{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:16px;overflow-x:auto}
+ .pick{border-top:0;background:var(--white);border-radius:20px;padding:12px}
+ .sec{padding:64px 0}
+ h2.big{font-size:28px}
+ .sec-lede{margin-bottom:32px}
+ .head-cta{margin-bottom:32px}
+ .new-head{grid-template-columns:minmax(0,1fr)}
+ .new-cats{display:none}
+ .ten .text-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:2px solid var(--ink);border-radius:28px;text-decoration:none;margin:0}
+ .ten .cta{width:100%}
+ .ten-txt{display:block;margin-bottom:16px}
+ .ten>*{margin-right:0}
+ .dots{gap:6px}
+ .dot{width:26px;height:26px}
+ .cats{grid-template-columns:repeat(5,44%);overflow-x:auto}
+ .look-grid,.runs-grid,.pdp{grid-template-columns:minmax(0,1fr);gap:32px}
+ .grid{grid-template-columns:1fr 1fr;gap:24px 16px}
+ .prod-meta{flex-direction:column;gap:0;font-size:16px}
+ .quick{width:100%;padding:0 8px}
+ .skins-grid{grid-template-columns:minmax(0,1fr)}
+ .filters .sort{margin-left:0}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+ .tab{flex:none}
+ .filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .filters label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+ .filters select{width:100%}
+ .pdp{padding-top:16px;padding-bottom:64px}
+ .buy h1{font-size:28px}
+ .gallery{grid-template-columns:1fr 1fr}
+ .frames{gap:32px;padding:0 0 64px}
+ .phone{width:100%;max-width:390px;border-radius:0;padding:0;background:transparent;box-shadow:none}
+ .phone-screen{border-radius:24px;min-height:0}
+ .ck-pay{order:-1}
+ [data-view="checkout"] .page-head,[data-view="update"] .page-head{padding:24px 0 16px}
+ .p-add{order:-1}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="screens.html" aria-label="After Class home">after&nbsp;class</a>
+  <nav class="nav" aria-label="Shop"><a href="?view=shop">Shop all</a><a href="?view=shop&amp;cat=Clothing">Clothing</a><a href="?view=shop&amp;cat=Shoes">Shoes</a><a href="?view=shop&amp;cat=Jewellery">Jewellery</a><a href="?view=shop&amp;cat=Glasses">Glasses</a><a href="?view=shop&amp;cat=Lifestyle">Lifestyle</a></nav>
+  <div class="tools">
+    <a class="icon-btn" href="?view=shop" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    <button class="icon-btn bag-btn" type="button" aria-label="Open bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="bag-count" data-count>0</span></button>
+  </div>
+</header>
+
+<main data-view="home">
+ <section class="cover hero" data-feeling="desire">
+  <p class="giant" aria-hidden="true">after class</p>
+  <div class="cover-grid">
+   <div class="cover-copy">
+    <h1>Shop the closet you keep complimenting.</h1>
+    <p class="lede">The pieces she actually wears to class, picked and packed by her. Clothing, shoes, jewellery, glasses and the little extras.</p>
+    <a class="cta" href="?view=shop">Shop the closet</a>
+    <a class="text-link" href="?view=product">Get the lilac shirt</a>
+    <p class="pay-line"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Pay by card, Apple Pay or Google Pay</span></p>
+   </div>
+   <figure class="cover-photo">
+    <picture><source media="(max-width:900px)" srcset="assets/hero-phone-720.jpg" width="720" height="900"><img src="assets/hero-864.jpg" alt="A graduate laughing as she walks down campus steps in a lilac shirt, white wide-leg trousers and violet sunglasses" width="864" height="1152" fetchpriority="high"></picture>
+   </figure>
+   <aside class="picks" aria-label="What she is wearing">
+    <h2>On her today</h2>
+    <div class="picks-row">
+     <a class="pick" href="?view=product"><img src="assets/p-shirt-s.jpg" alt="" width="320" height="320"><span><b>Lilac oversized shirt</b>$48</span></a>
+     <a class="pick" href="?view=product"><img src="assets/p-trousers-s.jpg" alt="" width="320" height="320"><span><b>Pressed wide-leg trousers</b>$56</span></a>
+     <a class="pick" href="?view=product"><img src="assets/p-sunglasses-s.jpg" alt="" width="320" height="320"><span><b>Violet tint sunglasses</b>$28</span></a>
+    </div>
+   </aside>
+  </div>
+ </section>
+
+ <section class="sec" aria-labelledby="h-cats">
+  <div class="wrap">
+   <h2 class="big" id="h-cats">Everything she wears, in one place</h2>
+   <p class="sec-lede">Five corners of one closet. Pick where to start.</p>
+   <div class="cats"><a class="cat" href="?view=shop&amp;cat=Clothing"><img src="assets/p-shirt-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Clothing</span></a><a class="cat" href="?view=shop&amp;cat=Shoes"><img src="assets/p-sneakers-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Shoes</span></a><a class="cat" href="?view=shop&amp;cat=Jewellery"><img src="assets/p-chain-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Jewellery</span></a><a class="cat" href="?view=shop&amp;cat=Glasses"><img src="assets/p-sunglasses-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Glasses</span></a><a class="cat" href="?view=shop&amp;cat=Lifestyle"><img src="assets/p-tote-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Lifestyle</span></a></div>
+  </div>
+ </section>
+
+ <section class="sec look" data-feeling="desire" aria-labelledby="h-look">
+  <div class="wrap look-grid">
+   <picture><source media="(max-width:900px)" srcset="assets/look-600.jpg" width="600" height="800"><img src="assets/look-864.jpg" alt="The same graduate sitting on a violet wall outside a white campus building, wearing the full look" width="864" height="1152" loading="lazy"></picture>
+   <div>
+    <h2 class="big" id="h-look">Want the whole look? Take it home in one tap.</h2>
+    <p class="sec-lede">Styled the way she wears it on a sunny Tuesday.</p>
+    <ul class="look-list"><li><img src="assets/p-shirt-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Lilac oversized shirt</span><span>$48</span></li><li><img src="assets/p-trousers-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Pressed wide-leg trousers</span><span>$56</span></li><li><img src="assets/p-sneakers-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Lime-tab platform sneakers</span><span>$72</span></li><li><img src="assets/p-sunglasses-s.jpg" alt="" width="320" height="320" loading="lazy"><span>Violet tint round sunglasses</span><span>$28</span></li></ul>
+    <button class="cta" type="button" data-add-look>Add the look, $204</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" aria-labelledby="h-new">
+  <div class="wrap">
+   <div class="new-head"><div><h2 class="big" id="h-new">New in her closet</h2>
+   <p class="sec-lede sec-lede-tight">Pressed, photographed and ready to ship.</p>
+   <a class="cta head-cta" href="?view=shop">See all 10 pieces</a></div>
+   <nav class="new-cats" aria-label="Jump to a category"><p>Jump straight to</p><a href="?view=shop&amp;cat=Clothing">Clothing</a><a href="?view=shop&amp;cat=Shoes">Shoes</a><a href="?view=shop&amp;cat=Jewellery">Jewellery</a><a href="?view=shop&amp;cat=Glasses">Glasses</a><a href="?view=shop&amp;cat=Lifestyle">Lifestyle</a></nav></div>
+   <div class="grid"><article class="prod" data-cat="Clothing"><a class="prod-img" href="?view=product" aria-label="Lilac oversized shirt"><img src="assets/p-shirt.jpg" alt="Lilac oversized shirt" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Lilac oversized shirt</a><span class="prod-price">$48</span></div><p class="prod-note">Sizes XS to XL</p><button class="quick" type="button" data-add="shirt" data-name="Lilac oversized shirt" data-price="48" data-img="p-shirt">Add to bag</button></article><article class="prod" data-cat="Clothing"><a class="prod-img" href="?view=product" aria-label="Pressed wide-leg trousers"><img src="assets/p-trousers.jpg" alt="Pressed wide-leg trousers" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Pressed wide-leg trousers</a><span class="prod-price">$56</span></div><p class="prod-note">Sizes XS to XL</p><button class="quick" type="button" data-add="trousers" data-name="Pressed wide-leg trousers" data-price="56" data-img="p-trousers">Add to bag</button></article><article class="prod" data-cat="Shoes"><a class="prod-img" href="?view=product" aria-label="Lime-tab platform sneakers"><img src="assets/p-sneakers.jpg" alt="Lime-tab platform sneakers" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Lime-tab platform sneakers</a><span class="prod-price">$72</span></div><p class="prod-note">US 5 to 11</p><button class="quick" type="button" data-add="sneakers" data-name="Lime-tab platform sneakers" data-price="72" data-img="p-sneakers">Add to bag</button></article><article class="prod" data-cat="Glasses"><a class="prod-img" href="?view=product" aria-label="Violet tint round sunglasses"><img src="assets/p-sunglasses.jpg" alt="Violet tint round sunglasses" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Violet tint round sunglasses</a><span class="prod-price">$28</span></div><p class="prod-note">One size</p><button class="quick" type="button" data-add="sunglasses" data-name="Violet tint round sunglasses" data-price="28" data-img="p-sunglasses">Add to bag</button></article></div>
+  </div>
+ </section>
+
+ <section class="sec runs" data-feeling="proud" aria-labelledby="h-runs">
+  <div class="wrap runs-grid">
+   <div>
+    <h2 class="big" id="h-runs">She runs the whole shop from her phone, between classes.</h2>
+    <p class="sec-lede">No training day. If she can post a photo, she can add a piece.</p>
+    <ul class="runs-steps">
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Snap a photo</b><span>Straight from the camera or camera roll.</span></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Set the price and how many she has</b><span>Sizes and colours are one tap each.</span></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Tap add to my shop</b><span>It's live for shoppers right away. Sold out pieces hide themselves.</span></li>
+    </ul>
+    <a class="cta" href="?view=update">See her update screen</a>
+   </div>
+   <div class="phone p-add home-phone"><div class="phone-screen"><div class="app-top"><span class="app-back">Back</span><span class="app-hi">New piece</span></div>
+<div class="photo-drop" data-photo><img src="assets/p-vest-s.jpg" alt="Ribbed knit vest photo" width="320" height="320" loading="lazy"><button type="button" class="snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Add photo</span></button></div>
+<label class="fld">Name<input value="Ribbed knit vest"></label>
+<div class="fld-row"><label class="fld">Price<input value="$38" inputmode="decimal"></label><div class="fld">How many<div class="step big" data-step><button type="button" aria-label="One less">-</button><output>4</output><button type="button" aria-label="One more">+</button></div></div></div>
+<div class="fld">Sizes<div class="chips" data-chips><button type="button" class="chip">XS</button><button type="button" class="chip on">S</button><button type="button" class="chip on">M</button><button type="button" class="chip on">L</button><button type="button" class="chip">XL</button></div></div>
+<div class="fld">Goes under<div class="chips one" data-chips-one><button type="button" class="chip on">Clothing</button><button type="button" class="chip">Shoes</button><button type="button" class="chip">Jewellery</button><button type="button" class="chip">Glasses</button><button type="button" class="chip">Lifestyle</button></div></div>
+<button class="app-cta" type="button" data-add-shop>Add to my shop</button></div></div>
+  </div>
+ </section>
+
+ <section class="sec" data-feeling="excited" aria-labelledby="h-skins" data-lazyfonts>
+  <div class="wrap">
+   <h2 class="big" id="h-skins">Ten graduates, ten closets, ten different looks.</h2>
+   <p class="sec-lede">Same easy shop and update screen underneath. A new name, palette, type and photo style on top, so every store looks like the person who owns it.</p>
+   <div class="skins-grid"><a class="skin s-court" href="?view=looks">
+  <div class="skin-bar"><span class="skin-mark">NIGHT COURT</span><span class="skin-nav"><span>Shop</span><span>Drops</span><span>Caps</span></span></div>
+  <div class="skin-body"><img src="assets/skin-court-600.jpg" alt="Young man in a black overshirt and red sneakers on a blue basketball court at dusk" width="600" height="800" loading="lazy"><div class="skin-copy"><p class="skin-head">Courtside fits for after dark.</p><span class="skin-btn">Shop the drop</span></div></div>
+</a><a class="skin s-pool" href="?view=looks">
+  <div class="skin-bar"><span class="skin-mark">pool day</span><span class="skin-nav"><span>shop</span><span>dresses</span><span>shades</span></span></div>
+  <div class="skin-body"><img src="assets/skin-pool-600.jpg" alt="Young woman laughing in a mint sundress by a turquoise pool" width="600" height="800" loading="lazy"><div class="skin-copy"><p class="skin-head">Sun out, dress on.</p><span class="skin-btn">Shop summer</span></div></div>
+</a><a class="skin s-index" href="?view=looks">
+  <div class="skin-bar"><span class="skin-mark">INDEX/</span><span class="skin-nav"><span>Glasses</span><span>Silver</span><span>Small goods</span></span></div>
+  <div class="skin-body"><img src="assets/skin-index-600.jpg" alt="Black glasses and silver rings on white and chrome blocks" width="600" height="800" loading="lazy"><div class="skin-copy"><p class="skin-head">Less, but polished.</p><span class="skin-btn">Shop the edit</span></div></div>
+</a></div>
+   <div class="ten"><div class="dots" aria-hidden="true"><i class="dot d0"></i><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i><i class="dot d5"></i><i class="dot d6"></i><i class="dot d7"></i><i class="dot d8"></i><i class="dot d9"></i></div><span class="ten-txt">After Class is one of ten student stores.</span><a class="text-link" href="?view=looks">See the other looks</a></div>
+  </div>
+ </section>
+</main>
+
+<main data-view="shop">
+ <div class="wrap">
+  <div class="page-head"><h1>Her closet</h1><p class="lede">Ten pieces, all worn and loved by her first.</p></div>
+  <div class="tabs" role="tablist"><button class="tab on" data-cat="All" type="button">All <span>10</span></button><button class="tab" data-cat="Clothing" type="button">Clothing <span>4</span></button><button class="tab" data-cat="Shoes" type="button">Shoes <span>1</span></button><button class="tab" data-cat="Jewellery" type="button">Jewellery <span>2</span></button><button class="tab" data-cat="Glasses" type="button">Glasses <span>1</span></button><button class="tab" data-cat="Lifestyle" type="button">Lifestyle <span>2</span></button></div>
+  <div class="filters"><label>Size <select><option>Any</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label>Colour <select><option>Any</option><option>Lilac</option><option>Violet</option><option>White</option><option>Lime</option><option>Silver</option></select></label><label>Price <select><option>Any</option><option>Under $30</option><option>$30 to $60</option><option>Over $60</option></select></label><label class="sort">Sort <select><option>Newest</option><option>Price, low to high</option><option>Price, high to low</option></select></label></div>
+  <div class="grid shop-grid"><article class="prod" data-cat="Clothing"><a class="prod-img" href="?view=product" aria-label="Lilac oversized shirt"><img src="assets/p-shirt.jpg" alt="Lilac oversized shirt" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Lilac oversized shirt</a><span class="prod-price">$48</span></div><p class="prod-note">Sizes XS to XL</p><button class="quick" type="button" data-add="shirt" data-name="Lilac oversized shirt" data-price="48" data-img="p-shirt">Add to bag</button></article><article class="prod" data-cat="Clothing"><a class="prod-img" href="?view=product" aria-label="Pressed wide-leg trousers"><img src="assets/p-trousers.jpg" alt="Pressed wide-leg trousers" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Pressed wide-leg trousers</a><span class="prod-price">$56</span></div><p class="prod-note">Sizes XS to XL</p><button class="quick" type="button" data-add="trousers" data-name="Pressed wide-leg trousers" data-price="56" data-img="p-trousers">Add to bag</button></article><article class="prod" data-cat="Shoes"><a class="prod-img" href="?view=product" aria-label="Lime-tab platform sneakers"><img src="assets/p-sneakers.jpg" alt="Lime-tab platform sneakers" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Lime-tab platform sneakers</a><span class="prod-price">$72</span></div><p class="prod-note">US 5 to 11</p><button class="quick" type="button" data-add="sneakers" data-name="Lime-tab platform sneakers" data-price="72" data-img="p-sneakers">Add to bag</button></article><article class="prod" data-cat="Glasses"><a class="prod-img" href="?view=product" aria-label="Violet tint round sunglasses"><img src="assets/p-sunglasses.jpg" alt="Violet tint round sunglasses" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Violet tint round sunglasses</a><span class="prod-price">$28</span></div><p class="prod-note">One size</p><button class="quick" type="button" data-add="sunglasses" data-name="Violet tint round sunglasses" data-price="28" data-img="p-sunglasses">Add to bag</button></article><article class="prod" data-cat="Clothing"><a class="prod-img" href="?view=product" aria-label="Ribbed knit vest"><img src="assets/p-vest.jpg" alt="Ribbed knit vest" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Ribbed knit vest</a><span class="prod-price">$38</span></div><p class="prod-note">Sizes XS to XL</p><button class="quick" type="button" data-add="vest" data-name="Ribbed knit vest" data-price="38" data-img="p-vest">Add to bag</button></article><article class="prod" data-cat="Jewellery"><a class="prod-img" href="?view=product" aria-label="Layered bar necklace"><img src="assets/p-chain.jpg" alt="Layered bar necklace" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Layered bar necklace</a><span class="prod-price">$22</span></div><p class="prod-note">Sterling silver</p><button class="quick" type="button" data-add="chain" data-name="Layered bar necklace" data-price="22" data-img="p-chain">Add to bag</button></article><article class="prod" data-cat="Clothing"><a class="prod-img" href="?view=product" aria-label="Heavyweight white tee"><img src="assets/p-tee.jpg" alt="Heavyweight white tee" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Heavyweight white tee</a><span class="prod-price">$24</span></div><p class="prod-note">Sizes XS to XL</p><button class="quick" type="button" data-add="tee" data-name="Heavyweight white tee" data-price="24" data-img="p-tee">Add to bag</button></article><article class="prod" data-cat="Jewellery"><a class="prod-img" href="?view=product" aria-label="Silver wave ring"><img src="assets/p-rings.jpg" alt="Silver wave ring" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Silver wave ring</a><span class="prod-price">$26</span></div><p class="prod-note">Sizes 5 to 9</p><button class="quick" type="button" data-add="rings" data-name="Silver wave ring" data-price="26" data-img="p-rings">Add to bag</button></article><article class="prod" data-cat="Lifestyle"><a class="prod-img" href="?view=product" aria-label="Violet canvas tote"><img src="assets/p-tote.jpg" alt="Violet canvas tote" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Violet canvas tote</a><span class="prod-price">$18</span></div><p class="prod-note">Holds a laptop</p><button class="quick" type="button" data-add="tote" data-name="Violet canvas tote" data-price="18" data-img="p-tote">Add to bag</button></article><article class="prod" data-cat="Lifestyle"><a class="prod-img" href="?view=product" aria-label="Lime bottle and mug set"><img src="assets/p-bottle.jpg" alt="Lime bottle and mug set" width="560" height="560" loading="lazy"></a><div class="prod-meta"><a href="?view=product" class="prod-name">Lime bottle and mug set</a><span class="prod-price">$30</span></div><p class="prod-note">Keeps drinks cold</p><button class="quick" type="button" data-add="bottle" data-name="Lime bottle and mug set" data-price="30" data-img="p-bottle">Add to bag</button></article></div>
+  <div style="height:96px"></div>
+ </div>
+</main>
+
+<main data-view="product">
+ <div class="wrap pdp" data-feeling="sure">
+  <div class="gallery">
+   <img class="wide" src="assets/look-864.jpg" alt="The shirt worn with white trousers on campus" width="864" height="1152" loading="lazy">
+   <img src="assets/p-shirt-900.jpg" alt="Lilac oversized shirt folded flat" width="900" height="900" loading="lazy">
+   <img src="assets/hero-detail-600.jpg" alt="Close view of the shirt collar and sleeves" width="600" height="800" loading="lazy">
+  </div>
+  <div class="buy">
+   <h1>Lilac oversized shirt</h1>
+   <p class="price">$48</p>
+   <fieldset class="opt"><legend>Size</legend><div class="sizes" data-sizes><button type="button" class="size">XS</button><button type="button" class="size">S</button><button type="button" class="size">M</button><button type="button" class="size" disabled aria-label="L, sold out">L</button><button type="button" class="size">XL</button></div></fieldset>
+   <fieldset class="opt"><legend>Colour: <span data-colour>Lilac</span></legend><div class="swatches"><button type="button" class="sw on" style="background:#B9A2F0" aria-label="Lilac" data-c="Lilac"></button><button type="button" class="sw" style="background:#FFFFFF" aria-label="White" data-c="White"></button></div></fieldset>
+   <div class="add-row"><div class="step big" data-step><button type="button" aria-label="One less">-</button><output>1</output><button type="button" aria-label="One more">+</button></div><button class="cta" type="button" data-add-pdp>Add to bag</button></div>
+   <p class="size-msg" data-size-msg aria-live="polite"></p>
+   <div class="details"><p>Roomy fit with a crisp collar. She wears an S and rolls the sleeves twice.</p><p>Cotton poplin. Ships in two to four days. Easy returns within 14 days.</p></div>
+   <h2 class="big" style="font-size:22px;margin-top:32px">Wear it with</h2>
+   <div class="with"><a href="?view=product"><img src="assets/p-trousers-s.jpg" alt="" width="320" height="320" loading="lazy">Wide-leg trousers, $56</a><a href="?view=product"><img src="assets/p-sneakers-s.jpg" alt="" width="320" height="320" loading="lazy">Platform sneakers, $72</a><a href="?view=product"><img src="assets/p-chain-s.jpg" alt="" width="320" height="320" loading="lazy">Bar necklace, $22</a></div>
+  </div>
+ </div>
+</main>
+
+<main data-view="checkout">
+ <div class="wrap">
+  <div class="page-head"><h1>Check out in under a minute</h1><p class="lede">Card, Apple Pay or Google Pay, all on one phone screen.</p></div>
+  <div class="frames" data-feeling="sure"><div class="phone ck-bag"><div class="phone-screen"><div class="ck-top"><span class="app-mark">after&nbsp;class</span><span>Bag</span></div>
+<ul class="ck-items">
+ <li><img src="assets/p-shirt-s.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Lilac oversized shirt</b><span>Size M</span><div class="step sm" data-step><button type="button" aria-label="One less">-</button><output>1</output><button type="button" aria-label="One more">+</button></div></div><span class="ck-price">$48</span></li>
+ <li><img src="assets/p-sunglasses-s.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Round sunglasses</b><span>One size</span><div class="step sm" data-step><button type="button" aria-label="One less">-</button><output>1</output><button type="button" aria-label="One more">+</button></div></div><span class="ck-price">$28</span></li>
+</ul>
+<dl class="ck-sum"><dt>Subtotal</dt><dd>$76.00</dd><dt>Shipping</dt><dd>$10.00</dd><dt class="tot">Total</dt><dd class="tot">$86.00</dd></dl>
+<a class="app-cta" href="#pay">Check out</a></div></div><div class="phone ck-pay"><div class="phone-screen"><div class="ck-top" id="pay"><span class="app-mark">after&nbsp;class</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> Secure</span></div>
+<div class="wallets"><button type="button" class="wal">Apple Pay</button><button type="button" class="wal">Google Pay</button></div>
+<p class="or">or pay by card</p>
+<label class="fld">Email<input value="you@email.com" type="email"></label>
+<label class="fld">Ship to<input value="Street, city, zip"></label>
+<label class="fld">Card number<span class="card-in"><input value="4242 4242 4242 4242" inputmode="numeric"><span class="cards"><i class="cv"></i><i class="cm"></i></span></span></label>
+<div class="fld-row"><label class="fld">Expiry<input value="08 / 29"></label><label class="fld">CVC<input value="123"></label></div>
+<button class="app-cta" type="button" data-pay>Pay $86.00</button></div></div><div class="phone ck-done"><div class="phone-screen"><div class="ck-top"><span class="app-mark">after&nbsp;class</span><span>Order placed</span></div>
+<div class="done-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="app-h center-txt">Your pieces are on their way</p>
+<p class="app-p">A receipt is in your email. You'll get a tracking link when she packs your order.</p>
+<div class="done-card"><img src="assets/p-shirt-s.jpg" alt="" width="320" height="320" loading="lazy"><div><b>2 pieces</b><span>$86.00 paid by card</span></div></div>
+<a class="app-ghost" href="?view=shop">Keep shopping</a></div></div></div>
+ </div>
+</main>
+
+<main data-view="update">
+ <div class="wrap">
+  <div class="page-head"><h1>Add a new piece between classes</h1><p class="lede">This is what she sees. Change a price or a stock count right in the list, or add something new with a photo.</p></div>
+  <div class="frames" data-feeling="proud"><div class="phone p-list"><div class="phone-screen"><div class="app-top"><span class="app-mark">after&nbsp;class</span><span class="app-hi">Your shop</span></div>
+<p class="app-h">Today in your shop</p>
+<ul class="stock-list">
+ <li><img src="assets/p-shirt-s.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Lilac oversized shirt</b><label>Price <input value="$48" aria-label="Price, lilac shirt"></label></div><div class="step" data-step><button type="button" aria-label="One less">-</button><output>6</output><button type="button" aria-label="One more">+</button></div></li>
+ <li><img src="assets/p-sneakers-s.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Lime-tab sneakers</b><label>Price <input value="$72" aria-label="Price, sneakers"></label></div><div class="step" data-step><button type="button" aria-label="One less">-</button><output>2</output><button type="button" aria-label="One more">+</button></div></li>
+ <li class="off"><img src="assets/p-sunglasses-s.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Round sunglasses</b><span class="sold">Sold out, hidden from shop</span></div><div class="step" data-step><button type="button" aria-label="One less">-</button><output>0</output><button type="button" aria-label="One more">+</button></div></li>
+</ul>
+<button class="app-cta" type="button" data-goto-add>Add a new piece</button></div></div><div class="phone p-add"><div class="phone-screen"><div class="app-top"><span class="app-back">Back</span><span class="app-hi">New piece</span></div>
+<div class="photo-drop" data-photo><img src="assets/p-vest-s.jpg" alt="Ribbed knit vest photo" width="320" height="320" loading="lazy"><button type="button" class="snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Add photo</span></button></div>
+<label class="fld">Name<input value="Ribbed knit vest"></label>
+<div class="fld-row"><label class="fld">Price<input value="$38" inputmode="decimal"></label><div class="fld">How many<div class="step big" data-step><button type="button" aria-label="One less">-</button><output>4</output><button type="button" aria-label="One more">+</button></div></div></div>
+<div class="fld">Sizes<div class="chips" data-chips><button type="button" class="chip">XS</button><button type="button" class="chip on">S</button><button type="button" class="chip on">M</button><button type="button" class="chip on">L</button><button type="button" class="chip">XL</button></div></div>
+<div class="fld">Goes under<div class="chips one" data-chips-one><button type="button" class="chip on">Clothing</button><button type="button" class="chip">Shoes</button><button type="button" class="chip">Jewellery</button><button type="button" class="chip">Glasses</button><button type="button" class="chip">Lifestyle</button></div></div>
+<button class="app-cta" type="button" data-add-shop>Add to my shop</button></div></div><div class="phone p-done"><div class="phone-screen"><div class="app-top"><span class="app-mark">after&nbsp;class</span><span class="app-hi">Done</span></div>
+<div class="done-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="app-h center-txt">It's in your shop</p>
+<div class="done-card"><img src="assets/p-vest-s.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Ribbed knit vest</b><span>$38, 4 in stock</span></div></div>
+<button class="app-cta" type="button">Share my shop link</button>
+<button class="app-ghost" type="button">See it like a shopper</button></div></div></div>
+ </div>
+</main>
+
+<main data-view="looks">
+ <div class="wrap" data-lazyfonts>
+  <div class="page-head"><h1>One easy system, ten different closets</h1><p class="lede">Every graduate gets their own name, colours, type and photo style. Shoppers see a boutique. The student sees the same simple update screen.</p></div>
+  <div class="skins-grid looks-big" data-feeling="excited"><a class="skin s-court" href="?view=looks">
+  <div class="skin-bar"><span class="skin-mark">NIGHT COURT</span><span class="skin-nav"><span>Shop</span><span>Drops</span><span>Caps</span></span></div>
+  <div class="skin-body"><img src="assets/skin-court-600.jpg" alt="Young man in a black overshirt and red sneakers on a blue basketball court at dusk" width="600" height="800" loading="lazy"><div class="skin-copy"><p class="skin-head">Courtside fits for after dark.</p><span class="skin-btn">Shop the drop</span></div></div>
+</a><a class="skin s-pool" href="?view=looks">
+  <div class="skin-bar"><span class="skin-mark">pool day</span><span class="skin-nav"><span>shop</span><span>dresses</span><span>shades</span></span></div>
+  <div class="skin-body"><img src="assets/skin-pool-600.jpg" alt="Young woman laughing in a mint sundress by a turquoise pool" width="600" height="800" loading="lazy"><div class="skin-copy"><p class="skin-head">Sun out, dress on.</p><span class="skin-btn">Shop summer</span></div></div>
+</a><a class="skin s-index" href="?view=looks">
+  <div class="skin-bar"><span class="skin-mark">INDEX/</span><span class="skin-nav"><span>Glasses</span><span>Silver</span><span>Small goods</span></span></div>
+  <div class="skin-body"><img src="assets/skin-index-600.jpg" alt="Black glasses and silver rings on white and chrome blocks" width="600" height="800" loading="lazy"><div class="skin-copy"><p class="skin-head">Less, but polished.</p><span class="skin-btn">Shop the edit</span></div></div>
+</a></div>
+  <div class="ten"><div class="dots" aria-hidden="true"><i class="dot d0"></i><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i><i class="dot d5"></i><i class="dot d6"></i><i class="dot d7"></i><i class="dot d8"></i><i class="dot d9"></i></div><span class="ten-txt">Ten students, ten stores.</span><a class="cta" href="screens.html">Back to After Class</a></div>
+  <div style="height:96px"></div>
+ </div>
+</main>
+
+<footer class="foot">
+ <div class="wrap foot-grid">
+  <span class="mark">after&nbsp;class</span>
+  <span>Secure card checkout. Apple Pay and Google Pay too.</span>
+  <span><a href="?view=shop">Shop</a> &nbsp; <a href="?view=checkout">Bag</a> &nbsp; <a href="?view=update">Update your shop</a> &nbsp; <a href="?view=looks">Other looks</a></span>
+ </div>
+</footer>
+
+<div class="drawer" data-drawer aria-hidden="true">
+ <div class="drawer-bg" data-close></div>
+ <div class="drawer-panel" role="dialog" aria-label="Your bag">
+  <button class="icon-btn drawer-close" type="button" data-close aria-label="Close bag">X</button>
+  <h2>Your bag</h2>
+  <ul class="drawer-items" data-items><li class="empty">Nothing here yet.</li></ul>
+  <a class="cta" href="?view=checkout" style="width:100%">Check out</a>
+ </div>
+</div>
+
+<script>
+(function(){
+ var q=new URLSearchParams(location.search),view=q.get('view')||'home';
+ var main=document.querySelector('[data-view="'+view+'"]')||document.querySelector('[data-view="home"]');
+ main.classList.add('show');
+ if(view!=='home')document.title=main.querySelector('h1').textContent+' | After Class';
+ var bag=[];try{bag=JSON.parse(sessionStorage.getItem('ac-bag')||'[]')}catch(e){}
+ var cnt=document.querySelectorAll('[data-count]'),items=document.querySelector('[data-items]'),drawer=document.querySelector('[data-drawer]');
+ function render(){try{sessionStorage.setItem('ac-bag',JSON.stringify(bag))}catch(e){}cnt.forEach(function(c){c.textContent=bag.length});items.innerHTML=bag.length?bag.map(function(b){return '<li><img src="assets/'+b.img+'-s.jpg" alt=""><span>'+b.name+(b.size?', '+b.size:'')+'</span><b>$'+b.price+'</b></li>'}).join(''):'<li class="empty">Nothing here yet.</li>'}
+ function open(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false')}
+ document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}});
+ document.querySelector('.bag-btn').onclick=open;
+ render();
+ document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){bag.push({name:b.dataset.name,price:b.dataset.price,img:b.dataset.img});render();b.textContent='Added';open()}});
+ var look=document.querySelector('[data-add-look]');if(look)look.onclick=function(){[['Lilac oversized shirt',48,'p-shirt'],['Pressed wide-leg trousers',56,'p-trousers'],['Lime-tab platform sneakers',72,'p-sneakers'],['Violet tint round sunglasses',28,'p-sunglasses']].forEach(function(x){bag.push({name:x[0],price:x[1],img:x[2]})});render();open()};
+ var size=null,msg=document.querySelector('[data-size-msg]');
+ document.querySelectorAll('[data-sizes] .size').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-sizes] .size').forEach(function(x){x.classList.remove('on')});b.classList.add('on');size=b.textContent;msg.textContent=''}});
+ document.querySelectorAll('.sw').forEach(function(b){b.onclick=function(){document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelector('[data-colour]').textContent=b.dataset.c}});
+ var pdp=document.querySelector('[data-add-pdp]');if(pdp)pdp.onclick=function(){if(!size){msg.textContent='Pick a size first.';return}var n=+pdp.parentNode.querySelector('output').textContent;for(var i=0;i<n;i++)bag.push({name:'Lilac oversized shirt',price:48,img:'p-shirt',size:size});render();open()};
+ document.querySelectorAll('[data-step]').forEach(function(s){var o=s.querySelector('output'),b=s.querySelectorAll('button');b[0].onclick=function(){o.textContent=Math.max(0,+o.textContent-1)};b[1].onclick=function(){o.textContent=+o.textContent+1}});
+ document.querySelectorAll('[data-chips] .chip').forEach(function(c){c.onclick=function(){c.classList.toggle('on')}});
+ document.querySelectorAll('[data-chips-one]').forEach(function(g){g.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on')}})});
+ document.querySelectorAll('[data-add-shop]').forEach(function(b){b.onclick=function(){if(view==='update'){var d=document.querySelector('[data-view="update"] .p-done');d.scrollIntoView({behavior:'smooth',block:'center'});d.animate&&d.animate([{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:300})}else location.href='?view=update'}});
+ var ga=document.querySelector('[data-goto-add]');if(ga)ga.onclick=function(){document.querySelector('[data-view="update"] .p-add').scrollIntoView({behavior:'smooth',block:'center'})};
+ var pay=document.querySelector('[data-pay]');if(pay)pay.onclick=function(){var d=document.querySelector('.ck-done');d.scrollIntoView({behavior:'smooth',block:'center'});pay.textContent='Paid'};
+ var tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.shop-grid .prod');
+ function filt(cat){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.cat===cat)});cards.forEach(function(c){c.style.display=(cat==='All'||c.dataset.cat===cat)?'':'none'})}
+ tabs.forEach(function(t){t.onclick=function(){filt(t.dataset.cat)}});
+ if(view==='shop'&&q.get('cat'))filt(q.get('cat'));
+ var lf=main.querySelectorAll('[data-lazyfonts]');
+ if(lf.length){if(view==='looks'||!('IntersectionObserver' in window)){document.body.classList.add('fonts-on')}else{var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){document.body.classList.add('fonts-on');io.disconnect()}},{rootMargin:'600px'});lf.forEach(function(x){io.observe(x)})}}
+})();
+</script>
+</body>
+</html>
