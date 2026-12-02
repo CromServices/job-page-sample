@@ -1,0 +1,3 @@
+dry-run: would publish /workspace/crom/projects/crom-desk/02-working/production/wireframe-fl-40846584-2026-12-02 → https://cromservices.github.io/job-page-sample/wireframes/fl-40846584/screens.html
+dry-run: would write fl-40846584.design.out.json
+{"status": "ok", "result": {"job": "fl-40846584.md", "status": "wireframe-ready", "wireframe_url": "https://cromservices.github.io/job-page-sample/wireframes/fl-40846584/screens.html", "wireframe_preview": "https://cromservices.github.io/job-page-sample/wireframes/fl-40846584/proofs/desktop-1440-full.jpg"}}
