@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample site · Moroccan craft sourcing for hotels, restaurants and interiors</title>
+<meta name="description" content="Hand-made Moroccan zellige, brass lighting and woven textiles, sourced and delivered for hotels, restaurants and interior designers in Europe and beyond.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero-phone-720.jpg" media="(max-width: 700px)">
+<link rel="preload" as="image" href="assets/hero-1280.jpg" media="(min-width: 701px)">
+<style>
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#0A1A33;--ink2:#10264A;--cobalt:#1B3A8C;--emerald:#0B6B4E;--teal:#0E6E75;--brass:#D4AF4F;
+  --mist:#EEF3F9;--line:#D5DEEC;--muted:#3D4C66;--soft:#C9D6EC;--white:#FFFFFF;
+  --zellige:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%231B3A8C'/%3E%3Cg fill='%230B6B4E'%3E%3Crect x='12' y='12' width='24' height='24'/%3E%3Crect x='12' y='12' width='24' height='24' transform='rotate(45 24 24)'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23D4AF4F'/%3E%3Cg fill='%230E6E75'%3E%3Cpath d='M0 0h8L0 8zM48 0h-8l8 8zM0 48h8l-8-8zM48 48h-8l8-8z'/%3E%3C/g%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='0' cy='24' r='2'/%3E%3Ccircle cx='48' cy='24' r='2'/%3E%3Ccircle cx='24' cy='0' r='2'/%3E%3Ccircle cx='24' cy='48' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter Tight",system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--white);height:76px;display:flex;align-items:center}
+.top .wrap{display:flex;align-items:center;gap:32px;width:100%;max-width:1440px}
+.mark{display:flex;align-items:center;gap:16px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.02em;white-space:nowrap}
+.mark svg{width:32px;height:32px;flex:none}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a{text-decoration:none;font-size:16px;color:var(--soft);padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--white);border-color:var(--brass)}
+.lang{display:flex;border:1px solid #5A6B8C;border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--soft);font-size:14px;font-weight:600;letter-spacing:.04em;padding:8px 16px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--brass);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brass);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;border:0;border-radius:8px;padding:16px 32px;cursor:pointer;min-height:56px}
+.btn:hover{background:#E2C26A}
+.top .btn{font-size:16px;padding:8px 24px;min-height:48px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:520px 24px 1fr;height:calc(100vh - 76px);min-height:640px;max-height:900px;background:var(--ink);color:var(--white);overflow:hidden}
+.hero-copy{padding:64px 48px 48px 64px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:60px;line-height:1.04;font-weight:650;letter-spacing:-.02em}
+.hero-copy p{color:var(--soft);font-size:22px;line-height:1.45;max-width:400px}
+.hero-copy .btn{align-self:flex-start;margin-top:8px}
+.seam{background:var(--zellige);background-size:24px 24px}
+.hero-right{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;max-width:896px;background:var(--white)}
+.hero-photo{min-height:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px 32px 32px;color:var(--ink)}
+.sector{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;text-decoration:none}
+.sector img{width:96px;height:96px;object-fit:cover;border-radius:8px}
+.sector strong{display:block;font-size:18px;line-height:1.3}
+.sector span{display:block;font-size:16px;color:var(--muted);line-height:1.4}
+.sector:hover strong{text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px}
+
+/* sections */
+section{scroll-margin-top:76px}
+.sec{padding:96px 0}
+h2{font-size:40px;line-height:1.12;font-weight:650;letter-spacing:-.015em;max-width:760px}
+.lead{font-size:22px;line-height:1.5;color:var(--muted);max-width:720px;margin-top:16px}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+.sec-head .lead{margin-top:0}
+
+/* catalogue */
+#catalogue{background:var(--mist)}
+.tabs{display:flex;gap:32px;margin-top:48px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:16px 0;font-size:22px;font-weight:600;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--cobalt)}
+.panel{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;margin-top:48px;align-items:start}
+.panel[hidden]{display:none}
+.panel .space img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.panel .space p{margin-top:16px;color:var(--muted);font-size:16px}
+.pieces{list-style:none;display:grid;gap:24px}
+.pieces li{display:grid;grid-template-columns:112px 1fr;gap:24px;align-items:center;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.pieces li:last-child{border-bottom:0;padding-bottom:0}
+.pieces img{width:112px;height:112px;object-fit:cover;border-radius:8px}
+.pieces h3{font-size:22px;line-height:1.25;font-weight:650}
+.pieces p{font-size:16px;color:var(--muted);margin-top:8px}
+.ask{background:none;border:0;padding:8px 0 0;font-weight:650;font-size:16px;color:var(--cobalt);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px;align-items:start}
+.svc-list{list-style:none}
+.svc-list li{padding:24px 0;border-top:1px solid var(--line)}
+.svc-list h3{font-size:22px;font-weight:650;line-height:1.3}
+.svc-list p{color:var(--muted);margin-top:8px}
+.svc-list .more{display:none}
+.svc-side img{width:100%;border-radius:8px;aspect-ratio:4/3;object-fit:cover}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:24px;border-top:3px solid var(--emerald)}
+.steps li::before{content:"Step " counter(s);display:block;font-size:14px;font-weight:700;color:var(--emerald);margin-bottom:8px}
+html[lang="es"] .steps li::before{content:"Paso " counter(s)}
+html[lang="fr"] .steps li::before{content:"Étape " counter(s)}
+.steps h3{font-size:22px;font-weight:650}
+.steps p{font-size:16px;color:var(--muted);margin-top:8px}
+
+/* enquiry */
+#enquiry{background:var(--ink);color:var(--white)}
+#enquiry .lead{color:var(--soft)}
+.enq{display:grid;grid-template-columns:400px 1fr;gap:64px;margin-top:48px;align-items:start}
+.enq-side img{width:100%;border-radius:8px;aspect-ratio:3/4;object-fit:cover}
+.enq-side p{color:var(--soft);font-size:16px;margin-top:16px}
+.next-h{font-size:22px;font-weight:650;margin-top:48px}
+.next{list-style:none;margin-top:16px;display:grid;gap:16px}
+.next li{padding-left:24px;position:relative;color:var(--soft);font-size:16px}
+.next li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;background:var(--brass);transform:rotate(45deg)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.f{display:grid;gap:8px}
+.f.full{grid-column:1/-1}
+label,.legend{font-size:16px;font-weight:600;color:var(--white)}
+.opt{font-weight:400;color:var(--soft)}
+input[type=text],input[type=email],input[type=tel],input[type=month],select,textarea{width:100%;background:var(--ink2);border:2px solid #5A6B8C;border-radius:8px;padding:16px;font-size:18px;color:var(--white)}
+textarea{min-height:128px;resize:vertical}
+select option{color:var(--ink);background:var(--white)}
+input:focus,select:focus,textarea:focus{border-color:var(--brass);outline:none}
+fieldset{border:0;grid-column:1/-1;display:grid;gap:8px}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;margin-top:8px}
+.checks label,.consent{display:flex;gap:8px;align-items:center;font-weight:400;font-size:16px;color:var(--white)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--brass);flex:none}
+.file{border:2px dashed #5A6B8C;border-radius:8px;padding:16px;color:var(--soft);font-size:16px}
+.file input{margin-top:8px;color:var(--soft);font-size:16px}
+.send{grid-column:1/-1;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.sent{display:none;grid-column:1/-1;background:var(--ink2);border-left:4px solid var(--brass);padding:24px;border-radius:8px}
+.sent h3{font-size:22px}
+.sent p{color:var(--soft);margin-top:8px}
+form.done .sent{display:block}
+
+/* team area */
+.adm-intro{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:center}
+.adm-intro a.more-link{display:inline-block;margin-top:24px;font-weight:650;color:var(--cobalt);text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:4px}
+.console{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--white);box-shadow:0 24px 48px rgba(10,26,51,.14);display:grid;grid-template-columns:200px 1fr;font-size:16px}
+.console nav{background:var(--ink);color:var(--soft);padding:24px 16px;display:grid;align-content:start;gap:8px}
+.console nav .mark{color:var(--white);font-size:16px;margin-bottom:16px}
+.console nav .mark svg{width:24px;height:24px}
+.console nav span{padding:8px 16px;border-radius:8px}
+.console nav span.on{background:var(--ink2);color:var(--white);box-shadow:inset 3px 0 0 var(--brass)}
+.console .main{padding:24px}
+.console h3{font-size:22px;font-weight:650}
+.console table{width:100%;border-collapse:collapse;margin-top:16px}
+.console th{text-align:left;font-size:14px;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+.console td{padding:16px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.st{font-weight:600;color:var(--emerald)}
+.st.s2{color:var(--cobalt)}
+.st.s3{color:var(--muted)}
+.editor{display:none;margin-top:24px;border-top:1px solid var(--line);padding-top:24px}
+.editor .row{display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:center}
+.editor .row h3{margin:0}
+.editor .ok{margin-top:8px}
+.langs td:first-child{color:var(--muted)}
+body[data-view="admin"] .more-link{display:none}
+.editor img{width:96px;height:96px;border-radius:8px;object-fit:cover}
+.editor .ok{color:var(--emerald);font-weight:600}
+
+/* footer */
+.foot{background:var(--ink);color:var(--soft);border-top:8px solid transparent;border-image:var(--zellige) 0 0 0 0;position:relative}
+.foot::before{content:"";display:block;height:24px;background:var(--zellige);background-size:24px 24px}
+.foot .wrap{display:flex;gap:48px;align-items:flex-start;justify-content:space-between;padding-top:48px;padding-bottom:48px;flex-wrap:wrap}
+.foot .mark{color:var(--white)}
+.foot p{font-size:16px;max-width:420px;margin-top:16px}
+.foot nav{display:flex;gap:24px;font-size:16px;flex-wrap:wrap}
+.foot nav a{text-decoration:none}
+.foot nav a:hover{color:var(--white)}
+
+/* views */
+body:not([data-view="home"]) .hero{display:none}
+body[data-view="catalogue"] main>section:not(#catalogue),
+body[data-view="services"] main>section:not(#services),
+body[data-view="enquiry"] main>section:not(#enquiry),
+body[data-view="admin"] main>section:not(#team){display:none}
+body[data-view="services"] .svc-list .more{display:block}
+body[data-view="admin"] .editor{display:block}
+body[data-view="admin"] .adm-intro{grid-template-columns:1fr}
+body[data-view="admin"] #team .console{max-width:1180px}
+body:not([data-view="home"]) main>section{padding-top:64px}
+
+/* phone */
+@media (max-width:1100px){
+  .nav{display:none}
+  .hero{grid-template-columns:440px 16px 1fr}
+  .hero h1{font-size:48px}
+}
+@media (max-width:700px){
+  body{font-size:17px}
+  .wrap{padding:0 24px}
+  .top{height:64px}
+  .top .wrap{gap:16px}
+  .mark{font-size:16px;gap:8px}
+  .mark svg{width:28px;height:28px}
+  .top .btn{display:none}
+  .lang{margin-left:auto}
+  .lang button{padding:8px 12px}
+  section{scroll-margin-top:64px}
+  .hero{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none}
+  .hero-right{display:contents}
+  .hero-photo{order:1;height:256px}
+  .seam{order:2;height:16px}
+  .hero-copy{order:3;padding:24px;gap:16px}
+  .hero h1{font-size:32px;line-height:1.1}
+  .hero-copy p{font-size:17px}
+  .hero-copy .btn{align-self:stretch;margin-top:0}
+  .shelf{order:4;background:var(--ink);color:var(--white);grid-template-columns:repeat(3,1fr);gap:8px;padding:0 24px 24px}
+  .sector{grid-template-columns:1fr;gap:8px}
+  .sector img{width:100%;height:64px}
+  .sector strong{font-size:14px;color:var(--white)}
+  .sector span{display:none}
+  .sec{padding:64px 0}
+  h2{font-size:30px}
+  .lead{font-size:18px}
+  .tabs{gap:16px;margin-top:32px;overflow-x:auto}
+  .tabs button{font-size:17px;white-space:nowrap}
+  .panel,.svc,.enq,.adm-intro{grid-template-columns:1fr;gap:32px}
+  .sec-head{grid-template-columns:1fr;gap:16px}
+  .pieces li{grid-template-columns:88px 1fr;gap:16px}
+  .pieces img{width:88px;height:88px}
+  .pieces h3,.svc-list h3,.steps h3{font-size:18px}
+  .steps{grid-template-columns:1fr;gap:24px;margin-top:48px}
+  .enq-side img{aspect-ratio:16/9}
+  form{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr 1fr}
+  .console{grid-template-columns:minmax(0,1fr);font-size:14px}
+  .console nav,.console .main{min-width:0}
+  .console .main{padding:16px}
+  .enq-side{order:2}
+  .editor h3{font-size:18px}
+  .console nav{grid-auto-flow:column;overflow-x:auto;padding:16px;align-items:center}
+  .console nav .mark{margin:0 8px 0 0}
+  .console table:not(.langs) th:nth-child(3),.console table:not(.langs) td:nth-child(3){display:none}
+  .langs{display:block;overflow-x:auto;white-space:nowrap}
+  body:not([data-view="home"]) main>section{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-view="home">
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="screens.html" data-keep>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" fill="#D4AF4F"/><rect x="7" y="7" width="18" height="18" fill="#D4AF4F" transform="rotate(45 16 16)"/><rect x="12" y="12" width="8" height="8" fill="#0A1A33" transform="rotate(45 16 16)"/></svg>
+      <span>Moroccan Sourcing</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="?view=catalogue" data-view-link="catalogue" data-i18n="nav_cat">Catalogue</a>
+      <a href="?view=services" data-view-link="services" data-i18n="nav_svc">Services</a>
+      <a href="?view=enquiry" data-view-link="enquiry" data-i18n="nav_enq">Project enquiry</a>
+      <a href="?view=admin" data-view-link="admin" data-i18n="nav_team">Team area</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+      <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+    </div>
+    <a class="btn" href="?view=enquiry" data-view-link="enquiry" data-i18n="cta">Start a project enquiry</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" data-feeling="inspired" aria-labelledby="h1">
+  <div class="hero-copy">
+    <h1 id="h1" data-i18n="h1">Hand-made Moroccan pieces for the rooms you're about to open</h1>
+    <p data-i18n="hero_p">Zellige, brass and woven textiles from Morocco's workshops, sourced, checked and delivered to your hotel, restaurant or client's home in Europe and beyond.</p>
+    <a class="btn" href="?view=enquiry" data-view-link="enquiry" data-i18n="cta">Start a project enquiry</a>
+  </div>
+  <div class="seam" aria-hidden="true"></div>
+  <div class="hero-right">
+    <div class="hero-photo">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/hero-phone-720.jpg">
+        <img src="assets/hero-1280.jpg" width="1280" height="720" alt="A hotel lounge finished with a cobalt and emerald zellige wall, pierced brass lanterns and hand-woven blue cushions" fetchpriority="high" data-i18n-alt="hero_alt">
+      </picture>
+    </div>
+    <div class="shelf" aria-label="Catalogue by sector" data-i18n-aria="shelf_aria">
+      <a class="sector" href="?view=catalogue&amp;sector=hospitality" data-view-link="catalogue" data-sector="hospitality">
+        <picture><source media="(max-width: 700px)" srcset="assets/sec-hero-s.jpg"><img src="assets/sec-hero.jpg" width="440" height="279" alt=""></picture>
+        <div><strong data-i18n="s_hos">Hospitality</strong><span data-i18n="s_hos_p">Lobbies, guest rooms, spas</span></div>
+      </a>
+      <a class="sector" href="?view=catalogue&amp;sector=restaurants" data-view-link="catalogue" data-sector="restaurants">
+        <picture><source media="(max-width: 700px)" srcset="assets/sec-restaurant-s.jpg"><img src="assets/sec-restaurant.jpg" width="440" height="279" alt=""></picture>
+        <div><strong data-i18n="s_res">Restaurants</strong><span data-i18n="s_res_p">Dining rooms, bars, terraces</span></div>
+      </a>
+      <a class="sector" href="?view=catalogue&amp;sector=interiors" data-view-link="catalogue" data-sector="interiors">
+        <picture><source media="(max-width: 700px)" srcset="assets/sec-interior-s.jpg"><img src="assets/sec-interior.jpg" width="440" height="246" alt=""></picture>
+        <div><strong data-i18n="s_int">Interior design</strong><span data-i18n="s_int_p">Homes and private projects</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="catalogue" class="sec" data-feeling="confident" aria-labelledby="cat-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="cat-h" data-i18n="cat_h">Choose by the space you're finishing</h2>
+      <p class="lead" data-i18n="cat_p">Every piece is made to order, so sizes, colours and finishes follow your drawings rather than a fixed stock list.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sectors">
+      <button role="tab" id="t-hospitality" aria-controls="p-hospitality" aria-selected="true" data-tab="hospitality" data-i18n="s_hos">Hospitality</button>
+      <button role="tab" id="t-restaurants" aria-controls="p-restaurants" aria-selected="false" data-tab="restaurants" data-i18n="s_res">Restaurants</button>
+      <button role="tab" id="t-interiors" aria-controls="p-interiors" aria-selected="false" data-tab="interiors" data-i18n="s_int">Interior design</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-hospitality" aria-labelledby="t-hospitality">
+      <div class="space">
+        <picture><source media="(max-width: 700px)" data-srcset="assets/hero-720.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/hero-1280.jpg" width="1280" height="720" loading="lazy" alt="Hotel lounge with a zellige feature wall and brass lanterns" data-i18n-alt="hos_alt"></picture>
+        <p data-i18n="hos_note">A hotel lounge dressed with pieces from several workshops, ordered and delivered as one project.</p>
+      </div>
+      <ul class="pieces">
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-hos-tiles.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="hos1">Zellige feature walls</h3><p data-i18n="hos1p">Hand-cut glazed tiles in cobalt, majorelle and emerald, laid out to your wall plan.</p><button class="ask" type="button" data-piece="tiles" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-hos-lantern.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="hos2">Pierced brass lanterns</h3><p data-i18n="hos2p">Pendant and wall lanterns hammered and pierced by hand, in sizes that suit your ceiling heights.</p><button class="ask" type="button" data-piece="lighting" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-hos-cushions.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="hos3">Hand-woven cushions and throws</h3><p data-i18n="hos3p">Indigo and teal weaves for lounges and guest rooms, in runs sized to your room count.</p><button class="ask" type="button" data-piece="textiles" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-hos-tray.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="hos4">Brass trays and tea tables</h3><p data-i18n="hos4p">Hammered brass for lobbies, suites and spa lounges.</p><button class="ask" type="button" data-piece="metal" data-i18n="ask">Ask about this piece</button></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-restaurants" aria-labelledby="t-restaurants" hidden>
+      <div class="space">
+        <picture><source media="(max-width: 700px)" data-srcset="assets/restaurant-720.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/restaurant-1280.jpg" width="1280" height="720" loading="lazy" alt="Restaurant with an emerald zellige banquette wall and brass pendant lights" data-i18n-alt="res_alt"></picture>
+        <p data-i18n="res_note">A dining room where the tiles, lights and upholstery all came from Moroccan workshops.</p>
+      </div>
+      <ul class="pieces">
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-res-tiles.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="res1">Glazed zellige for banquettes and bars</h3><p data-i18n="res1p">Tiles chosen for busy floors and splash zones, in the greens and blues you specify.</p><button class="ask" type="button" data-piece="tiles" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-res-pendant.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="res2">Brass pendant lights</h3><p data-i18n="res2p">Matching runs of pierced pendants, so every table sits under the same warm light.</p><button class="ask" type="button" data-piece="lighting" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-res-textile.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="res3">Woven upholstery textiles</h3><p data-i18n="res3p">Geometric weaves by the metre for chairs and banquettes.</p><button class="ask" type="button" data-piece="textiles" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-res-base.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="res4">Brass table bases</h3><p data-i18n="res4p">Solid brass pedestals made to your table heights and top sizes.</p><button class="ask" type="button" data-piece="metal" data-i18n="ask">Ask about this piece</button></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-interiors" aria-labelledby="t-interiors" hidden>
+      <div class="space">
+        <picture><source media="(max-width: 700px)" data-srcset="assets/interior-720.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/interior-1280.jpg" width="1280" height="720" loading="lazy" alt="Bright living room with a blue and teal hand-woven rug, a zellige alcove and a brass floor lantern" data-i18n-alt="int_alt"></picture>
+        <p data-i18n="int_note">A private home styled by its designer with a rug, ceramics and brass made for that one room.</p>
+      </div>
+      <ul class="pieces">
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-int-rug.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="int1">Hand-woven flat-weave rugs</h3><p data-i18n="int1p">Woven to your size and colourway, from a small sample first.</p><button class="ask" type="button" data-piece="textiles" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-int-vase.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="int2">Glazed ceramics</h3><p data-i18n="int2p">Vases, bowls and tableware in deep emerald and cobalt glazes.</p><button class="ask" type="button" data-piece="ceramics" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-int-bowl.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="int3">Hammered brass bowls and basins</h3><p data-i18n="int3p">Single statement pieces or matched sets for a whole project.</p><button class="ask" type="button" data-piece="metal" data-i18n="ask">Ask about this piece</button></div></li>
+        <li><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-int-lantern.jpg" width="320" height="320" loading="lazy" alt=""><div><h3 data-i18n="int4">Brass floor lanterns</h3><p data-i18n="int4p">Pierced patterns that throw light across plaster walls in the evening.</p><button class="ask" type="button" data-piece="lighting" data-i18n="ask">Ask about this piece</button></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="sec" data-feeling="understood" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="svc-h" data-i18n="svc_h">We handle everything between the workshop and your site</h2>
+      <p class="lead" data-i18n="svc_p">You keep one contact who speaks your language, while we work with the makers across Morocco.</p>
+    </div>
+    <div class="svc">
+      <ul class="svc-list">
+        <li><h3 data-i18n="sv1">Sourcing and workshop matching</h3><p data-i18n="sv1p">We match your brief to the workshops that do that craft best, and bring back options with honest lead times.</p><p class="more" data-i18n="sv1m">You get a short list of makers, photos of their past work and a clear quote for each option, so you choose with the whole picture.</p></li>
+        <li><h3 data-i18n="sv2">Samples and quality checks</h3><p data-i18n="sv2p">Samples go to you before production starts, and every batch is checked against them before it leaves Morocco.</p><p class="more" data-i18n="sv2m">You see colour, glaze and finish in your own light, sign them off, and receive photos of the checked batch before it is packed.</p></li>
+        <li><h3 data-i18n="sv3">Made-to-order production</h3><p data-i18n="sv3p">Pieces are made to your drawings, room counts and colour references, with progress shared as they come off the bench.</p><p class="more" data-i18n="sv3m">Large orders are split across workshops when needed, with one schedule so a whole floor or dining room arrives together.</p></li>
+        <li><h3 data-i18n="sv4">Export, shipping and delivery</h3><p data-i18n="sv4p">We prepare the export paperwork, book the freight and coordinate delivery to your site or warehouse.</p><p class="more" data-i18n="sv4m">Packing is planned for tiles, glass and brass, and the delivery date is set around your fit-out, not the other way round.</p></li>
+      </ul>
+      <div class="svc-side">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/materials-1280.jpg" data-srcset="assets/materials-720.jpg 720w, assets/materials-1280.jpg 1280w" sizes="(max-width: 700px) 100vw, 600px" width="1280" height="720" loading="lazy" alt="Zellige tile samples, a brass lantern, a woven textile swatch and a hammered brass tray laid out for review" data-i18n-alt="mat_alt">
+      </div>
+    </div>
+    <ol class="steps">
+      <li><h3 data-i18n="st1">Brief</h3><p data-i18n="st1p">Share drawings, quantities and your opening date.</p></li>
+      <li><h3 data-i18n="st2">Samples</h3><p data-i18n="st2p">Approve colours and finishes in your own space.</p></li>
+      <li><h3 data-i18n="st3">Production</h3><p data-i18n="st3p">Workshops make your order with photo updates.</p></li>
+      <li><h3 data-i18n="st4">Delivery</h3><p data-i18n="st4p">Checked, packed and delivered to your site.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="enquiry" class="sec" data-feeling="assured" aria-labelledby="enq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="enq-h" data-i18n="enq_h">Tell us about the space you're opening</h2>
+      <p class="lead" data-i18n="enq_p">A few details are enough to start. We reply by email with first options and the questions that matter for samples.</p>
+    </div>
+    <div class="enq">
+      <div class="enq-side">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/restaurant-1280.jpg" data-srcset="assets/restaurant-720.jpg 720w, assets/restaurant-1280.jpg 1280w" sizes="(max-width: 700px) 100vw, 400px" width="1280" height="720" loading="lazy" alt="" style="object-position:30% 50%">
+        <p data-i18n="enq_side">Drawings, mood boards and photos of the site all help. Rough numbers are fine at this stage.</p>
+        <h3 class="next-h" data-i18n="nx_h">After you send it</h3>
+        <ul class="next">
+          <li data-i18n="nx1">We reply by email with first options and questions.</li>
+          <li data-i18n="nx2">We agree the samples and send them to you.</li>
+          <li data-i18n="nx3">Production starts once you sign the samples off.</li>
+        </ul>
+      </div>
+      <form id="enq-form" novalidate>
+        <div class="f"><label for="f-name" data-i18n="f_name">Your name</label><input id="f-name" type="text" autocomplete="name" required></div>
+        <div class="f"><label for="f-co" data-i18n="f_co">Company or studio</label><input id="f-co" type="text" autocomplete="organization"></div>
+        <div class="f"><label for="f-email" data-i18n="f_email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="f-tel"><span data-i18n="f_tel">Phone</span> <span class="opt" data-i18n="opt">(optional)</span></label><input id="f-tel" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="f-sector" data-i18n="f_sector">Sector</label>
+          <select id="f-sector"><option value="hospitality" data-i18n="s_hos">Hospitality</option><option value="restaurants" data-i18n="s_res">Restaurants</option><option value="interiors" data-i18n="s_int">Interior design</option><option value="other" data-i18n="o_other">Other</option></select></div>
+        <div class="f"><label for="f-type" data-i18n="f_type">Project type</label>
+          <select id="f-type"><option data-i18n="o_new">New opening</option><option data-i18n="o_refurb">Refurbishment</option><option data-i18n="o_single">Single order</option></select></div>
+        <fieldset><legend class="legend" data-i18n="f_pieces">Pieces you're interested in</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="p" value="tiles"><span data-i18n="c_tiles">Zellige and tiles</span></label>
+            <label><input type="checkbox" name="p" value="lighting"><span data-i18n="c_light">Brass lighting</span></label>
+            <label><input type="checkbox" name="p" value="textiles"><span data-i18n="c_tex">Rugs and textiles</span></label>
+            <label><input type="checkbox" name="p" value="ceramics"><span data-i18n="c_cer">Ceramics and tableware</span></label>
+            <label><input type="checkbox" name="p" value="metal"><span data-i18n="c_metal">Brass and metalwork</span></label>
+            <label><input type="checkbox" name="p" value="other"><span data-i18n="c_other">Something else</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><label for="f-country" data-i18n="f_country">Delivery country</label><input id="f-country" type="text" autocomplete="country-name"></div>
+        <div class="f"><label for="f-date" data-i18n="f_date">Opening or delivery month</label><input id="f-date" type="month"></div>
+        <div class="f full"><label for="f-msg" data-i18n="f_msg">About the project</label><textarea id="f-msg"></textarea></div>
+        <div class="f full file"><span data-i18n="f_file">Attach drawings or a mood board</span><input type="file" aria-label="Attach drawings or a mood board" multiple></div>
+        <label class="consent full" style="grid-column:1/-1"><input type="checkbox" required><span data-i18n="f_consent">I agree to be contacted about this enquiry.</span></label>
+        <div class="send"><button class="btn" type="submit" data-i18n="f_send">Send project enquiry</button></div>
+        <div class="sent" role="status" aria-live="polite"><h3 data-i18n="ok_h">Thank you, your enquiry is in</h3><p data-i18n="ok_p">We'll read it properly and reply by email with first options and the questions we need answered before samples.</p></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec" aria-labelledby="team-h">
+  <div class="wrap adm-intro">
+    <div>
+      <h2 id="team-h" data-i18n="team_h">Your team keeps the site current without a developer</h2>
+      <p class="lead" data-i18n="team_p">Enquiries arrive in one list with their status, and each catalogue piece is edited once with its English, Spanish and French text side by side.</p>
+      <a class="more-link" href="?view=admin" data-view-link="admin" data-i18n="team_link">See the team area</a>
+    </div>
+    <div class="console" aria-label="Team area preview" data-i18n-aria="team_aria">
+      <nav aria-hidden="true">
+        <span class="mark"><svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" fill="#D4AF4F"/><rect x="7" y="7" width="18" height="18" fill="#D4AF4F" transform="rotate(45 16 16)"/><rect x="12" y="12" width="8" height="8" fill="#0A1A33" transform="rotate(45 16 16)"/></svg></span>
+        <span class="on" data-i18n="a_enq">Enquiries</span>
+        <span data-i18n="a_cat">Catalogue</span>
+        <span data-i18n="a_pages">Pages</span>
+        <span data-i18n="a_lang">Languages</span>
+      </nav>
+      <div class="main">
+        <h3 data-i18n="a_enq_h">Project enquiries</h3>
+        <table>
+          <thead><tr><th data-i18n="a_th1">Sector</th><th data-i18n="a_th2">Delivery</th><th data-i18n="a_th3">Pieces</th><th data-i18n="a_th4">Status</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="s_hos">Hospitality</td><td data-i18n="a_es">Spain</td><td data-i18n="a_r1">Zellige, brass lighting</td><td><span class="st" data-i18n="a_new">New</span></td></tr>
+            <tr><td data-i18n="s_res">Restaurants</td><td data-i18n="a_fr">France</td><td data-i18n="a_r2">Pendants, upholstery</td><td><span class="st s2" data-i18n="a_samp">Samples sent</span></td></tr>
+            <tr><td data-i18n="s_int">Interior design</td><td data-i18n="a_uk">United Kingdom</td><td data-i18n="a_r3">Rug, ceramics</td><td><span class="st s3" data-i18n="a_prod">In production</span></td></tr>
+          </tbody>
+        </table>
+        <div class="editor">
+          <div class="row">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="assets/pc-hos-lantern.jpg" width="320" height="320" loading="lazy" alt="">
+            <div>
+              <h3 data-i18n="a_edit">Edit piece: Pierced brass lanterns</h3>
+              <p class="ok" data-i18n="a_tr_v">Spanish and French ready</p>
+            </div>
+          </div>
+          <table class="langs">
+            <thead><tr><th data-i18n="a_field">Field</th><th>English</th><th>Español</th><th>Français</th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="a_name">Name</td><td lang="en">Pierced brass lanterns</td><td lang="es">Faroles de latón calado</td><td lang="fr">Lanternes en laiton ajouré</td></tr>
+              <tr><td data-i18n="a_short">Short text</td><td lang="en">Hammered and pierced by hand</td><td lang="es">Martillados y calados a mano</td><td lang="fr">Martelées et ajourées à la main</td></tr>
+              <tr><td data-i18n="a_sectors">Sectors</td><td lang="en">Hospitality, Restaurants</td><td lang="es">Hostelería, Restaurantes</td><td lang="fr">Hôtellerie, Restaurants</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="mark" href="screens.html" data-keep>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" fill="#D4AF4F"/><rect x="7" y="7" width="18" height="18" fill="#D4AF4F" transform="rotate(45 16 16)"/><rect x="12" y="12" width="8" height="8" fill="#0A1A33" transform="rotate(45 16 16)"/></svg>
+        <span>Moroccan Sourcing</span>
+      </a>
+      <p data-i18n="foot_p">Moroccan craft for hotels, restaurants and interior designers in Europe and around the world.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="?view=catalogue" data-view-link="catalogue" data-i18n="nav_cat">Catalogue</a>
+      <a href="?view=services" data-view-link="services" data-i18n="nav_svc">Services</a>
+      <a href="?view=enquiry" data-view-link="enquiry" data-i18n="nav_enq">Project enquiry</a>
+      <a href="?view=admin" data-view-link="admin" data-i18n="nav_team">Team area</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+var T={
+es:{
+nav_cat:"Catálogo",nav_svc:"Servicios",nav_enq:"Solicitud de proyecto",nav_team:"Área del equipo",cta:"Iniciar una solicitud de proyecto",
+h1:"Piezas marroquíes hechas a mano para los espacios que está a punto de abrir",
+hero_p:"Zellige, latón y textiles de los talleres de Marruecos, seleccionados, revisados y entregados en su hotel, su restaurante o en casa de su cliente, en Europa y fuera de ella.",
+hero_alt:"Salón de hotel con una pared de zellige cobalto y esmeralda, faroles de latón calado y cojines azules tejidos a mano",
+shelf_aria:"Catálogo por sector",s_hos:"Hostelería",s_hos_p:"Vestíbulos, habitaciones, spas",s_res:"Restaurantes",s_res_p:"Comedores, barras, terrazas",s_int:"Interiorismo",s_int_p:"Viviendas y proyectos privados",
+cat_h:"Elija según el espacio que está terminando",cat_p:"Cada pieza se fabrica por encargo, así que medidas, colores y acabados siguen sus planos y no una lista de existencias.",
+hos_alt:"Salón de hotel con pared de zellige y faroles de latón",hos_note:"Un salón de hotel vestido con piezas de varios talleres, encargadas y entregadas como un solo proyecto.",
+hos1:"Paredes de zellige",hos1p:"Azulejos esmaltados cortados a mano en cobalto, azul majorelle y esmeralda, colocados según su plano.",
+hos2:"Faroles de latón calado",hos2p:"Faroles colgantes y de pared martillados y calados a mano, en tamaños adaptados a la altura de sus techos.",
+hos3:"Cojines y mantas tejidos a mano",hos3p:"Tejidos añil y turquesa para salones y habitaciones, en series a la medida de su número de habitaciones.",
+hos4:"Bandejas y mesas de té de latón",hos4p:"Latón martillado para vestíbulos, suites y zonas de spa.",
+ask:"Consultar por esta pieza",
+res_alt:"Restaurante con una pared de zellige esmeralda tras la banqueta y lámparas colgantes de latón",res_note:"Un comedor en el que azulejos, lámparas y tapicería llegaron de talleres marroquíes.",
+res1:"Zellige esmaltado para banquetas y barras",res1p:"Azulejos elegidos para zonas de mucho uso y salpicaduras, en los verdes y azules que usted indique.",
+res2:"Lámparas colgantes de latón",res2p:"Series iguales de lámparas caladas, para que cada mesa tenga la misma luz cálida.",
+res3:"Tejidos de tapicería",res3p:"Tejidos geométricos por metros para sillas y banquetas.",
+res4:"Pies de mesa de latón",res4p:"Pies de latón macizo fabricados a la altura de sus mesas y al tamaño de sus tableros.",
+int_alt:"Salón luminoso con una alfombra tejida a mano en azul y turquesa, una hornacina de zellige y un farol de latón",int_note:"Una vivienda particular decorada por su interiorista con una alfombra, cerámica y latón hechos para esa estancia.",
+int1:"Alfombras tejidas a mano",int1p:"Tejidas a su medida y en su gama de colores, a partir de una pequeña muestra.",
+int2:"Cerámica esmaltada",int2p:"Jarrones, cuencos y vajilla en esmaltes esmeralda y cobalto.",
+int3:"Cuencos y lavabos de latón martillado",int3p:"Piezas únicas o juegos a juego para todo un proyecto.",
+int4:"Faroles de pie de latón",int4p:"Calados que proyectan la luz sobre las paredes de estuco al caer la tarde.",
+svc_h:"Nos ocupamos de todo entre el taller y su obra",svc_p:"Usted tiene un solo contacto que habla su idioma, mientras nosotros trabajamos con los artesanos de todo Marruecos.",
+sv1:"Búsqueda de talleres",sv1p:"Relacionamos su encargo con los talleres que mejor dominan cada oficio y le presentamos opciones con plazos realistas.",sv1m:"Recibe una breve lista de artesanos, fotos de trabajos anteriores y un presupuesto claro para cada opción, para decidir con toda la información.",
+sv2:"Muestras y control de calidad",sv2p:"Las muestras llegan antes de empezar la producción y cada lote se compara con ellas antes de salir de Marruecos.",sv2m:"Ve el color, el esmalte y el acabado con su propia luz, los aprueba y recibe fotos del lote revisado antes del embalaje.",
+sv3:"Producción por encargo",sv3p:"Las piezas se fabrican según sus planos, número de habitaciones y referencias de color, con avances a medida que salen del taller.",sv3m:"Si hace falta, los pedidos grandes se reparten entre varios talleres con un único calendario, para que una planta entera o un comedor lleguen a la vez.",
+sv4:"Exportación, transporte y entrega",sv4p:"Preparamos la documentación de exportación, reservamos el flete y coordinamos la entrega en su obra o almacén.",sv4m:"El embalaje se planifica para azulejos, vidrio y latón, y la fecha de entrega se ajusta a su obra, y no al revés.",
+mat_alt:"Muestras de zellige, un farol de latón, un tejido y una bandeja de latón martillado preparados para revisión",
+st1:"Encargo",st1p:"Comparta planos, cantidades y su fecha de apertura.",st2:"Muestras",st2p:"Apruebe colores y acabados en su propio espacio.",st3:"Producción",st3p:"Los talleres fabrican su pedido con fotos de los avances.",st4:"Entrega",st4p:"Revisado, embalado y entregado en su obra.",
+enq_h:"Cuéntenos cómo es el espacio que va a abrir",enq_p:"Con unos pocos datos basta para empezar. Le respondemos por correo con primeras opciones y las preguntas clave para las muestras.",
+enq_side:"Planos, paneles de inspiración y fotos del espacio ayudan mucho. En esta fase bastan cifras aproximadas.",nx_h:"Después del envío",nx1:"Le respondemos por correo con primeras opciones y preguntas.",nx2:"Acordamos las muestras y se las enviamos.",nx3:"La producción empieza cuando usted aprueba las muestras.",
+f_name:"Nombre",f_co:"Empresa o estudio",f_email:"Correo electrónico",f_tel:"Teléfono",opt:"(opcional)",f_sector:"Sector",o_other:"Otro",f_type:"Tipo de proyecto",o_new:"Nueva apertura",o_refurb:"Reforma",o_single:"Pedido puntual",
+f_pieces:"Piezas que le interesan",c_tiles:"Zellige y azulejos",c_light:"Iluminación de latón",c_tex:"Alfombras y textiles",c_cer:"Cerámica y vajilla",c_metal:"Latón y metal",c_other:"Otra cosa",
+f_country:"País de entrega",f_date:"Mes de apertura o de entrega",f_msg:"Sobre el proyecto",f_file:"Adjunte planos o un panel de inspiración",f_consent:"Acepto que me contacten sobre esta solicitud.",f_send:"Enviar solicitud de proyecto",
+ok_h:"Gracias, hemos recibido su solicitud",ok_p:"La leeremos con atención y le responderemos por correo con primeras opciones y las preguntas que necesitamos resolver antes de las muestras.",
+team_h:"Su equipo mantiene la web al día sin depender de un desarrollador",team_p:"Las solicitudes llegan a una sola lista con su estado, y cada pieza del catálogo se edita una vez, con sus textos en inglés, español y francés uno junto a otro.",team_link:"Ver el área del equipo",team_aria:"Vista previa del área del equipo",
+a_enq:"Solicitudes",a_cat:"Catálogo",a_pages:"Páginas",a_lang:"Idiomas",a_enq_h:"Solicitudes de proyecto",a_th1:"Sector",a_th2:"Entrega",a_th3:"Piezas",a_th4:"Estado",
+a_es:"España",a_fr:"Francia",a_uk:"Reino Unido",a_r1:"Zellige, iluminación de latón",a_r2:"Lámparas colgantes, tapicería",a_r3:"Alfombra, cerámica",a_new:"Nueva",a_samp:"Muestras enviadas",a_prod:"En producción",
+a_edit:"Editar pieza: Faroles de latón calado",a_name:"Nombre",a_field:"Campo",a_short:"Texto breve",a_sectors:"Sectores",a_tr:"Traducciones",a_tr_v:"Español y francés listos",
+foot_p:"Artesanía marroquí para hoteles, restaurantes e interioristas de Europa y de todo el mundo.",
+title:"Web de muestra · Artesanía marroquí para hoteles, restaurantes e interiores"
+},
+fr:{
+nav_cat:"Catalogue",nav_svc:"Services",nav_enq:"Demande de projet",nav_team:"Espace équipe",cta:"Lancer une demande de projet",
+h1:"Des pièces marocaines faites main pour les lieux que vous allez ouvrir",
+hero_p:"Zellige, laiton et textiles des ateliers marocains, sélectionnés, contrôlés et livrés à votre hôtel, votre restaurant ou chez votre client, en Europe et ailleurs.",
+hero_alt:"Salon d'hôtel avec un mur de zellige cobalt et émeraude, des lanternes en laiton ajouré et des coussins bleus tissés main",
+shelf_aria:"Catalogue par secteur",s_hos:"Hôtellerie",s_hos_p:"Halls, chambres, spas",s_res:"Restaurants",s_res_p:"Salles, bars, terrasses",s_int:"Architecture d'intérieur",s_int_p:"Résidences et projets privés",
+cat_h:"Choisissez selon l'espace que vous aménagez",cat_p:"Chaque pièce est fabriquée sur commande : dimensions, couleurs et finitions suivent vos plans, pas un catalogue de stock.",
+hos_alt:"Salon d'hôtel avec un mur de zellige et des lanternes en laiton",hos_note:"Un salon d'hôtel habillé de pièces venues de plusieurs ateliers, commandées et livrées comme un seul projet.",
+hos1:"Murs en zellige",hos1p:"Carreaux émaillés taillés à la main en cobalt, bleu Majorelle et émeraude, posés selon votre calepinage.",
+hos2:"Lanternes en laiton ajouré",hos2p:"Suspensions et appliques martelées et ajourées à la main, dans des tailles adaptées à vos hauteurs sous plafond.",
+hos3:"Coussins et plaids tissés main",hos3p:"Tissages indigo et sarcelle pour salons et chambres, en séries adaptées à votre nombre de chambres.",
+hos4:"Plateaux et tables à thé en laiton",hos4p:"Laiton martelé pour halls, suites et espaces spa.",
+ask:"Se renseigner sur cette pièce",
+res_alt:"Restaurant avec un mur de zellige émeraude derrière la banquette et des suspensions en laiton",res_note:"Une salle où carreaux, luminaires et tissus d'assise viennent tous d'ateliers marocains.",
+res1:"Zellige émaillé pour banquettes et bars",res1p:"Des carreaux choisis pour les zones de passage et d'éclaboussures, dans les verts et les bleus que vous indiquez.",
+res2:"Suspensions en laiton",res2p:"Des séries de suspensions ajourées identiques, pour que chaque table profite de la même lumière chaude.",
+res3:"Tissus d'ameublement tissés",res3p:"Tissages géométriques au mètre pour chaises et banquettes.",
+res4:"Pieds de table en laiton",res4p:"Pieds en laiton massif fabriqués à la hauteur de vos tables et aux dimensions de vos plateaux.",
+int_alt:"Salon lumineux avec un tapis tissé main bleu et sarcelle, une niche en zellige et une lanterne en laiton",int_note:"Une résidence privée aménagée par son architecte d'intérieur avec un tapis, des céramiques et du laiton faits pour cette pièce.",
+int1:"Tapis tissés à plat à la main",int1p:"Tissés à vos dimensions et dans vos couleurs, à partir d'un petit échantillon.",
+int2:"Céramiques émaillées",int2p:"Vases, bols et vaisselle aux émaux émeraude et cobalt.",
+int3:"Bols et vasques en laiton martelé",int3p:"Des pièces uniques ou des ensembles assortis pour tout un projet.",
+int4:"Lanternes en laiton sur pied",int4p:"Des motifs ajourés qui projettent la lumière sur les murs à la chaux le soir venu.",
+svc_h:"Nous gérons tout, de l'atelier jusqu'à votre chantier",svc_p:"Vous gardez un seul interlocuteur qui parle votre langue, pendant que nous travaillons avec les artisans partout au Maroc.",
+sv1:"Sélection des ateliers",sv1p:"Nous confions votre cahier des charges aux ateliers qui maîtrisent le mieux chaque savoir-faire, avec des options et des délais réalistes.",sv1m:"Vous recevez une courte liste d'artisans, des photos de leurs réalisations et un devis clair pour chaque option, pour décider en connaissance de cause.",
+sv2:"Échantillons et contrôle qualité",sv2p:"Les échantillons vous parviennent avant le lancement de la production, et chaque lot est comparé à ceux-ci avant de quitter le Maroc.",sv2m:"Vous voyez la couleur, l'émail et la finition sous votre propre lumière, vous validez, puis recevez des photos du lot contrôlé avant l'emballage.",
+sv3:"Fabrication sur commande",sv3p:"Les pièces sont fabriquées d'après vos plans, votre nombre de chambres et vos références de couleur, avec des nouvelles à chaque étape.",sv3m:"Les grandes commandes peuvent être réparties entre plusieurs ateliers avec un seul planning, pour qu'un étage entier ou une salle arrive en même temps.",
+sv4:"Export, transport et livraison",sv4p:"Nous préparons les documents d'export, réservons le fret et coordonnons la livraison sur votre chantier ou dans votre entrepôt.",sv4m:"L'emballage est pensé pour les carreaux, le verre et le laiton, et la date de livraison s'adapte à votre chantier, et non l'inverse.",
+mat_alt:"Échantillons de zellige, une lanterne en laiton, un tissu et un plateau en laiton martelé préparés pour validation",
+st1:"Cahier des charges",st1p:"Partagez plans, quantités et date d'ouverture.",st2:"Échantillons",st2p:"Validez couleurs et finitions dans votre propre espace.",st3:"Fabrication",st3p:"Les ateliers réalisent votre commande, photos à l'appui.",st4:"Livraison",st4p:"Contrôlé, emballé et livré sur votre chantier.",
+enq_h:"Parlez-nous du lieu que vous allez ouvrir",enq_p:"Quelques informations suffisent pour commencer. Nous répondons par e-mail avec de premières options et les questions utiles pour les échantillons.",
+enq_side:"Plans, planches d'ambiance et photos du lieu sont précieux. À ce stade, des chiffres approximatifs suffisent.",nx_h:"Après l'envoi",nx1:"Nous répondons par e-mail avec de premières options et nos questions.",nx2:"Nous convenons des échantillons et vous les envoyons.",nx3:"La fabrication démarre dès que vous validez les échantillons.",
+f_name:"Nom",f_co:"Société ou agence",f_email:"E-mail",f_tel:"Téléphone",opt:"(facultatif)",f_sector:"Secteur",o_other:"Autre",f_type:"Type de projet",o_new:"Nouvelle ouverture",o_refurb:"Rénovation",o_single:"Commande ponctuelle",
+f_pieces:"Pièces qui vous intéressent",c_tiles:"Zellige et carreaux",c_light:"Luminaires en laiton",c_tex:"Tapis et textiles",c_cer:"Céramiques et vaisselle",c_metal:"Laiton et ferronnerie",c_other:"Autre chose",
+f_country:"Pays de livraison",f_date:"Mois d'ouverture ou de livraison",f_msg:"À propos du projet",f_file:"Joindre des plans ou une planche d'ambiance",f_consent:"J'accepte d'être contacté au sujet de cette demande.",f_send:"Envoyer la demande de projet",
+ok_h:"Merci, votre demande est bien arrivée",ok_p:"Nous allons la lire attentivement et vous répondre par e-mail avec de premières options et les questions à régler avant les échantillons.",
+team_h:"Votre équipe tient le site à jour sans faire appel à un développeur",team_p:"Les demandes arrivent dans une seule liste avec leur statut, et chaque pièce du catalogue se modifie une fois, avec ses textes anglais, espagnol et français côte à côte.",team_link:"Voir l'espace équipe",team_aria:"Aperçu de l'espace équipe",
+a_enq:"Demandes",a_cat:"Catalogue",a_pages:"Pages",a_lang:"Langues",a_enq_h:"Demandes de projet",a_th1:"Secteur",a_th2:"Livraison",a_th3:"Pièces",a_th4:"Statut",
+a_es:"Espagne",a_fr:"France",a_uk:"Royaume-Uni",a_r1:"Zellige, luminaires en laiton",a_r2:"Suspensions, tissus d'assise",a_r3:"Tapis, céramiques",a_new:"Nouvelle",a_samp:"Échantillons envoyés",a_prod:"En fabrication",
+a_edit:"Modifier la pièce : Lanternes en laiton ajouré",a_name:"Nom",a_field:"Champ",a_short:"Texte court",a_sectors:"Secteurs",a_tr:"Traductions",a_tr_v:"Espagnol et français prêts",
+foot_p:"L'artisanat marocain pour les hôtels, les restaurants et les architectes d'intérieur, en Europe et dans le monde.",
+title:"Site exemple · Artisanat marocain pour hôtels, restaurants et intérieurs"
+}};
+(function(){
+  var q=new URLSearchParams(location.search);
+  var view=q.get('view')||'home';
+  if(['home','catalogue','services','enquiry','admin'].indexOf(view)<0) view='home';
+  document.body.setAttribute('data-view',view);
+  var EN={},ENalt={},ENaria={};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){EN[el.dataset.i18n]=el.textContent;});
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){ENalt[el.dataset.i18nAlt]=el.alt;});
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ENaria[el.dataset.i18nAria]=el.getAttribute('aria-label');});
+  var ENtitle=document.title;
+  var lang='en';
+  function setLang(l){
+    if(!T[l]&&l!=='en') l='en';
+    lang=l;
+    var d=T[l]||{};
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;el.textContent=(l==='en'?EN[k]:d[k])||EN[k];});
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){var k=el.dataset.i18nAlt;el.alt=(l==='en'?ENalt[k]:d[k])||ENalt[k];});
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){var k=el.dataset.i18nAria;el.setAttribute('aria-label',(l==='en'?ENaria[k]:d[k])||ENaria[k]);});
+    document.title=l==='en'?ENtitle:d.title;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+    document.querySelectorAll('a[href]').forEach(function(a){
+      var h=a.getAttribute('href'); if(h.charAt(0)==='#'||/^(mailto|http)/.test(h)) return;
+      var u=new URL(h,location.href); if(l==='en') u.searchParams.delete('lang'); else u.searchParams.set('lang',l);
+      a.setAttribute('href',(u.search?u.pathname.split('/').pop()+u.search:u.pathname.split('/').pop())||'screens.html');
+    });
+    var cur=new URL(location.href); if(l==='en') cur.searchParams.delete('lang'); else cur.searchParams.set('lang',l);
+    history.replaceState(null,'',cur.pathname+cur.search+cur.hash);
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+  document.querySelectorAll('[data-view-link]').forEach(function(a){if(a.dataset.viewLink===view&&!a.classList.contains('btn')&&!a.classList.contains('sector')) a.setAttribute('aria-current','page');});
+  // catalogue tabs
+  var tabs=document.querySelectorAll('[role=tab]');
+  function showTab(s){
+    tabs.forEach(function(t){var on=t.dataset.tab===s;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;document.getElementById('p-'+t.dataset.tab).hidden=!on;});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){showTab(t.dataset.tab);});
+    t.addEventListener('keydown',function(e){var arr=[].slice.call(tabs),i=arr.indexOf(t);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=arr[(i+(e.key==='ArrowRight'?1:arr.length-1))%arr.length];showTab(n.dataset.tab);n.focus();}});});
+  var sec=q.get('sector'); if(sec&&document.getElementById('p-'+sec)) showTab(sec);
+  // ask about a piece -> enquiry
+  document.querySelectorAll('.ask').forEach(function(b){b.addEventListener('click',function(){
+    var box=document.querySelector('.checks input[value="'+b.dataset.piece+'"]'); if(box) box.checked=true;
+    var p=document.querySelector('[role=tab][aria-selected=true]'); if(p){var s=document.getElementById('f-sector'); s.value=p.dataset.tab;}
+    if(view==='catalogue'){document.body.setAttribute('data-view','home');view='home';}
+    document.getElementById('enquiry').scrollIntoView(); document.getElementById('f-name').focus({preventScroll:true});
+  });});
+  var pc=q.get('piece'); if(pc){var bx=document.querySelector('.checks input[value="'+pc+'"]'); if(bx) bx.checked=true;}
+  // form
+  var f=document.getElementById('enq-form');
+  f.addEventListener('submit',function(e){e.preventDefault(); if(!f.checkValidity()){f.reportValidity();return;} f.classList.add('done'); f.querySelector('.sent').focus&&f.querySelector('.sent').setAttribute('tabindex','-1'); f.querySelector('.sent').focus();});
+  setLang(q.get('lang')||'en');
+  // lazy images below the fold
+  var lazy=[].slice.call(document.querySelectorAll('img[data-src]'));
+  function load(im){var pic=im.parentNode; if(pic.tagName==='PICTURE'){pic.querySelectorAll('source[data-srcset]').forEach(function(so){so.srcset=so.dataset.srcset;so.removeAttribute('data-srcset');});}
+    if(im.dataset.srcset){im.srcset=im.dataset.srcset;im.removeAttribute('data-srcset');} im.src=im.dataset.src; im.removeAttribute('data-src');}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:'150px 0px'});lazy.forEach(function(im){io.observe(im);});}
+  else lazy.forEach(load);
+})();
+</script>
+</body>
+</html>
