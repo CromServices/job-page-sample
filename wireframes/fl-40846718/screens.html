@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Transformative Process, sample Meta ads concept: two ads, the funnel and booking tracking</title>
+<meta name="description" content="Two ready-to-run ads, a clear path from ad to booked call, and booking tracking that Meta counts properly.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";font-weight:400 800;font-display:swap;src:url(fonts/outfit-400-800-latin.woff2) format("woff2")}
+:root{--ink:#252A37;--coral:#C23A24;--coral-d:#9E2C19;--gold:#F6B73C;--peach:#FFE9E1;--peach2:#FFCFC2;--muted:#555B6B;--line:#E3E5EB;--pline:#F5CFC4;--ok:#136B4A;--f:"Outfit",system-ui,sans-serif;--r:14px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);font-size:18px;line-height:1.55;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,4.6vw,64px)}
+h2{font-size:clamp(28px,2.8vw,40px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+small{font-size:16px;color:var(--muted);display:block;line-height:1.35}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--gold)}
+.page{min-height:100vh}
+/* rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:104px;background:var(--peach);display:flex;flex-direction:column;align-items:center;gap:28px;padding:20px 8px;z-index:40}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;text-align:center}
+.brand b{font-size:14px;line-height:1.15;font-weight:600}
+.sun{width:40px;height:40px}
+.rnav{display:flex;flex-direction:column;gap:6px;width:100%}
+.rnav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:600;text-align:center;line-height:1.15}
+.rnav svg{width:26px;height:26px}
+.rnav a:hover{background:#fff}
+.rnav a[aria-current]{background:var(--ink);color:#fff}
+.main{margin-left:104px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:999px;padding:14px 30px;min-height:54px;cursor:pointer;font-size:18px}
+.btn:hover{background:var(--coral-d)}
+.btn.wide{width:100%}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding:48px 48px 56px;background:linear-gradient(100deg,var(--peach) 0 46%,#fff 46%)}
+.lede{font-size:20px;color:var(--muted);margin:20px 0 30px;max-width:30em}
+.hero-photo{margin:0}
+.hero-photo img{width:100%;aspect-ratio:1000/692;object-fit:cover;border-radius:28px 28px 28px 120px}
+/* devices */
+.device{margin:0}
+.dev-l{font-weight:700;font-size:16px;margin:0 0 10px}
+.dev{background:#fff;border:2px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 24px 40px -24px rgba(37,42,55,.45);position:relative}
+.feed .dev{padding:14px 0 0}
+.f-top{display:flex;gap:10px;align-items:center;padding:0 14px 8px}
+.f-av{width:36px;height:36px;flex:none}
+.f-av svg{width:36px;height:36px}
+.f-who b{font-size:16px;display:block;line-height:1.2}
+.f-who small{font-size:14px;line-height:1.2}
+.f-txt{font-size:16px;line-height:1.4;padding:0 14px 10px}
+.f-img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.f-cta{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;background:var(--peach)}
+.f-cta-t b{display:block;font-size:16px;line-height:1.2}
+.f-cta-t small{font-size:14px}
+.f-btn{background:var(--coral);color:#fff;font-weight:700;font-size:14px;border-radius:8px;padding:8px 14px;white-space:nowrap}
+.st-dev{aspect-ratio:9/16;background:var(--ink);padding:0}
+.st-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st-bar{position:absolute;top:10px;left:14px;right:14px;display:flex;gap:4px}
+.st-bar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.8)}
+.st-top{position:absolute;top:22px;left:0;right:0;color:#fff;padding:0 14px;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.st-top small{color:#fff}
+.st-copy{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 22px;background:linear-gradient(transparent,rgba(37,42,55,.82))}
+.st-h{font-size:24px;font-weight:700;line-height:1.1;color:#fff}
+.st-s{font-size:16px;color:#fff;margin:6px 0 14px}
+.st-copy .f-btn{display:inline-block;font-size:16px;padding:10px 18px}
+.ready{list-style:none;margin:14px 0 0;padding:0;font-size:16px}
+.ready li{display:flex;gap:8px;align-items:center;padding:3px 0}
+.ready svg{width:20px;height:20px;color:var(--ok);flex:none}
+/* wow */
+.wow{background:var(--peach);padding:72px 48px}
+.wow-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:40px}
+.wow-head p{color:var(--muted)}
+.wow-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+/* funnel */
+.fun{background:#fff;border-radius:24px;padding:28px 28px 32px;box-shadow:0 24px 50px -30px rgba(158,44,25,.5)}
+.fun-ctl{display:grid;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.sw-row{position:relative;padding-right:76px;min-height:40px}
+.sw-row .sw-tg{position:absolute;right:0;top:0}
+.sw-row label{cursor:pointer}
+.sw-row b{display:block;line-height:1.25}
+.sw-tg{width:60px;height:34px;border:0;border-radius:17px;background:#6E7482;position:relative;cursor:pointer;padding:0;margin-top:0}
+.sw-tg i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.sw-tg[aria-checked=true]{background:var(--ok)}
+.sw-tg[aria-checked=true] i{left:30px}
+.fun-list{list-style:none;margin:22px 0 0;padding:0 0 0 0;position:relative}
+.fun-list::before{content:"";position:absolute;left:13px;top:12px;bottom:36px;width:4px;background:var(--pline);border-radius:2px}
+.stg{position:relative;padding:0 0 22px 46px}
+.stg-dot{position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.stg h3{margin-bottom:2px}
+.stg p{color:var(--muted);font-size:16px}
+.stg-end{padding-bottom:0}
+.leak{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--gold);color:var(--ink)!important;font-weight:600;box-shadow:0 0 0 5px rgba(246,183,60,.35)}
+.leak svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--coral-d)}
+.stg p.leak{color:var(--ink)}
+.leak.fixed{background:#E3F5EC;color:var(--ok)!important;box-shadow:none}
+.leak.fixed svg{color:var(--ok)}
+.stg p.leak.fixed{color:var(--ok)}
+.stg.lit .stg-dot{border-color:var(--coral);background:var(--gold)}
+.stg.ok .stg-dot{border-color:var(--ok);background:#E3F5EC}
+.slices{display:flex;gap:4px;margin:10px 0 0;height:14px}
+.slices i{flex:1;border-radius:7px;background:var(--gold);transition:flex .35s,background .3s}
+.slices i.off{flex:0;margin:0 -2px;opacity:0}
+.fun.fix-audience .slices i{background:var(--ok)}
+.counted{font-weight:700;color:var(--ink)!important;font-size:18px!important}
+.learn{margin-top:6px;font-weight:600}
+.fun.fix-booking .learn{color:var(--ok)}
+.fun:not(.fix-booking) .learn{color:var(--coral-d)}
+/* sections */
+.setup{padding:72px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px}
+.setup-head p{color:var(--muted);margin-top:14px}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows b{font-size:20px;line-height:1.25}
+.rows span{color:var(--muted);font-size:17px}
+.more{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);background:var(--peach)}
+.more-fig{margin:0;max-height:520px;overflow:hidden}
+.more-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;min-height:420px}
+.more-copy{padding:64px 56px;align-self:center}
+.more-copy p{margin:16px 0 28px;font-size:20px;color:var(--muted)}
+.foot{padding:32px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
+.foot b{color:var(--ink)}
+.intro{padding:56px 48px 32px;max-width:1100px}
+.intro p{font-size:20px;color:var(--muted);margin-top:16px;max-width:38em}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.filters button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 20px;font-weight:600;font-size:16px;cursor:pointer;min-height:46px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ads-grid{display:flex;gap:48px;padding:16px 48px 56px;align-items:flex-start;flex-wrap:wrap}
+.ad-slot{width:340px;max-width:100%}
+.ad-slot[hidden]{display:none}
+.pairs{margin:0 48px 72px;padding:40px;background:var(--peach);border-radius:24px;max-width:900px}
+.pairs p{margin:14px 0 24px;color:var(--muted)}
+.fun-page{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;padding:16px 48px 72px;align-items:start}
+.why h2{font-size:28px;margin-bottom:10px}
+.why p{color:var(--muted);margin-bottom:28px}
+.lp-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 48px;border-bottom:1px solid var(--line)}
+.lp-brand{display:flex;align-items:center;gap:10px}
+.lp-brand b{font-weight:700}
+.lp-note{font-size:16px;color:var(--muted)}
+.lp-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center;padding:48px 48px 56px;background:var(--peach)}
+.lp-photo{margin:0}
+.lp-photo img{width:100%;max-height:560px;object-fit:cover;object-position:50% 30%;border-radius:200px 200px 24px 24px}
+.lp-steps{padding:64px 48px 24px}
+.lp-steps h2{margin-bottom:24px}
+.lp-book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:56px;padding:40px 48px 80px;align-items:start}
+.bk-form-wrap h2{margin-bottom:20px}
+.fld{display:block;font-weight:600;font-size:16px;margin-bottom:16px}
+.fld input{display:block;width:100%;min-width:0;margin-top:6px;border:2px solid #8A8F9C;border-radius:12px;padding:11px 14px;font-weight:400;font-size:18px;min-height:50px;background:#fff}
+.fld input[aria-invalid=true]{border-color:var(--coral)}
+.when{border:0;padding:0;margin:0 0 16px}
+.when legend{font-weight:600;font-size:16px;margin-bottom:8px;padding:0}
+.pick{display:inline-flex;margin:0 8px 8px 0;cursor:pointer}
+.pick input{position:absolute;opacity:0}
+.pick span{border:2px solid #8A8F9C;border-radius:999px;padding:8px 18px;font-weight:600;font-size:16px;min-height:46px;display:inline-flex;align-items:center}
+.pick input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--gold)}
+.err{color:var(--coral-d);font-weight:700;margin-bottom:12px}
+.thanks{border-top:4px solid var(--ok);padding-top:28px}
+.thanks:focus{outline:none}
+.th-ic{width:60px;height:60px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin-bottom:16px}
+.th-ic svg{width:34px;height:34px}
+.thanks p{color:var(--muted);margin-top:10px}
+.counter{background:var(--ink);color:#fff;border-radius:24px;padding:28px}
+.ct-k{font-size:16px;color:#C9CEDA;font-weight:600}
+.ct-s{font-size:22px;font-weight:700;line-height:1.25;margin:10px 0 20px}
+.ct-trail{list-style:none;margin:0;padding:0;border-left:4px solid #4A5163}
+.ct-trail li{padding:6px 0 6px 18px;color:#C9CEDA;font-weight:600}
+.ct-trail li.on{color:var(--ink);background:var(--gold);border-left:4px solid var(--gold);margin-left:-4px;border-radius:0 8px 8px 0}
+.counter.done .ct-s{color:var(--gold)}
+.ct-n{margin-top:18px;font-size:16px;color:#C9CEDA}
+.dash{padding:24px 48px 48px}
+.dash h2{margin-bottom:20px}
+.dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.metric{padding:22px;border:2px dashed var(--pline);border-radius:var(--r);background:#fff}
+.m-l{font-weight:600;font-size:16px;color:var(--muted)}
+.m-v{font-size:24px;font-weight:700;margin-top:8px;color:var(--muted)}
+.trend{margin:20px 0;border-radius:var(--r);background:repeating-linear-gradient(to bottom,transparent 0 47px,var(--pline) 47px 48px);border:2px dashed var(--pline);min-height:180px;display:grid;place-items:center;padding:24px;text-align:center}
+.trend p{color:var(--muted);max-width:28em}
+.adtab{width:100%;border-collapse:collapse}
+.adtab th,.adtab td{text-align:left;padding:14px 8px;border-bottom:1px solid var(--line)}
+.adtab thead th{font-size:16px;color:var(--muted)}
+.need{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:48px;background:var(--peach);align-items:start}
+.need-copy>p:first-of-type{margin:12px 0 16px;color:var(--muted)}
+.pick-row{display:flex;flex-wrap:wrap}
+.need-ans{margin-top:12px;font-weight:600}
+.need .rows li{background:transparent}
+.walk,.brief{padding:56px 48px 0}
+.walk h2,.brief h2{margin-bottom:24px}
+.vids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vids a{display:block;position:relative;text-decoration:none}
+.vids img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);object-position:50% 25%}
+.vids svg{position:absolute;left:14px;top:14px;width:48px;height:48px}
+.vids b{display:block;margin-top:10px;font-size:20px}
+.vids span{color:var(--muted);font-size:16px}
+.brief{padding-bottom:72px}
+.fq{border-top:1px solid var(--line);padding:18px 0}
+.fq:last-child{border-bottom:1px solid var(--line)}
+.fq summary{font-weight:700;font-size:20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";font-weight:400;font-size:28px;line-height:1}
+.fq[open] summary::after{content:"\2212"}
+.fq p{color:var(--muted);margin-top:10px;max-width:40em}
+@media (max-width:1180px){
+ .wow-grid,.fun-page{grid-template-columns:minmax(0,1fr)}
+ .pair{max-width:720px}
+ .fun{max-width:720px}
+}
+@media (max-width:900px){
+ .rail{top:auto;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px 8px;gap:0;border-top:1px solid var(--pline)}
+ .brand{display:none}
+ .rnav{flex-direction:row;gap:2px}
+ .rnav a{flex:1;padding:6px 2px;font-size:13px}
+ .rnav svg{width:24px;height:24px}
+ .main{margin-left:0;padding-bottom:84px}
+}
+@media (max-width:760px){
+ body{font-size:17px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 40px;background:#fff}
+ .hero-photo{order:-1}
+ .hero-photo img{border-radius:0 0 40px 40px;aspect-ratio:720/680}
+ .hero-copy{padding:32px 16px 0}
+ h1{font-size:38px}
+ .lede{font-size:17px}
+ .wow,.setup,.need{padding:48px 16px}
+ .wow-head,.setup,.need,.more,.lp-hero,.lp-book{grid-template-columns:minmax(0,1fr);gap:20px}
+ .pair{grid-template-columns:minmax(0,1fr);max-width:340px;margin:0 auto;gap:32px}
+ .fun{padding:22px 18px}
+ .rows li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .more-copy{padding:36px 16px}
+ .more-fig{max-height:380px}
+ .foot{padding:28px 16px}
+ .intro{padding:36px 16px 24px}
+ .intro p{font-size:17px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;margin:20px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+ .filters button{white-space:nowrap;flex:none}
+ .ads-grid{padding:8px 16px 40px;gap:40px;justify-content:center}
+ .ad-slot{width:100%;max-width:340px}
+ .pairs{margin:0 16px 48px;padding:26px 20px}
+ .fun-page{padding:8px 16px 48px;gap:32px}
+ .lp-bar{padding:12px 16px}
+ .lp-hero{padding:32px 16px 40px}
+ .lp-photo img{max-height:420px;border-radius:120px 120px 20px 20px}
+ .lp-steps{padding:40px 16px 16px}
+ .lp-book{padding:24px 16px 56px}
+ .dash{padding:16px 16px 40px}
+ .dash-grid{grid-template-columns:minmax(0,1fr)}
+ .adtab thead{display:none}
+ .adtab tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .adtab th,.adtab td{border:0;padding:2px 0}
+ .adtab tbody th{grid-column:1/-1}
+ .walk,.brief{padding:40px 16px 0}
+ .brief{padding-bottom:48px}
+ .vids{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="page" data-view="home">
+<header class="rail"><a class="brand" href="screens.html" aria-label="The Transformative Process, overview"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg><b>The Transformative Process</b></a><nav class="rnav" aria-label="Pages"><a href="screens.html" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Overview</span></a><a href="?view=ads" data-nav="ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The ads</span></a><a href="?view=funnel" data-nav="funnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The funnel</span></a><a href="?view=landing" data-nav="landing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 14h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Landing page</span></a><a href="?view=handover" data-nav="handover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Handover</span></a></nav></header>
+<div class="main">
+<section class="hero" aria-labelledby="h1" data-feeling="hopeful">
+  <div class="hero-copy">
+    <h1 id="h1">Every ad should fill your calendar with a booked call.</h1>
+    <p class="lede">Two ready-to-run ads for The Transformative Process, and a clear path from the first tap to a booking that Meta counts properly.</p>
+    <a class="btn" href="#pair">See the two ads</a>
+  </div>
+  <figure class="hero-photo"><picture><source media="(max-width: 760px)" srcset="assets/hero-phone-720.jpg"><img src="assets/hero-d.jpg" alt="A woman sits easy on her sofa in morning sunlight, looking out of the window with a settled smile" width="1000" height="692" fetchpriority="high"></picture></figure>
+</section>
+
+<section class="wow" id="pair" aria-labelledby="h-wow" data-feeling="clear">
+  <div class="wow-head"><h2 id="h-wow">Two ads ready to run, and the leak that would waste them</h2><p>Switch on each fix and watch what Meta learns from.</p></div>
+  <div class="wow-grid">
+    <div class="pair" aria-label="The two ads, side by side">
+      <figure class="device feed" data-ad="a">
+  <figcaption class="dev-l">Ad one</figcaption>
+  <div class="dev">
+    <div class="f-top"><span class="f-av"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="f-who"><b>Your brand name</b><small>Sponsored</small></span></div>
+    <p class="f-txt">Some chapters need a guide. The Transformative Process is a calm, one-to-one path from where you are to where you want to be. Book a call and tell us where you are starting.</p>
+    <img class="f-img" src="assets/ad-a.jpg" srcset="assets/ad-a-s.jpg 400w, assets/ad-a.jpg 720w" sizes="(max-width: 760px) 70vw, 300px" alt="A calm woman in a white kurta holding a cup by a sunrise window, eyes closed with a soft smile" width="720" height="1080" loading="lazy">
+    <div class="f-cta"><span class="f-cta-t"><b>Feel like yourself again</b><small>A free first conversation</small></span><span class="f-btn">Book a call</span></div>
+  </div>
+</figure>
+      <figure class="device feed" data-ad="b">
+  <figcaption class="dev-l">Ad two</figcaption>
+  <div class="dev">
+    <div class="f-top"><span class="f-av"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="f-who"><b>Your brand name</b><small>Sponsored</small></span></div>
+    <p class="f-txt">You do not need a new life, just a clearer one. Work one-to-one on what matters to you, at your own pace. Book a call to see if it feels right.</p>
+    <img class="f-img" src="assets/ad-b.jpg" srcset="assets/ad-b-s.jpg 400w, assets/ad-b.jpg 720w" sizes="(max-width: 760px) 70vw, 300px" alt="A man in a pale blue shirt standing easy on a rooftop at sunrise, looking out over the city" width="720" height="1080" loading="lazy">
+    <div class="f-cta"><span class="f-cta-t"><b>Room to breathe, a plan to follow</b><small>One-to-one, at your pace</small></span><span class="f-btn">Book a call</span></div>
+  </div>
+</figure>
+    </div>
+    <div class="fun " data-funnel>
+  <div class="fun-ctl">
+    <div class="sw-row"><button type="button" class="sw-tg" role="switch" aria-checked="false" data-fix="booking" id="fx-b-h"><i></i></button><label for="fx-b-h"><b>First fix: count bookings, not page views</b><small data-fx-state="booking">Off. The pixel counts every visit.</small></label></div>
+    <div class="sw-row"><button type="button" class="sw-tg" role="switch" aria-checked="false" data-fix="audience" id="fx-a-h"><i></i></button><label for="fx-a-h"><b>Second fix: fewer audiences, one clear signal</b><small data-fx-state="audience">Off. Five audiences split the learning.</small></label></div>
+  </div>
+  <ol class="fun-list">
+    <li class="stg stg-ad" data-stage="ad"><span class="stg-dot" aria-hidden="true"></span><div><h3>The ad</h3><p>Someone sees your photo and your words, and taps Book a call.</p>
+      <div class="slices" data-slices aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="leak" data-leak="audience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.400 2.500-6.500 6-11Z" fill="currentColor"/></svg><span data-leak-t="audience">Leak: five audiences each get a thin slice of the learning, so Meta never settles.</span></p></div></li>
+    <li class="stg" data-stage="landing"><span class="stg-dot" aria-hidden="true"></span><div><h3>The landing page</h3><p>They read about the service and choose a time to talk.</p>
+      <p class="leak" data-leak="booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.400 2.500-6.500 6-11Z" fill="currentColor"/></svg><span data-leak-t="booking">Leak: the pixel counts this visit as a result, even if they leave.</span></p></div></li>
+    <li class="stg" data-stage="booking"><span class="stg-dot" aria-hidden="true"></span><div><h3>The booking</h3><p>They send their name, number and a time for the call.</p></div></li>
+    <li class="stg stg-end" data-stage="count"><span class="stg-dot" aria-hidden="true"></span><div><h3>The result Meta counts</h3><p class="counted" data-counted>Every page view, including people who leave.</p><p class="learn" data-learn>Meta learns from: page views, the wrong signal.</p></div></li>
+  </ol>
+</div>
+  </div>
+</section>
+
+<section class="setup" aria-labelledby="h-set">
+  <div class="setup-head"><h2 id="h-set">What we set up for you</h2><p>Everything you asked for, in plain order.</p></div>
+  <ul class="rows"><li><b>The pixel and booking tracking</b><span>Installed on your booking step and tested, so Meta counts booked calls.</span></li><li><b>Your service catalogue</b><span>The Transformative Process set up as something Meta can promote.</span></li><li><b>One live Sales campaign</b><span>Pointing to one dedicated landing page.</span></li><li><b>Audiences built to settle fast</b><span>Few enough that each gets a clear signal.</span></li><li><b>Two photo and words pairs</b><span>Ready to run now, easy to refresh later.</span></li><li><b>A results page and a handover</b><span>Return on ad spend, cost per booked call, a recorded walkthrough and a plain-language brief.</span></li></ul>
+</section>
+
+<section class="more" aria-labelledby="h-more">
+  <figure class="more-fig"><img src="assets/ad-a.jpg" alt="" width="720" height="1080" loading="lazy"></figure>
+  <div class="more-copy"><h2 id="h-more">See it the way your customer will</h2><p>A short landing page, with a real booking step. When you send the booking, that is the moment we count.</p><a class="btn" href="?view=landing">Try the booking</a></div>
+</section>
+<footer class="foot"><p><b>The Transformative Process</b>, ads and booking set-up. A concept page: the photos, words and your brand name are stand-ins until you send your own.</p></footer>
+</div>
+</section>
+<section class="page" data-view="ads" hidden>
+<header class="rail"><a class="brand" href="screens.html" aria-label="The Transformative Process, overview"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg><b>The Transformative Process</b></a><nav class="rnav" aria-label="Pages"><a href="screens.html" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Overview</span></a><a href="?view=ads" data-nav="ads" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The ads</span></a><a href="?view=funnel" data-nav="funnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The funnel</span></a><a href="?view=landing" data-nav="landing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 14h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Landing page</span></a><a href="?view=handover" data-nav="handover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Handover</span></a></nav></header>
+<div class="main">
+<section class="intro" aria-labelledby="h-ads" data-feeling="wanted"><h1 id="h-ads">Three ads, ready to run in feed and story</h1><p>Each one shows the feeling of the change, not a before and after. Words and photos are stand-ins until you send your own.</p>
+<div class="filters" role="group" aria-label="Show ads by format"><button type="button" aria-pressed="true" data-ff="all">All three</button><button type="button" aria-pressed="false" data-ff="feed">In the feed</button><button type="button" aria-pressed="false" data-ff="story">In stories</button></div></section>
+<div class="ads-grid" data-adsgrid>
+  <div class="ad-slot" data-fmt="feed"><figure class="device feed" data-ad="a">
+  <figcaption class="dev-l">Ad one, in the feed</figcaption>
+  <div class="dev">
+    <div class="f-top"><span class="f-av"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="f-who"><b>Your brand name</b><small>Sponsored</small></span></div>
+    <p class="f-txt">Some chapters need a guide. The Transformative Process is a calm, one-to-one path from where you are to where you want to be. Book a call and tell us where you are starting.</p>
+    <img class="f-img" src="assets/ad-a.jpg" srcset="assets/ad-a-s.jpg 400w, assets/ad-a.jpg 720w" sizes="(max-width: 760px) 70vw, 300px" alt="A calm woman in a white kurta holding a cup by a sunrise window, eyes closed with a soft smile" width="720" height="1080" loading="lazy">
+    <div class="f-cta"><span class="f-cta-t"><b>Feel like yourself again</b><small>A free first conversation</small></span><span class="f-btn">Book a call</span></div>
+  </div>
+</figure><ul class="ready"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Photo fits the feed</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Headline fits</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Button: Book a call</li></ul></div>
+  <div class="ad-slot" data-fmt="feed"><figure class="device feed" data-ad="b">
+  <figcaption class="dev-l">Ad two, in the feed</figcaption>
+  <div class="dev">
+    <div class="f-top"><span class="f-av"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="f-who"><b>Your brand name</b><small>Sponsored</small></span></div>
+    <p class="f-txt">You do not need a new life, just a clearer one. Work one-to-one on what matters to you, at your own pace. Book a call to see if it feels right.</p>
+    <img class="f-img" src="assets/ad-b.jpg" srcset="assets/ad-b-s.jpg 400w, assets/ad-b.jpg 720w" sizes="(max-width: 760px) 70vw, 300px" alt="A man in a pale blue shirt standing easy on a rooftop at sunrise, looking out over the city" width="720" height="1080" loading="lazy">
+    <div class="f-cta"><span class="f-cta-t"><b>Room to breathe, a plan to follow</b><small>One-to-one, at your pace</small></span><span class="f-btn">Book a call</span></div>
+  </div>
+</figure><ul class="ready"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Photo fits the feed</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Headline fits</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Button: Book a call</li></ul></div>
+  <div class="ad-slot" data-fmt="story"><figure class="device story">
+  <figcaption class="dev-l">Ad three, in stories</figcaption>
+  <div class="dev st-dev">
+    <img class="st-img" src="assets/ad-c.jpg" srcset="assets/ad-c-s.jpg 300w, assets/ad-c.jpg 540w" sizes="(max-width: 760px) 60vw, 270px" alt="A young woman walking unhurried through a green park in soft morning light" width="540" height="960" loading="lazy">
+    <div class="st-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="f-top st-top"><span class="f-av"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="f-who"><b>Your brand name</b><small>Sponsored</small></span></div>
+    <div class="st-copy"><p class="st-h">Your next chapter starts quietly.</p><p class="st-s">The Transformative Process</p><span class="f-btn">Book a call</span></div>
+  </div>
+</figure><ul class="ready"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Photo fits a full screen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Words sit clear of the photo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Button: Book a call</li></ul></div>
+</div>
+<section class="pairs" aria-labelledby="h-pairs">
+  <h2 id="h-pairs">Which pair is working? You will see here.</h2>
+  <p>Ad one and ad two run against each other. After launch, the one that brings more booked calls for less gets more of the budget, and you swap in a fresh pair when it tires.</p>
+  <a class="btn" href="?view=funnel">See where the money can leak</a>
+</section>
+<footer class="foot"><p><b>The Transformative Process</b>, ads and booking set-up. A concept page: the photos, words and your brand name are stand-ins until you send your own.</p></footer>
+</div>
+</section>
+<section class="page" data-view="funnel" hidden>
+<header class="rail"><a class="brand" href="screens.html" aria-label="The Transformative Process, overview"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg><b>The Transformative Process</b></a><nav class="rnav" aria-label="Pages"><a href="screens.html" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Overview</span></a><a href="?view=ads" data-nav="ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The ads</span></a><a href="?view=funnel" data-nav="funnel" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The funnel</span></a><a href="?view=landing" data-nav="landing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 14h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Landing page</span></a><a href="?view=handover" data-nav="handover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Handover</span></a></nav></header>
+<div class="main">
+<section class="intro" aria-labelledby="h-fun" data-feeling="clear"><h1 id="h-fun">Where the money leaks, and what we fix first</h1><p>A booked call is what you want. If Meta is counting something else, it spends your budget finding the wrong people.</p></section>
+<div class="fun-page">
+  <div class="fun fun-big" data-funnel>
+  <div class="fun-ctl">
+    <div class="sw-row"><button type="button" class="sw-tg" role="switch" aria-checked="false" data-fix="booking" id="fx-b-fun-big"><i></i></button><label for="fx-b-fun-big"><b>First fix: count bookings, not page views</b><small data-fx-state="booking">Off. The pixel counts every visit.</small></label></div>
+    <div class="sw-row"><button type="button" class="sw-tg" role="switch" aria-checked="false" data-fix="audience" id="fx-a-fun-big"><i></i></button><label for="fx-a-fun-big"><b>Second fix: fewer audiences, one clear signal</b><small data-fx-state="audience">Off. Five audiences split the learning.</small></label></div>
+  </div>
+  <ol class="fun-list">
+    <li class="stg stg-ad" data-stage="ad"><span class="stg-dot" aria-hidden="true"></span><div><h3>The ad</h3><p>Someone sees your photo and your words, and taps Book a call.</p>
+      <div class="slices" data-slices aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="leak" data-leak="audience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.400 2.500-6.500 6-11Z" fill="currentColor"/></svg><span data-leak-t="audience">Leak: five audiences each get a thin slice of the learning, so Meta never settles.</span></p></div></li>
+    <li class="stg" data-stage="landing"><span class="stg-dot" aria-hidden="true"></span><div><h3>The landing page</h3><p>They read about the service and choose a time to talk.</p>
+      <p class="leak" data-leak="booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.400 2.500-6.500 6-11Z" fill="currentColor"/></svg><span data-leak-t="booking">Leak: the pixel counts this visit as a result, even if they leave.</span></p></div></li>
+    <li class="stg" data-stage="booking"><span class="stg-dot" aria-hidden="true"></span><div><h3>The booking</h3><p>They send their name, number and a time for the call.</p></div></li>
+    <li class="stg stg-end" data-stage="count"><span class="stg-dot" aria-hidden="true"></span><div><h3>The result Meta counts</h3><p class="counted" data-counted>Every page view, including people who leave.</p><p class="learn" data-learn>Meta learns from: page views, the wrong signal.</p></div></li>
+  </ol>
+</div>
+  <aside class="why">
+    <h2>Why the booking comes first</h2>
+    <p>A service has no basket. If the pixel counts a page view as a win, Meta learns to find people who click, not people who book, and it never settles.</p>
+    <h2>Why fewer audiences help</h2>
+    <p>Meta needs enough booked calls in one place to learn. Five small audiences each learn slowly. Two clear ones learn faster and cost less to steer.</p>
+    <a class="btn" href="?view=landing">See the booking step</a>
+  </aside>
+</div>
+<footer class="foot"><p><b>The Transformative Process</b>, ads and booking set-up. A concept page: the photos, words and your brand name are stand-ins until you send your own.</p></footer>
+</div>
+</section>
+<section class="page" data-view="landing" hidden>
+<header class="rail"><a class="brand" href="screens.html" aria-label="The Transformative Process, overview"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg><b>The Transformative Process</b></a><nav class="rnav" aria-label="Pages"><a href="screens.html" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Overview</span></a><a href="?view=ads" data-nav="ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The ads</span></a><a href="?view=funnel" data-nav="funnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The funnel</span></a><a href="?view=landing" data-nav="landing" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 14h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Landing page</span></a><a href="?view=handover" data-nav="handover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Handover</span></a></nav></header>
+<div class="main">
+<div class="lp-bar"><span class="lp-brand"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg><b>Your brand name</b></span><span class="lp-note">Landing page preview</span></div>
+<section class="lp-hero" aria-labelledby="h-lp" data-feeling="hopeful">
+  <div class="lp-copy"><h1 id="h-lp">Feel like yourself again</h1><p class="lede">The Transformative Process is a calm, one-to-one path from where you are to where you want to be. Start with a free conversation.</p>
+  <a class="btn" href="#book">Book a call</a></div>
+  <figure class="lp-photo"><img src="assets/ad-a.jpg" alt="A calm woman in a white kurta holding a cup by a sunrise window" width="720" height="1080" loading="lazy"></figure>
+</section>
+<section class="lp-steps" aria-labelledby="h-lps"><h2 id="h-lps">What happens after you book</h2>
+  <ul class="rows"><li><b>We call at your time</b><span>A short, friendly conversation about where you are.</span></li><li><b>You decide if it feels right</b><span>No pressure, no pushing.</span></li><li><b>We plan your path together</b><span>Only if you want to go ahead.</span></li></ul></section>
+<section class="lp-book" id="book" aria-labelledby="h-bk">
+  <div class="bk-form-wrap"><h2 id="h-bk">Choose a time for your call</h2>
+  <form class="bk" data-book novalidate>
+    <label class="fld">Your name<input name="name" autocomplete="name" required data-req></label>
+    <label class="fld">Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-req></label>
+    <fieldset class="when"><legend>When suits you?</legend>
+      <label class="pick"><input type="radio" name="when" value="weekday mornings" checked><span>Weekday mornings</span></label>
+      <label class="pick"><input type="radio" name="when" value="weekday evenings"><span>Weekday evenings</span></label>
+      <label class="pick"><input type="radio" name="when" value="the weekend"><span>The weekend</span></label></fieldset>
+    <p class="err" data-err hidden>Please add your name and mobile number so we can call you.</p>
+    <button class="btn wide" type="submit">Book a call</button>
+  </form>
+  <div class="thanks" data-thanks hidden tabindex="-1"><span class="th-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-thanks-h>Thank you, your call is booked</h3><p data-thanks-p></p></div></div>
+  <aside class="counter" aria-live="polite"><p class="ct-k">What the pixel sees</p><p class="ct-s" data-pixel>Waiting for a booking. Nothing is counted until someone books.</p>
+  <ol class="ct-trail"><li data-t="visit">Visit the page</li><li data-t="booking">Send the booking</li><li data-t="count">Booking counted</li></ol>
+  <p class="ct-n">Try it: fill the form and press Book a call.</p></aside>
+</section>
+<footer class="foot"><p><b>The Transformative Process</b>, ads and booking set-up. A concept page: the photos, words and your brand name are stand-ins until you send your own.</p></footer>
+</div>
+</section>
+<section class="page" data-view="handover" hidden>
+<header class="rail"><a class="brand" href="screens.html" aria-label="The Transformative Process, overview"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F6B73C"/><path d="M5 20c3-5 7-7 11-7s8 2 11 7" fill="none" stroke="#C23A24" stroke-width="2.6" stroke-linecap="round"/><path d="M8 24h16" stroke="#252A37" stroke-width="2.6" stroke-linecap="round"/></svg><b>The Transformative Process</b></a><nav class="rnav" aria-label="Pages"><a href="screens.html" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Overview</span></a><a href="?view=ads" data-nav="ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The ads</span></a><a href="?view=funnel" data-nav="funnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>The funnel</span></a><a href="?view=landing" data-nav="landing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 14h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Landing page</span></a><a href="?view=handover" data-nav="handover" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Handover</span></a></nav></header>
+<div class="main">
+<section class="intro" aria-labelledby="h-ho" data-feeling="calm"><h1 id="h-ho">Your results page and handover</h1><p>You get a simple page for the two numbers that matter, a recorded walkthrough and a brief in plain words. Nothing here shows results yet, because nothing has run.</p></section>
+<section class="dash" aria-labelledby="h-dash">
+  <h2 id="h-dash">Your results page</h2>
+  <div class="dash-grid">
+    <div class="metric"><p class="m-l">Return on ad spend</p><p class="m-v">Appears after launch</p></div>
+    <div class="metric"><p class="m-l">Cost per booked call</p><p class="m-v">Appears after launch</p></div>
+    <div class="metric"><p class="m-l">Booked calls</p><p class="m-v">Appears after launch</p></div>
+  </div>
+  <div class="trend" role="img" aria-label="Empty results graph, filled in after launch"><p>Your results draw here once the campaign has been running for a few days.</p></div>
+  <table class="adtab"><thead><tr><th scope="col">Ad</th><th scope="col">Where it shows</th><th scope="col">Status</th></tr></thead><tbody>
+    <tr><th scope="row">Ad one, Feel like yourself again</th><td>Feed</td><td>Ready to launch</td></tr>
+    <tr><th scope="row">Ad two, Room to breathe</th><td>Feed</td><td>Ready to launch</td></tr>
+    <tr><th scope="row">Ad three, Your next chapter</th><td>Stories</td><td>Ready to launch</td></tr></tbody></table>
+</section>
+<section class="need" aria-labelledby="h-need">
+  <div class="need-copy"><h2 id="h-need">One question, so we set up the right booking count</h2><p>Where does a person book a call today?</p>
+  <div class="pick-row" role="radiogroup" aria-label="Where do people book?">
+    <label class="pick"><input type="radio" name="where" value="page" checked><span>On my landing page</span></label>
+    <label class="pick"><input type="radio" name="where" value="tool"><span>In a separate booking tool</span></label></div>
+  <p class="need-ans" data-need aria-live="polite">We put the pixel on your landing page and count the moment the booking form is sent.</p></div>
+  <ul class="rows"><li><b>Send us</b><span>Your logo and photos, the landing page link and access to your Meta account.</span></li><li><b>You get</b><span>The live campaign, two pairs to refresh, the results page, a recorded walkthrough and the brief below.</span></li></ul>
+</section>
+<section class="walk" aria-labelledby="h-walk"><h2 id="h-walk">Recorded walkthrough, in three short parts</h2>
+  <ul class="vids"><li><a href="?view=handover#h-walk"><img src="assets/ad-a-s.jpg" alt="" width="400" height="600" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C23A24"/><path d="M10 8l6 4-6 4Z" fill="#fff"/></svg><b>Watch your results</b><span>Where to look each week, and what a good week looks like.</span></a></li><li><a href="?view=handover#h-walk"><img src="assets/ad-b-s.jpg" alt="" width="400" height="600" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C23A24"/><path d="M10 8l6 4-6 4Z" fill="#fff"/></svg><b>Copy a winning ad</b><span>How to duplicate what works without restarting the learning.</span></a></li><li><a href="?view=handover#h-walk"><img src="assets/ad-c-s.jpg" alt="" width="400" height="600" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#C23A24"/><path d="M10 8l6 4-6 4Z" fill="#fff"/></svg><b>Raise the budget safely</b><span>How to grow in small steps that Meta can follow.</span></a></li></ul></section>
+<section class="brief" aria-labelledby="h-brief"><h2 id="h-brief">Your brief, in plain words</h2>
+  <div class="brief-list"><details class="fq" open><summary>How to check your results</summary><p>Open the results page once a week, not every day. Look at two things: what you pay for each booked call, and the return on what you spend. Daily swings are normal, so judge a whole week.</p></details><details class="fq"><summary>How to copy a winning ad</summary><p>When one ad brings booked calls for less, copy it rather than editing it. Editing can restart Meta’s learning. Give the copy a fresh photo or fresh words and let both run.</p></details><details class="fq"><summary>How to raise the budget safely</summary><p>Raise the budget in small steps and wait a few days between each. Big jumps can unsettle what Meta has learned. If results slip after a rise, step back a little.</p></details></div></section>
+<footer class="foot"><p><b>The Transformative Process</b>, ads and booking set-up. A concept page: the photos, words and your brand name are stand-ins until you send your own.</p></footer>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var VIEWS=['home','ads','funnel','landing','handover'];
+var qs=new URLSearchParams(location.search),v=qs.get('view');if(VIEWS.indexOf(v)<0)v='home';
+document.querySelectorAll('section.page').forEach(function(s){if(s.getAttribute('data-view')===v){s.hidden=false}else{s.remove()}});
+function q(s,r){return (r||document).querySelector(s)}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+/* funnel */
+qa('[data-funnel]').forEach(function(root){
+ var st={booking:false,audience:false};
+ function render(){
+  root.classList.toggle('fix-booking',st.booking);root.classList.toggle('fix-audience',st.audience);
+  qa('[data-fix]',root).forEach(function(b){b.setAttribute('aria-checked',st[b.dataset.fix])});
+  q('[data-fx-state=booking]',root).textContent=st.booking?'On. The pixel waits for the booking.':'Off. The pixel counts every visit.';
+  q('[data-fx-state=audience]',root).textContent=st.audience?'On. Two audiences share one clear signal.':'Off. Five audiences split the learning.';
+  var lb=q('[data-leak=booking]',root),la=q('[data-leak=audience]',root);
+  lb.classList.toggle('fixed',st.booking);la.classList.toggle('fixed',st.audience);
+  q('[data-leak-t=booking]',root).textContent=st.booking?'Fixed: the pixel now waits for the booking, not the visit.':'Leak: the pixel counts this visit as a result, even if they leave.';
+  q('[data-leak-t=audience]',root).textContent=st.audience?'Fixed: two audiences share one clear signal, so Meta settles sooner.':'Leak: five audiences each get a thin slice of the learning, so Meta never settles.';
+  q('[data-stage=landing]',root).className='stg '+(st.booking?'ok':'lit');
+  q('[data-stage=ad]',root).className='stg stg-ad '+(st.audience?'ok':'lit');
+  qa('[data-slices] i',root).forEach(function(i,k){i.classList.toggle('off',st.audience&&k>1)});
+  q('[data-counted]',root).textContent=st.booking?'Each booked call, and only booked calls.':'Every page view, including people who leave.';
+  var lr=q('[data-learn]',root);lr.textContent=st.booking?'Meta learns from: booked calls, the right signal.':'Meta learns from: page views, the wrong signal.';
+  q('[data-stage=count]',root).className='stg stg-end '+(st.booking?'ok':'lit')}
+ root.addEventListener('click',function(e){var b=e.target.closest('[data-fix]');if(!b)return;st[b.dataset.fix]=!st[b.dataset.fix];render()});
+ render();
+});
+/* ads filter */
+qa('[data-ff]').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.ff;qa('[data-ff]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});qa('.ad-slot').forEach(function(s){s.hidden=!(f==='all'||s.dataset.fmt===f)})})});
+/* booking */
+var form=q('[data-book]');
+if(form){form.addEventListener('submit',function(e){e.preventDefault();var ok=true;qa('[data-req]',form).forEach(function(i){var bad=!i.value.trim();i.setAttribute('aria-invalid',bad);if(bad)ok=false});
+ var err=q('[data-err]');err.hidden=ok;if(!ok){q('[aria-invalid=true]',form).focus();return}
+ var nm=form.name.value.trim().split(' ')[0],w=form.querySelector('input[name=when]:checked').value;
+ form.hidden=true;var th=q('[data-thanks]');th.hidden=false;q('[data-thanks-h]').textContent='Thank you, '+nm+', your call is booked';
+ q('[data-thanks-p]').textContent='We will ring '+form.phone.value.trim()+' on '+w+'. There is nothing to prepare.';
+ var c=q('.counter');c.classList.add('done');q('[data-pixel]').textContent='Booking counted. This is the one moment the pixel counts.';
+ qa('[data-t=booking],[data-t=count]').forEach(function(l){l.classList.add('on')});th.focus()});
+ qa('[data-req]',form).forEach(function(i){i.addEventListener('input',function(){if(i.value.trim())i.removeAttribute('aria-invalid')})})}
+/* where do people book */
+qa('input[name=where]').forEach(function(r){r.addEventListener('change',function(){q('[data-need]').textContent=r.value==='page'?'We put the pixel on your landing page and count the moment the booking form is sent.':'We put the pixel on the confirmation step of your booking tool, so only finished bookings are counted.'})});
+})();
+</script>
+</body>
+</html>
