@@ -1,0 +1,6 @@
+empty_block: PASS
+visible_notes: PASS
+client_photo: PASS
+headline: PASS
+slop: PASS score=2
+proofs_present: PASS
