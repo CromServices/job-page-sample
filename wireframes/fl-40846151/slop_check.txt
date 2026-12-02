@@ -1,0 +1,43 @@
+{
+ "score": 17,
+ "threshold": 40,
+ "pass": true,
+ "hard_fail": [],
+ "points": {
+  "C-CARDS": 3,
+  "O-FONT-COUNT": 5,
+  "O-GRADIENT-BLOB": 3,
+  "O-PILLS": 2,
+  "O-TYPE-SCALE": 4
+ },
+ "counts": {
+  "O-GRADIENT-BLOB": 1,
+  "O-FONT-COUNT": 1,
+  "O-TYPE-SCALE": 1
+ },
+ "metrics": {
+  "content_sha256": "6d71ff8a27d5778ab7afa286f8c910009ecc22334c905951431dc2daed12a7d0",
+  "checker_version": "1",
+  "headings_h1_h2": 14,
+  "eyebrow_ratio": 0.0,
+  "sections": 6,
+  "three_up_grids": 0,
+  "boxed_block_ratio": 0.12,
+  "slogan_ratio": 0.0,
+  "pills": 10,
+  "sample_mentions": 1,
+  "font_families": [
+   "anybody",
+   "big shoulders display",
+   "instrument sans",
+   "space grotesk",
+   "urbanist"
+  ],
+  "distinct_spacing_values": 16,
+  "distinct_font_sizes": 16
+ },
+ "score_original": 17,
+ "override_verified": false,
+ "override_proposed_ids": [],
+ "override_effective_ids": []
+}
