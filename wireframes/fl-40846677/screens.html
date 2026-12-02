@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Flowers, sample site rebuild on new WordPress</title>
+<meta name="description" content="A florist's whole site copied onto new WordPress from what's public: side by side, what we copied, every address and search listing, upkeep notes and the switch-over.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-400-800-latin.woff2) format("woff2")}
+:root{--ink:#0B0E2E;--ink2:#171B45;--ultra:#2F35C8;--deep:#1F2396;--mist:#F0F1FE;--peri:#A9B4FF;--tang:#FF8A2A;--green:#0F7044;--muted:#4A4E6E;--soft:#C7CCF2;--line:#D6D9F2;--white:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--ultra)}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:40px;font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:999px;background:var(--ultra);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(47,53,200,.25)}
+.btn:hover{background:var(--deep)}
+.ghost{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--ultra);background:#fff;color:var(--ultra);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.ghost[aria-pressed=true]{background:var(--ultra);color:#fff}
+:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:32px;padding:12px 48px;background:#fff;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--deep);font-weight:800;font-size:18px;line-height:1.1;white-space:nowrap}
+.mark small{display:block;font-weight:600;font-size:14px;color:var(--muted)}
+.sprig{width:22px;height:32px}
+.views{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.views a{padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.views a:hover{background:var(--mist)}
+.views a[aria-current=page]{background:var(--ink);color:#fff}
+main{overflow:hidden}
+.sec{position:relative;padding:96px 48px;max-width:1440px;margin:0 auto}
+.sec-head{max-width:760px;margin-bottom:48px}
+.sec-head p{margin-top:16px;color:var(--muted)}
+/* hero: words left, owner right, tangerine thread on the join */
+.hero{display:grid;grid-template-columns:1fr 1.12fr;min-height:calc(100vh - 69px);max-height:860px;background:var(--mist);position:relative}
+.hero-photo{order:2;position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.hero-photo::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:4px;background:var(--tang);z-index:2}
+.hero-photo::after{content:"";position:absolute;left:-12px;top:50%;width:24px;height:24px;border-radius:50%;background:var(--tang);border:5px solid var(--mist);z-index:3}
+.hero-words{order:1;align-self:center;padding:64px 64px 64px 48px;max-width:680px;margin-left:auto}
+h1{font-size:60px;font-weight:800;color:var(--ink);text-wrap:balance}
+h2{text-wrap:balance}
+.lead{margin:24px 0 32px;font-size:22px;color:var(--muted)}
+.carried{display:flex;gap:32px;margin:48px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.carried div{display:flex;flex-direction:column-reverse}
+.carried dd{margin:0;font-size:40px;font-weight:800;color:var(--deep);line-height:1}
+.carried dt{font-size:16px;color:var(--muted);margin-top:4px}
+.carried-note{font-size:16px;color:var(--muted)}
+/* compare */
+.cmp-tools,.map-tools{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:24px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--mist);gap:4px}
+.seg button{min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cmp{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(11,14,46,.18);background:#fff;border:1px solid var(--line);aspect-ratio:960/648;max-width:1080px}
+.cmp .layer{position:absolute;inset:0;background:#fff}
+.cmp .layer.new{clip-path:inset(0 0 0 calc(var(--x)*1%))}
+.bar{display:flex;align-items:center;gap:6px;height:48px;padding:0 16px;background:#F7F8FF;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.addr{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:4px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--muted);transition:box-shadow .3s}
+.addr b{color:var(--ink);font-weight:600}
+.addr svg{width:14px;height:14px;color:var(--green)}
+.layer.new .addr{margin-left:auto}
+.cmp.spot .addr{box-shadow:0 0 0 3px var(--tang)}
+.seam{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:4px;margin-left:-2px;background:var(--tang);pointer-events:none;z-index:3}
+.seam span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--tang);box-shadow:0 6px 18px rgba(11,14,46,.3)}
+.seam span::before,.seam span::after{content:"";position:absolute;top:15px;border:7px solid transparent}
+.seam span::before{left:3px;border-right-color:var(--ink)}
+.seam span::after{right:3px;border-left-color:var(--ink)}
+.cmp input[type=range]{position:absolute;inset:48px 0 0 0;width:100%;height:calc(100% - 48px);margin:0;opacity:0;cursor:ew-resize;z-index:4}
+.cmp:has(input:focus-visible) .seam span{outline:3px solid var(--ink);outline-offset:2px}
+.spot-note{margin-top:24px;max-width:760px;padding:16px 24px;border-left:4px solid var(--tang);background:var(--mist)}
+.ms-host{position:relative;overflow:hidden;width:100%;aspect-ratio:960/600}
+/* the stand-in site (Larkspur's own pages) */
+.ms{position:absolute;left:0;top:0;width:960px;height:600px;transform-origin:0 0;background:#fff;color:#0B0E2E;font-size:16px}
+.ms-top{display:flex;align-items:center;gap:28px;height:64px;padding:0 36px;border-bottom:1px solid #E6E8F8}
+.ms-mark{font-weight:800;font-size:22px;color:#1F2396;margin-right:auto}
+.ms-nav{display:flex;gap:22px;font-size:16px}
+.ms-cta{padding:8px 16px;border-radius:999px;background:#2F35C8;color:#fff;font-weight:700;font-size:14px}
+.ms-hero{display:grid;grid-template-columns:1.1fr 1fr;height:356px}
+.ms-hero img{width:100%;height:356px;object-fit:cover}
+.ms-copy{padding:44px 40px;background:#F0F1FE}
+.ms-h{font-size:36px;font-weight:800;line-height:1.1;color:#0B0E2E}
+.ms-p{margin-top:14px;font-size:16px;color:#4A4E6E}
+.ms-btn{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:#2F35C8;color:#fff;font-weight:700;font-size:14px}
+.ms-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 36px}
+.ms-strip span{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:16px}
+.ms-strip img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+/* pulled */
+.tally-head,.tally{display:grid;grid-template-columns:minmax(0,1.6fr) 96px minmax(80px,1fr) 140px;align-items:center;gap:24px}
+.tally-head{font-size:14px;font-weight:700;color:var(--muted);padding:0 0 8px}
+.tally-head span:nth-child(2){text-align:right}
+.tallies{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tally{padding:20px 0;border-bottom:1px solid var(--line)}
+.t-name{font-weight:700;font-size:22px}
+.t-name small{display:block;font-weight:400;font-size:16px;color:var(--muted);margin-top:4px}
+.t-old b,.t-new b{font-size:40px;font-weight:800;line-height:1}
+.t-old{text-align:right;color:var(--muted)}
+.t-new{display:flex;align-items:center;gap:12px;color:var(--deep)}
+.ok{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff}
+.ok svg{width:28px;height:28px}
+.t-thread{position:relative;height:4px;background:var(--line);border-radius:2px}
+.t-thread i{position:absolute;inset:0;background:var(--tang);border-radius:2px;transform-origin:left;transform:scaleX(1)}
+.replaying .t-thread i{animation:fill 1.2s ease-out both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
+.behind{margin-top:64px;max-width:820px;padding:32px 0 0;border-top:1px solid var(--line)}
+.plain{margin:16px 0 0;padding-left:20px}
+.plain li{margin-bottom:12px}
+/* map (the wow) */
+.map{background:linear-gradient(var(--mist),var(--mist)) no-repeat;}
+.find{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid #8C90B0;background:#fff;flex:1 1 240px;max-width:360px}
+.find svg{width:20px;height:20px;color:var(--muted);flex:none}
+.find input{border:0;outline:0;font:inherit;font-size:16px;width:100%;background:transparent;color:var(--ink)}
+.find:focus-within{border-color:var(--ultra);box-shadow:0 0 0 3px var(--tang)}
+.map-tools .btn{margin-left:auto}
+.sweep-line{margin-bottom:16px;font-weight:700;color:var(--muted)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start}
+.rows-wrap{position:relative;background:#fff;border:1px solid var(--line);border-width:1px 0}
+.rows-wrap::before{content:"";position:absolute;left:calc(58% - 2px);top:0;bottom:0;width:0}
+.rows-head,.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 32px;gap:16px;align-items:center}
+.rows-head{padding:12px 20px;font-size:14px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);background:#F7F8FF}
+.rows{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}
+.row{width:100%;padding:14px 20px;border:0;border-bottom:1px solid #E9EBF8;background:#fff;font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:background .2s}
+.row:hover{background:var(--mist)}
+.row[aria-pressed=true]{background:var(--ink);color:#fff}
+.row[aria-pressed=true] .r-old,.row[aria-pressed=true] .r-new{color:var(--soft)}
+.r-name{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-addr{display:contents}
+.r-old,.r-new{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-state{display:inline-flex;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);color:transparent}
+.r-state svg{width:24px;height:24px}
+.row.done .r-state{background:var(--green);border-color:var(--green);color:#fff}
+.row.now{box-shadow:inset 4px 0 0 var(--tang)}
+.preview{position:sticky;top:96px}
+.pv-frame{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(11,14,46,.16);transition:box-shadow .3s}
+.pv-frame.glow{box-shadow:0 0 0 4px var(--tang),0 24px 60px rgba(11,14,46,.16)}
+.listing{margin-top:24px;padding:24px 0 0;border-top:4px solid var(--tang)}
+.listing h3{font-size:16px;color:var(--muted);margin-bottom:12px}
+.l-site{font-size:14px;color:var(--ink)}
+.l-site span{margin-left:8px;color:var(--muted)}
+.l-title{margin-top:4px;font-size:22px;font-weight:700;color:var(--ultra);line-height:1.25}
+.l-desc{margin-top:6px;font-size:16px;color:var(--muted)}
+.l-same{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.l-same div{display:flex;gap:8px}
+.l-same dt{color:var(--muted)}
+.l-same dd{margin:0;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--green)}
+.l-same svg{width:18px;height:18px}
+.matched,.home-band{margin-top:48px;padding:48px;border-radius:28px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.matched::before,.home-band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--tang)}
+.m-big{font-size:40px;font-weight:800;line-height:1.1;color:#fff;margin-bottom:12px}
+.matched p:not(.m-big),.home-band p:not(.m-big){color:var(--soft)}
+/* next */
+.next h2{margin-bottom:32px}
+.next-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.next-list a{display:grid;grid-template-columns:320px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.next-list b{font-size:22px;color:var(--ultra)}
+.next-list span{color:var(--muted)}
+.next-list a:hover b{text-decoration:underline}
+/* upkeep */
+.up-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:64px;align-items:start}
+.up-main h3{margin:48px 0 12px}
+.up-main h3:first-child{margin-top:0}
+.up-main>p{max-width:680px;color:var(--ink)}
+.hint{color:var(--muted);font-size:16px;margin-bottom:12px}
+.addons{border-top:1px solid var(--line)}
+.addon{border-bottom:1px solid var(--line)}
+.addon summary{display:grid;grid-template-columns:200px 1fr 24px;gap:16px;padding:18px 0;cursor:pointer;list-style:none}
+.addon summary::-webkit-details-marker{display:none}
+.addon summary::after{content:"+";font-size:22px;font-weight:700;color:var(--ultra);line-height:1}
+.addon[open] summary::after{content:"\2212"}
+.addon summary span{color:var(--muted)}
+.addon p{padding:0 0 18px 216px;color:var(--ink)}
+.routine{position:sticky;top:96px;padding:32px;border-radius:28px;background:var(--ink);color:#fff}
+.routine h3{color:#fff}
+.checks{list-style:none;margin:20px 0;padding:0}
+.checks li{margin-bottom:12px}
+.checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.checks input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--tang)}
+.routine .checks label{color:var(--soft)}
+.rt-count{font-weight:700;color:var(--tang);margin-bottom:24px}
+/* domain */
+.dm-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.dm-words{position:sticky;top:96px}
+.dm-words>p{margin:20px 0 32px;color:var(--muted)}
+.dm-count{margin-top:16px !important;margin-bottom:32px !important;font-weight:700;color:var(--ink) !important}
+.dm-photo{border-radius:28px;width:100%;max-width:460px;aspect-ratio:4/3;object-fit:cover}
+.stops{list-style:none;margin:0;padding:0 0 0 48px;position:relative}
+.stops::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--tang);border-radius:2px}
+.stop{position:relative;padding:0 0 48px}
+.knot{position:absolute;left:-48px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--tang)}
+.stop.full .knot{background:var(--tang)}
+.when{font-size:16px;font-weight:700;color:var(--muted)}
+.stop h3{font-size:28px;margin:4px 0 0}
+.stop .checks{padding:4px 0 0}
+.stop .checks li:last-child{margin-bottom:0}
+footer{padding:32px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
+[hidden]{display:none !important}
+@media (max-width:1100px){.hero{grid-template-columns:1fr 1fr}h1{font-size:48px}.hero-words{padding:48px 40px}}
+@media (max-width:820px){
+ body{font-size:17px}
+ .top{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px}
+ .views{margin-left:0;margin-right:-16px;padding-right:16px}
+ .sec{padding:64px 20px}
+ h1{font-size:36px}h2{font-size:30px}
+ .hero{display:flex;flex-direction:column;min-height:0;max-height:none}
+ .hero-photo{order:0;aspect-ratio:720/520}
+ .hero-photo::before{left:0;right:0;top:auto;bottom:-2px;width:auto;height:4px}
+ .hero-photo::after{left:50%;top:auto;bottom:-12px;margin-left:-12px}
+ .hero-words{order:1;padding:32px 20px 48px;margin:0}
+ .lead{font-size:18px;margin:16px 0 24px}
+ .carried{gap:24px;margin-top:32px}.carried dd{font-size:30px}
+ .cmp{border-radius:20px;aspect-ratio:auto;height:calc((100vw - 40px)*.625 + 48px)}
+ .seam span{width:40px;height:40px;margin:-20px 0 0 -20px}.seam span::before,.seam span::after{top:13px}
+ .addr{margin-left:4px;font-size:14px;padding:2px 10px}
+ .tally-head{display:none}
+ .tally{grid-template-columns:1fr auto auto;grid-template-areas:"n n n" "o t w";gap:8px 16px}
+ .t-name{grid-area:n;font-size:22px}.t-old{grid-area:o;text-align:left}.t-thread{grid-area:t;width:64px}.t-new{grid-area:w}
+ .t-old b,.t-new b{font-size:30px}
+ .map-tools .btn{margin-left:0;width:100%}
+ .find{max-width:none}
+ .map-grid{display:flex;flex-direction:column-reverse;gap:24px}
+ .preview{position:static}
+ .rows-head{display:none}
+ .row{grid-template-columns:1fr 28px;grid-template-areas:"n s" "a s";gap:2px 12px}
+ .r-name{grid-area:n;white-space:normal}
+ .r-addr{display:block;grid-area:a}
+ .r-new{display:none}
+ .r-state{grid-area:s}
+ .rows{max-height:420px}
+ .matched,.home-band{padding:32px 24px}.m-big{font-size:30px}
+ .next-list a{grid-template-columns:1fr;gap:4px}
+ .up-grid,.dm-grid{grid-template-columns:1fr;gap:48px}
+ .routine,.dm-words{position:static}
+ .addon summary{grid-template-columns:1fr 24px}
+ .addon summary span{grid-column:1}
+ .addon summary::after{grid-row:1;grid-column:2}
+ .addon p{padding-left:0}
+ .stops{padding-left:40px}.knot{left:-40px}.stops::before{left:10px}
+ .stop h3{font-size:22px}
+ footer{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="screens.html" aria-label="Larkspur Flowers site rebuild, overview"><svg class="sprig" viewBox="0 0 28 40" aria-hidden="true" focusable="false"><path d="M14 39V6" stroke="#1F2396" stroke-width="2" stroke-linecap="round"/><g fill="#2F35C8"><ellipse cx="14" cy="5" rx="3" ry="4"/><ellipse cx="9" cy="12" rx="3.2" ry="2.4"/><ellipse cx="19" cy="12" rx="3.2" ry="2.4"/><ellipse cx="8.5" cy="19.5" rx="3.4" ry="2.5"/><ellipse cx="19.5" cy="19.5" rx="3.4" ry="2.5"/></g><g fill="#A9B4FF"><ellipse cx="9" cy="27" rx="3.4" ry="2.5"/><ellipse cx="19" cy="27" rx="3.4" ry="2.5"/></g></svg><span>Larkspur Flowers<small>your site, rebuilt</small></span></a>
+  <nav class="views" aria-label="Walk-through"><a href="screens.html" data-nav="home">Overview</a><a href="?view=compare" data-nav="compare">Side by side</a><a href="?view=pulled" data-nav="pulled">What we copied</a><a href="?view=map" data-nav="map">Every address</a><a href="?view=upkeep" data-nav="upkeep">Keeping it running</a><a href="?view=domain" data-nav="domain">Switching over</a></nav>
+</header>
+<main id="main">
+<section class="hero" id="top" data-views="home" data-feeling="relief" aria-labelledby="h1">
+  <div class="hero-photo">
+    <picture>
+      <source media="(min-width: 821px)" srcset="assets/hero-d.jpg" width="1280" height="720">
+      <img src="assets/hero-phone-720.jpg" width="720" height="600" alt="The owner of Larkspur Flowers smiling with relief at her laptop in her bright white shop, hand on her chest" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="hero-words">
+    <h1 id="h1">Your whole site back, every page right where you left it.</h1>
+    <p class="lead">Locked out of your old host? We copy everything anyone can see, every page, journal post, photo and search listing, onto a fresh WordPress site. No old logins needed.</p>
+    <a class="btn" href="#compare">Bring my site back</a>
+    <dl class="carried">
+      <div><dt>Pages</dt><dd>14</dd></div>
+      <div><dt>Journal posts</dt><dd>38</dd></div>
+      <div><dt>Photos</dt><dd>412</dd></div>
+    </dl>
+    <p class="carried-note">All carried over to the new copy, at the same addresses.</p>
+  </div>
+</section>
+<section class="compare sec" id="compare" data-views="home compare" data-feeling="sure" aria-labelledby="cmp-h">
+  <div class="sec-head">
+    <h2 id="cmp-h">Drag the line and see your old site and the new copy match.</h2>
+    <p>Your old site on one side, the new copy on the other, in the same frame. Same words, same photos, same menus, same buttons.</p>
+  </div>
+  <div class="cmp-tools">
+    <div class="seg" role="group" aria-label="Page to compare">
+      <button type="button" data-cmp="0" aria-pressed="true">Home</button>
+      <button type="button" data-cmp="4" aria-pressed="false">Weddings</button>
+      <button type="button" data-cmp="post" aria-pressed="false">A journal post</button>
+    </div>
+    <button type="button" class="ghost" data-spot aria-pressed="false">Spot the difference</button>
+  </div>
+  <div class="cmp" data-cmp-frame style="--x:50">
+    <div class="layer old">
+      <div class="bar"><i></i><i></i><i></i><span class="addr" data-addr-old>Old site&nbsp;&nbsp;<b>/</b></span></div>
+      <div class="ms-host" data-ms="old" role="img" aria-label="Old site"></div>
+    </div>
+    <div class="layer new">
+      <div class="bar"><i></i><i></i><i></i><span class="addr" data-addr-new><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Private preview&nbsp;&nbsp;<b>/</b></span></div>
+      <div class="ms-host" data-ms="new" role="img" aria-label="New copy"></div>
+    </div>
+    <div class="seam" aria-hidden="true"><span></span></div>
+    <label class="sr" for="wipe">Drag to compare the old site and the new copy</label>
+    <input id="wipe" type="range" min="0" max="100" value="50" data-wipe>
+  </div>
+  <p class="spot-note" data-spot-note hidden>Only two things changed: the address shows the private preview while we work, and the padlock is new because the new host keeps the site secure. Everything else is word for word.</p>
+</section>
+<section class="pulled sec" data-views="pulled" data-feeling="reassured" aria-labelledby="pl-h">
+  <div class="sec-head">
+    <h2 id="pl-h">Everything anyone could see, copied across.</h2>
+    <p>We read your site from the outside, the way a visitor does, and rebuilt it piece by piece. Here's what came over.</p>
+  </div>
+  <div class="tally-head" aria-hidden="true"><span></span><span>Old site</span><span></span><span>New copy</span></div>
+  <ul class="tallies" data-tallies><li class="tally">
+      <span class="t-name">Pages<small>Home, flowers, weddings, workshops, delivery, about, visit, questions, contact and the rest</small></span>
+      <span class="t-old"><span class="sr">Old site: </span><b data-n="14">14</b></span>
+      <span class="t-thread" aria-hidden="true"><i></i></span>
+      <span class="t-new"><span class="sr">New copy: </span><b data-n="14">14</b><em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+    </li><li class="tally">
+      <span class="t-name">Journal posts<small>Every post, with its date, photos and the words exactly as written</small></span>
+      <span class="t-old"><span class="sr">Old site: </span><b data-n="38">38</b></span>
+      <span class="t-thread" aria-hidden="true"><i></i></span>
+      <span class="t-new"><span class="sr">New copy: </span><b data-n="38">38</b><em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+    </li><li class="tally">
+      <span class="t-name">Photos<small>96 flower photos, 120 in the wedding gallery, 152 in journal posts, 44 on other pages</small></span>
+      <span class="t-old"><span class="sr">Old site: </span><b data-n="412">412</b></span>
+      <span class="t-thread" aria-hidden="true"><i></i></span>
+      <span class="t-new"><span class="sr">New copy: </span><b data-n="412">412</b><em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+    </li><li class="tally">
+      <span class="t-name">Link addresses<small>One for each page and post, kept exactly the same</small></span>
+      <span class="t-old"><span class="sr">Old site: </span><b data-n="52">52</b></span>
+      <span class="t-thread" aria-hidden="true"><i></i></span>
+      <span class="t-new"><span class="sr">New copy: </span><b data-n="52">52</b><em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+    </li><li class="tally">
+      <span class="t-name">Search titles<small>The blue line people click on in search results</small></span>
+      <span class="t-old"><span class="sr">Old site: </span><b data-n="52">52</b></span>
+      <span class="t-thread" aria-hidden="true"><i></i></span>
+      <span class="t-new"><span class="sr">New copy: </span><b data-n="52">52</b><em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+    </li><li class="tally">
+      <span class="t-name">Search descriptions<small>The two lines of words under each search title</small></span>
+      <span class="t-old"><span class="sr">Old site: </span><b data-n="52">52</b></span>
+      <span class="t-thread" aria-hidden="true"><i></i></span>
+      <span class="t-new"><span class="sr">New copy: </span><b data-n="52">52</b><em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+    </li><li class="tally">
+      <span class="t-name">Menus<small>The top menu and the footer links, in the same order</small></span>
+      <span class="t-old"><span class="sr">Old site: </span><b data-n="2">2</b></span>
+      <span class="t-thread" aria-hidden="true"><i></i></span>
+      <span class="t-new"><span class="sr">New copy: </span><b data-n="2">2</b><em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+    </li><li class="tally">
+      <span class="t-name">Forms<small>Contact and wedding enquiry, sending to the same email</small></span>
+      <span class="t-old"><span class="sr">Old site: </span><b data-n="2">2</b></span>
+      <span class="t-thread" aria-hidden="true"><i></i></span>
+      <span class="t-new"><span class="sr">New copy: </span><b data-n="2">2</b><em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+    </li></ul>
+  <div class="acts"><a class="btn" href="?view=map">See every address</a><button type="button" class="ghost" data-replay>Replay the copy</button></div>
+  <div class="behind">
+    <h3>What sits behind the old login</h3>
+    <ul class="plain">
+      <li><b>Messages from your forms</b> are already in your inbox, so there's nothing to move. New ones arrive at the same email.</li>
+      <li><b>Old passwords and settings</b> stay with the old host. We set up fresh ones on the new site and hand them straight to you.</li>
+    </ul>
+  </div>
+</section>
+<section class="map sec" id="map" data-views="home map" data-feeling="sure" aria-labelledby="map-h">
+  <div class="sec-head">
+    <h2 id="map-h">Every address carried over, word for word.</h2>
+    <p>Each page keeps its link address, its search title and its search description. Tap any page to see it rebuilt, and how it shows in search.</p>
+  </div>
+  <div class="map-tools">
+    <div class="seg" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All 52</button>
+      <button type="button" data-f="page" aria-pressed="false">Pages 14</button>
+      <button type="button" data-f="post" aria-pressed="false">Journal 38</button>
+    </div>
+    <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><label class="sr" for="find">Find a page or address</label><input id="find" type="search" placeholder="Find a page or address" data-find autocomplete="off"></div>
+    <button type="button" class="btn" data-sweep>Check every address</button>
+  </div>
+  <p class="sweep-line" data-sweep-line aria-live="polite">52 addresses ready to check.</p>
+  <div class="map-grid">
+    <div class="rows-wrap">
+      <div class="rows-head" aria-hidden="true"><span>Page</span><span>Old site</span><span>New copy</span><span></span></div>
+      <ul class="rows" data-rows><li><button type="button" class="row" data-i="0" data-k="page" aria-pressed="false">
+        <span class="r-name">Home</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/</span><span class="r-new"><span class="sr">New address </span>/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="1" data-k="page" aria-pressed="false">
+        <span class="r-name">Our flowers</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/flowers/</span><span class="r-new"><span class="sr">New address </span>/flowers/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="2" data-k="page" aria-pressed="false">
+        <span class="r-name">Bouquets</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/flowers/bouquets/</span><span class="r-new"><span class="sr">New address </span>/flowers/bouquets/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="3" data-k="page" aria-pressed="false">
+        <span class="r-name">Plants</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/flowers/plants/</span><span class="r-new"><span class="sr">New address </span>/flowers/plants/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="4" data-k="page" aria-pressed="false">
+        <span class="r-name">Weddings</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/weddings/</span><span class="r-new"><span class="sr">New address </span>/weddings/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="5" data-k="page" aria-pressed="false">
+        <span class="r-name">Workshops</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/workshops/</span><span class="r-new"><span class="sr">New address </span>/workshops/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="6" data-k="page" aria-pressed="false">
+        <span class="r-name">Work flowers</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/work-flowers/</span><span class="r-new"><span class="sr">New address </span>/work-flowers/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="7" data-k="page" aria-pressed="false">
+        <span class="r-name">Sympathy flowers</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/sympathy-flowers/</span><span class="r-new"><span class="sr">New address </span>/sympathy-flowers/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="8" data-k="page" aria-pressed="false">
+        <span class="r-name">Delivery</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/delivery/</span><span class="r-new"><span class="sr">New address </span>/delivery/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="9" data-k="page" aria-pressed="false">
+        <span class="r-name">About us</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/about/</span><span class="r-new"><span class="sr">New address </span>/about/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="10" data-k="page" aria-pressed="false">
+        <span class="r-name">Visit the shop</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/visit-us/</span><span class="r-new"><span class="sr">New address </span>/visit-us/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="11" data-k="page" aria-pressed="false">
+        <span class="r-name">Questions</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/questions/</span><span class="r-new"><span class="sr">New address </span>/questions/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="12" data-k="page" aria-pressed="false">
+        <span class="r-name">Contact</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/contact/</span><span class="r-new"><span class="sr">New address </span>/contact/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="13" data-k="page" aria-pressed="false">
+        <span class="r-name">Journal</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/</span><span class="r-new"><span class="sr">New address </span>/journal/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="14" data-k="post" aria-pressed="false">
+        <span class="r-name">How to keep tulips standing tall</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/keep-tulips-standing-tall/</span><span class="r-new"><span class="sr">New address </span>/journal/keep-tulips-standing-tall/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="15" data-k="post" aria-pressed="false">
+        <span class="r-name">When peonies are worth the wait</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/when-peonies-are-worth-the-wait/</span><span class="r-new"><span class="sr">New address </span>/journal/when-peonies-are-worth-the-wait/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="16" data-k="post" aria-pressed="false">
+        <span class="r-name">Wedding flowers that go further</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/wedding-flowers-that-go-further/</span><span class="r-new"><span class="sr">New address </span>/journal/wedding-flowers-that-go-further/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="17" data-k="post" aria-pressed="false">
+        <span class="r-name">What to send when words are hard</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/what-to-send-when-words-are-hard/</span><span class="r-new"><span class="sr">New address </span>/journal/what-to-send-when-words-are-hard/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="18" data-k="post" aria-pressed="false">
+        <span class="r-name">Plants for darker rooms</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/plants-for-darker-rooms/</span><span class="r-new"><span class="sr">New address </span>/journal/plants-for-darker-rooms/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="19" data-k="post" aria-pressed="false">
+        <span class="r-name">Making a bouquet last a fortnight</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/making-a-bouquet-last-a-fortnight/</span><span class="r-new"><span class="sr">New address </span>/journal/making-a-bouquet-last-a-fortnight/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="20" data-k="post" aria-pressed="false">
+        <span class="r-name">Our favourite spring stems</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/our-favourite-spring-stems/</span><span class="r-new"><span class="sr">New address </span>/journal/our-favourite-spring-stems/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="21" data-k="post" aria-pressed="false">
+        <span class="r-name">Behind the scenes on a Saturday</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/behind-the-scenes-on-a-saturday/</span><span class="r-new"><span class="sr">New address </span>/journal/behind-the-scenes-on-a-saturday/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="22" data-k="post" aria-pressed="false">
+        <span class="r-name">Choosing flowers for a first date</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/choosing-flowers-for-a-first-date/</span><span class="r-new"><span class="sr">New address </span>/journal/choosing-flowers-for-a-first-date/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="23" data-k="post" aria-pressed="false">
+        <span class="r-name">A guide to larkspur and delphinium</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/larkspur-and-delphinium-guide/</span><span class="r-new"><span class="sr">New address </span>/journal/larkspur-and-delphinium-guide/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="24" data-k="post" aria-pressed="false">
+        <span class="r-name">Table flowers for long lunches</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/table-flowers-for-long-lunches/</span><span class="r-new"><span class="sr">New address </span>/journal/table-flowers-for-long-lunches/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="25" data-k="post" aria-pressed="false">
+        <span class="r-name">Hydrangeas without the droop</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/hydrangeas-without-the-droop/</span><span class="r-new"><span class="sr">New address </span>/journal/hydrangeas-without-the-droop/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="26" data-k="post" aria-pressed="false">
+        <span class="r-name">What is in season this autumn</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/whats-in-season-this-autumn/</span><span class="r-new"><span class="sr">New address </span>/journal/whats-in-season-this-autumn/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="27" data-k="post" aria-pressed="false">
+        <span class="r-name">How we choose our growers</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/how-we-choose-our-growers/</span><span class="r-new"><span class="sr">New address </span>/journal/how-we-choose-our-growers/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="28" data-k="post" aria-pressed="false">
+        <span class="r-name">Pressing flowers from your wedding</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/pressing-flowers-from-your-wedding/</span><span class="r-new"><span class="sr">New address </span>/journal/pressing-flowers-from-your-wedding/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="29" data-k="post" aria-pressed="false">
+        <span class="r-name">Flowers that are safe around cats</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/flowers-safe-around-cats/</span><span class="r-new"><span class="sr">New address </span>/journal/flowers-safe-around-cats/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="30" data-k="post" aria-pressed="false">
+        <span class="r-name">Our workshop, step by step</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/our-workshop-step-by-step/</span><span class="r-new"><span class="sr">New address </span>/journal/our-workshop-step-by-step/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="31" data-k="post" aria-pressed="false">
+        <span class="r-name">Wrapping flowers without plastic</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/wrapping-flowers-without-plastic/</span><span class="r-new"><span class="sr">New address </span>/journal/wrapping-flowers-without-plastic/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="32" data-k="post" aria-pressed="false">
+        <span class="r-name">Mothers Day ordering tips</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/mothers-day-ordering-tips/</span><span class="r-new"><span class="sr">New address </span>/journal/mothers-day-ordering-tips/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="33" data-k="post" aria-pressed="false">
+        <span class="r-name">Reviving roses with bent necks</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/reviving-roses-with-bent-necks/</span><span class="r-new"><span class="sr">New address </span>/journal/reviving-roses-with-bent-necks/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="34" data-k="post" aria-pressed="false">
+        <span class="r-name">Flowers for a new baby</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/flowers-for-a-new-baby/</span><span class="r-new"><span class="sr">New address </span>/journal/flowers-for-a-new-baby/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="35" data-k="post" aria-pressed="false">
+        <span class="r-name">A year of Monday reception flowers</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/a-year-of-reception-flowers/</span><span class="r-new"><span class="sr">New address </span>/journal/a-year-of-reception-flowers/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="36" data-k="post" aria-pressed="false">
+        <span class="r-name">Dried flowers that do not look dusty</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/dried-flowers-that-do-not-look-dusty/</span><span class="r-new"><span class="sr">New address </span>/journal/dried-flowers-that-do-not-look-dusty/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="37" data-k="post" aria-pressed="false">
+        <span class="r-name">Sweet peas, the scent of summer</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/sweet-peas-scent-of-summer/</span><span class="r-new"><span class="sr">New address </span>/journal/sweet-peas-scent-of-summer/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="38" data-k="post" aria-pressed="false">
+        <span class="r-name">Arch flowers for small venues</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/arch-flowers-for-small-venues/</span><span class="r-new"><span class="sr">New address </span>/journal/arch-flowers-for-small-venues/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="39" data-k="post" aria-pressed="false">
+        <span class="r-name">Our tips for card messages</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/tips-for-card-messages/</span><span class="r-new"><span class="sr">New address </span>/journal/tips-for-card-messages/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="40" data-k="post" aria-pressed="false">
+        <span class="r-name">Orchids that flower again</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/orchids-that-flower-again/</span><span class="r-new"><span class="sr">New address </span>/journal/orchids-that-flower-again/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="41" data-k="post" aria-pressed="false">
+        <span class="r-name">Winter whites and blues</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/winter-whites-and-blues/</span><span class="r-new"><span class="sr">New address </span>/journal/winter-whites-and-blues/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="42" data-k="post" aria-pressed="false">
+        <span class="r-name">Flowers for teachers</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/flowers-for-teachers/</span><span class="r-new"><span class="sr">New address </span>/journal/flowers-for-teachers/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="43" data-k="post" aria-pressed="false">
+        <span class="r-name">How long do flowers really last</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/how-long-do-flowers-last/</span><span class="r-new"><span class="sr">New address </span>/journal/how-long-do-flowers-last/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="44" data-k="post" aria-pressed="false">
+        <span class="r-name">Meet the team</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/meet-the-team/</span><span class="r-new"><span class="sr">New address </span>/journal/meet-the-team/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="45" data-k="post" aria-pressed="false">
+        <span class="r-name">Ranunculus care in five steps</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/ranunculus-care/</span><span class="r-new"><span class="sr">New address </span>/journal/ranunculus-care/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="46" data-k="post" aria-pressed="false">
+        <span class="r-name">A wedding in the white marquee</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/a-wedding-in-the-white-marquee/</span><span class="r-new"><span class="sr">New address </span>/journal/a-wedding-in-the-white-marquee/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="47" data-k="post" aria-pressed="false">
+        <span class="r-name">Anemones, the flower with dark eyes</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/anemones-the-flower-with-dark-eyes/</span><span class="r-new"><span class="sr">New address </span>/journal/anemones-the-flower-with-dark-eyes/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="48" data-k="post" aria-pressed="false">
+        <span class="r-name">Getting flowers to the office</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/getting-flowers-to-the-office/</span><span class="r-new"><span class="sr">New address </span>/journal/getting-flowers-to-the-office/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="49" data-k="post" aria-pressed="false">
+        <span class="r-name">Holiday hours and late orders</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/holiday-hours-and-late-orders/</span><span class="r-new"><span class="sr">New address </span>/journal/holiday-hours-and-late-orders/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="50" data-k="post" aria-pressed="false">
+        <span class="r-name">Growing cut flowers on a balcony</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/growing-cut-flowers-on-a-balcony/</span><span class="r-new"><span class="sr">New address </span>/journal/growing-cut-flowers-on-a-balcony/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li><li><button type="button" class="row" data-i="51" data-k="post" aria-pressed="false">
+        <span class="r-name">Ten years of Larkspur</span>
+        <span class="r-addr"><span class="sr">Old address </span><span class="r-old">/journal/ten-years-of-larkspur/</span><span class="r-new"><span class="sr">New address </span>/journal/ten-years-of-larkspur/</span></span>
+        <span class="r-state" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></li></ul>
+    </div>
+    <div class="preview" data-preview>
+      <div class="pv-frame">
+        <div class="bar"><i></i><i></i><i></i><span class="addr"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>New copy&nbsp;&nbsp;<b data-pv-addr>/weddings/</b></span></div>
+        <div class="ms-host" data-ms="pv" role="img" aria-label="The rebuilt page"></div>
+      </div>
+      <div class="listing">
+        <h3>How it shows in search</h3>
+        <p class="l-site">Larkspur Flowers<span data-pv-path>/weddings/</span></p>
+        <p class="l-title" data-pv-title></p>
+        <p class="l-desc" data-pv-desc></p>
+        <dl class="l-same">
+          <div><dt>Link address</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Same on both</dd></div>
+          <div><dt>Search title</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Same on both</dd></div>
+          <div><dt>Search description</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Same on both</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="matched" data-matched hidden tabindex="-1">
+    <p class="m-big">All 52 matched. Nothing lost.</p>
+    <p>Same address, same search title, same description, on every page and every journal post.</p>
+  </div>
+</section>
+<section class="next sec" data-views="home" aria-labelledby="nx-h">
+  <h2 id="nx-h">Then we hand it over properly.</h2>
+  <ul class="next-list">
+    <li><a href="?view=pulled"><b>What we copied</b><span>Pages, posts, photos, menus and forms, counted.</span></a></li>
+    <li><a href="?view=upkeep"><b>Keeping it running</b><span>Plain notes on the look and every add-on.</span></a></li>
+    <li><a href="?view=domain"><b>Switching over</b><span>Point your domain with us beside you, then we check every page.</span></a></li>
+  </ul>
+</section>
+<section class="upkeep sec" data-views="upkeep" data-feeling="reassured" aria-labelledby="up-h">
+  <div class="sec-head">
+    <h2 id="up-h">Notes written for you, so the site stays easy to look after.</h2>
+    <p>Everything we used to rebuild your site, what it does, and the little you need to do. Yours to keep.</p>
+  </div>
+  <div class="up-grid">
+    <div class="up-main">
+      <h3>The look</h3>
+      <p>A light, well-supported WordPress theme, set up to match your old site. Your colours, fonts and spacing are saved in its settings, so updates won't undo them.</p>
+      <h3>Page layouts</h3>
+      <p>Built with WordPress's own page editor. Click any words or photo on a page to change it, and drag sections to move them.</p>
+      <h3>Add-ons we used</h3>
+      <p class="hint">WordPress calls these plugins. Tap one to see how to look after it.</p>
+      <div class="addons"><details class="addon"><summary><b>Forms</b><span>Runs your contact and wedding enquiry forms. Messages go to the same email as before.</span></summary><p><strong>Looking after it:</strong> Update it when WordPress shows a little number next to it. Send yourself a test message after.</p></details><details class="addon"><summary><b>Search listings</b><span>Holds every page's search title and description, exactly as they were on the old site.</span></summary><p><strong>Looking after it:</strong> Change a title or description in the box under any page. Keep titles under about 60 letters.</p></details><details class="addon"><summary><b>Address keeper</b><span>If someone uses an old or mistyped link, it takes them to the right page instead of an error.</span></summary><p><strong>Looking after it:</strong> Nothing to do. If you rename a page, it remembers the old address for you.</p></details><details class="addon"><summary><b>Photo shrinker</b><span>Makes your 412 photos lighter so pages open quickly on phones, without changing how they look.</span></summary><p><strong>Looking after it:</strong> Nothing to do. New photos you add are shrunk as you upload them.</p></details><details class="addon"><summary><b>Nightly backup</b><span>Saves a copy of the whole site every night and keeps 30 days of them, so you never get locked out of your own work again.</span></summary><p><strong>Looking after it:</strong> Once a month, check the latest backup date says yesterday.</p></details><details class="addon"><summary><b>Spam guard</b><span>Stops junk messages reaching your inbox through your forms.</span></summary><p><strong>Looking after it:</strong> Nothing to do. Peek at the blocked list now and then in case a real message slipped in.</p></details></div>
+      <h3>Changes we made by hand</h3>
+      <ul class="plain">
+        <li>The "Order by 1 pm for the same day" line on every flower page.</li>
+        <li>Journal photos set three across, just like the old site.</li>
+        <li>Opening hours in the footer come from one setting. Change them once and every page updates.</li>
+      </ul>
+    </div>
+    <aside class="routine" aria-labelledby="rt-h">
+      <h3 id="rt-h">Ten minutes, once a month</h3>
+      <ul class="checks"><li><label><input type="checkbox" data-rt> Update WordPress and the add-ons when it asks</label></li><li><label><input type="checkbox" data-rt> Check last night's backup is there</label></li><li><label><input type="checkbox" data-rt> Send yourself a test message from the contact form</label></li><li><label><input type="checkbox" data-rt> Open the home page and one journal post on your phone</label></li><li><label><input type="checkbox" data-rt> Look at the blocked messages list</label></li></ul>
+      <p class="rt-count" data-rt-count aria-live="polite">0 of 5 done</p>
+      <a class="btn" href="?view=domain">Next: switching over</a>
+    </aside>
+  </div>
+</section>
+<section class="domain sec" data-views="domain" data-feeling="calm" aria-labelledby="dm-h">
+  <div class="dm-grid">
+    <div class="dm-words">
+      <h2 id="dm-h">Switch over when you're ready, and we'll check every page with you.</h2>
+      <p>The new site waits on its private preview until you're happy. Then you point your domain at it, and we check everything together.</p>
+      <button type="button" class="btn" data-walk>Walk me through the switch</button>
+      <p class="dm-count" data-dc-count aria-live="polite">0 of 12 ticked</p>
+      <img class="dm-photo" src="assets/shop-s.jpg" srcset="assets/shop-s.jpg 380w, assets/shop.jpg 720w" sizes="(min-width: 821px) 420px, 92vw" width="720" height="540" loading="lazy" alt="The bright white Larkspur shop with buckets of blue delphinium, white tulips and pink peonies">
+    </div>
+    <ol class="stops" data-stops><li class="stop"><span class="knot" aria-hidden="true"></span><p class="when">First</p><h3>Check the preview</h3><ul class="checks"><li><label><input type="checkbox" data-dc> Click through the private preview, on your phone and computer</label></li><li><label><input type="checkbox" data-dc> Tell us anything that looks different from the old site</label></li><li><label><input type="checkbox" data-dc> We fix it before anything changes for your visitors</label></li></ul></li><li class="stop"><span class="knot" aria-hidden="true"></span><p class="when">Then</p><h3>Point your domain</h3><ul class="checks"><li><label><input type="checkbox" data-dc> We send the exact steps for wherever you bought your domain, with pictures</label></li><li><label><input type="checkbox" data-dc> Or we do it together on a short call</label></li><li><label><input type="checkbox" data-dc> It can take a few minutes, or up to a day, to reach everyone. Your old site keeps showing until then</label></li></ul></li><li class="stop"><span class="knot" aria-hidden="true"></span><p class="when">Finally</p><h3>Check everything</h3><ul class="checks"><li><label><input type="checkbox" data-dc> All 52 addresses open the right page</label></li><li><label><input type="checkbox" data-dc> Links inside pages and menus work</label></li><li><label><input type="checkbox" data-dc> All 412 photos load</label></li><li><label><input type="checkbox" data-dc> Both forms send to your email</label></li><li><label><input type="checkbox" data-dc> Search titles and descriptions match</label></li><li><label><input type="checkbox" data-dc> We ask search engines to read the new site</label></li></ul></li></ol>
+  </div>
+  <div class="home-band" data-home hidden tabindex="-1">
+    <p class="m-big">Your site is home. Nothing lost.</p>
+    <p>Every page, post, photo and search listing, at the same address, on a site you can always get into.</p>
+  </div>
+</section>
+</main>
+<footer>Larkspur Flowers, site rebuild walk-through</footer>
+<script>
+(()=>{
+const R=[{"k": "page", "name": "Home", "addr": "/", "title": "Larkspur Flowers | Fresh flowers, delivered the same day", "desc": "Hand-tied bouquets, wedding flowers and workshops from our little shop. Order by 1 pm for delivery the same day.", "img": "bouquet", "head": "Flowers picked this morning, at your door by tea time."}, {"k": "page", "name": "Our flowers", "addr": "/flowers/", "title": "Our flowers | Larkspur Flowers", "desc": "Bouquets, vases and plants made to order every morning. Choose a style and we pick the freshest stems of the day.", "img": "bouquet", "head": "Choose a style, we pick the stems."}, {"k": "page", "name": "Bouquets", "addr": "/flowers/bouquets/", "title": "Hand-tied bouquets | Larkspur Flowers", "desc": "Seasonal hand-tied bouquets in three sizes, wrapped in tissue and water-packed so they arrive fresh.", "img": "bouquet", "head": "Hand-tied, water-packed, three sizes."}, {"k": "page", "name": "Plants", "addr": "/flowers/plants/", "title": "Indoor plants | Larkspur Flowers", "desc": "Easy indoor plants in plain pots, with a care card in every box.", "img": "shop", "head": "Plants that forgive a missed watering."}, {"k": "page", "name": "Weddings", "addr": "/weddings/", "title": "Wedding flowers | Larkspur Flowers", "desc": "Bouquets, tables and arches for weddings of every size. Book a free chat and see our wedding gallery.", "img": "wedding", "head": "Wedding flowers that look like you."}, {"k": "page", "name": "Workshops", "addr": "/workshops/", "title": "Flower workshops | Larkspur Flowers", "desc": "Two-hour hands-on workshops at the shop. Make a bouquet to take home, all flowers and tools included.", "img": "workshop", "head": "Make your own bouquet, take it home."}, {"k": "page", "name": "Work flowers", "addr": "/work-flowers/", "title": "Flowers for offices and events | Larkspur Flowers", "desc": "Weekly reception flowers and one-off event pieces for local businesses, delivered and refreshed.", "img": "shop", "head": "Fresh flowers at reception, every Monday."}, {"k": "page", "name": "Sympathy flowers", "addr": "/sympathy-flowers/", "title": "Sympathy and funeral flowers | Larkspur Flowers", "desc": "Gentle arrangements and wreaths, with a handwritten card. Call us and we will help you choose.", "img": "bouquet", "head": "Gentle flowers, a handwritten card."}, {"k": "page", "name": "Delivery", "addr": "/delivery/", "title": "Delivery areas and times | Larkspur Flowers", "desc": "Where we deliver, cut-off times and what happens if nobody is home.", "img": "shop", "head": "Order by 1 pm for the same day."}, {"k": "page", "name": "About us", "addr": "/about/", "title": "About us | Larkspur Flowers", "desc": "A small team who love seasonal flowers. Meet us and see how we choose our growers.", "img": "shop", "head": "A small shop that loves the season."}, {"k": "page", "name": "Visit the shop", "addr": "/visit-us/", "title": "Visit the shop | Larkspur Flowers", "desc": "Opening hours, how to find us and where to park. Pop in for a bunch on the way home.", "img": "shop", "head": "Pop in for a bunch on the way home."}, {"k": "page", "name": "Questions", "addr": "/questions/", "title": "Questions and answers | Larkspur Flowers", "desc": "How long flowers last, changing an order, paying and card messages, answered in plain words.", "img": "bouquet", "head": "Answers to what people ask most."}, {"k": "page", "name": "Contact", "addr": "/contact/", "title": "Contact us | Larkspur Flowers", "desc": "Call, email or send us a message. We reply the same working day.", "img": "shop", "head": "Call, email or send a message."}, {"k": "page", "name": "Journal", "addr": "/journal/", "title": "Journal | Larkspur Flowers", "desc": "Flower care, what is in season and stories from the shop, written by our team.", "img": "workshop", "head": "Flower care and stories from the shop."}, {"k": "post", "name": "How to keep tulips standing tall", "addr": "/journal/keep-tulips-standing-tall/", "title": "How to keep tulips standing tall | Larkspur Flowers", "desc": "Tulips keep growing in the vase. Three small tricks to stop them flopping by day two.", "img": "bouquet", "head": "How to keep tulips standing tall"}, {"k": "post", "name": "When peonies are worth the wait", "addr": "/journal/when-peonies-are-worth-the-wait/", "title": "When peonies are worth the wait | Larkspur Flowers", "desc": "Peony season is short. When to order, how to open tight buds and how long they last.", "img": "workshop", "head": "When peonies are worth the wait"}, {"k": "post", "name": "Wedding flowers that go further", "addr": "/journal/wedding-flowers-that-go-further/", "title": "Wedding flowers that go further | Larkspur Flowers", "desc": "Move ceremony flowers to the tables and other ways to make every stem count.", "img": "wedding", "head": "Wedding flowers that go further"}, {"k": "post", "name": "What to send when words are hard", "addr": "/journal/what-to-send-when-words-are-hard/", "title": "What to send when words are hard | Larkspur Flowers", "desc": "Choosing sympathy flowers, what to write on the card and when to send.", "img": "shop", "head": "What to send when words are hard"}, {"k": "post", "name": "Plants for darker rooms", "addr": "/journal/plants-for-darker-rooms/", "title": "Plants for darker rooms | Larkspur Flowers", "desc": "Five plants that are happy away from the window, and how to tell if they are not.", "img": "bouquet", "head": "Plants for darker rooms"}, {"k": "post", "name": "Making a bouquet last a fortnight", "addr": "/journal/making-a-bouquet-last-a-fortnight/", "title": "Making a bouquet last a fortnight | Larkspur Flowers", "desc": "Clean vase, sharp cut, cool spot. The simple routine that doubles vase life.", "img": "workshop", "head": "Making a bouquet last a fortnight"}, {"k": "post", "name": "Our favourite spring stems", "addr": "/journal/our-favourite-spring-stems/", "title": "Our favourite spring stems | Larkspur Flowers", "desc": "Ranunculus, anemones, sweet peas and the other stems we wait all winter for.", "img": "wedding", "head": "Our favourite spring stems"}, {"k": "post", "name": "Behind the scenes on a Saturday", "addr": "/journal/behind-the-scenes-on-a-saturday/", "title": "Behind the scenes on a Saturday | Larkspur Flowers", "desc": "From the 5 am market run to the last delivery, a day at the shop.", "img": "shop", "head": "Behind the scenes on a Saturday"}, {"k": "post", "name": "Choosing flowers for a first date", "addr": "/journal/choosing-flowers-for-a-first-date/", "title": "Choosing flowers for a first date | Larkspur Flowers", "desc": "Small, cheerful and not too much. Our team on getting it just right.", "img": "bouquet", "head": "Choosing flowers for a first date"}, {"k": "post", "name": "A guide to larkspur and delphinium", "addr": "/journal/larkspur-and-delphinium-guide/", "title": "A guide to larkspur and delphinium | Larkspur Flowers", "desc": "The flower we are named after, how to tell it from delphinium and how to care for both.", "img": "workshop", "head": "A guide to larkspur and delphinium"}, {"k": "post", "name": "Table flowers for long lunches", "addr": "/journal/table-flowers-for-long-lunches/", "title": "Table flowers for long lunches | Larkspur Flowers", "desc": "Low arrangements you can talk over, and how to make them with supermarket stems.", "img": "wedding", "head": "Table flowers for long lunches"}, {"k": "post", "name": "Hydrangeas without the droop", "addr": "/journal/hydrangeas-without-the-droop/", "title": "Hydrangeas without the droop | Larkspur Flowers", "desc": "Why hydrangeas wilt so fast and how to bring one back in an hour.", "img": "shop", "head": "Hydrangeas without the droop"}, {"k": "post", "name": "What is in season this autumn", "addr": "/journal/whats-in-season-this-autumn/", "title": "What is in season this autumn | Larkspur Flowers", "desc": "Dahlias, chrysanthemums and the late roses worth asking for.", "img": "bouquet", "head": "What is in season this autumn"}, {"k": "post", "name": "How we choose our growers", "addr": "/journal/how-we-choose-our-growers/", "title": "How we choose our growers | Larkspur Flowers", "desc": "Why we buy from local farms first and what we look for in a good grower.", "img": "workshop", "head": "How we choose our growers"}, {"k": "post", "name": "Pressing flowers from your wedding", "addr": "/journal/pressing-flowers-from-your-wedding/", "title": "Pressing flowers from your wedding | Larkspur Flowers", "desc": "Keep a few stems from the big day. A simple way to press and frame them.", "img": "wedding", "head": "Pressing flowers from your wedding"}, {"k": "post", "name": "Flowers that are safe around cats", "addr": "/journal/flowers-safe-around-cats/", "title": "Flowers that are safe around cats | Larkspur Flowers", "desc": "Lilies are out. A short list of pretty, pet-friendly flowers.", "img": "shop", "head": "Flowers that are safe around cats"}, {"k": "post", "name": "Our workshop, step by step", "addr": "/journal/our-workshop-step-by-step/", "title": "Our workshop, step by step | Larkspur Flowers", "desc": "What happens in our two-hour bouquet class, from choosing stems to tying the knot.", "img": "bouquet", "head": "Our workshop, step by step"}, {"k": "post", "name": "Wrapping flowers without plastic", "addr": "/journal/wrapping-flowers-without-plastic/", "title": "Wrapping flowers without plastic | Larkspur Flowers", "desc": "Tissue, water bags and twine. How we wrap every order with nothing to throw away.", "img": "workshop", "head": "Wrapping flowers without plastic"}, {"k": "post", "name": "Mothers Day ordering tips", "addr": "/journal/mothers-day-ordering-tips/", "title": "Mothers Day ordering tips | Larkspur Flowers", "desc": "Order early, pick a style not a stem, and other tips for our busiest week.", "img": "wedding", "head": "Mothers Day ordering tips"}, {"k": "post", "name": "Reviving roses with bent necks", "addr": "/journal/reviving-roses-with-bent-necks/", "title": "Reviving roses with bent necks | Larkspur Flowers", "desc": "A drooping rose is often thirsty, not dead. How to rescue it in warm water.", "img": "shop", "head": "Reviving roses with bent necks"}, {"k": "post", "name": "Flowers for a new baby", "addr": "/journal/flowers-for-a-new-baby/", "title": "Flowers for a new baby | Larkspur Flowers", "desc": "Soft colours, no strong scent and a vase they will not need to find.", "img": "bouquet", "head": "Flowers for a new baby"}, {"k": "post", "name": "A year of Monday reception flowers", "addr": "/journal/a-year-of-reception-flowers/", "title": "A year of Monday reception flowers | Larkspur Flowers", "desc": "Fifty-two arrangements for one local office, and what we learned.", "img": "workshop", "head": "A year of Monday reception flowers"}, {"k": "post", "name": "Dried flowers that do not look dusty", "addr": "/journal/dried-flowers-that-do-not-look-dusty/", "title": "Dried flowers that do not look dusty | Larkspur Flowers", "desc": "Choosing bright dried stems and keeping them fresh-looking for months.", "img": "wedding", "head": "Dried flowers that do not look dusty"}, {"k": "post", "name": "Sweet peas, the scent of summer", "addr": "/journal/sweet-peas-scent-of-summer/", "title": "Sweet peas, the scent of summer | Larkspur Flowers", "desc": "Why sweet peas are worth it and how to keep them picking all season.", "img": "shop", "head": "Sweet peas, the scent of summer"}, {"k": "post", "name": "Arch flowers for small venues", "addr": "/journal/arch-flowers-for-small-venues/", "title": "Arch flowers for small venues | Larkspur Flowers", "desc": "How we scale a wedding arch down for a courtyard or town hall.", "img": "bouquet", "head": "Arch flowers for small venues"}, {"k": "post", "name": "Our tips for card messages", "addr": "/journal/tips-for-card-messages/", "title": "Our tips for card messages | Larkspur Flowers", "desc": "What to write for birthdays, thank yous and hard days, in a few words.", "img": "workshop", "head": "Our tips for card messages"}, {"k": "post", "name": "Orchids that flower again", "addr": "/journal/orchids-that-flower-again/", "title": "Orchids that flower again | Larkspur Flowers", "desc": "Getting a supermarket orchid to bloom a second time, without fuss.", "img": "wedding", "head": "Orchids that flower again"}, {"k": "post", "name": "Winter whites and blues", "addr": "/journal/winter-whites-and-blues/", "title": "Winter whites and blues | Larkspur Flowers", "desc": "Our cold-season palette of white tulips, blue thistle and silver eucalyptus.", "img": "shop", "head": "Winter whites and blues"}, {"k": "post", "name": "Flowers for teachers", "addr": "/journal/flowers-for-teachers/", "title": "Flowers for teachers | Larkspur Flowers", "desc": "End of term gifts that fit on a desk and survive the bus ride home.", "img": "bouquet", "head": "Flowers for teachers"}, {"k": "post", "name": "How long do flowers really last", "addr": "/journal/how-long-do-flowers-last/", "title": "How long do flowers really last | Larkspur Flowers", "desc": "A plain chart of vase life for twenty popular flowers.", "img": "workshop", "head": "How long do flowers really last"}, {"k": "post", "name": "Meet the team", "addr": "/journal/meet-the-team/", "title": "Meet the team | Larkspur Flowers", "desc": "The four people who pick, tie and deliver your flowers.", "img": "wedding", "head": "Meet the team"}, {"k": "post", "name": "Ranunculus care in five steps", "addr": "/journal/ranunculus-care/", "title": "Ranunculus care in five steps | Larkspur Flowers", "desc": "Paper-thin petals that open for days if you treat them right.", "img": "shop", "head": "Ranunculus care in five steps"}, {"k": "post", "name": "A wedding in the white marquee", "addr": "/journal/a-wedding-in-the-white-marquee/", "title": "A wedding in the white marquee | Larkspur Flowers", "desc": "Blue delphinium and white roses for a summer wedding of eighty guests.", "img": "bouquet", "head": "A wedding in the white marquee"}, {"k": "post", "name": "Anemones, the flower with dark eyes", "addr": "/journal/anemones-the-flower-with-dark-eyes/", "title": "Anemones, the flower with dark eyes | Larkspur Flowers", "desc": "Why we love anemones and how to stop them closing up at night.", "img": "workshop", "head": "Anemones, the flower with dark eyes"}, {"k": "post", "name": "Getting flowers to the office", "addr": "/journal/getting-flowers-to-the-office/", "title": "Getting flowers to the office | Larkspur Flowers", "desc": "Delivery to workplaces, reception desks and what to put on the order.", "img": "wedding", "head": "Getting flowers to the office"}, {"k": "post", "name": "Holiday hours and late orders", "addr": "/journal/holiday-hours-and-late-orders/", "title": "Holiday hours and late orders | Larkspur Flowers", "desc": "When we are open over the holidays and the last day for delivery.", "img": "shop", "head": "Holiday hours and late orders"}, {"k": "post", "name": "Growing cut flowers on a balcony", "addr": "/journal/growing-cut-flowers-on-a-balcony/", "title": "Growing cut flowers on a balcony | Larkspur Flowers", "desc": "Cosmos, zinnias and sweet peas you can grow and pick in a small space.", "img": "bouquet", "head": "Growing cut flowers on a balcony"}, {"k": "post", "name": "Ten years of Larkspur", "addr": "/journal/ten-years-of-larkspur/", "title": "Ten years of Larkspur | Larkspur Flowers", "desc": "From a market stall to the little shop, thank you for every bunch.", "img": "workshop", "head": "Ten years of Larkspur"}];
+const POSTPICK=14+9; // larkspur guide post
+const qs=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const views=['home','compare','pulled','map','upkeep','domain'];
+let v=new URLSearchParams(location.search).get('view')||'home'; if(!views.includes(v)) v='home';
+qa('[data-views]').forEach(s=>{s.hidden=!s.dataset.views.split(' ').includes(v)});
+qa('[data-nav]').forEach(a=>{if(a.dataset.nav===v) a.setAttribute('aria-current','page')});
+document.body.dataset.view=v;
+const IMG=n=>'assets/'+n+'.jpg', IMGS=n=>'assets/'+n+'-s.jpg';
+function ms(r,small){const S='src';
+  return '<div class="ms" aria-hidden="true"><div class="ms-top"><span class="ms-mark">Larkspur</span><span class="ms-nav"><span>Flowers</span><span>Weddings</span><span>Workshops</span><span>Journal</span><span>Visit</span></span><span class="ms-cta">Order flowers</span></div>'+
+  '<div class="ms-hero"><div class="ms-ph"><img '+S+'="'+(small?IMGS(r.img):IMG(r.img))+'" alt="" decoding="sync" width="720" height="540"></div><div class="ms-copy"><p class="ms-h">'+r.head+'</p><p class="ms-p">'+r.desc+'</p><span class="ms-btn">'+(r.k==='post'?'Read the post':'Order flowers')+'</span></div></div>'+
+  '<div class="ms-strip"><span><img '+S+'="assets/bouquet-s.jpg" alt="" decoding="sync" width="380" height="285">Bouquets</span><span><img '+S+'="assets/wedding-s.jpg" alt="" decoding="sync" width="380" height="285">Weddings</span><span><img '+S+'="assets/workshop-s.jpg" alt="" decoding="sync" width="380" height="285">Workshops</span></div></div>';
+}
+function draw(h,r){h.innerHTML=ms(r,h.clientWidth<600);fit()}
+function fit(){qa('.ms-host').forEach(h=>{const m=h.firstElementChild;if(m)m.style.transform='scale('+(h.clientWidth/960)+')'})}
+addEventListener('resize',fit);
+// compare
+const frame=qs('[data-cmp-frame]');
+function cmp(i){const r=R[i];['old','new'].forEach(k=>{const h=qs('[data-ms="'+k+'"]');draw(h,r);h.setAttribute('aria-label',(k==='old'?'Old site':'New copy')+', '+r.name+' page')});
+  qs('[data-addr-old] b').textContent=r.addr;qs('[data-addr-new] b').textContent=r.addr;fit();}
+if(frame){
+  cmp(0);
+  const wipe=qs('[data-wipe]');wipe.addEventListener('input',()=>frame.style.setProperty('--x',wipe.value));
+  qa('[data-cmp]').forEach(b=>b.addEventListener('click',()=>{qa('[data-cmp]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cmp(b.dataset.cmp==='post'?POSTPICK:+b.dataset.cmp)}));
+  const sp=qs('[data-spot]');sp.addEventListener('click',()=>{const on=sp.getAttribute('aria-pressed')!=='true';sp.setAttribute('aria-pressed',on);frame.classList.toggle('spot',on);qs('[data-spot-note]').hidden=!on});
+}
+// pulled
+const rp=qs('[data-replay]');
+if(rp) rp.addEventListener('click',()=>{const t=qs('[data-tallies]');t.classList.remove('replaying');void t.offsetWidth;t.classList.add('replaying');
+  const bs=qa('[data-tallies] b[data-n]'),t0=performance.now();
+  (function step(now){const p=Math.min(1,(now-t0)/1200);bs.forEach(b=>b.textContent=Math.round(+b.dataset.n*p));if(p<1)requestAnimationFrame(step)})(t0);});
+// map
+const rows=qa('.row'),line=qs('[data-sweep-line]');
+function pick(i,glow){const r=R[i];rows.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false'));
+  const h=qs('[data-ms="pv"]');draw(h,r);h.setAttribute('aria-label','The rebuilt '+r.name+' page');fit();
+  qs('[data-pv-addr]').textContent=r.addr;qs('[data-pv-path]').textContent=r.addr;qs('[data-pv-title]').textContent=r.title;qs('[data-pv-desc]').textContent=r.desc;
+  if(glow){const f=qs('.pv-frame');f.classList.remove('glow');void f.offsetWidth;f.classList.add('glow');clearTimeout(pick.t);pick.t=setTimeout(()=>f.classList.remove('glow'),900)}}
+if(rows.length){
+  pick(4,false);
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  rows.forEach(b=>{b.addEventListener('click',()=>pick(+b.dataset.i,true));if(fine)b.addEventListener('mouseenter',()=>pick(+b.dataset.i,true))});
+  let f='all';const find=qs('[data-find]');
+  function filt(){const q=find.value.trim().toLowerCase();rows.forEach(b=>{const r=R[+b.dataset.i];b.parentElement.hidden=!((f==='all'||r.k===f)&&(!q||(r.name+' '+r.addr).toLowerCase().includes(q)))})}
+  qa('[data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;qa('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));filt()}));
+  find.addEventListener('input',filt);
+  const sw=qs('[data-sweep]'),box=qs('.rows');
+  sw.addEventListener('click',()=>{
+    f='all';find.value='';qa('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'?'true':'false'));filt();
+    rows.forEach(b=>b.classList.remove('done','now'));qs('[data-matched]').hidden=true;sw.disabled=true;let i=0;
+    (function tick(){if(i>0)rows[i-1].classList.remove('now');
+      if(i>=rows.length){sw.disabled=false;sw.textContent='Check again';line.textContent='All 52 checked: every address, title and description matches.';const m=qs('[data-matched]');m.hidden=false;box.scrollTop=0;pick(0,false);return}
+      const b=rows[i];b.classList.add('done','now');box.scrollTop=b.parentElement.offsetTop-box.clientHeight/2;pick(i,false);line.textContent='Checked '+(i+1)+' of 52';i++;setTimeout(tick,34)})();
+  });
+}
+// upkeep routine
+const rt=qa('[data-rt]');rt.forEach(c=>c.addEventListener('change',()=>{qs('[data-rt-count]').textContent=rt.filter(x=>x.checked).length+' of '+rt.length+' done'}));
+// domain
+const dc=qa('[data-dc]');
+function dcount(){const n=dc.filter(x=>x.checked).length;qs('[data-dc-count]').textContent=n+' of '+dc.length+' ticked';
+  qa('.stop').forEach(s=>s.classList.toggle('full',[...s.querySelectorAll('[data-dc]')].every(x=>x.checked)));
+  const hb=qs('[data-home]');if(hb){const was=hb.hidden;hb.hidden=n<dc.length;if(was&&!hb.hidden)hb.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+dc.forEach(c=>c.addEventListener('change',dcount));
+const wk=qs('[data-walk]');
+if(wk) wk.addEventListener('click',()=>{let i=0;wk.disabled=true;(function t(){if(i>=dc.length){wk.disabled=false;return}dc[i].checked=true;dcount();i++;setTimeout(t,160)})()});
+fit();
+})();
+</script>
+</body>
+</html>
