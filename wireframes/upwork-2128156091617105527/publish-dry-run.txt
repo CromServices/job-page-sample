@@ -1,0 +1,3 @@
+dry-run: would publish /workspace/crom/projects/crom-desk/02-working/production/concept-upwork-2128156091617105527-2026-12-03 → https://cromservices.github.io/job-page-sample/wireframes/upwork-2128156091617105527/screens.html
+dry-run: would write upwork-2128156091617105527.design.out.json
+{"status": "ok", "result": {"job": "upwork-2128156091617105527.md", "status": "wireframe-ready", "wireframe_url": "https://cromservices.github.io/job-page-sample/wireframes/upwork-2128156091617105527/screens.html", "wireframe_preview": "https://cromservices.github.io/job-page-sample/wireframes/upwork-2128156091617105527/proofs/desktop-1440-full.jpg"}}
