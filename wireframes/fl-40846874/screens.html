@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farshore travel quotes (sample)</title>
+<meta name="description" content="Holiday packages, tours and custom trips planned around you. Pick a destination and get a travel quote in five short steps.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero-amalfi-m.jpg" media="(max-width:760px)">
+<link rel="preload" as="image" href="assets/hero-amalfi-d.jpg" media="(min-width:761px)">
+<style>@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin.woff2) format("woff2")}
+:root{--ink:#0A1A4A;--deep:#1446A0;--thread:#2A8FD8;--sky:#7FD4F5;--mist:#E0F7FF;--muted:#41507A;--line:#C9D6EA;--soft:#F4F9FD;--white:#FFFFFF;--r:28px;--shadow:0 14px 36px rgba(10,26,74,.14)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:50}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--thread);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 64px}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:44px;font-weight:800}
+h3{font-size:22px;font-weight:700;line-height:1.25}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:16px;font-weight:600;color:var(--muted)}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent}
+.top.scrolled{border-bottom-color:#E3EBF5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.03em;text-decoration:none}
+.brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--thread);margin-left:3px;vertical-align:2px}
+.nav{display:flex;align-items:center;gap:36px}
+.nav a{text-decoration:none;font-size:17px;font-weight:600}
+.nav a:hover{color:var(--deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--deep)}
+.btn:active{transform:scale(.98)}
+.btn.sm{min-height:50px;padding:0 24px;font-size:17px}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.link{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.menu-btn{display:none}
+/* views */
+[data-views]{display:none}
+[data-views].on{display:block}
+/* hero */
+.hero{padding:24px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:56px;align-items:center}
+.hero h1{font-size:74px;font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:16px 0 26px}
+.hero h1 .place{display:inline-block;transition:opacity .25s ease,transform .25s ease}
+.hero h1 .place.swap{opacity:0;transform:translateY(10px)}
+.lede{font-size:20px;color:var(--muted);max-width:30em}
+.switch-l{font-size:16px;font-weight:700;margin:34px 0 12px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:7px 18px 7px 7px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:16px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:hover{border-color:var(--ink)}
+.hero .cta{display:flex;align-items:center;gap:28px;margin-top:36px;flex-wrap:wrap}
+.hero .btn{min-height:64px;padding:0 34px}
+.photo{position:relative;border-radius:32px;overflow:hidden;height:720px;background:var(--mist)}
+.photo picture,.photo img{width:100%;height:100%;object-fit:cover}
+.photo img{transition:opacity .35s ease}
+.photo img.fade{opacity:.15}
+.starter{position:absolute;left:24px;bottom:24px;width:340px;background:#fff;border-radius:22px;padding:20px 22px;box-shadow:var(--shadow)}
+.starter .h{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:16px}
+.starter .h span{font-weight:600;font-size:14px;color:var(--muted)}
+.starter dl{margin:14px 0 0;display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:16px}
+.starter dt{color:var(--muted)}
+.starter dd{margin:0;font-weight:600}
+.starter dd.empty{font-weight:400;color:var(--muted)}
+.bars{display:flex;gap:6px;margin-top:12px}
+.bars i{flex:1;height:6px;border-radius:3px;background:var(--mist)}
+.bars i.on{background:var(--ink)}
+/* sections */
+.sec{padding:96px 0}
+.sec.tint{background:var(--soft)}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head p{margin-top:16px;font-size:20px;color:var(--muted)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.way{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 1px 0 #E3EBF5,0 10px 30px rgba(10,26,74,.06);display:flex;flex-direction:column}
+.way img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.way .in{padding:28px 30px 32px;display:flex;flex-direction:column;gap:12px;flex:1}
+.way .in p{color:var(--muted)}
+.way ul{margin:4px 0 8px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.way li{font-size:15px;font-weight:600;background:var(--mist);border-radius:999px;padding:6px 14px}
+.way .link{margin-top:auto}
+.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.steps5 li{background:#fff;border-radius:22px;padding:22px 22px 26px;border:1.5px solid #E3EBF5;counter-increment:s;position:relative}
+.steps5 li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:15px;margin-bottom:16px}
+.steps5 li:first-child::before{background:var(--sky);color:var(--ink)}
+.steps5 b{display:block;font-size:18px}
+.steps5 span{display:block;font-size:16px;color:var(--muted);margin-top:6px}
+.steps-cta{margin-top:36px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.dests{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dest{position:relative;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:3/4;background:var(--mist)}
+.dest img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.dest:hover img{transform:scale(1.04)}
+.dest .t{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 22px;background:linear-gradient(180deg,rgba(10,26,74,0),rgba(10,26,74,.82))}
+.dest b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.dest span{font-size:16px}
+.faq{max-width:860px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.split .sec-head{margin:0}
+.split .faq{max-width:none}
+.faq details{border-bottom:1.5px solid #E3EBF5;padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-weight:700;font-size:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:500;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--muted);max-width:44em}
+.bandsec{padding:24px 0 56px}
+.band{background:var(--ink);color:#fff;border-radius:36px;padding:64px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.band h2{color:#fff;font-size:52px;max-width:15em}
+.band p{color:#D5E6F7;margin-top:12px;font-size:20px}
+.band .btn{background:#fff;color:var(--ink)}
+.band .btn:hover{background:var(--mist)}
+footer{padding:8px 0 40px;font-size:16px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1.5px solid #E3EBF5;padding-top:32px}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer a{text-decoration:none;font-weight:600;color:var(--ink)}
+/* destination */
+.crumbs{font-size:15px;font-weight:600;color:var(--muted);margin:8px 0 0}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{text-decoration:none}
+.dhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:56px;align-items:center}
+.dhero h1{font-size:64px;font-weight:800;letter-spacing:-.035em;margin:18px 0 22px}
+.dhero .photo{height:600px}
+.dhero .cta{margin-top:32px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.days li{border-radius:22px;background:#fff;border:1.5px solid #E3EBF5;padding:22px}
+.days b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--deep)}
+.days span{display:block;margin-top:8px;font-weight:600;font-size:17px;line-height:1.4}
+.adds{display:flex;flex-wrap:wrap;gap:10px}
+.add{min-height:52px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.add::before{content:"+";font-weight:700;font-size:18px}
+.add[aria-pressed="true"]{background:var(--mist);border-color:var(--deep)}
+.add[aria-pressed="true"]::before{content:"✓"}
+.add-note{margin-top:16px;font-weight:600;color:var(--deep);min-height:1.6em}
+/* sticky phone bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;background:rgba(255,255,255,.97);box-shadow:0 -8px 28px rgba(10,26,74,.1);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.dock .btn{width:100%}
+.dock .row{display:flex;gap:12px}
+.dock .row .btn{padding:0 16px;font-size:17px}
+.dock .row .btn.ghost{flex:0 0 96px}
+.dock .row .btn:last-child{flex:1}
+.dock small{display:block;text-align:center;font-size:14px;color:var(--muted);margin-top:6px}
+.float{position:fixed;right:32px;bottom:32px;z-index:40;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.float.show{opacity:1;transform:none;pointer-events:auto}
+/* quote */
+.quote{padding:28px 0 140px;background:var(--soft);min-height:calc(100vh - 84px)}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+.qcard{background:#fff;border-radius:32px;padding:40px 44px 44px;box-shadow:0 1px 0 #E3EBF5,0 10px 30px rgba(10,26,74,.06)}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:700}
+.qhead span{color:var(--muted);font-weight:600}
+.qbars{display:flex;gap:6px;margin:14px 0 30px}
+.qbars i{flex:1;height:8px;border-radius:4px;background:var(--mist);transition:background .3s}
+.qbars i.on{background:var(--ink)}
+.qstep{display:none}
+.qstep.on{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qstep h1{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
+.qstep .sub{color:var(--muted);margin-bottom:28px}
+.fl{display:block;font-weight:700;font-size:16px;margin:26px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:20px 22px;cursor:pointer;min-height:96px}
+.opt b{display:block;font-size:19px}
+.opt span{display:block;color:var(--muted);font-size:16px;margin-top:4px}
+.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--soft)}
+.opt.one b{font-size:17px}
+.opts4{grid-template-columns:1fr 1fr}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.tag[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.in{display:block;width:100%;min-height:58px;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:14px 16px;font-size:17px}
+.in:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(42,143,216,.35)}
+input[type=date].in{min-width:0;-webkit-appearance:none;appearance:none}
+textarea.in{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two>label{min-width:0}
+.two label span{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.toggle{display:flex;align-items:center;gap:14px;margin-top:18px;cursor:pointer;font-weight:600;min-height:44px}
+.toggle input{appearance:none;width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s;flex:0 0 auto}
+.toggle input::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle input:checked{background:var(--thread)}
+.toggle input:checked::after{transform:translateX(22px)}
+.months{margin-top:16px}
+.ppl{display:grid;gap:4px}
+.pp{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1.5px solid #EEF3F9}
+.pp b{display:block;font-size:18px}
+.pp small{display:block;font-size:15px;color:var(--muted)}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;font-weight:600;cursor:pointer;line-height:1}
+.stp button.plus{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stp output{width:36px;text-align:center;font-weight:800;font-size:19px}
+.err{color:#B3123A;font-weight:600;font-size:16px;margin-top:10px;min-height:1.4em}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:36px;gap:16px}
+.summary{position:sticky;top:108px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 1px 0 #E3EBF5,0 10px 30px rgba(10,26,74,.06)}
+.summary img{width:100%;height:190px;object-fit:cover}
+.summary .in2{padding:22px 26px 26px}
+.summary h2{font-size:22px}
+.summary dl{margin:14px 0 0;display:grid;grid-template-columns:92px 1fr;gap:8px 12px;font-size:16px}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:600}
+.summary dd.empty{font-weight:400;color:var(--muted)}
+.qchip{display:none}
+.helper{font-size:15px;color:var(--muted);margin-top:16px}
+/* thanks */
+.thanks{padding:40px 0 140px}
+.thanks .wrap{display:grid;grid-template-columns:560px minmax(0,1fr);gap:56px;align-items:start}
+.thanks .photo{height:640px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--sky);display:grid;place-items:center;margin-bottom:24px}
+.thanks h1{font-size:52px;font-weight:800;letter-spacing:-.035em;line-height:1.06}
+.thanks .lede{margin-top:16px}
+.tsum{margin-top:30px;background:var(--mist);border-radius:24px;padding:24px 28px}
+.tsum h2{font-size:20px}
+.tsum dl{margin:12px 0 0;display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:17px}
+.tsum dt{color:var(--muted)}
+.tsum dd{margin:0;font-weight:600}
+.next{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;counter-reset:n}
+.next li{display:flex;gap:14px;align-items:center;counter-increment:n;font-size:17px}
+.next li::before{content:counter(n);flex:0 0 30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.thanks h3{margin-top:32px}
+.tcta{margin-top:32px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+/* phone */
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .top{position:absolute;left:0;right:0;background:transparent;backdrop-filter:none;border:0}
+  .top .wrap{height:72px}
+  .brand{background:#fff;border-radius:999px;padding:6px 16px;font-size:19px}
+  .nav{display:none}
+  .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:0;font-weight:700;font-size:15px}
+  .nav.open{display:flex;position:absolute;top:66px;right:16px;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:var(--shadow)}
+  .nav.open a{padding:8px 0}
+  .nav .btn{display:none}
+  h2{font-size:31px}
+  .hero{padding:0 0 32px}
+  .hero .wrap{display:flex;flex-direction:column-reverse;padding:0;gap:0}
+  .hero .copy{padding:0 20px}
+  .photo{border-radius:0 0 28px 28px;height:440px}
+  .hero .starter{display:none}
+  .hero .chips{order:-1}
+  .hero .copy{display:flex;flex-direction:column}
+  .switch-l{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:-28px -20px 0;padding:0 16px 6px;scrollbar-width:none;position:relative;z-index:2}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:0;box-shadow:0 8px 24px rgba(10,26,74,.16);min-height:52px;font-size:15px}
+  .chip img{width:38px;height:38px}
+  .hero h1{font-size:38px;line-height:1.08;margin:22px 0 14px}
+  .hero .eyebrow{display:none}
+  .lede{font-size:17px}
+  .hero .cta{display:none}
+  .sec{padding:56px 0}
+  .sec-head{margin-bottom:28px}
+  .sec-head p{font-size:17px}
+  .ways{grid-template-columns:1fr;gap:20px}
+  .way .in{padding:22px 22px 26px}
+  .steps5{grid-template-columns:1fr;gap:10px}
+  .steps5 li{display:flex;gap:14px;align-items:center;padding:14px 16px}
+  .steps5 li::before{margin:0;flex:0 0 34px}
+  .steps5 span{margin-top:2px;font-size:15px}
+  .steps-cta .btn{display:none}
+  .dests{grid-template-columns:1fr 1fr;gap:12px}
+  .dest{border-radius:18px}
+  .dest .t{padding:50px 14px 14px}
+  .dest b{font-size:19px}
+  .dest span{font-size:14px}
+  .faq summary{font-size:18px}
+  .split{display:block}
+  .split .sec-head{margin-bottom:20px}
+  .band{padding:36px 24px;border-radius:28px;grid-template-columns:1fr}
+  .band p{font-size:17px}
+  .band h2{font-size:31px}
+  .bandsec{padding:8px 0 40px}
+  footer{padding-bottom:130px}
+  .dock{display:block}
+  .float{display:none}
+  .dhero{padding:0 0 24px}
+  .dhero .wrap{display:flex;flex-direction:column-reverse;padding:0;gap:0}
+  .dhero .copy{padding:0 20px}
+  .dhero .photo{height:300px}
+  .dhero h1{font-size:34px;margin:12px 0 12px}
+  .dhero .cta{display:none}
+  .crumbs{margin-top:18px;font-size:14px}
+  .days{grid-template-columns:1fr;gap:10px}
+  .days li{display:flex;gap:14px;align-items:baseline;padding:14px 16px}
+  .days b{flex:0 0 52px}
+  .days span{margin:0}
+  .quote{padding:0 0 120px;background:#fff}
+  .quote .wrap{display:block;padding:0}
+  .qcard{border-radius:0;box-shadow:none;padding:84px 20px 24px}
+  .quote .top-q{display:block}
+  .summary{display:none}
+  .qchip{display:block;background:var(--mist);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;margin:-12px 0 22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qstep h1{font-size:29px}
+  .qstep .sub{margin-bottom:12px;font-size:16px}
+  .opts{grid-template-columns:1fr;gap:10px}
+  .opt{min-height:0;padding:16px 18px}
+  .opts4{grid-template-columns:1fr 1fr}
+  .opts4 .opt b{font-size:16px}
+  .qnav{display:none}
+  .thanks{padding:0 0 130px}
+  .thanks .wrap{display:flex;flex-direction:column;padding:0;gap:0}
+  .thanks .photo{height:230px}
+  .thanks .copy{padding:0 20px}
+  .tick{margin:-32px 0 18px;position:relative;width:56px;height:56px;box-shadow:0 0 0 6px #fff}
+  .thanks h1{font-size:31px}
+  .tcta .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Farshore", "description": "Holiday packages, tours and custom trips, planned around you. Ask for a quote online.", "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Amalfi Coast trips", "touristType": "Holiday packages, tours and custom trips"}}, {"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Kyoto trips", "touristType": "Holiday packages, tours and custom trips"}}, {"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Bali trips", "touristType": "Holiday packages, tours and custom trips"}}, {"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Patagonia trips", "touristType": "Holiday packages, tours and custom trips"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I have to book after I get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "No. A quote is a plan for you to look over, change and ask questions about. You decide if and when to book."}}, {"@type": "Question", "name": "Can you plan somewhere that is not listed here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose \"Somewhere else\" in the first step of the quote and tell us where you have in mind."}}, {"@type": "Question", "name": "What is the difference between a package and a custom trip?", "acceptedAnswer": {"@type": "Answer", "text": "A package or tour is a ready-made trip set around your dates. A custom trip is built from scratch with the flights, stays, transfers and activities you choose."}}, {"@type": "Question", "name": "What do you need from me?", "acceptedAnswer": {"@type": "Answer", "text": "Where you want to go, roughly when, who is coming and how you like to travel. Contact details come last, so we know where to send your quote."}}]}</script>
+</head>
+<body data-view="home" data-feeling-0="pulled" data-feeling-1="excited" data-feeling-2="effortless" data-feeling-3="looked-after">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" data-top>
+ <div class="wrap">
+  <a class="brand" href="?view=home" aria-label="Farshore home">Farshore<i aria-hidden="true"></i></a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="?view=destination" data-dest-link>Destinations</a>
+   <a href="?view=home#h-ways">Packages &amp; tours</a>
+   <a href="?view=quote&amp;step=1&amp;type=custom" data-type-link="custom">Custom trips</a>
+   <a class="btn sm" href="?view=quote&amp;step=1" data-quote-link>Get my quote</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="hero" data-views="home" data-feeling="pulled" aria-labelledby="h1-home">
+ <div class="wrap">
+  <div class="copy">
+   <p class="eyebrow">Holiday packages, tours and custom trips</p>
+   <h1 id="h1-home">Wake up <span data-verb>on the</span> <span class="place"><span data-place>Amalfi Coast</span>.</span></h1>
+   <p class="lede">Tell us where, when and who&#x27;s coming. A Farshore planner sends back a trip shaped around you: a ready-made tour or one built from scratch.</p>
+   <p class="switch-l" id="sw-l">Where do you want to wake up?</p>
+   <div class="chips" role="group" aria-labelledby="sw-l" data-switch><button type="button" class="chip" data-dest="amalfi" aria-pressed="true"><img src="assets/thumb-amalfi.jpg" alt="" width="40" height="40">Amalfi</button><button type="button" class="chip" data-dest="kyoto" aria-pressed="false"><img src="assets/thumb-kyoto.jpg" alt="" width="40" height="40">Kyoto</button><button type="button" class="chip" data-dest="bali" aria-pressed="false"><img src="assets/thumb-bali.jpg" alt="" width="40" height="40">Bali</button><button type="button" class="chip" data-dest="patagonia" aria-pressed="false"><img src="assets/thumb-patagonia.jpg" alt="" width="40" height="40">Patagonia</button></div>
+   <div class="cta"><a class="btn" href="?view=quote&amp;step=1" data-quote-link><span>Get my <span data-place-short>Amalfi Coast</span> quote</span></a><a class="link" href="?view=destination" data-dest-link><span>See <span data-place-the>the Amalfi Coast</span></span></a></div>
+  </div>
+  <div class="photo">
+   <picture><source media="(max-width:760px)" srcset="assets/hero-amalfi-m.jpg" data-hero-src><img src="assets/hero-amalfi-d.jpg" alt="A traveller in a white linen dress lifts her hat brim at the bow of a wooden boat arriving at a cliffside village" width="1100" height="825" fetchpriority="high" data-hero-img></picture>
+   <aside class="starter" aria-label="Your quote so far">
+    <div class="h">Your quote so far <span>Step 1 of 5</span></div>
+    <div class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <dl><dt>Where</dt><dd data-place>Amalfi Coast</dd><dt>When</dt><dd class="empty">add dates</dd><dt>Who</dt><dd class="empty">add travellers</dd></dl>
+   </aside>
+  </div>
+ </div>
+</section>
+<section class="sec" data-views="home" data-feeling="excited" aria-labelledby="h-ways">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="h-ways">Two ways to go</h2><p>Book a trip that's ready to go, or have one built around you. Either way, it starts with one quote.</p></div>
+  <div class="ways">
+   <article class="way"><img src="assets/lunch-s.jpg" srcset="assets/lunch-m.jpg 720w, assets/lunch.jpg 1000w" sizes="(max-width:760px) 360px, 640px" alt="A long lunch table in a lemon grove above the sea" loading="lazy" width="1000" height="750"><div class="in"><h3>Holiday packages and tours</h3><p>Ready-made trips and guided tours, set around your dates and the people coming with you.</p><ul><li>Guided tours</li><li>Small groups</li><li>Stays included</li></ul><a class="link" href="?view=quote&amp;step=1&amp;type=package" data-type-link="package">Start with a package</a></div></article>
+   <article class="way"><img src="assets/stay-s.jpg" srcset="assets/stay-m.jpg 720w, assets/stay.jpg 1000w" sizes="(max-width:760px) 360px, 640px" alt="A white hotel balcony with two chairs looking over a cliffside village and the sea" loading="lazy" width="1000" height="750"><div class="in"><h3>Custom trips</h3><p>Built from scratch: the flights, stays, transfers and activities you choose, in the order you want.</p><ul><li>Transport</li><li>Stays</li><li>Activities</li></ul><a class="link" href="?view=quote&amp;step=1&amp;type=custom" data-type-link="custom">Start a custom trip</a></div></article>
+  </div>
+ </div>
+</section>
+<section class="sec tint" data-views="home" data-feeling="effortless" aria-labelledby="h-steps">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="h-steps">Your quote in five short steps</h2><p>Mostly taps. Your contact details come last.</p></div>
+  <ol class="steps5">
+   <li><div><b>Where and what</b><span>A destination, and a package or a custom trip</span></div></li>
+   <li><div><b>When and who</b><span>Dates or a flexible month, and who's coming</span></div></li>
+   <li><div><b>Budget and style</b><span>How you like to travel</span></div></li>
+   <li><div><b>Anything special</b><span>Birthdays, needs, wishes</span></div></li>
+   <li><div><b>Your details</b><span>Where to send your quote</span></div></li>
+  </ol>
+  <div class="steps-cta"><a class="btn" href="?view=quote&amp;step=1" data-quote-link>Start my quote</a></div>
+ </div>
+</section>
+<section class="sec" data-views="home" aria-labelledby="h-dest">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="h-dest">Where do you want to wake up?</h2><p>Start with one of these, or tell us anywhere you have in mind.</p></div>
+  <div class="dests"><a class="dest" href="?view=destination&amp;dest=amalfi" data-dest-card="amalfi"><img src="assets/card-amalfi.jpg" alt="A traveller in a white linen dress lifts her hat brim at the bow of a wooden boat arriving at a cliffside village" loading="lazy" width="560" height="420"><span class="t"><b>Amalfi Coast</b><span>Italy</span></span></a><a class="dest" href="?view=destination&amp;dest=kyoto" data-dest-card="kyoto"><img src="assets/card-kyoto.jpg" alt="A traveller climbs mossy stone steps under red maple leaves towards a temple in morning mist" loading="lazy" width="560" height="420"><span class="t"><b>Kyoto</b><span>Japan</span></span></a><a class="dest" href="?view=destination&amp;dest=bali" data-dest-card="bali"><img src="assets/card-bali.jpg" alt="A traveller with a morning coffee steps onto a villa deck above misty rice terraces" loading="lazy" width="560" height="420"><span class="t"><b>Bali</b><span>Indonesia</span></span></a><a class="dest" href="?view=destination&amp;dest=patagonia" data-dest-card="patagonia"><img src="assets/card-patagonia.jpg" alt="A hiker smiles on the shore of a turquoise glacial lake below snowy granite peaks" loading="lazy" width="560" height="420"><span class="t"><b>Patagonia</b><span>Chile and Argentina</span></span></a></div>
+ </div>
+</section>
+<section class="sec tint" data-views="home" aria-labelledby="h-faq">
+ <div class="wrap split"><div class="sec-head"><h2 id="h-faq">Questions before you ask</h2><p>Still wondering? Ask in the last step of your quote.</p></div><div class="faq"><details><summary>Do I have to book after I get a quote?</summary><p>No. A quote is a plan for you to look over, change and ask questions about. You decide if and when to book.</p></details><details><summary>Can you plan somewhere that is not listed here?</summary><p>Yes. Choose &quot;Somewhere else&quot; in the first step of the quote and tell us where you have in mind.</p></details><details><summary>What is the difference between a package and a custom trip?</summary><p>A package or tour is a ready-made trip set around your dates. A custom trip is built from scratch with the flights, stays, transfers and activities you choose.</p></details><details><summary>What do you need from me?</summary><p>Where you want to go, roughly when, who is coming and how you like to travel. Contact details come last, so we know where to send your quote.</p></details></div></div>
+</section>
+
+<section class="dhero" data-views="destination" data-feeling="pulled" aria-labelledby="h1-dest">
+ <div class="wrap">
+  <div class="copy">
+   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="?view=home">Home</a></li><li><a href="?view=home#h-dest">Destinations</a></li><li aria-current="page" data-place>Amalfi Coast</li></ol></nav>
+   <h1 id="h1-dest" data-d-h1>See the Amalfi Coast your way.</h1>
+   <p class="lede" data-d-intro>Boat days, lemon-grove lunches and cliff-top paths. Pick a ready-made tour or build your own week around the towns you love.</p>
+   <div class="cta"><a class="btn" href="?view=quote&amp;step=1" data-quote-link><span>Get my <span data-place-short>Amalfi Coast</span> quote</span></a></div>
+  </div>
+  <div class="photo"><img src="assets/path-s.jpg" srcset="assets/path-m.jpg 720w, assets/path.jpg 1000w" sizes="(max-width:760px) 360px, 640px" alt="A couple walks a cliff-top footpath high above a turquoise sea and a white village" width="1000" height="750" loading="lazy" data-d-img></div>
+ </div>
+</section>
+<section class="sec" data-views="destination" data-feeling="excited" aria-labelledby="h-dways">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="h-dways">Two ways to do <span data-place-the>the Amalfi Coast</span></h2></div>
+  <div class="ways">
+   <article class="way"><img src="assets/lunch-s.jpg" alt="A long lunch table in a lemon grove above the sea" loading="lazy" width="560" height="420" data-d-way-img><div class="in"><h3>Package or tour</h3><p data-d-tour>Guided coast tours and small-group packages, set around your dates.</p><a class="link" href="?view=quote&amp;step=1&amp;type=package" data-type-link="package">Start with a package</a></div></article>
+   <article class="way"><img src="assets/stay-s.jpg" alt="A white hotel balcony looking over a cliffside village and the sea" loading="lazy" width="560" height="420" data-d-way-img><div class="in"><h3>Custom trip</h3><p data-d-custom>Your own mix of seaside stays, transfers, ferries and a private boat day.</p><a class="link" href="?view=quote&amp;step=1&amp;type=custom" data-type-link="custom">Start a custom trip</a></div></article>
+  </div>
+ </div>
+</section>
+<section class="sec tint" data-views="destination" aria-labelledby="h-days">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="h-days">A week could look like this</h2><p>An idea to start from. Your planner shapes the real one around you.</p></div>
+  <ol class="days" data-d-days><li><b>Day 1</b><span>Arrive and settle in above the sea</span></li><li><b>Day 2</b><span>A boat day along the coast</span></li><li><b>Day 3</b><span>Lunch in a lemon grove</span></li><li><b>Day 4</b><span>A cliff-top walk between villages</span></li><li><b>Day 5</b><span>A slow morning, then home</span></li></ol>
+ </div>
+</section>
+<section class="sec" data-views="destination" aria-labelledby="h-adds">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="h-adds">Add to your trip</h2><p>Tap what you'd like and it goes straight into your quote.</p></div>
+  <div class="adds" data-d-adds><button type="button" class="add" aria-pressed="false" data-add="Airport transfers">Airport transfers</button><button type="button" class="add" aria-pressed="false" data-add="Private boat day">Private boat day</button><button type="button" class="add" aria-pressed="false" data-add="Cooking class">Cooking class</button><button type="button" class="add" aria-pressed="false" data-add="Guided walk">Guided walk</button><button type="button" class="add" aria-pressed="false" data-add="Ferries between towns">Ferries between towns</button></div>
+  <p class="add-note" aria-live="polite" data-add-note></p>
+ </div>
+</section>
+<section class="sec tint" data-views="destination" aria-labelledby="h-dfaq">
+ <div class="wrap split"><div class="sec-head"><h2 id="h-dfaq">Before you ask</h2><p>Anything else goes in the last step of your quote.</p></div><div class="faq"><details><summary>Can I change the days once I have the quote?</summary><p>Yes. The week above is only a starting idea. Your planner reshapes it around you.</p></details><details><summary>Can I add things after I ask for a quote?</summary><p>Yes. Mention them in &quot;Anything special&quot; or reply to your quote email.</p></details></div></div>
+</section>
+<section class="sec bandsec" data-views="home destination" aria-labelledby="h-band">
+ <div class="wrap"><div class="band"><div><h2 id="h-band">Tell us the trip you keep thinking about.</h2><p>Five short steps, and a planner takes it from there.</p></div><a class="btn" href="?view=quote&amp;step=1" data-quote-link><span>Get my <span data-place-short>{E(first['name'])}</span> quote</span></a></div></div>
+</section>
+
+<section class="quote" data-views="quote" data-feeling="effortless" aria-label="Request a travel quote">
+ <div class="wrap">
+  <form class="qcard" novalidate data-qform>
+   <div class="qhead"><span data-q-count>Step 1 of 5</span><b data-q-label>Where and what</b></div>
+   <div class="qbars" role="progressbar" aria-label="Quote progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" data-q-bars><i class="on"></i><i></i><i></i><i></i><i></i></div>
+   <p class="qchip" data-q-chip></p>
+   <fieldset class="qstep on" data-q="1" style="border:0;padding:0;margin:0">
+    <h1>Where are you dreaming of?</h1><p class="sub">Pick a place and the kind of trip. You can change anything later.</p>
+    <legend class="sr">Where and what</legend>
+    <span class="fl" id="fl-dest">Where to?</span>
+    <div class="tags" role="group" aria-labelledby="fl-dest"><button type="button" class="tag" aria-pressed="false" data-qdest="amalfi">Amalfi Coast</button><button type="button" class="tag" aria-pressed="false" data-qdest="kyoto">Kyoto</button><button type="button" class="tag" aria-pressed="false" data-qdest="bali">Bali</button><button type="button" class="tag" aria-pressed="false" data-qdest="patagonia">Patagonia</button><button type="button" class="tag" aria-pressed="false" data-qdest="other">Somewhere else</button></div>
+    <label class="sr" for="q-other">Where else would you like to go?</label>
+    <input class="in" id="q-other" name="other" placeholder="Where would you like to go?" style="margin-top:12px" hidden data-q-other>
+    <span class="fl" id="fl-type">What kind of trip?</span>
+    <div class="opts" role="group" aria-labelledby="fl-type">
+     <button type="button" class="opt" aria-pressed="false" data-qtype="package"><b>Package or tour</b><span>Ready-made trips and guided tours, around your dates</span></button>
+     <button type="button" class="opt" aria-pressed="false" data-qtype="custom"><b>Custom trip</b><span>Your own mix of flights, stays, transfers and activities</span></button>
+    </div>
+    <p class="err" aria-live="polite" data-err="1"></p>
+   </fieldset>
+   <fieldset class="qstep" data-q="2" style="border:0;padding:0;margin:0">
+    <h1>When are you going, and who's coming?</h1><p class="sub">Exact dates or just a month. Both work.</p>
+    <legend class="sr">When and who</legend>
+    <div class="two"><label><span>From</span><input class="in" type="date" name="from" data-q-from></label><label><span>To</span><input class="in" type="date" name="to" data-q-to></label></div>
+    <label class="toggle"><input type="checkbox" data-q-flex> My dates are flexible</label>
+    <div class="tags months" data-months role="group" aria-label="Flexible months" hidden></div>
+    <span class="fl">Travellers</span>
+    <div class="ppl"><div class="pp"><div><b id="l-adults">Adults</b><small>18 and over</small></div><div class="stp" role="group" aria-labelledby="l-adults"><button type="button" data-step-btn="adults" data-d="-1" aria-label="One fewer adults">–</button><output data-count="adults" aria-live="polite">2</output><button type="button" class="plus" data-step-btn="adults" data-d="1" aria-label="One more adults">+</button></div></div><div class="pp"><div><b id="l-children">Children</b><small>2 to 17</small></div><div class="stp" role="group" aria-labelledby="l-children"><button type="button" data-step-btn="children" data-d="-1" aria-label="One fewer children">–</button><output data-count="children" aria-live="polite">0</output><button type="button" class="plus" data-step-btn="children" data-d="1" aria-label="One more children">+</button></div></div><div class="pp"><div><b id="l-infants">Infants</b><small>Under 2</small></div><div class="stp" role="group" aria-labelledby="l-infants"><button type="button" data-step-btn="infants" data-d="-1" aria-label="One fewer infants">–</button><output data-count="infants" aria-live="polite">0</output><button type="button" class="plus" data-step-btn="infants" data-d="1" aria-label="One more infants">+</button></div></div></div>
+    <p class="err" aria-live="polite" data-err="2"></p>
+   </fieldset>
+   <fieldset class="qstep" data-q="3" style="border:0;padding:0;margin:0">
+    <h1>How do you like to travel?</h1><p class="sub">A rough feel is plenty. It helps your planner pick the right stays.</p>
+    <legend class="sr">Budget and style</legend>
+    <span class="fl" id="fl-bud">Budget per person</span>
+    <div class="opts opts4" role="group" aria-labelledby="fl-bud"><button type="button" class="opt one" aria-pressed="false" data-qbud="Keep it simple"><b>Keep it simple</b></button><button type="button" class="opt one" aria-pressed="false" data-qbud="Comfortable"><b>Comfortable</b></button><button type="button" class="opt one" aria-pressed="false" data-qbud="Treat ourselves"><b>Treat ourselves</b></button><button type="button" class="opt one" aria-pressed="false" data-qbud="Not sure yet"><b>Not sure yet</b></button></div>
+    <label class="sr" for="q-amount">Or tell us a figure</label>
+    <input class="in" id="q-amount" name="amount" placeholder="Or tell us a figure (optional)" style="margin-top:12px" data-q-amount>
+    <span class="fl" id="fl-style">Travel style <span class="muted" style="font-weight:600">(pick any)</span></span>
+    <div class="tags" role="group" aria-labelledby="fl-style"><button type="button" class="tag" aria-pressed="false" data-qstyle="Relaxed">Relaxed</button><button type="button" class="tag" aria-pressed="false" data-qstyle="Adventure">Adventure</button><button type="button" class="tag" aria-pressed="false" data-qstyle="Culture">Culture</button><button type="button" class="tag" aria-pressed="false" data-qstyle="Food and wine">Food and wine</button><button type="button" class="tag" aria-pressed="false" data-qstyle="Family">Family</button><button type="button" class="tag" aria-pressed="false" data-qstyle="Romantic">Romantic</button><button type="button" class="tag" aria-pressed="false" data-qstyle="Wellness">Wellness</button></div>
+    <div data-q-extras-wrap><span class="fl" id="fl-ext">What should we sort for you?</span>
+    <div class="tags" role="group" aria-labelledby="fl-ext"><button type="button" class="tag" aria-pressed="false" data-qext="Flights">Flights</button><button type="button" class="tag" aria-pressed="false" data-qext="Transfers">Transfers</button><button type="button" class="tag" aria-pressed="false" data-qext="Stays">Stays</button><button type="button" class="tag" aria-pressed="false" data-qext="Activities">Activities</button><button type="button" class="tag" aria-pressed="false" data-qext="Car hire">Car hire</button></div></div>
+    <p class="err" aria-live="polite" data-err="3"></p>
+   </fieldset>
+   <fieldset class="qstep" data-q="4" style="border:0;padding:0;margin:0">
+    <h1>Anything special we should know?</h1><p class="sub">Celebrations, access needs, food, must-sees. Or skip this step.</p>
+    <legend class="sr">Anything special</legend>
+    <div class="tags" role="group" aria-label="Quick add"><button type="button" class="tag" aria-pressed="false" data-qquick="Celebrating something">Celebrating something</button><button type="button" class="tag" aria-pressed="false" data-qquick="Step-free access">Step-free access</button><button type="button" class="tag" aria-pressed="false" data-qquick="Dietary needs">Dietary needs</button><button type="button" class="tag" aria-pressed="false" data-qquick="First big trip">First big trip</button><button type="button" class="tag" aria-pressed="false" data-qquick="Travelling with a baby">Travelling with a baby</button></div>
+    <label class="fl" for="q-special">Special requests</label>
+    <textarea class="in" id="q-special" name="special" placeholder="Tell us in your own words" data-q-special></textarea>
+    <p class="err" aria-live="polite" data-err="4"></p>
+   </fieldset>
+   <fieldset class="qstep" data-q="5" style="border:0;padding:0;margin:0">
+    <h1>Where should we send your quote?</h1><p class="sub">Last step. We only use these to send and talk through your quote.</p>
+    <legend class="sr">Your details</legend>
+    <label class="fl" for="q-name">Your name</label><input class="in" id="q-name" name="name" autocomplete="name" placeholder="First and last name" data-q-name>
+    <label class="fl" for="q-email">Email</label><input class="in" id="q-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" data-q-email>
+    <label class="fl" for="q-phone">Phone</label><input class="in" id="q-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Best number to reach you" data-q-phone>
+    <span class="fl" id="fl-pref">How should we reach you?</span>
+    <div class="tags" role="group" aria-labelledby="fl-pref"><button type="button" class="tag" aria-pressed="true" data-qpref="Email">Email</button><button type="button" class="tag" aria-pressed="false" data-qpref="Phone">Phone</button></div>
+    <p class="err" aria-live="polite" data-err="5"></p>
+   </fieldset>
+   <div class="qnav"><button type="button" class="btn ghost" data-q-back>Back</button><button type="button" class="btn" data-q-next>Continue</button></div>
+  </form>
+  <aside class="summary" aria-label="Your trip so far">
+   <img src="assets/card-amalfi.jpg" alt="" width="560" height="420" loading="lazy" data-sum-img>
+   <div class="in2"><h2>Your trip so far</h2><dl data-sum></dl><p class="helper">Nothing is booked. This is a quote request.</p></div>
+  </aside>
+ </div>
+</section>
+
+<section class="thanks" data-views="thanks" data-feeling="looked-after" aria-labelledby="h1-thanks">
+ <div class="wrap">
+  <div class="photo"><img src="assets/stay-s.jpg" srcset="assets/stay-m.jpg 720w, assets/stay.jpg 1000w" sizes="(max-width:760px) 360px, 560px" loading="lazy" alt="" width="1000" height="750" data-t-img></div>
+  <div class="copy">
+   <div class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0A1A4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <h1 id="h1-thanks">Your <span data-t-place>Amalfi Coast</span> trip is with a planner.</h1>
+   <p class="lede">We have your request. A Farshore planner reads it and replies by email with a first plan to look over.</p>
+   <div class="tsum"><h2>What you sent us</h2><dl data-t-sum></dl></div>
+   <h3>What happens next</h3>
+   <ol class="next"><li>A planner reads your request</li><li>You get a first plan by email</li><li>Change anything until it feels right</li></ol>
+   <div class="tcta"><a class="btn" href="?view=destination" data-dest-link><span>See <span data-place-the>the Amalfi Coast</span></span></a><a class="link" href="?view=quote&amp;step=1" data-edit>Edit my request</a></div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer data-views="home destination thanks"><div class="wrap"><p><b style="color:var(--ink)">Farshore</b> · Holiday packages, tours and custom trips</p><nav aria-label="Footer"><a href="?view=destination" data-dest-link>Destinations</a><a href="?view=home#h-faq">Questions</a><a href="?view=quote&amp;step=1" data-quote-link>Get my quote</a></nav></div></footer>
+<a class="btn float" href="?view=quote&amp;step=1" data-quote-link data-float><span>Get my <span data-place-short>Amalfi Coast</span> quote</span></a>
+<div class="dock" data-dock>
+ <div data-dock-cta><a class="btn" href="?view=quote&amp;step=1" data-quote-link><span>Get my <span data-place-short>Amalfi Coast</span> quote</span></a><small data-dock-note>Five short steps</small></div>
+ <div class="row" data-dock-q hidden><button type="button" class="btn ghost" data-q-back>Back</button><button type="button" class="btn" data-q-next>Continue</button></div>
+</div>
+<script>window.FS={"dests": [{"id": "amalfi", "name": "Amalfi Coast", "country": "Italy", "verb": "on the", "img": "amalfi", "alt": "A traveller in a white linen dress lifts her hat brim at the bow of a wooden boat arriving at a cliffside village"}, {"id": "kyoto", "name": "Kyoto", "country": "Japan", "verb": "in", "img": "kyoto", "alt": "A traveller climbs mossy stone steps under red maple leaves towards a temple in morning mist"}, {"id": "bali", "name": "Bali", "country": "Indonesia", "verb": "in", "img": "bali", "alt": "A traveller with a morning coffee steps onto a villa deck above misty rice terraces"}, {"id": "patagonia", "name": "Patagonia", "country": "Chile and Argentina", "verb": "in", "img": "patagonia", "alt": "A hiker smiles on the shore of a turquoise glacial lake below snowy granite peaks"}], "copy": {"amalfi": {"h1": "See the Amalfi Coast your way.", "intro": "Boat days, lemon-grove lunches and cliff-top paths. Pick a ready-made tour or build your own week around the towns you love.", "img": "path", "alt": "A couple walks a cliff-top footpath high above a turquoise sea and a white village", "tour": "Guided coast tours and small-group packages, set around your dates.", "custom": "Your own mix of seaside stays, transfers, ferries and a private boat day.", "days": ["Arrive and settle in above the sea", "A boat day along the coast", "Lunch in a lemon grove", "A cliff-top walk between villages", "A slow morning, then home"], "adds": ["Airport transfers", "Private boat day", "Cooking class", "Guided walk", "Ferries between towns"]}, "kyoto": {"h1": "See Kyoto your way.", "intro": "Temple gardens at first light, quiet lanes and long dinners. Pick a ready-made tour or build your own days.", "img": "hero-kyoto", "alt": "A traveller climbs mossy stone steps under red maple leaves towards a temple in morning mist", "tour": "Guided city tours and packages, set around your dates.", "custom": "Your own mix of stays, rail passes, transfers and guided days.", "days": ["Arrive and settle into the city", "Temples and gardens at first light", "A food walk through the old lanes", "A day trip out of the city", "A slow morning, then home"], "adds": ["Airport transfers", "Rail passes", "Tea ceremony", "Food walk", "Day trip with a guide"]}, "bali": {"h1": "See Bali your way.", "intro": "Rice-terrace mornings, beach afternoons and slow evenings. Pick a ready-made package or build your own island days.", "img": "hero-bali", "alt": "A traveller with a morning coffee steps onto a villa deck above misty rice terraces", "tour": "Island packages and guided tours, set around your dates.", "custom": "Your own mix of villas, drivers, transfers and activities.", "days": ["Arrive and settle into your villa", "Rice terraces and waterfalls", "A day by the sea", "Temples with a local guide", "A slow morning, then home"], "adds": ["Airport transfers", "Private driver", "Cooking class", "Spa day", "Island boat trip"]}, "patagonia": {"h1": "See Patagonia your way.", "intro": "Glacial lakes, granite peaks and big open skies. Pick a guided trek or build your own route with the stays you want.", "img": "hero-patagonia", "alt": "A hiker smiles on the shore of a turquoise glacial lake below snowy granite peaks", "tour": "Guided treks and small-group tours, set around your dates.", "custom": "Your own route with lodges, transfers, flights and guided days.", "days": ["Arrive and get your bearings", "A first lake walk", "A full day on the trail", "Boat to the glacier", "A slow morning, then home"], "adds": ["Airport transfers", "Domestic flights", "Guided trek", "Glacier boat trip", "Lodge upgrades"]}}, "steps": [{"n": 1, "label": "Where and what"}, {"n": 2, "label": "When and who"}, {"n": 3, "label": "Budget and style"}, {"n": 4, "label": "Anything special"}, {"n": 5, "label": "Your details"}]};</script>
+<script>(function(){
+"use strict";
+var FS=window.FS, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY="farshore-quote";
+var SAMPLE={dest:"amalfi",other:"",type:"package",from:"",to:"",flex:true,months:[],adults:2,children:0,infants:0,budget:"Comfortable",amount:"",styles:["Relaxed","Food and wine"],extras:[],quick:[],special:"",adds:[],name:"",email:"",phone:"",pref:"Email"};
+function fresh(){return {dest:"amalfi",other:"",type:"",from:"",to:"",flex:false,months:[],adults:2,children:0,infants:0,budget:"",amount:"",styles:[],extras:[],quick:[],special:"",adds:[],name:"",email:"",phone:"",pref:"Email",sent:false}}
+var S;
+try{S=JSON.parse(sessionStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function D(id){return FS.dests.filter(function(d){return d.id===id})[0]}
+function placeName(){return S.dest==="other"?(S.other||"your"):D(S.dest).name}
+function placeThe(id){var d=D(id||S.dest)||FS.dests[0];return d.verb==="on the"?"the "+d.name:d.name}
+function txt(sel,v){$$(sel).forEach(function(n){n.textContent=v})}
+var view="home", step=1;
+
+function applyDest(id,anim){
+  if(id!=="other"&&!D(id))id="amalfi";
+  S.dest=id; save();
+  var d=D(id==="other"?"amalfi":id), c=FS.copy[d.id];
+  $$("[data-switch] .chip").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.dest===d.id))});
+  var place=$(".hero .place"), img=$("[data-hero-img]"), src=$("[data-hero-src]");
+  function swap(){
+    txt("[data-place]",id==="other"?(S.other||"Somewhere else"):d.name);
+    txt("[data-place-short]",id==="other"?"trip":d.name);
+    txt("[data-place-the]",placeThe(d.id));
+    txt("[data-verb]",d.verb);
+    txt("[data-t-place]",id==="other"?(S.other||"next"):d.name);
+    if(img){src.srcset="assets/hero-"+d.id+"-m.jpg";img.src="assets/hero-"+d.id+"-d.jpg";img.alt=d.alt}
+  }
+  if(anim&&place){place.classList.add("swap");if(img)img.classList.add("fade");setTimeout(function(){swap();place.classList.remove("swap");if(img){var done=function(){img.classList.remove("fade")};if(img.complete)setTimeout(done,30);else img.onload=done}},220)}else swap();
+  // destination template
+  $("[data-d-h1]").textContent=c.h1; $("[data-d-intro]").textContent=c.intro;
+  var di=$("[data-d-img]");
+  if(d.id==="amalfi"){di.srcset="assets/path-m.jpg 720w, assets/path.jpg 1000w";di.src="assets/path-s.jpg"}else{di.srcset="assets/hero-"+d.id+"-m.jpg 720w, assets/hero-"+d.id+"-d.jpg 1100w";di.src="assets/hero-"+d.id+"-m.jpg"}
+  di.alt=c.alt;
+  $$("[data-d-way-img]").forEach(function(n){n.hidden=d.id!=="amalfi"});
+  $("[data-d-tour]").textContent=c.tour; $("[data-d-custom]").textContent=c.custom;
+  $("[data-d-days]").innerHTML=c.days.map(function(s,i){return "<li><b>Day "+(i+1)+"</b><span>"+s+"</span></li>"}).join("");
+  $("[data-d-adds]").innerHTML=c.adds.map(function(a){return '<button type="button" class="add" aria-pressed="'+(S.adds.indexOf(a)>-1)+'" data-add="'+a+'">'+a+"</button>"}).join("");
+  $("[data-sum-img]").src="assets/card-"+d.id+".jpg";
+  var t=$("[data-t-img]"); if(d.id==="amalfi"){t.srcset="assets/stay-m.jpg 720w, assets/stay.jpg 1000w";t.src="assets/stay-s.jpg"}else{t.srcset="assets/hero-"+d.id+"-m.jpg 720w, assets/hero-"+d.id+"-d.jpg 1100w";t.src="assets/hero-"+d.id+"-m.jpg"}
+  $$("[data-quote-link]").forEach(function(a){a.href="?view=quote&step=1&dest="+d.id});
+  $$("[data-dest-link]").forEach(function(a){a.href="?view=destination&dest="+d.id});
+  $$("[data-type-link]").forEach(function(a){a.href="?view=quote&step=1&dest="+d.id+"&type="+a.dataset.typeLink});
+  addNote(); renderQuote();
+}
+function addNote(){
+  var n=S.adds.length, msg=n?(n===1?"1 extra added to your quote":n+" extras added to your quote"):"";
+  var el=$("[data-add-note]"); if(el)el.textContent=msg;
+  var dn=$("[data-dock-note]"); if(dn)dn.textContent=n?msg:"Five short steps";
+}
+
+function show(v,st,push){
+  if(["home","destination","quote","thanks"].indexOf(v)<0)v="home";
+  view=v; step=Math.min(5,Math.max(1,parseInt(st,10)||1));
+  if(v==="thanks"&&!S.sent){var keep=S.dest;S=JSON.parse(JSON.stringify(SAMPLE));S.dest=keep;S.sent=true;save()}
+  document.body.dataset.view=v;
+  $$("[data-views]").forEach(function(n){n.classList.toggle("on",n.dataset.views.split(" ").indexOf(v)>-1)});
+  $("[data-dock-q]").hidden=v!=="quote"; $("[data-dock-cta]").hidden=v==="quote";
+  var dockA=$("[data-dock-cta] .btn");
+  if(v==="thanks"){dockA.textContent="See "+placeThe();dockA.href="?view=destination&dest="+(S.dest==="other"?"amalfi":S.dest);$("[data-dock-note]").textContent=""}
+  else{dockA.innerHTML='<span>Get my <span data-place-short></span> quote</span>';txt("[data-place-short]",S.dest==="other"?"trip":D(S.dest).name);dockA.href="?view=quote&step=1&dest="+S.dest;addNote()}
+  if(v==="quote")renderQuote();
+  if(v==="thanks")renderThanks();
+  var titles={home:"Farshore travel quotes (sample)",destination:placeThe()+" trips · Farshore (sample)",quote:"Get your travel quote · Farshore (sample)",thanks:"Your quote request is in · Farshore (sample)"};
+  document.title=titles[v];
+  if(push){var q="?view="+v+(v==="quote"?"&step="+step:"")+(S.dest?"&dest="+S.dest:"");history.pushState({v:v,s:step},"",q);window.scrollTo(0,0)}
+  onScroll();
+}
+function go(href){
+  var u=new URL(href,location.href), p=u.searchParams;
+  if(p.get("dest"))applyDest(p.get("dest"),false);
+  if(p.get("type")){S.type=p.get("type");save()}
+  show(p.get("view")||"home",p.get("step"),true);
+  if(u.hash){var t=document.getElementById(u.hash.slice(1));if(t)t.scrollIntoView()}
+}
+
+// ---------- quote ----------
+function fmtDate(s){if(!s)return"";var d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function whenText(){if(S.from&&S.to)return fmtDate(S.from)+" to "+fmtDate(S.to);if(S.from)return "From "+fmtDate(S.from);if(S.flex)return S.months.length?"Flexible: "+S.months.join(", "):"Flexible dates";return""}
+function whoText(){var a=[];if(S.adults)a.push(S.adults+(S.adults===1?" adult":" adults"));if(S.children)a.push(S.children+(S.children===1?" child":" children"));if(S.infants)a.push(S.infants+(S.infants===1?" infant":" infants"));return a.join(", ")}
+function typeText(){return S.type==="package"?"Package or tour":S.type==="custom"?"Custom trip":""}
+function rows(){
+  var r=[["Where",S.dest==="other"?(S.other||""):D(S.dest).name],["Trip",typeText()],["When",whenText()],["Who",whoText()],["Budget",S.budget+(S.amount?(S.budget?", ":"")+S.amount:"")],["Style",S.styles.join(", ")]];
+  var ex=S.extras.concat(S.adds); if(ex.length)r.push(["Extras",ex.join(", ")]);
+  var sp=S.quick.concat(S.special?[S.special]:[]); if(sp.length)r.push(["Requests",sp.join(". ")]);
+  return r;
+}
+function dl(el,list,empty){el.innerHTML=list.map(function(x){return "<dt>"+x[0]+"</dt><dd"+(x[1]?"":' class="empty"')+">"+esc(x[1]||empty)+"</dd>"}).join("")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function press(sel,attr,vals){$$(sel).forEach(function(b){b.setAttribute("aria-pressed",String(vals.indexOf(b.dataset[attr])>-1))})}
+function renderQuote(){
+  if(!$("[data-qform]"))return;
+  $$(".qstep").forEach(function(f){f.classList.toggle("on",+f.dataset.q===step)});
+  $$("[data-q-bars] i").forEach(function(b,i){b.classList.toggle("on",i<step)});
+  $("[data-q-bars]").setAttribute("aria-valuenow",step);
+  $("[data-q-count]").textContent="Step "+step+" of 5"; $("[data-q-label]").textContent=FS.steps[step-1].label;
+  press("[data-qdest]","qdest",[S.dest]); var o=$("[data-q-other]"); o.hidden=S.dest!=="other"; o.value=S.other;
+  press("[data-qtype]","qtype",[S.type]);
+  $("[data-q-from]").value=S.from; $("[data-q-to]").value=S.to; $("[data-q-flex]").checked=S.flex;
+  var m=$("[data-months]"); m.hidden=!S.flex; press("[data-month]","month",S.months);
+  ["adults","children","infants"].forEach(function(k){$('[data-count="'+k+'"]').textContent=S[k]});
+  press("[data-qbud]","qbud",[S.budget]); $("[data-q-amount]").value=S.amount;
+  press("[data-qstyle]","qstyle",S.styles); press("[data-qext]","qext",S.extras);
+  $("[data-q-extras-wrap]").hidden=S.type!=="custom";
+  press("[data-qquick]","qquick",S.quick); $("[data-q-special]").value=S.special;
+  $("[data-q-name]").value=S.name; $("[data-q-email]").value=S.email; $("[data-q-phone]").value=S.phone; press("[data-qpref]","qpref",[S.pref]);
+  $$("[data-q-next]").forEach(function(b){b.textContent=step===5?"Send my quote request":"Continue"});
+  $$("[data-q-back]").forEach(function(b){b.textContent=step===1?"Cancel":"Back"});
+  dl($("[data-sum]"),rows(),"to add");
+  var chip=rows().filter(function(x){return x[1]&&x[0]!=="Requests"}).slice(0,4).map(function(x){return x[1]}).join(" · ");
+  $("[data-q-chip]").textContent=chip||"Your trip so far";
+  $$("[data-err]").forEach(function(e){e.textContent=""});
+}
+function months(){
+  var out=[],d=new Date(); d.setDate(1);
+  for(var i=1;i<=12;i++){var x=new Date(d.getFullYear(),d.getMonth()+i,1);out.push(x.toLocaleDateString("en-GB",{month:"short",year:"numeric"}))}
+  $("[data-months]").innerHTML=out.map(function(s){return '<button type="button" class="tag" aria-pressed="false" data-month="'+s+'">'+s+"</button>"}).join("");
+  var t=new Date(),iso=t.toISOString().slice(0,10); $("[data-q-from]").min=iso; $("[data-q-to]").min=iso;
+}
+function valid(){
+  var e=$('[data-err="'+step+'"]'), msg="";
+  if(step===1){if(S.dest==="other"&&!S.other.trim())msg="Tell us where you'd like to go.";else if(!S.type)msg="Pick a package or tour, or a custom trip."}
+  if(step===2){if(S.from&&S.to&&S.to<S.from)msg="Your return date is before your start date.";else if(!S.from&&!S.flex)msg="Add a start date, or switch on flexible dates.";else if(!S.adults)msg="Add at least one adult."}
+  if(step===5){if(!S.name.trim())msg="Add your name so your planner knows who to write to.";else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email.trim()))msg="Check your email address.";else if(S.pref==="Phone"&&S.phone.replace(/\D/g,"").length<6)msg="Add a phone number, or choose email."}
+  e.textContent=msg; return !msg;
+}
+function next(){
+  if(!valid())return;
+  if(step<5){show("quote",step+1,true);return}
+  S.sent=true; save(); show("thanks",1,true);
+}
+function back(){if(step>1)show("quote",step-1,true);else go("?view=home&dest="+S.dest)}
+function renderThanks(){dl($("[data-t-sum]"),rows().concat([["Reply by",S.pref]]),"not given");txt("[data-t-place]",S.dest==="other"?(S.other||"next"):D(S.dest).name)}
+
+// ---------- events ----------
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest("button,a"); if(!t)return;
+  var ds=t.dataset;
+  if(t.tagName==="A"){var h=t.getAttribute("href")||"";if(h.indexOf("?view=")===0){ev.preventDefault();var nav=$("#nav");nav.classList.remove("open");$("[data-menu]").setAttribute("aria-expanded","false");go(h)}return}
+  if(ds.dest&&t.closest("[data-switch]")){applyDest(ds.dest,true);history.replaceState(null,"","?view=home&dest="+ds.dest);return}
+  if(ds.menu!==undefined){var n=$("#nav"),o=n.classList.toggle("open");t.setAttribute("aria-expanded",String(o));return}
+  if(ds.add){var i=S.adds.indexOf(ds.add);if(i>-1)S.adds.splice(i,1);else S.adds.push(ds.add);t.setAttribute("aria-pressed",String(i<0));save();addNote();return}
+  if(ds.qdest){applyDest(ds.qdest,false);if(ds.qdest==="other")$("[data-q-other]").focus();return}
+  if(ds.qtype){S.type=ds.qtype;save();renderQuote();return}
+  if(ds.month){tog(S.months,ds.month);save();renderQuote();return}
+  if(ds.stepBtn){var k=ds.stepBtn,min=k==="adults"?1:0;S[k]=Math.max(min,Math.min(12,S[k]+(+ds.d)));save();renderQuote();return}
+  if(ds.qbud){S.budget=S.budget===ds.qbud?"":ds.qbud;save();renderQuote();return}
+  if(ds.qstyle){tog(S.styles,ds.qstyle);save();renderQuote();return}
+  if(ds.qext){tog(S.extras,ds.qext);save();renderQuote();return}
+  if(ds.qquick){tog(S.quick,ds.qquick);save();renderQuote();return}
+  if(ds.qpref){S.pref=ds.qpref;save();renderQuote();return}
+  if(ds.qNext!==undefined){next();return}
+  if(ds.qBack!==undefined){back();return}
+});
+function tog(a,v){var i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v)}
+document.addEventListener("input",function(ev){
+  var t=ev.target,m={qOther:"other",qFrom:"from",qTo:"to",qAmount:"amount",qSpecial:"special",qName:"name",qEmail:"email",qPhone:"phone"};
+  for(var k in m){if(t.dataset[k]!==undefined){S[m[k]]=t.value;save();if(k==="qOther")txt("[data-place]",S.other||"Somewhere else");dl($("[data-sum]"),rows(),"to add");return}}
+});
+document.addEventListener("change",function(ev){var t=ev.target;if(t.dataset.qFlex!==undefined){S.flex=t.checked;save();renderQuote()}if(t.dataset.qFrom!==undefined||t.dataset.qTo!==undefined){renderQuote()}});
+$("[data-qform]").addEventListener("submit",function(e){e.preventDefault();next()});
+$("[data-qform]").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();next()}});
+window.addEventListener("popstate",function(){var p=new URLSearchParams(location.search);if(p.get("dest"))applyDest(p.get("dest"),false);show(p.get("view")||"home",p.get("step"),false)});
+function onScroll(){
+  var y=window.scrollY; $("[data-top]").classList.toggle("scrolled",y>8);
+  var f=$("[data-float]"); f.classList.toggle("show",(view==="home"||view==="destination")&&y>620);
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+// boot
+months();
+var p=new URLSearchParams(location.search);
+if(p.get("type")){S.type=p.get("type")}
+applyDest(p.get("dest")||S.dest||"amalfi",false);
+show(p.get("view")||"home",p.get("step"),false);
+window.__fs={state:function(){return S},view:function(){return view},step:function(){return step}};
+})();
+</script>
+</body>
+</html>
