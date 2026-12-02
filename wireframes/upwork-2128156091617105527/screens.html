@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diggspace homepage hero (sample)</title>
+<meta name="description" content="Turn Microsoft 365 into the place your people want to be. One hub for internal communication, engagement and adoption.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F1F8">
+<meta property="og:title" content="Diggspace homepage hero (sample)">
+<meta property="og:image" content="assets/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237A2A66'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F3C9DE'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/leaders-m.jpg" media="(max-width:760px)">
+<link rel="preload" as="image" href="assets/leaders-d.jpg" media="(min-width:761px)">
+<style>@font-face{font-family:"Albert Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/albert-sans-latin.woff2) format("woff2")}
+:root{--ink:#1F1A2E;--berry:#7A2A66;--berry-d:#65204F;--field:#F5F1F8;--rose:#F3C9DE;--muted:#4B4560;--line:#DCD2E6;--white:#FFFFFF;--shadow:0 12px 32px rgba(31,26,46,.16)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font-family:"Albert Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--field);-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+h1,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:60}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.stage :focus-visible,.top :focus-visible{outline-color:var(--ink);box-shadow:0 0 0 6px #fff}
+/* header */
+.top{flex:0 0 80px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;margin-bottom:8px}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.top nav{display:flex;align-items:center;gap:36px;margin-left:auto;margin-right:36px}
+.top nav a{font-weight:600;font-size:17px;text-decoration:none;padding:8px 0}
+.top nav a:hover{color:var(--berry)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 32px;border-radius:32px;border:2px solid var(--berry);background:var(--berry);color:#fff;font-size:18px;font-weight:700;letter-spacing:-.005em;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+.btn:hover{background:var(--berry-d);border-color:var(--berry-d)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.btn.sm{height:48px;padding:0 24px;font-size:16px}
+/* page */
+main{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 64px}
+.stage{position:relative;flex:1;min-height:420px;border-radius:28px;overflow:hidden;background:var(--line);isolation:isolate}
+.stage picture{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;z-index:0}
+.stage picture.on{opacity:1}
+.play{position:absolute;right:24px;bottom:24px;height:72px;padding:8px 30px 8px 8px;border:0;border-radius:36px;background:#fff;box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;gap:16px;z-index:3;font-size:18px;font-weight:700;letter-spacing:-.005em;transition:transform .2s}
+.play:hover{transform:scale(1.03)}
+.play::before{content:"";position:absolute;inset:-9px;border-radius:45px;background:var(--rose);opacity:.7;z-index:-1;animation:halo 2.8s ease-in-out infinite}
+.disc{width:56px;height:56px;border-radius:50%;background:var(--berry);display:grid;place-items:center;flex:0 0 auto}
+.play svg{fill:#fff}
+.play .tri{width:20px;height:22px;margin-left:4px}
+.play .pause{display:none;width:20px;height:22px}
+.play .l2{display:none}
+.stage.playing .play .tri,.stage.playing .play .l1{display:none}
+.stage.playing .play .pause,.stage.playing .play .l2{display:block}
+.stage.playing .play::before{animation:none;opacity:0}
+@keyframes halo{0%,100%{transform:scale(.97);opacity:.75}50%{transform:scale(1.05);opacity:.35}}
+.chips{position:absolute;left:24px;bottom:26px;display:flex;gap:10px;z-index:3}
+.chip{height:52px;padding:0 24px;border:0;border-radius:26px;background:#fff;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);transition:background .15s,color .15s}
+.chip:hover{background:var(--rose)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.track{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.55);z-index:2;opacity:0;transition:opacity .3s}
+.stage.playing .track,.stage.started .track{opacity:1}
+.track i{display:block;height:100%;width:0;background:var(--berry)}
+.stage.playing .track i{animation:run 40s linear forwards}
+@keyframes run{to{width:100%}}
+.copy{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center;padding:36px 0 64px}
+h1{grid-column:1;font-size:48px;line-height:1.06;font-weight:800;letter-spacing:-.03em;max-width:15.5em;text-wrap:balance}
+.lede{grid-column:1;margin-top:20px;font-size:20px;line-height:1.4;color:var(--muted);max-width:40em}
+.cta{grid-column:2;grid-row:1 / span 2;display:flex;gap:12px}
+/* dialog */
+dialog{border:0;border-radius:28px;padding:36px;width:min(480px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(31,26,46,.35);background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(31,26,46,.55)}
+dialog h2{margin:0 0 20px;font-size:30px;line-height:1.1;letter-spacing:-.025em;font-weight:800}
+dialog label{display:block;font-weight:600;font-size:17px;margin-bottom:8px}
+dialog input[type=email]{width:100%;height:56px;border:2px solid var(--line);border-radius:16px;padding:0 18px;font-size:18px;background:#fff}
+dialog input:focus{outline:3px solid var(--berry);outline-offset:1px;border-color:var(--berry)}
+dialog .row{display:flex;gap:12px;margin-top:24px}
+dialog .row .btn{flex:1;height:56px;padding:0 16px}
+dialog .done{font-size:20px;line-height:1.4}
+@media (max-width:1100px){
+ .top{padding:0 32px}main{padding:0 32px}
+ h1{font-size:40px}.top nav{display:none}.top .btn.sm{margin-left:auto}
+}
+@media (max-width:760px){
+ body{font-size:17px}
+ .top{position:absolute;left:16px;top:16px;z-index:10;flex:none;height:40px;padding:0 14px;margin:0;background:#fff;border-radius:20px}
+ .top nav,.top .btn{display:none}
+ .brand{font-size:18px}
+ main{padding:0}
+ .stage{border-radius:0 0 28px 28px;min-height:340px}
+ .play{left:50%;top:60%;right:auto;bottom:auto;width:80px;height:80px;margin:-40px 0 0 -40px;padding:0;gap:0;justify-content:center}
+ .play::before{inset:-16px;border-radius:50%}
+ .disc{background:transparent;width:auto;height:auto}
+ .play svg{fill:var(--berry)}
+ .play .tri{width:24px;height:28px;margin-left:4px}
+ .play .pause{width:24px;height:26px}
+ .play .l1,.play .l2,.stage.playing .play .l2{display:none}
+ .stage.playing .play{width:64px;height:64px;margin:-32px 0 0 -32px}
+ .chips{left:16px;right:16px;bottom:16px;gap:8px}
+ .chip{height:48px;padding:0 16px;font-size:15px;flex:0 0 auto}
+ .copy{display:block;padding:26px 20px 112px}
+ h1{font-size:32px;line-height:1.1;letter-spacing:-.025em}
+ .lede{margin-top:12px;font-size:17px;line-height:1.5}
+ .cta{position:fixed;left:0;right:0;bottom:0;z-index:20;gap:10px;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -10px 30px rgba(31,26,46,.12)}
+ .cta .btn{flex:1;height:56px;padding:0 8px;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.play::before{animation:none}.stage picture{transition:none}.stage.playing .track i{animation-duration:0s}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Diggspace homepage hero (sample)", "description": "One hub for internal communication, engagement and adoption."}</script>
+</head>
+<body>
+<a class="skip" href="#hero">Skip to the film</a>
+<header class="top"><a class="brand" href="#" aria-label="Diggspace home">Diggspace</a><nav aria-label="Main"><a href="#">Product</a><a href="#">Customers</a><a href="#">Pricing</a></nav><a class="btn sm" href="#" data-cta="demo">Book a demo</a></header>
+<main id="hero">
+<section class="stage" data-feeling="welcomed" aria-label="Film for leaders">
+<picture class=on data-loaded=1><source media="(max-width:760px)" srcset="assets/leaders-m.jpg"><img src="assets/leaders-d.jpg" alt="Four colleagues around a shared desk in a bright office, mid-conversation" width="1312" height="560" decoding="async" fetchpriority=high></picture><picture><source media="(max-width:760px)" data-srcset="assets/comms-m.jpg"><img data-src="assets/comms-d.jpg" alt="Two colleagues at a standing desk looking at a monitor together, one pointing" width="1312" height="560" decoding="async"></picture><picture><source media="(max-width:760px)" data-srcset="assets/it-m.jpg"><img data-src="assets/it-d.jpg" alt="Two colleagues at neighbouring desks, one explaining something with a smile" width="1312" height="560" decoding="async"></picture>
+<button type="button" class="play" data-feeling="curious" aria-label="Play the film for leaders" aria-pressed="false"><span class="disc"><svg class="tri" viewBox="0 0 28 32" aria-hidden="true"><path d="M4 3.2v25.6a1.6 1.6 0 0 0 2.4 1.4l21-12.8a1.6 1.6 0 0 0 0-2.8L6.4 1.8A1.6 1.6 0 0 0 4 3.2z"/></svg><svg class="pause" viewBox="0 0 28 30" aria-hidden="true"><rect x="3" y="2" width="8" height="26" rx="3"/><rect x="17" y="2" width="8" height="26" rx="3"/></svg></span><span class="l1">Play the film</span><span class="l2">Pause</span></button>
+<div class="chips" data-feeling="recognised" role="group" aria-label="Choose your film"><button type="button" class="chip" aria-pressed="true">Leaders</button><button type="button" class="chip" aria-pressed="false">Comms and HR</button><button type="button" class="chip" aria-pressed="false">IT</button></div>
+<div class="track" aria-hidden="true"><i></i></div>
+</section>
+<div class="copy">
+<h1>Turn Microsoft 365 into the place your people want to be.</h1>
+<p class="lede">One hub for internal communication, engagement and adoption.</p>
+<div class="cta" data-feeling="sure"><a class="btn" href="#" data-cta="demo">Book a demo</a><a class="btn alt" href="#" data-cta="trial">Start free trial</a></div>
+</div>
+</main>
+<dialog aria-labelledby="dt"><h2 id="dt">Book a demo</h2>
+<form method="dialog"><label for="em">Work email</label><input id="em" type="email" required autocomplete="email" inputmode="email"><div class="row"><button class="btn" type="submit" data-submit>Book a demo</button><button class="btn alt" type="button" data-close>Close</button></div></form>
+<p class="done" tabindex="-1" hidden>Thank you. We have your email and will be in touch.</p>
+</dialog>
+<script>(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var stage=$('.stage'),pics=$$('.stage picture'),chips=$$('.chip'),play=$('.play'),dlg=$('dialog');
+var cur=0;
+function load(i){var p=pics[i];if(!p||p.dataset.loaded)return;p.dataset.loaded='1';
+  $$('source',p).forEach(function(s){s.srcset=s.dataset.srcset});var im=$('img',p);im.src=im.dataset.src}
+function setAud(i){
+  if(i===cur)return;load(i);cur=i;
+  pics.forEach(function(p,k){p.classList.toggle('on',k===i)});
+  chips.forEach(function(c,k){c.setAttribute('aria-pressed',k===i?'true':'false')});
+  stage.setAttribute('aria-label','Film for '+chips[i].textContent.toLowerCase());
+  play.setAttribute('aria-label','Play the film for '+chips[i].textContent.toLowerCase());
+  stopPlay(true);
+}
+chips.forEach(function(c,i){
+  ['pointerenter','focus','touchstart'].forEach(function(ev){c.addEventListener(ev,function(){load(i)},{passive:true})});
+  c.addEventListener('click',function(){setAud(i)});
+});
+function restartBar(){var b=$('.track i');b.style.animation='none';void b.offsetWidth;b.style.animation=''}
+function stopPlay(reset){stage.classList.remove('playing');if(reset){stage.classList.remove('started');restartBar()}}
+play.addEventListener('click',function(){
+  var on=stage.classList.contains('playing');
+  if(on){stage.classList.remove('playing');var b=$('.track i');b.style.width=getComputedStyle(b).width;b.style.animation='none'}
+  else{stage.classList.add('started');var b2=$('.track i');if(b2.style.animation==='none'){b2.style.animation='';}
+    stage.classList.add('playing')}
+  play.setAttribute('aria-pressed',on?'false':'true');
+});
+/* CTAs */
+var form=$('form',dlg),title=$('h2',dlg),sub=$('[data-submit]',dlg),done=$('.done',dlg);
+function openDlg(kind){
+  title.textContent=kind==='demo'?'Book a demo':'Start free trial';
+  sub.textContent=kind==='demo'?'Book a demo':'Start free trial';
+  form.hidden=false;done.hidden=true;form.reset();
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  $('input',dlg).focus();
+}
+$$('[data-cta]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openDlg(a.dataset.cta)})});
+$('[data-close]',dlg).addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open')});
+form.addEventListener('submit',function(e){e.preventDefault();form.hidden=true;done.hidden=false;done.focus()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+$$('.top nav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+})();
+</script>
+</body>
+</html>
