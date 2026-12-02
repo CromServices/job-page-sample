@@ -1,0 +1,33 @@
+{
+ "score": 19,
+ "threshold": 40,
+ "pass": true,
+ "hard_fail": [],
+ "points": {
+  "C-CARDS": 11,
+  "O-GRADIENT-BLOB": 6,
+  "O-THREE-UP": 2
+ },
+ "counts": {
+  "O-THREE-UP": 1,
+  "O-GRADIENT-BLOB": 2
+ },
+ "metrics": {
+  "content_sha256": "06669738b1bffe8f21490896058f7c2a7054ef5a4b2f669f9a9511be44849833",
+  "checker_version": "1",
+  "headings_h1_h2": 10,
+  "eyebrow_ratio": 0.0,
+  "sections": 11,
+  "three_up_grids": 1,
+  "boxed_block_ratio": 0.44,
+  "slogan_ratio": 0.0,
+  "pills": 0,
+  "sample_mentions": 1,
+  "font_families": [
+   "baloo 2",
+   "mukta"
+  ],
+  "distinct_spacing_values": 24,
+  "distinct_font_sizes": 8
+ }
+}
