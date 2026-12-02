@@ -1,0 +1,6 @@
+empty_block: FAIL 1440x900 half-empty-left bbox=(0,1399)-(1078,1799); 390x844 half-empty-left bbox=(0,1557)-(348,1686)
+visible_notes: PASS
+client_photo: PASS
+headline: PASS
+slop: PASS score=4
+proofs_present: PASS
