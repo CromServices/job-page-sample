@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian, worldwide store (sample store by Crom Services)</title>
+<meta name="description" content="Thousands of everyday things, packed the day you order and tracked to your door anywhere in the world.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Sora";src:url(fonts/sora.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--mid:#0A1033;--mid2:#121B4D;--cob:#2747F5;--cobd:#1B34C4;--sky:#E3E9FF;--lime:#D4FF3A;--ink:#0E1530;--mut:#4A5470;--line:#D6DCEB;--bg:#F5F7FC;--ok:#0B7A41;--warn:#B42318;--star:#F2A900}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Sora",system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:#fff}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,3.7vw,54px);font-weight:700}
+h2{font-size:clamp(26px,2.4vw,36px);font-weight:700}
+p{margin:0 0 .8em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:var(--mut)}
+.small{font-size:15px}
+.ic{width:22px;height:22px;fill:currentColor;flex:none}
+.ic-s{width:18px;height:18px;fill:currentColor;flex:none;vertical-align:-3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.only-phone{display:none!important}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border:0;border-radius:10px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn-main{background:var(--cob);color:#fff}
+.btn-main:hover{background:var(--cobd)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:16px}
+.btn.wide,.btn-ghost.wide{width:100%}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.btn-ghost.on{border-color:var(--cob);color:var(--cob)}
+.btn-ghost.sm{min-height:38px;font-size:15px}
+.text-link{color:var(--cobd);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.icon-btn{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--ink);font-size:26px;text-decoration:none}
+
+/* rail */
+.rail{display:flex;align-items:center;gap:18px;background:var(--mid);color:#C9D3F5;padding:8px 32px;font-size:15px;overflow-x:auto;white-space:nowrap}
+.rail-t{color:#fff;font-weight:600}
+.rail-links{display:flex;gap:4px}
+.rail-links a{padding:6px 12px;border-radius:8px;text-decoration:none;color:#C9D3F5}
+.rail-links a.on{background:var(--lime);color:var(--mid);font-weight:600}
+.rail-links a:hover{color:#fff}
+.rail-links a.on:hover{color:var(--mid)}
+
+/* header */
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:28px}
+.wm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.02em;text-decoration:none;color:var(--mid)}
+.wm-mark{display:inline-block;width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--cob),var(--mid) 55%,var(--cob));box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--cob)}
+.wm-mark.sm{width:18px;height:18px}
+.top-search{flex:1;display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;height:48px;color:var(--mut)}
+.top-search input,.hero-search input{border:0;background:none;outline:0;flex:1;min-width:0;height:100%;color:var(--ink)}
+.top-search:focus-within,.hero-search:focus-within{border-color:var(--cob)}
+.top-act{display:flex;align-items:center;gap:6px}
+.ship-chip{display:flex;align-items:center;gap:6px;font-size:15px;text-decoration:none;color:var(--mut);padding:8px 10px;margin-right:6px}
+.bag-n{position:absolute;top:4px;right:2px;min-width:20px;height:20px;border-radius:10px;background:var(--cob);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.catnav{max-width:1280px;margin:0 auto;padding:0 32px 10px;display:flex;gap:26px;overflow-x:auto;white-space:nowrap;font-size:16px;font-weight:500}
+.catnav a{text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+.catnav a:hover{border-color:var(--cob)}
+
+/* hero */
+.hero{max-width:1280px;margin:24px auto 0;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.hero-copy{background:var(--mid);color:#fff;padding:44px 52px;border-radius:24px 0 0 24px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.hero-copy h1{color:#fff}
+.hero-sub{color:#C9D3F5;max-width:30em;margin:0}
+.hero-search{display:flex;align-items:center;gap:10px;background:#fff;color:var(--mut);border:2px solid transparent;border-radius:12px;height:56px;padding:0 16px}
+.hero-copy .btn{align-self:flex-start}
+.hero-promises{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#C9D3F5}
+.hero-promises .ic-s{color:var(--lime)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;border-radius:0 24px 24px 0}
+
+/* categories */
+.cats{max-width:1280px;margin:56px auto 0;padding:0 32px}
+.cat-rail{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:18px}
+.cat-rail a{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;gap:4px}
+.cat-img{width:120px;height:120px;border-radius:50%;overflow:hidden;background:#EEF1F8;display:block;transition:transform .2s}
+.cat-rail a:hover .cat-img{transform:scale(1.05)}
+.cat-name{font-weight:600;margin-top:8px}
+.cat-n{font-size:15px}
+
+/* flow / tracking */
+.flow{background:var(--mid);color:#fff;margin-top:64px;padding:72px 0}
+.flow-in{max-width:1280px;margin:0 auto;padding:0 32px}
+.flow-head{max-width:760px;margin-bottom:28px}
+.flow-head h2{color:#fff}
+.flow-head p{color:#C9D3F5;margin-top:12px}
+.track{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.track-globe{max-width:520px;width:100%;justify-self:center}
+.globe{width:100%;height:auto;overflow:visible}
+.route{fill:none;stroke:#8EA4FF;stroke-width:1.6;stroke-dasharray:3 7;stroke-linecap:round;animation:flowdash 1.6s linear infinite;animation-delay:var(--d,0s);opacity:.8}
+.route-main{stroke:var(--lime);stroke-width:2.6;stroke-dasharray:5 6;opacity:1}
+@keyframes flowdash{to{stroke-dashoffset:-20}}
+.city{fill:#fff}
+.hub{fill:var(--cob);stroke:#fff;stroke-width:2}
+.dest{fill:var(--lime)}
+.city-l{fill:#EEF2FF;font-size:12px;font-family:Sora,sans-serif}
+.city-l.strong{fill:#fff;font-weight:600}
+.city-l.lime{fill:var(--lime);font-weight:700;font-size:14px}
+.parcel-glow{fill:var(--lime);opacity:.25}
+.parcel-box{fill:var(--lime);stroke:var(--mid);stroke-width:1.5}
+.track-order{font-size:15px;color:#C9D3F5;margin-bottom:14px}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.step{display:grid;grid-template-columns:34px 1fr auto;column-gap:14px;padding:0 0 16px;position:relative;opacity:.42;transition:opacity .4s}
+.step::before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:2px;background:#2A3670}
+.step:last-child::before{display:none}
+.step .dot{width:34px;height:34px;border-radius:50%;border:2px solid #3A4A8F;display:grid;place-items:center;color:transparent;grid-row:span 2;background:var(--mid);position:relative;z-index:1;transition:all .4s}
+.step-t{font-weight:600}
+.step-when{font-size:15px;color:#C9D3F5;text-align:right}
+.step-note{grid-column:2/4;font-size:15px;color:#C9D3F5}
+.step.lit{opacity:1}
+.step.lit .dot{background:var(--cob);border-color:var(--cob);color:#fff}
+.step.lit:last-child .dot{background:var(--lime);border-color:var(--lime);color:var(--mid)}
+.step.lit::before{background:var(--cob)}
+.arrive{margin:10px 0 0;position:relative;max-height:0;overflow:hidden;opacity:0;transition:max-height .8s ease,opacity .8s ease}
+.arrive.show{max-height:420px;opacity:1}
+.arrive img{border-radius:16px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.arrive-note{position:absolute;left:12px;bottom:12px;background:var(--lime);color:var(--mid);font-weight:700;font-size:15px;padding:8px 14px;border-radius:10px;display:flex;align-items:center;gap:6px}
+.replay{margin-top:14px;background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px;padding:6px 0}
+
+/* product grids */
+.best{max-width:1280px;margin:72px auto 0;padding:0 32px}
+.row-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.grid{list-style:none;margin:0;padding:0;display:grid;gap:28px 20px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-5{grid-template-columns:repeat(4,1fr)}
+.prod{position:relative;display:flex;flex-direction:column;gap:6px}
+.prod-link{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.prod-img{display:block;border-radius:14px;overflow:hidden;background:#EEF1F8}
+.prod-img img{transition:transform .3s}
+.prod:hover .prod-img img{transform:scale(1.04)}
+.prod-name{font-weight:600;font-size:17px;line-height:1.35}
+.prod-meta{display:flex;align-items:center;gap:8px;font-size:15px}
+.prod-price{font-weight:700}
+.quick-add{position:absolute;top:10px;right:10px;border:0;border-radius:10px;background:#fff;color:var(--cobd);font-weight:700;font-size:15px;padding:8px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(10,16,51,.12)}
+.quick-add:hover{background:var(--cob);color:#fff}
+.stars{--r:4;display:inline-block;width:88px;height:16px;flex:none;background:linear-gradient(90deg,var(--star) calc(var(--r)/5*100%),#C3CADB 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M8 0l2.4 5 5.4.6-4 3.8 1 5.4L8 12.2 3.2 14.8l1-5.4-4-3.8L5.6 5z'/%3E%3C/svg%3E") 0 0/17.6px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M8 0l2.4 5 5.4.6-4 3.8 1 5.4L8 12.2 3.2 14.8l1-5.4-4-3.8L5.6 5z'/%3E%3C/svg%3E") 0 0/17.6px 16px repeat-x}
+.stars-lg{width:132px;height:24px;-webkit-mask-size:26.4px 24px;mask-size:26.4px 24px}
+
+/* packed */
+.packed{max-width:1280px;margin:80px auto 0;padding:0 32px;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center}
+.packed-photo img{border-radius:20px;width:100%}
+.packed-copy p{margin-top:14px}
+.ticks{list-style:none;margin:8px 0 26px;padding:0}
+.ticks li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ticks .ic-s{color:var(--cob);margin-top:5px}
+
+/* footer */
+.foot{background:var(--mid);color:#C9D3F5;margin-top:96px;padding:56px 0 28px}
+.foot-in{max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.foot-t{color:#fff;font-weight:600;margin-bottom:10px}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.foot-cols a{display:block;text-decoration:none;padding:4px 0;font-size:16px}
+.foot-cols a:hover{color:#fff}
+.news{display:flex;gap:10px;max-width:440px}
+.news input{flex:1;min-width:0;height:48px;border-radius:10px;border:0;padding:0 14px}
+.foot-legal{max-width:1280px;margin:40px auto 0;padding:0 32px;font-size:15px}
+
+/* collection */
+.coll{padding-top:24px}
+.crumbs{font-size:15px;color:var(--mut);margin-bottom:12px}
+.crumbs a{color:var(--mut)}
+.h1-view{font-size:clamp(30px,3vw,42px)}
+.coll-head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.coll-count{margin:0}
+.coll-body{display:grid;grid-template-columns:250px 1fr;gap:36px}
+.filters-t{font-weight:700;margin-bottom:6px}
+.filters fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0}
+.filters legend{font-weight:600;padding:0;margin-bottom:6px;float:left;width:100%}
+.fopt{display:flex;gap:10px;align-items:center;font-size:16px;padding:4px 0;clear:left}
+.fopt .muted{margin-left:auto;font-size:14px}
+.fopt input{width:18px;height:18px;accent-color:var(--cob)}
+.price-range{display:flex;gap:10px;clear:left}
+.price-range label{font-size:14px;color:var(--mut)}
+.price-range input{width:100%;height:42px;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;color:var(--ink)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;clear:left}
+.sw{width:30px;height:30px;border-radius:50%;background:var(--c);border:1.5px solid #9AA3BC;cursor:pointer}
+.sw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cob)}
+.toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.active-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1}
+.af{display:inline-flex;align-items:center;gap:6px;background:var(--sky);color:var(--mid);font-size:15px;padding:6px 6px 6px 12px;border-radius:8px}
+.af button{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
+.sort{font-size:15px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.sort select,.est-sel,.ship-to select{height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
+.showing{font-size:15px;margin:6px 0 18px}
+.more-tile a{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;aspect-ratio:1;background:var(--sky);border-radius:14px;text-decoration:none;padding:16px;color:var(--mid)}
+.more-tile strong{font-size:22px}
+.pager{display:flex;align-items:center;gap:18px;justify-content:center;margin-top:36px;font-size:15px}
+
+/* product page */
+.pdp{padding-top:24px}
+.pdp-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px}
+.g-main{width:100%;border-radius:18px;background:#EEF1F8}
+.g-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.g-thumbs img{aspect-ratio:1;object-fit:cover;border-radius:12px;width:100%}
+.g-thumbs img:first-child{outline:2px solid var(--cob);outline-offset:2px}
+.flip{transform:scaleX(-1)}
+.buy{display:flex;flex-direction:column;gap:14px}
+.rating-link{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--mut);text-decoration:none}
+.price-big{font-size:30px;font-weight:700;margin:0}
+.opt{border:0;padding:0;margin:0}
+.opt legend{padding:0;margin-bottom:8px;font-size:16px}
+.buy-row{display:flex;gap:12px}
+.grow{flex:1}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;height:52px}
+.qty button{width:44px;height:100%;border:0;background:none;font-size:20px;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:600}
+.qty.sm{height:38px}
+.qty.sm button{width:32px;font-size:17px}
+.estimate{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--cob)}
+.estimate div{color:var(--ink);font-size:16px}
+.est-out{margin:8px 0 0}
+details{border-bottom:1px solid var(--line);padding:6px 0 10px}
+summary{font-weight:600;cursor:pointer;padding:6px 0}
+details p{font-size:16px;margin:6px 0 0}
+.reviews{display:grid;grid-template-columns:4fr 8fr;gap:48px;margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.rev-avg{font-size:44px;font-weight:700;display:flex;align-items:center;gap:14px;margin:10px 0 0}
+.dist{list-style:none;padding:0;margin:14px 0 22px}
+.dist li{display:grid;grid-template-columns:60px 1fr 34px;gap:10px;align-items:center;font-size:15px;padding:3px 0}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--star)}
+.rev-list{list-style:none;margin:0;padding:0}
+.rev{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.rev-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.pairs{margin-top:64px}
+.pairs h2{margin-bottom:22px}
+
+/* checkout */
+.co{display:grid;grid-template-columns:7fr 5fr;gap:0;padding:0;max-width:1280px}
+.co-main{padding:32px 48px 48px 32px}
+.co-steps{list-style:none;display:flex;gap:10px;padding:0;margin:14px 0 24px;font-size:15px;color:var(--mut)}
+.co-steps li+li::before{content:"/";margin-right:10px;color:var(--line)}
+.co-steps .done{color:var(--cobd)}
+.co-steps .now{color:var(--ink);font-weight:600}
+.co-form fieldset{border:0;padding:0;margin:0 0 28px}
+.co-form legend{font-size:22px;font-weight:700;margin-bottom:12px;padding:0}
+.co-form label{display:block;font-size:15px;color:var(--mut);margin-bottom:12px}
+.co-form input:not([type=checkbox]):not([type=radio]){display:block;width:100%;height:50px;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;color:var(--ink);font-size:17px}
+.co-form label.inline{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.co-form input[type=checkbox],.co-form input[type=radio]{width:18px;height:18px;accent-color:var(--cob)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ship-to{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-weight:600}
+.ship-to select{flex:1;height:50px;font-weight:600;border-color:var(--cob)}
+.ship-opts{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.ship-opt{display:flex!important;align-items:center;gap:12px;padding:16px;margin:0!important;color:var(--ink)!important;font-size:17px!important;cursor:pointer}
+.ship-opt+.ship-opt{border-top:1.5px solid var(--line)}
+.ship-opt.on{background:var(--sky)}
+.ship-opt .so-t{flex:1}
+.ship-opt .so-t span{display:block;font-size:15px;color:var(--mut)}
+.pay-opts{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.pay{display:flex!important;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)!important;margin:0!important}
+.pay.on{border-color:var(--cob)}
+.co-sum{background:var(--bg);border-left:1px solid var(--line);padding:32px;min-height:100%}
+.h2-small{font-size:22px;font-weight:700;margin:0 0 14px}
+.bag-lines{list-style:none;margin:0 0 18px;padding:0}
+.bag-lines li{display:grid;grid-template-columns:64px 1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:6px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.bl-img{grid-row:span 2;width:64px;height:64px;border-radius:10px;overflow:hidden;background:#EEF1F8}
+.bl-name{font-weight:600;font-size:16px;display:flex;flex-direction:column}
+.bl-p{font-weight:600;grid-row:1;grid-column:3}
+.bag-lines .qty{grid-column:2;justify-self:start}
+.disc{display:flex;gap:10px;margin-bottom:18px}
+.disc input{flex:1;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px}
+.totals{margin:0}
+.totals div{display:flex;justify-content:space-between;padding:6px 0;font-size:16px}
+.totals dd{margin:0;font-weight:600}
+.totals .grand{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-size:22px;font-weight:700}
+
+/* account */
+.acct{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-top:32px}
+.acct-hi{font-weight:700;font-size:20px}
+.acct-nav a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-size:16px}
+.acct-nav a.on{background:var(--sky);color:var(--mid);font-weight:600}
+.acct-main>.muted{margin-top:8px}
+.acct .track{background:var(--mid);color:#fff;border-radius:22px;padding:32px;margin:22px 0 44px}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl-sm{font-size:15px}
+.st{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:6px;white-space:nowrap}
+.st-ok{background:#DDF5E7;color:var(--ok)}
+.st-mid{background:#E8EBF5;color:#3A4466}
+.warn{color:var(--warn);font-weight:600}
+
+/* admin */
+.admin{background:#EEF1F6;min-height:900px}
+.ad-top{background:var(--mid);color:#fff;display:flex;align-items:center;gap:24px;padding:10px 20px}
+.ad-store{display:flex;align-items:center;gap:8px;font-weight:700}
+.ad-search{flex:1;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;background:#1E2A66;border-radius:10px;padding:0 12px;height:38px;color:#C9D3F5}
+.ad-search input{flex:1;border:0;background:none;color:#fff;outline:0;font-size:15px}
+.ad-user{width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--mid);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ad-body{display:grid;grid-template-columns:230px 1fr}
+.ad-nav{padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.ad-nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:16px;color:#2B3352}
+.ad-nav a.on{background:#fff;font-weight:600;color:var(--mid)}
+.cnt{margin-left:auto;background:#DCE2F2;border-radius:6px;font-size:13px;padding:1px 8px;font-weight:600}
+.ad-main{padding:24px 32px 48px;max-width:1120px}
+.h1-admin{font-size:26px}
+.ad-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.ad-actions{display:flex;gap:8px}
+.import,.ad-list{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(10,16,51,.12);padding:22px;margin-bottom:22px}
+.imp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.drop{display:flex;align-items:center;gap:16px;border:2px dashed #9DB0F7;background:#F4F6FF;border-radius:12px;padding:18px;margin:6px 0 14px;color:var(--cob)}
+.drop div{flex:1;display:flex;flex-direction:column;color:var(--ink)}
+.import label.inline{display:flex;gap:10px;align-items:center;font-size:16px;padding:3px 0}
+.import input[type=checkbox]{width:18px;height:18px;accent-color:var(--cob)}
+.prog{margin:16px 0}
+.prog-top{display:flex;justify-content:space-between;font-size:16px;font-weight:600;margin-bottom:8px}
+.prog-bar{height:10px;border-radius:5px;background:#E3E8F5;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;background:var(--cob);transition:width .3s linear}
+.imp-foot{margin:12px 0 0}
+.ad-tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.ad-tabs a{padding:6px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--mut)}
+.ad-tabs a.on{background:#EEF1F8;color:var(--mid);font-weight:600}
+.ad-prod{display:flex;align-items:center;gap:12px}
+.ad-prod img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+
+/* email */
+.mail{display:grid;grid-template-columns:4fr 7fr;gap:40px;padding-top:32px}
+.mail-list .muted{margin-top:10px}
+.mail-list ul{list-style:none;margin:18px 0 0;padding:0}
+.mail-list li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.mail-list li a{flex:1;display:flex;flex-direction:column;padding:14px 12px;text-decoration:none}
+.mail-list li.on{background:var(--sky);border-radius:10px;border-color:transparent}
+.mail-list li .st{margin-right:10px}
+.mail-view{background:var(--bg);border-radius:20px;padding:24px}
+.mail-meta{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}
+.mail-meta p{margin:0}
+.email{background:#fff;max-width:600px;margin:0 auto;padding:36px;border-radius:12px;box-shadow:0 1px 3px rgba(10,16,51,.1)}
+.em-wm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--mid)}
+.em-h{font-size:28px;margin:18px 0 14px}
+.em-route{display:flex;margin:22px 0 26px;font-size:13px;font-weight:600;color:var(--mut)}
+.er{flex:1;padding-top:14px;border-top:4px solid var(--line);text-align:left;padding-right:4px}
+.er.on{border-color:var(--cob);color:var(--cobd)}
+.em-item{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:28px 0 18px}
+.em-item img{width:64px;height:64px;border-radius:10px}
+.em-item div{flex:1;display:flex;flex-direction:column;font-size:16px}
+
+/* drawer */
+.drawer{position:fixed;inset:0;background:rgba(10,16,51,.45);z-index:50;display:flex;justify-content:flex-end}
+.drawer-in{background:#fff;width:min(420px,100%);height:100%;padding:24px;display:flex;flex-direction:column;gap:12px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer-item{display:flex;gap:14px;align-items:center;padding:12px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.drawer-item img{width:84px;height:84px;border-radius:10px}
+
+/* tablet */
+@media (max-width:1100px){
+ .grid-5{grid-template-columns:repeat(3,1fr)}
+ .cat-rail{grid-template-columns:repeat(4,1fr)}
+ .hero{grid-template-columns:1fr 1fr}
+}
+/* phone */
+@media (max-width:700px){
+ body{font-size:17px}
+ .wrap{padding:0 18px}
+ .only-phone{display:inline-flex!important}
+ .rail{padding:8px 14px;gap:10px;font-size:14px}
+ .rail-t{display:none}
+ .top-in{padding:8px 10px;gap:6px;flex-wrap:wrap}
+ .wm{font-size:21px;margin-right:auto}
+ .top-search{order:5;flex-basis:100%;height:44px}
+ .ship-chip{display:none}
+ .catnav{padding:0 18px 8px;gap:20px;font-size:15px}
+ .hero{display:flex;flex-direction:column-reverse;margin-top:0;padding:0;min-height:0}
+ .hero-photo img{border-radius:0;aspect-ratio:4/3;height:auto}
+ .hero-copy{border-radius:0;padding:26px 20px 30px;gap:16px}
+ .hero-copy h1{font-size:34px}
+ .hero-copy .btn{align-self:stretch}
+ .hero-search{display:none}
+ .cats,.best,.packed{padding:0 18px}
+ .cats{margin-top:40px}
+ .cat-rail{display:flex;overflow-x:auto;gap:14px;padding-bottom:6px}
+ .cat-rail li{flex:0 0 96px}
+ .cat-img{width:88px;height:88px}
+ .flow{padding:48px 0;margin-top:44px}
+ .flow-in{padding:0 18px}
+ .track{grid-template-columns:1fr;gap:20px}
+ .step{grid-template-columns:34px 1fr}
+ .step-when{grid-column:2;text-align:left}
+ .grid{gap:22px 14px}
+ .grid-4,.grid-5{grid-template-columns:1fr 1fr}
+ .prod-name{font-size:16px}
+ .quick-add{top:8px;right:8px;padding:6px 10px}
+ .packed{grid-template-columns:1fr;gap:20px}
+ .foot-in{grid-template-columns:1fr;padding:0 18px}
+ .foot-legal{padding:0 18px}
+ .coll-body{grid-template-columns:1fr}
+ .filters{display:none}
+ .sort{margin-left:auto}
+ .active-f{order:3;flex-basis:100%}
+ .pdp-grid,.reviews{grid-template-columns:1fr;gap:24px}
+ .co{grid-template-columns:1fr}
+ .co-main{padding:20px 18px 32px;order:2}
+ .co-sum{border-left:0;border-bottom:1px solid var(--line);padding:20px 18px}
+ .acct{grid-template-columns:1fr;gap:12px;padding-top:18px}
+ .acct-nav{display:flex;overflow-x:auto;gap:6px;white-space:nowrap}
+ .acct-hi{display:none}
+ .acct .track{padding:20px 16px;border-radius:16px}
+ .ad-body{grid-template-columns:1fr}
+ .ad-nav{flex-direction:row;overflow-x:auto;white-space:nowrap;padding:8px}
+ .ad-main{padding:16px 14px 32px}
+ .ad-search{display:none}
+ .ad-top{justify-content:space-between}
+ .mail{grid-template-columns:1fr;gap:20px}
+ .mail-view{padding:12px;border-radius:14px}
+ .email{padding:22px}
+ .em-h{font-size:23px}
+ .em-route{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.route{animation:none}*{transition:none!important}}
+
+.co-mini{display:none}
+.co-sum{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax 0 0)}
+.ship-opts{margin:4px 0 8px}
+.acct .track{align-items:start}
+.ad-body>*,.ad-main,.acct-main,.coll-main,.co-main,.mail-view{min-width:0}
+@media (max-width:700px){
+ .co-main{order:1}.co-sum{order:2;box-shadow:none;clip-path:none;border-top:1px solid var(--line)}
+ .co-mini{display:flex!important;justify-content:space-between;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;font-size:16px;margin:4px 0 4px}
+ .ad-actions{flex-wrap:wrap}
+ .admin{overflow-x:hidden}
+}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Store screens"><span class="rail-t">Walk through the store</span><div class="rail-links"><a href="?view=home" data-v="home">Home</a><a href="?view=collection" data-v="collection">Shop all</a><a href="?view=product" data-v="product">Product</a><a href="?view=checkout" data-v="checkout">Checkout</a><a href="?view=account" data-v="account">Order tracking</a><a href="?view=admin" data-v="admin">Store admin</a><a href="?view=email" data-v="email">Emails</a></div></nav>
+<header class="top">
+  <div class="top-in">
+    <a class="wm" href="?view=home"><span class="wm-mark" aria-hidden="true"></span>Meridian</a>
+    <form class="top-search" role="search" onsubmit="location.search='?view=collection';return false"><label class="sr" for="ts">Search</label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Zm7.2 11.3 3.6 3.6-1.4 1.4-3.6-3.6 1.4-1.4Z"/></svg><input id="ts" type="search" placeholder="Search 2,418 products"></form>
+    <div class="top-act"><a class="ship-chip" href="?view=checkout"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1.9 2.2A8 8 0 0 0 4.1 11h3.4c.2-2.6.9-5 2.6-6.8Zm3.8 0c1.7 1.8 2.4 4.2 2.6 6.8h3.4a8 8 0 0 0-6-6.8ZM12 4.6c-1.6 1.6-2.3 3.8-2.5 6.4h5c-.2-2.6-.9-4.8-2.5-6.4ZM4.1 13a8 8 0 0 0 6 6.8c-1.7-1.8-2.4-4.2-2.6-6.8H4.1Zm5.4 0c.2 2.6.9 4.8 2.5 6.4 1.6-1.6 2.3-3.8 2.5-6.4h-5Zm7 0c-.2 2.6-.9 5-2.6 6.8a8 8 0 0 0 6-6.8h-3.4Z"/></svg><span>Greece · EUR</span></a><a class="icon-btn" href="?view=account" aria-label="Your account"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM4 20c0-3.9 3.6-6 8-6s8 2.1 8 6v1H4v-1Zm2.1-1h11.8c-.5-1.9-2.9-3-5.9-3s-5.4 1.1-5.9 3Z"/></svg></a><button class="icon-btn bag-btn" type="button" aria-label="Open bag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l1 14H3L4 7h3Zm2 0h6V6a3 3 0 0 0-6 0v1ZM5.9 9l-.7 10h13.6l-.7-10H5.9Z"/></svg><span class="bag-n" id="bag-n">2</span></button></div>
+  </div>
+  <nav class="catnav" aria-label="Departments"><a href="?view=collection">New in</a><a href="?view=collection">Audio</a><a href="?view=collection">Footwear</a><a href="?view=collection">Home</a><a href="?view=collection">Kitchen</a><a href="?view=collection">Outdoor</a><a href="?view=collection">Wearables</a><a href="?view=collection">Bags</a><a href="?view=collection">Bath</a><a href="?view=collection">Gifts under €50</a></nav>
+</header>
+<main>
+<div class="view" data-view="home">
+<div class="hero" data-feeling="sure">
+  <div class="hero-copy">
+    <h1>Whatever you need, at your door, wherever home is.</h1>
+    <p class="hero-sub">Thousands of everyday things, packed the day you order and tracked all the way to your door, in any time zone.</p>
+    <form class="hero-search" role="search" action="" onsubmit="location.search='?view=collection';return false">
+      <label class="sr" for="hs">Search the store</label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Zm7.2 11.3 3.6 3.6-1.4 1.4-3.6-3.6 1.4-1.4Z"/></svg>
+      <input id="hs" type="search" placeholder="Try headphones, desk lamp, towels">
+    </form>
+    <a class="btn btn-main" href="?view=collection">Shop everything</a>
+    <ul class="hero-promises">
+      <li><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v3h4l4 5v5h-2.2a3 3 0 0 1-5.6 0H9.8a3 3 0 0 1-5.6 0H2V5Zm2 2v9h.2a3 3 0 0 1 5.6 0H12V7H4Zm10 3v6h.2a3 3 0 0 1 5.6 0h.2v-2.3L17 10h-3ZM7 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg> Ships worldwide</li><li><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1.9 2.2A8 8 0 0 0 4.1 11h3.4c.2-2.6.9-5 2.6-6.8Zm3.8 0c1.7 1.8 2.4 4.2 2.6 6.8h3.4a8 8 0 0 0-6-6.8ZM12 4.6c-1.6 1.6-2.3 3.8-2.5 6.4h5c-.2-2.6-.9-4.8-2.5-6.4ZM4.1 13a8 8 0 0 0 6 6.8c-1.7-1.8-2.4-4.2-2.6-6.8H4.1Zm5.4 0c.2 2.6.9 4.8 2.5 6.4 1.6-1.6 2.3-3.8 2.5-6.4h-5Zm7 0c-.2 2.6-.9 5-2.6 6.8a8 8 0 0 0 6-6.8h-3.4Z"/></svg> Duties shown before you pay</li><li><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg> 30-day returns</li>
+    </ul>
+  </div>
+  <picture class="hero-photo">
+    <source media="(max-width:700px)" srcset="assets/hero-720.jpg">
+    <img src="assets/hero-1152.jpg" width="1152" height="864" fetchpriority="high" alt="A woman smiling as she opens a white box with new white sneakers inside, in a bright apartment">
+  </picture>
+</div>
+
+<section class="cats" aria-labelledby="cats-h">
+  <h2 id="cats-h">Shop by what's on today</h2>
+  <ul class="cat-rail"><li><a href="?view=collection"><span class="cat-img"><img src="assets/p-headphones-360.jpg" srcset="assets/p-headphones-360.jpg 360w, assets/p-headphones-600.jpg 600w" sizes="120px" width="600" height="600" alt="Audio" loading="lazy" decoding="async"></span><span class="cat-name">Audio</span><span class="muted cat-n">1,240 items</span></a></li><li><a href="?view=collection"><span class="cat-img"><img src="assets/p-sneakers-360.jpg" srcset="assets/p-sneakers-360.jpg 360w, assets/p-sneakers-600.jpg 600w" sizes="120px" width="600" height="600" alt="Footwear" loading="lazy" decoding="async"></span><span class="cat-name">Footwear</span><span class="muted cat-n">860 items</span></a></li><li><a href="?view=collection"><span class="cat-img"><img src="assets/p-plant-360.jpg" srcset="assets/p-plant-360.jpg 360w, assets/p-plant-600.jpg 600w" sizes="120px" width="600" height="600" alt="Home" loading="lazy" decoding="async"></span><span class="cat-name">Home</span><span class="muted cat-n">2,105 items</span></a></li><li><a href="?view=collection"><span class="cat-img"><img src="assets/p-blender-360.jpg" srcset="assets/p-blender-360.jpg 360w, assets/p-blender-600.jpg 600w" sizes="120px" width="600" height="600" alt="Kitchen" loading="lazy" decoding="async"></span><span class="cat-name">Kitchen</span><span class="muted cat-n">1,530 items</span></a></li><li><a href="?view=collection"><span class="cat-img"><img src="assets/p-bottle-360.jpg" srcset="assets/p-bottle-360.jpg 360w, assets/p-bottle-600.jpg 600w" sizes="120px" width="600" height="600" alt="Outdoor" loading="lazy" decoding="async"></span><span class="cat-name">Outdoor</span><span class="muted cat-n">940 items</span></a></li><li><a href="?view=collection"><span class="cat-img"><img src="assets/p-watch-360.jpg" srcset="assets/p-watch-360.jpg 360w, assets/p-watch-600.jpg 600w" sizes="120px" width="600" height="600" alt="Wearables" loading="lazy" decoding="async"></span><span class="cat-name">Wearables</span><span class="muted cat-n">410 items</span></a></li><li><a href="?view=collection"><span class="cat-img"><img src="assets/p-towels-360.jpg" srcset="assets/p-towels-360.jpg 360w, assets/p-towels-600.jpg 600w" sizes="120px" width="600" height="600" alt="Bath" loading="lazy" decoding="async"></span><span class="cat-name">Bath</span><span class="muted cat-n">620 items</span></a></li></ul>
+</section>
+
+<section class="flow" aria-labelledby="flow-h" data-feeling="thrilled">
+  <div class="flow-in">
+    <div class="flow-head">
+      <h2 id="flow-h">From our shelves to a balcony in Paros in three days</h2>
+      <p>Every order leaves with its own live route. Follow one parcel as it crosses the world, step by step, until it is opened.</p>
+    </div>
+    <div class="track" data-track="g1"><div class="track-globe"><svg class="globe" viewBox="0 0 400 400" role="img" aria-label="Globe with delivery routes leaving the fulfilment centre for cities worldwide, one parcel heading to Paros"><defs><radialGradient id="g1-sea" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#2140C9"/><stop offset=".55" stop-color="#14247A"/><stop offset="1" stop-color="#0A1033"/></radialGradient><clipPath id="g1-clip"><circle cx="200" cy="200" r="178"/></clipPath></defs><circle cx="200" cy="200" r="186" fill="none" stroke="#2747F5" stroke-opacity=".35" stroke-width="1"/><circle cx="200" cy="200" r="178" fill="url(#g1-sea)"/><g clip-path="url(#g1-clip)" fill="none" stroke="#8EA4FF" stroke-opacity=".22" stroke-width="1"><ellipse cx="200" cy="200" rx="40" ry="178"/><ellipse cx="200" cy="200" rx="90" ry="178"/><ellipse cx="200" cy="200" rx="135" ry="178"/><ellipse cx="200" cy="200" rx="170" ry="178"/><ellipse cx="200" cy="60" rx="112" ry="13"/><ellipse cx="200" cy="110" rx="156" ry="19"/><ellipse cx="200" cy="160" rx="175" ry="21"/><ellipse cx="200" cy="200" rx="178" ry="21"/><ellipse cx="200" cy="240" rx="175" ry="21"/><ellipse cx="200" cy="290" rx="156" ry="19"/><ellipse cx="200" cy="340" rx="112" ry="13"/></g><g clip-path="url(#g1-clip)" fill="#B9C6FF" fill-opacity=".28"><circle cx="95.4" cy="163.9" r="1.6"/><circle cx="96.4" cy="141.3" r="1.6"/><circle cx="72.6" cy="144.6" r="1.6"/><circle cx="141.6" cy="160.2" r="1.6"/><circle cx="140.2" cy="156.1" r="1.6"/><circle cx="120.0" cy="155.1" r="1.6"/><circle cx="60.5" cy="166.6" r="1.6"/><circle cx="123.5" cy="163.3" r="1.6"/><circle cx="67.7" cy="122.0" r="1.6"/><circle cx="74.3" cy="138.3" r="1.6"/><circle cx="116.7" cy="148.7" r="1.6"/><circle cx="123.6" cy="133.3" r="1.6"/><circle cx="116.6" cy="160.8" r="1.6"/><circle cx="87.2" cy="183.7" r="1.6"/><circle cx="122.7" cy="177.7" r="1.6"/><circle cx="83.4" cy="131.3" r="1.6"/><circle cx="91.8" cy="147.0" r="1.6"/><circle cx="128.2" cy="156.6" r="1.6"/><circle cx="89.8" cy="126.3" r="1.6"/><circle cx="88.5" cy="178.2" r="1.6"/><circle cx="76.2" cy="156.3" r="1.6"/><circle cx="117.7" cy="117.8" r="1.6"/><circle cx="106.5" cy="180.3" r="1.6"/><circle cx="54.2" cy="144.1" r="1.6"/><circle cx="101.2" cy="128.7" r="1.6"/><circle cx="123.8" cy="148.3" r="1.6"/><circle cx="63.3" cy="167.1" r="1.6"/><circle cx="127.2" cy="172.8" r="1.6"/><circle cx="148.6" cy="158.0" r="1.6"/><circle cx="108.8" cy="119.8" r="1.6"/><circle cx="126.8" cy="134.2" r="1.6"/><circle cx="90.7" cy="121.0" r="1.6"/><circle cx="72.4" cy="137.0" r="1.6"/><circle cx="133.6" cy="117.2" r="1.6"/><circle cx="60.8" cy="155.3" r="1.6"/><circle cx="147.8" cy="162.5" r="1.6"/><circle cx="72.0" cy="118.2" r="1.6"/><circle cx="117.8" cy="130.8" r="1.6"/><circle cx="71.1" cy="171.5" r="1.6"/><circle cx="142.0" cy="153.8" r="1.6"/><circle cx="114.3" cy="161.9" r="1.6"/><circle cx="149.9" cy="162.7" r="1.6"/><circle cx="123.8" cy="164.5" r="1.6"/><circle cx="65.2" cy="173.6" r="1.6"/><circle cx="137.2" cy="163.0" r="1.6"/><circle cx="55.8" cy="138.5" r="1.6"/><circle cx="126.6" cy="116.3" r="1.6"/><circle cx="98.7" cy="175.4" r="1.6"/><circle cx="72.3" cy="179.2" r="1.6"/><circle cx="125.6" cy="145.9" r="1.6"/><circle cx="116.8" cy="167.2" r="1.6"/><circle cx="109.0" cy="177.7" r="1.6"/><circle cx="81.1" cy="139.1" r="1.6"/><circle cx="140.6" cy="150.7" r="1.6"/><circle cx="76.8" cy="172.0" r="1.6"/><circle cx="148.7" cy="140.3" r="1.6"/><circle cx="62.0" cy="146.9" r="1.6"/><circle cx="99.3" cy="141.7" r="1.6"/><circle cx="144.2" cy="129.2" r="1.6"/><circle cx="139.6" cy="124.7" r="1.6"/><circle cx="77.9" cy="165.8" r="1.6"/><circle cx="139.9" cy="169.3" r="1.6"/><circle cx="118.2" cy="154.0" r="1.6"/><circle cx="110.7" cy="165.6" r="1.6"/><circle cx="98.2" cy="157.7" r="1.6"/><circle cx="126.4" cy="150.0" r="1.6"/><circle cx="131.7" cy="164.4" r="1.6"/><circle cx="155.8" cy="156.0" r="1.6"/><circle cx="89.0" cy="139.9" r="1.6"/><circle cx="104.5" cy="173.6" r="1.6"/><circle cx="92.3" cy="160.6" r="1.6"/><circle cx="136.9" cy="117.6" r="1.6"/><circle cx="67.6" cy="155.9" r="1.6"/><circle cx="120.1" cy="156.6" r="1.6"/><circle cx="89.4" cy="167.2" r="1.6"/><circle cx="115.5" cy="135.9" r="1.6"/><circle cx="158.1" cy="155.6" r="1.6"/><circle cx="84.3" cy="147.3" r="1.6"/><circle cx="96.3" cy="148.2" r="1.6"/><circle cx="51.4" cy="143.0" r="1.6"/><circle cx="135.0" cy="124.7" r="1.6"/><circle cx="102.7" cy="174.2" r="1.6"/><circle cx="129.1" cy="180.5" r="1.6"/><circle cx="57.5" cy="142.8" r="1.6"/><circle cx="140.9" cy="272.8" r="1.6"/><circle cx="165.0" cy="199.4" r="1.6"/><circle cx="171.6" cy="210.5" r="1.6"/><circle cx="164.3" cy="207.0" r="1.6"/><circle cx="154.2" cy="289.1" r="1.6"/><circle cx="145.8" cy="257.4" r="1.6"/><circle cx="170.8" cy="255.1" r="1.6"/><circle cx="148.1" cy="295.7" r="1.6"/><circle cx="175.8" cy="240.1" r="1.6"/><circle cx="186.7" cy="228.9" r="1.6"/><circle cx="173.2" cy="240.7" r="1.6"/><circle cx="153.5" cy="275.7" r="1.6"/><circle cx="155.9" cy="273.5" r="1.6"/><circle cx="123.0" cy="213.3" r="1.6"/><circle cx="164.9" cy="217.9" r="1.6"/><circle cx="129.5" cy="209.7" r="1.6"/><circle cx="178.0" cy="272.7" r="1.6"/><circle cx="179.8" cy="223.9" r="1.6"/><circle cx="150.0" cy="212.0" r="1.6"/><circle cx="165.4" cy="294.0" r="1.6"/><circle cx="132.3" cy="292.8" r="1.6"/><circle cx="174.8" cy="243.9" r="1.6"/><circle cx="118.3" cy="281.1" r="1.6"/><circle cx="147.4" cy="227.6" r="1.6"/><circle cx="160.9" cy="265.3" r="1.6"/><circle cx="179.7" cy="222.2" r="1.6"/><circle cx="172.1" cy="289.7" r="1.6"/><circle cx="182.2" cy="244.5" r="1.6"/><circle cx="132.5" cy="282.9" r="1.6"/><circle cx="153.2" cy="254.8" r="1.6"/><circle cx="181.7" cy="241.9" r="1.6"/><circle cx="111.9" cy="241.2" r="1.6"/><circle cx="115.8" cy="270.7" r="1.6"/><circle cx="158.5" cy="227.6" r="1.6"/><circle cx="149.8" cy="279.8" r="1.6"/><circle cx="151.8" cy="292.0" r="1.6"/><circle cx="148.5" cy="285.5" r="1.6"/><circle cx="175.9" cy="288.5" r="1.6"/><circle cx="133.6" cy="279.6" r="1.6"/><circle cx="117.1" cy="223.8" r="1.6"/><circle cx="116.3" cy="275.2" r="1.6"/><circle cx="120.8" cy="249.6" r="1.6"/><circle cx="144.6" cy="248.9" r="1.6"/><circle cx="134.1" cy="258.6" r="1.6"/><circle cx="185.7" cy="251.2" r="1.6"/><circle cx="162.9" cy="283.4" r="1.6"/><circle cx="145.4" cy="209.5" r="1.6"/><circle cx="136.8" cy="285.2" r="1.6"/><circle cx="116.7" cy="233.4" r="1.6"/><circle cx="173.5" cy="275.5" r="1.6"/><circle cx="150.2" cy="278.9" r="1.6"/><circle cx="154.0" cy="211.2" r="1.6"/><circle cx="117.7" cy="231.9" r="1.6"/><circle cx="172.7" cy="230.9" r="1.6"/><circle cx="128.4" cy="224.6" r="1.6"/><circle cx="116.8" cy="246.5" r="1.6"/><circle cx="122.1" cy="261.8" r="1.6"/><circle cx="111.6" cy="257.3" r="1.6"/><circle cx="138.3" cy="201.1" r="1.6"/><circle cx="169.0" cy="240.0" r="1.6"/><circle cx="113.8" cy="230.5" r="1.6"/><circle cx="157.9" cy="232.8" r="1.6"/><circle cx="169.2" cy="275.3" r="1.6"/><circle cx="167.6" cy="261.9" r="1.6"/><circle cx="179.3" cy="270.0" r="1.6"/><circle cx="158.0" cy="199.1" r="1.6"/><circle cx="169.1" cy="288.4" r="1.6"/><circle cx="141.9" cy="232.4" r="1.6"/><circle cx="179.2" cy="213.7" r="1.6"/><circle cx="157.4" cy="302.7" r="1.6"/><circle cx="127.6" cy="272.9" r="1.6"/><circle cx="186.4" cy="246.8" r="1.6"/><circle cx="163.9" cy="280.7" r="1.6"/><circle cx="126.8" cy="246.9" r="1.6"/><circle cx="157.5" cy="279.3" r="1.6"/><circle cx="149.0" cy="242.4" r="1.6"/><circle cx="125.0" cy="237.8" r="1.6"/><circle cx="172.9" cy="253.6" r="1.6"/><circle cx="129.6" cy="222.4" r="1.6"/><circle cx="186.5" cy="271.5" r="1.6"/><circle cx="159.4" cy="197.4" r="1.6"/><circle cx="166.3" cy="267.3" r="1.6"/><circle cx="184.2" cy="262.0" r="1.6"/><circle cx="148.2" cy="269.6" r="1.6"/><circle cx="171.3" cy="182.5" r="1.6"/><circle cx="213.5" cy="157.1" r="1.6"/><circle cx="227.7" cy="191.7" r="1.6"/><circle cx="174.8" cy="159.9" r="1.6"/><circle cx="213.1" cy="173.6" r="1.6"/><circle cx="195.1" cy="153.1" r="1.6"/><circle cx="239.8" cy="181.9" r="1.6"/><circle cx="181.2" cy="151.3" r="1.6"/><circle cx="237.0" cy="183.0" r="1.6"/><circle cx="238.9" cy="180.6" r="1.6"/><circle cx="182.7" cy="174.7" r="1.6"/><circle cx="168.6" cy="161.2" r="1.6"/><circle cx="203.4" cy="180.0" r="1.6"/><circle cx="185.7" cy="167.7" r="1.6"/><circle cx="217.4" cy="177.1" r="1.6"/><circle cx="222.1" cy="173.9" r="1.6"/><circle cx="196.6" cy="184.3" r="1.6"/><circle cx="206.3" cy="154.9" r="1.6"/><circle cx="188.1" cy="170.0" r="1.6"/><circle cx="201.9" cy="173.1" r="1.6"/><circle cx="205.0" cy="173.5" r="1.6"/><circle cx="201.8" cy="149.3" r="1.6"/><circle cx="215.2" cy="187.9" r="1.6"/><circle cx="217.0" cy="166.4" r="1.6"/><circle cx="216.0" cy="153.3" r="1.6"/><circle cx="168.5" cy="170.8" r="1.6"/><circle cx="182.7" cy="182.4" r="1.6"/><circle cx="189.9" cy="144.3" r="1.6"/><circle cx="184.9" cy="191.3" r="1.6"/><circle cx="196.4" cy="148.5" r="1.6"/><circle cx="185.5" cy="179.3" r="1.6"/><circle cx="218.6" cy="173.4" r="1.6"/><circle cx="236.1" cy="180.4" r="1.6"/><circle cx="204.4" cy="181.3" r="1.6"/><circle cx="236.6" cy="183.0" r="1.6"/><circle cx="227.5" cy="153.3" r="1.6"/><circle cx="201.1" cy="183.5" r="1.6"/><circle cx="197.8" cy="188.3" r="1.6"/><circle cx="219.7" cy="185.6" r="1.6"/><circle cx="201.7" cy="197.4" r="1.6"/><circle cx="234.1" cy="166.5" r="1.6"/><circle cx="206.4" cy="197.5" r="1.6"/><circle cx="196.3" cy="185.6" r="1.6"/><circle cx="234.8" cy="250.2" r="1.6"/><circle cx="192.6" cy="255.1" r="1.6"/><circle cx="221.9" cy="280.5" r="1.6"/><circle cx="231.4" cy="250.7" r="1.6"/><circle cx="232.1" cy="265.2" r="1.6"/><circle cx="219.6" cy="251.7" r="1.6"/><circle cx="209.8" cy="270.5" r="1.6"/><circle cx="195.0" cy="233.2" r="1.6"/><circle cx="215.1" cy="213.5" r="1.6"/><circle cx="208.6" cy="208.8" r="1.6"/><circle cx="201.0" cy="266.4" r="1.6"/><circle cx="227.3" cy="248.3" r="1.6"/><circle cx="210.9" cy="214.4" r="1.6"/><circle cx="243.1" cy="261.2" r="1.6"/><circle cx="234.7" cy="227.6" r="1.6"/><circle cx="212.1" cy="209.7" r="1.6"/><circle cx="229.8" cy="275.0" r="1.6"/><circle cx="185.8" cy="248.9" r="1.6"/><circle cx="224.8" cy="211.5" r="1.6"/><circle cx="188.9" cy="228.6" r="1.6"/><circle cx="204.1" cy="215.8" r="1.6"/><circle cx="215.7" cy="257.9" r="1.6"/><circle cx="227.9" cy="270.1" r="1.6"/><circle cx="238.1" cy="275.2" r="1.6"/><circle cx="191.3" cy="237.2" r="1.6"/><circle cx="196.5" cy="223.5" r="1.6"/><circle cx="213.2" cy="250.2" r="1.6"/><circle cx="223.2" cy="212.8" r="1.6"/><circle cx="191.6" cy="249.4" r="1.6"/><circle cx="210.6" cy="240.3" r="1.6"/><circle cx="213.7" cy="227.5" r="1.6"/><circle cx="229.7" cy="260.5" r="1.6"/><circle cx="213.1" cy="229.8" r="1.6"/><circle cx="213.0" cy="205.6" r="1.6"/><circle cx="195.2" cy="251.1" r="1.6"/><circle cx="188.8" cy="254.9" r="1.6"/><circle cx="217.7" cy="214.9" r="1.6"/><circle cx="209.4" cy="240.2" r="1.6"/><circle cx="224.7" cy="268.1" r="1.6"/><circle cx="214.2" cy="225.2" r="1.6"/><circle cx="211.7" cy="247.9" r="1.6"/><circle cx="230.4" cy="258.7" r="1.6"/><circle cx="202.5" cy="217.0" r="1.6"/><circle cx="207.2" cy="228.3" r="1.6"/><circle cx="193.3" cy="246.8" r="1.6"/><circle cx="204.2" cy="253.3" r="1.6"/><circle cx="226.2" cy="237.6" r="1.6"/><circle cx="245.7" cy="244.0" r="1.6"/><circle cx="236.5" cy="253.3" r="1.6"/><circle cx="228.4" cy="209.9" r="1.6"/><circle cx="199.2" cy="257.3" r="1.6"/><circle cx="222.8" cy="292.4" r="1.6"/><circle cx="221.0" cy="283.3" r="1.6"/><circle cx="229.6" cy="275.3" r="1.6"/><circle cx="226.1" cy="245.2" r="1.6"/><circle cx="308.3" cy="144.2" r="1.6"/><circle cx="328.1" cy="148.1" r="1.6"/><circle cx="296.6" cy="207.6" r="1.6"/><circle cx="280.6" cy="170.5" r="1.6"/><circle cx="332.1" cy="170.6" r="1.6"/><circle cx="258.6" cy="176.7" r="1.6"/><circle cx="312.3" cy="188.1" r="1.6"/><circle cx="267.8" cy="203.6" r="1.6"/><circle cx="342.0" cy="170.4" r="1.6"/><circle cx="301.0" cy="158.3" r="1.6"/><circle cx="335.3" cy="154.9" r="1.6"/><circle cx="316.3" cy="157.5" r="1.6"/><circle cx="263.9" cy="188.0" r="1.6"/><circle cx="336.1" cy="169.8" r="1.6"/><circle cx="264.8" cy="190.1" r="1.6"/><circle cx="287.9" cy="178.7" r="1.6"/><circle cx="334.0" cy="191.8" r="1.6"/><circle cx="277.1" cy="207.7" r="1.6"/><circle cx="290.1" cy="190.6" r="1.6"/><circle cx="263.9" cy="168.8" r="1.6"/><circle cx="248.9" cy="197.9" r="1.6"/><circle cx="330.4" cy="146.0" r="1.6"/><circle cx="251.0" cy="142.0" r="1.6"/><circle cx="331.4" cy="159.2" r="1.6"/><circle cx="287.5" cy="161.3" r="1.6"/><circle cx="285.5" cy="143.3" r="1.6"/><circle cx="290.8" cy="137.9" r="1.6"/><circle cx="287.0" cy="178.6" r="1.6"/><circle cx="309.2" cy="163.7" r="1.6"/><circle cx="255.4" cy="174.1" r="1.6"/><circle cx="274.7" cy="202.8" r="1.6"/><circle cx="320.3" cy="167.0" r="1.6"/><circle cx="271.7" cy="151.8" r="1.6"/><circle cx="254.7" cy="161.1" r="1.6"/><circle cx="302.0" cy="184.0" r="1.6"/><circle cx="304.9" cy="206.7" r="1.6"/><circle cx="261.9" cy="170.3" r="1.6"/><circle cx="339.8" cy="147.8" r="1.6"/><circle cx="268.7" cy="174.6" r="1.6"/><circle cx="296.4" cy="181.3" r="1.6"/><circle cx="280.1" cy="180.1" r="1.6"/><circle cx="292.1" cy="190.3" r="1.6"/><circle cx="238.8" cy="154.0" r="1.6"/><circle cx="289.9" cy="144.3" r="1.6"/><circle cx="252.8" cy="184.9" r="1.6"/><circle cx="265.0" cy="186.3" r="1.6"/><circle cx="319.2" cy="178.0" r="1.6"/><circle cx="310.8" cy="167.1" r="1.6"/><circle cx="242.4" cy="169.3" r="1.6"/><circle cx="308.2" cy="155.9" r="1.6"/><circle cx="286.1" cy="189.8" r="1.6"/><circle cx="257.6" cy="185.7" r="1.6"/><circle cx="343.0" cy="159.5" r="1.6"/><circle cx="296.2" cy="165.8" r="1.6"/><circle cx="339.5" cy="176.8" r="1.6"/><circle cx="322.7" cy="153.2" r="1.6"/><circle cx="289.3" cy="169.7" r="1.6"/><circle cx="245.1" cy="194.3" r="1.6"/><circle cx="315.4" cy="137.1" r="1.6"/><circle cx="319.5" cy="166.5" r="1.6"/><circle cx="308.3" cy="179.9" r="1.6"/><circle cx="240.9" cy="165.4" r="1.6"/><circle cx="337.6" cy="157.8" r="1.6"/><circle cx="258.5" cy="142.0" r="1.6"/><circle cx="247.0" cy="177.9" r="1.6"/><circle cx="341.4" cy="178.7" r="1.6"/><circle cx="296.3" cy="208.1" r="1.6"/><circle cx="269.8" cy="152.5" r="1.6"/><circle cx="310.9" cy="184.5" r="1.6"/><circle cx="257.1" cy="144.7" r="1.6"/><circle cx="302.1" cy="176.9" r="1.6"/><circle cx="244.7" cy="165.3" r="1.6"/><circle cx="268.4" cy="182.2" r="1.6"/><circle cx="285.1" cy="167.6" r="1.6"/><circle cx="277.0" cy="195.7" r="1.6"/><circle cx="336.6" cy="161.8" r="1.6"/><circle cx="320.8" cy="151.6" r="1.6"/><circle cx="292.8" cy="189.8" r="1.6"/><circle cx="338.8" cy="161.8" r="1.6"/><circle cx="286.9" cy="175.5" r="1.6"/><circle cx="240.7" cy="170.3" r="1.6"/><circle cx="263.3" cy="179.8" r="1.6"/><circle cx="261.4" cy="136.6" r="1.6"/><circle cx="291.6" cy="177.3" r="1.6"/><circle cx="269.6" cy="192.1" r="1.6"/><circle cx="279.0" cy="153.8" r="1.6"/><circle cx="305.0" cy="137.1" r="1.6"/><circle cx="262.8" cy="169.4" r="1.6"/><circle cx="322.9" cy="165.8" r="1.6"/><circle cx="302.3" cy="152.6" r="1.6"/><circle cx="299.3" cy="204.3" r="1.6"/><circle cx="273.7" cy="207.5" r="1.6"/><circle cx="300.3" cy="300.3" r="1.6"/><circle cx="318.7" cy="314.0" r="1.6"/><circle cx="298.2" cy="281.5" r="1.6"/><circle cx="327.9" cy="311.0" r="1.6"/><circle cx="322.7" cy="321.1" r="1.6"/><circle cx="319.9" cy="303.9" r="1.6"/><circle cx="334.8" cy="305.1" r="1.6"/><circle cx="340.6" cy="287.7" r="1.6"/><circle cx="311.3" cy="278.2" r="1.6"/><circle cx="332.7" cy="294.7" r="1.6"/><circle cx="328.0" cy="319.6" r="1.6"/><circle cx="314.9" cy="296.1" r="1.6"/><circle cx="304.3" cy="288.4" r="1.6"/><circle cx="301.3" cy="309.0" r="1.6"/><circle cx="315.9" cy="301.0" r="1.6"/><circle cx="311.2" cy="312.8" r="1.6"/><circle cx="326.5" cy="297.9" r="1.6"/><circle cx="330.1" cy="297.8" r="1.6"/><circle cx="295.9" cy="315.6" r="1.6"/><circle cx="324.8" cy="287.0" r="1.6"/><circle cx="337.3" cy="304.6" r="1.6"/><circle cx="292.3" cy="315.1" r="1.6"/><circle cx="322.2" cy="312.4" r="1.6"/><circle cx="319.7" cy="297.7" r="1.6"/><circle cx="289.1" cy="310.5" r="1.6"/><circle cx="315.7" cy="295.6" r="1.6"/><circle cx="323.3" cy="301.2" r="1.6"/><circle cx="330.1" cy="294.6" r="1.6"/><circle cx="254.2" cy="99.1" r="1.6"/><circle cx="241.1" cy="129.7" r="1.6"/><circle cx="292.9" cy="115.5" r="1.6"/><circle cx="251.8" cy="138.6" r="1.6"/><circle cx="244.4" cy="130.6" r="1.6"/><circle cx="298.5" cy="120.5" r="1.6"/><circle cx="289.5" cy="111.2" r="1.6"/><circle cx="262.3" cy="118.8" r="1.6"/><circle cx="258.5" cy="135.1" r="1.6"/><circle cx="302.0" cy="114.2" r="1.6"/><circle cx="236.1" cy="127.2" r="1.6"/><circle cx="223.2" cy="126.6" r="1.6"/><circle cx="274.2" cy="115.9" r="1.6"/><circle cx="268.9" cy="102.1" r="1.6"/><circle cx="274.4" cy="102.6" r="1.6"/><circle cx="232.6" cy="112.1" r="1.6"/><circle cx="242.3" cy="132.0" r="1.6"/><circle cx="257.8" cy="113.9" r="1.6"/><circle cx="269.1" cy="138.1" r="1.6"/><circle cx="255.2" cy="125.6" r="1.6"/><circle cx="291.3" cy="123.5" r="1.6"/><circle cx="232.3" cy="139.4" r="1.6"/><circle cx="292.0" cy="105.4" r="1.6"/><circle cx="253.6" cy="126.4" r="1.6"/><circle cx="284.0" cy="128.8" r="1.6"/><circle cx="246.6" cy="105.8" r="1.6"/><circle cx="258.2" cy="134.1" r="1.6"/><circle cx="225.1" cy="107.6" r="1.6"/><circle cx="254.4" cy="99.8" r="1.6"/><circle cx="246.1" cy="113.4" r="1.6"/><circle cx="269.6" cy="110.0" r="1.6"/><circle cx="227.1" cy="114.5" r="1.6"/><circle cx="253.3" cy="110.2" r="1.6"/><circle cx="255.4" cy="130.9" r="1.6"/><circle cx="281.8" cy="137.0" r="1.6"/><circle cx="229.8" cy="114.1" r="1.6"/><circle cx="215.4" cy="133.3" r="1.6"/><circle cx="231.0" cy="119.5" r="1.6"/><circle cx="269.5" cy="103.4" r="1.6"/><circle cx="271.0" cy="119.6" r="1.6"/><circle cx="210.3" cy="123.1" r="1.6"/><circle cx="280.8" cy="102.3" r="1.6"/></g><path class="route" style="--d:0.0s" d="M128 228 Q110 52 92 112"/><circle class="city" cx="92" cy="112" r="3.5"/><text class="city-l" x="84" y="116" text-anchor="end">Toronto</text><path class="route" style="--d:0.4s" d="M128 228 Q96 108 64 168"/><circle class="city" cx="64" cy="168" r="3.5"/><text class="city-l" x="56" y="172" text-anchor="end">New York</text><path class="route" style="--d:0.8s" d="M128 228 Q162 168 196 300"/><circle class="city" cx="196" cy="300" r="3.5"/><text class="city-l" x="196" y="318" text-anchor="middle">Lagos</text><path class="route" style="--d:1.2s" d="M128 228 Q214 168 300 262"/><circle class="city" cx="300" cy="262" r="3.5"/><text class="city-l" x="308" y="266" text-anchor="start">Singapore</text><path class="route" style="--d:1.6s" d="M128 228 Q230 72 332 132"/><circle class="city" cx="332" cy="132" r="3.5"/><text class="city-l" x="340" y="136" text-anchor="start">Tokyo</text><path class="route" style="--d:2.0s" d="M128 228 Q223 168 318 322"/><circle class="city" cx="318" cy="322" r="3.5"/><text class="city-l" x="326" y="326" text-anchor="start">Sydney</text><path class="route route-main" id="g1-main" d="M128 228 Q170 92 262 158"/><circle class="hub" cx="128" cy="228" r="6"/><text class="city-l strong" x="128" y="250" text-anchor="middle">Fulfilment centre</text><circle class="dest" cx="262" cy="158" r="5"/><text class="city-l lime" x="272" y="176">Paros</text><g class="parcel" data-path="g1-main"><circle r="11" class="parcel-glow"/><rect x="-6" y="-6" width="12" height="12" rx="2" class="parcel-box"/></g></svg></div><div class="track-side"><p class="track-order">Order MD-20418 · Quiet Hours wireless headphones</p><ol class="steps"><li class="step" data-i="0"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Order placed</span><span class="step-when">Mon 23 Nov, 09:12</span><span class="step-note">Nikos ordered the Quiet Hours headphones.</span></li><li class="step" data-i="1"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Packed and labelled</span><span class="step-when">Mon 23 Nov, 15:40</span><span class="step-note">Picked from aisle 14 and packed at the fulfilment centre.</span></li><li class="step" data-i="2"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Left the warehouse</span><span class="step-when">Mon 23 Nov, 21:05</span><span class="step-note">On the overnight flight with 2 other parcels for Greece.</span></li><li class="step" data-i="3"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Cleared in Athens</span><span class="step-when">Wed 25 Nov, 06:30</span><span class="step-note">Duties were paid at checkout, so nothing to pay on arrival.</span></li><li class="step" data-i="4"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Out for delivery</span><span class="step-when">Thu 26 Nov, 08:15</span><span class="step-note">With the island courier on Paros.</span></li><li class="step" data-i="5"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Delivered</span><span class="step-when">Thu 26 Nov, 11:42</span><span class="step-note">Handed to Nikos at the door.</span></li></ol><figure class="arrive"><img src="assets/arrive-720.jpg" srcset="assets/arrive-720.jpg 720w, assets/arrive-960.jpg 960w" sizes="(max-width:700px) 92vw, 460px" width="960" height="720" loading="lazy" decoding="async" alt="Hands lifting navy headphones out of a white box on a sunny balcony above a harbour"><figcaption class="arrive-note"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg> Delivered to Paros, 3 days after the order</figcaption></figure><button type="button" class="replay">Watch it again</button></div></div>
+  </div>
+</section>
+
+<section class="best" aria-labelledby="best-h">
+  <div class="row-head"><h2 id="best-h">Most loved this week</h2><a href="?view=collection" class="text-link">See all 2,418</a></div>
+  <ul class="grid grid-4"><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-headphones-360.jpg" srcset="assets/p-headphones-360.jpg 360w, assets/p-headphones-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Quiet Hours wireless headphones" loading="lazy" decoding="async"></span><span class="prod-name">Quiet Hours wireless headphones</span></a><span class="prod-meta"><span class="stars" style="--r:4.6" role="img" aria-label="Rated 4.6 out of 5"></span><span class="muted">4.6 · 128</span></span><span class="prod-price">€174</span><button class="quick-add" type="button" data-add="headphones" aria-label="Add Quiet Hours wireless headphones to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-sneakers-360.jpg" srcset="assets/p-sneakers-360.jpg 360w, assets/p-sneakers-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Everyday knit runner" loading="lazy" decoding="async"></span><span class="prod-name">Everyday knit runner</span></a><span class="prod-meta"><span class="stars" style="--r:4.5" role="img" aria-label="Rated 4.5 out of 5"></span><span class="muted">4.5 · 212</span></span><span class="prod-price">€88</span><button class="quick-add" type="button" data-add="sneakers" aria-label="Add Everyday knit runner to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-bottle-360.jpg" srcset="assets/p-bottle-360.jpg 360w, assets/p-bottle-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Keep-cold steel bottle, 750 ml" loading="lazy" decoding="async"></span><span class="prod-name">Keep-cold steel bottle, 750 ml</span></a><span class="prod-meta"><span class="stars" style="--r:4.8" role="img" aria-label="Rated 4.8 out of 5"></span><span class="muted">4.8 · 340</span></span><span class="prod-price">€31</span><button class="quick-add" type="button" data-add="bottle" aria-label="Add Keep-cold steel bottle, 750 ml to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-towels-360.jpg" srcset="assets/p-towels-360.jpg 360w, assets/p-towels-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Cotton bath towel trio" loading="lazy" decoding="async"></span><span class="prod-name">Cotton bath towel trio</span></a><span class="prod-meta"><span class="stars" style="--r:4.7" role="img" aria-label="Rated 4.7 out of 5"></span><span class="muted">4.7 · 143</span></span><span class="prod-price">€53</span><button class="quick-add" type="button" data-add="towels" aria-label="Add Cotton bath towel trio to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-lamp-360.jpg" srcset="assets/p-lamp-360.jpg 360w, assets/p-lamp-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Slim arm desk lamp" loading="lazy" decoding="async"></span><span class="prod-name">Slim arm desk lamp</span></a><span class="prod-meta"><span class="stars" style="--r:4.6" role="img" aria-label="Rated 4.6 out of 5"></span><span class="muted">4.6 · 64</span></span><span class="prod-price">€66</span><button class="quick-add" type="button" data-add="lamp" aria-label="Add Slim arm desk lamp to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-backpack-360.jpg" srcset="assets/p-backpack-360.jpg 360w, assets/p-backpack-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Roll-top commuter pack" loading="lazy" decoding="async"></span><span class="prod-name">Roll-top commuter pack</span></a><span class="prod-meta"><span class="stars" style="--r:4.4" role="img" aria-label="Rated 4.4 out of 5"></span><span class="muted">4.4 · 86</span></span><span class="prod-price">€109</span><button class="quick-add" type="button" data-add="backpack" aria-label="Add Roll-top commuter pack to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-mugs-360.jpg" srcset="assets/p-mugs-360.jpg 360w, assets/p-mugs-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Enamel mug pair" loading="lazy" decoding="async"></span><span class="prod-name">Enamel mug pair</span></a><span class="prod-meta"><span class="stars" style="--r:4.8" role="img" aria-label="Rated 4.8 out of 5"></span><span class="muted">4.8 · 190</span></span><span class="prod-price">€26</span><button class="quick-add" type="button" data-add="mugs" aria-label="Add Enamel mug pair to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-watch-360.jpg" srcset="assets/p-watch-360.jpg 360w, assets/p-watch-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Pulse fitness watch" loading="lazy" decoding="async"></span><span class="prod-name">Pulse fitness watch</span></a><span class="prod-meta"><span class="stars" style="--r:4.3" role="img" aria-label="Rated 4.3 out of 5"></span><span class="muted">4.3 · 97</span></span><span class="prod-price">€137</span><button class="quick-add" type="button" data-add="watch" aria-label="Add Pulse fitness watch to bag">Add</button></li></ul>
+</section>
+
+<section class="packed" aria-labelledby="packed-h">
+  <picture class="packed-photo"><source media="(max-width:700px)" srcset="assets/pack-720.jpg"><img src="assets/pack-1280.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Gloved hands sealing a white parcel at a bright packing line, more parcels on a conveyor behind"></picture>
+  <div class="packed-copy">
+    <h2 id="packed-h">Packed the same day, with your name on it</h2>
+    <p>Order before 3 pm and your parcel is packed, labelled and handed to the courier that evening. You get a tracking link straight away, and every step after that lands in your inbox and your account.</p>
+    <ul class="ticks"><li><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg> Delivery price and arrival date shown for your country before you pay</li><li><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg> Duties and taxes settled at checkout, nothing to pay at the door</li><li><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg> Free returns within 30 days, started from your account</li></ul>
+    <a class="btn btn-main" href="?view=collection">Shop everything</a>
+  </div>
+</section>
+</div>
+<div class="view" data-view="collection" hidden>
+<div class="wrap coll" data-feeling="spoilt">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="?view=home">Home</a> / <span>Shop everything</span></nav>
+  <div class="coll-head">
+    <h1 class="h1-view">Shop everything</h1>
+    <p class="muted coll-count"><strong>2,418 products</strong> across 9 departments</p>
+  </div>
+  <div class="coll-body">
+    <aside class="filters" aria-label="Filters"><p class="filters-t">Filter</p><fieldset><legend>Category</legend><label class="fopt"><input type="checkbox"> Audio <span class="muted">1,240</span></label><label class="fopt"><input type="checkbox"> Footwear <span class="muted">860</span></label><label class="fopt"><input type="checkbox"> Home <span class="muted">2,105</span></label><label class="fopt"><input type="checkbox"> Kitchen <span class="muted">1,530</span></label><label class="fopt"><input type="checkbox"> Outdoor <span class="muted">940</span></label><label class="fopt"><input type="checkbox"> Wearables <span class="muted">410</span></label></fieldset><fieldset><legend>Availability</legend><label class="fopt"><input type="checkbox" checked> In stock <span class="muted">2,391</span></label><label class="fopt"><input type="checkbox"> Ships within 24 hours <span class="muted">1,977</span></label></fieldset><fieldset><legend>Rating</legend><label class="fopt"><input type="checkbox" checked> 4 stars and up <span class="muted">1,862</span></label><label class="fopt"><input type="checkbox"> 3 stars and up <span class="muted">2,280</span></label></fieldset><fieldset><legend>Price</legend><div class="price-range"><label>From<input type="text" inputmode="numeric" value="€0"></label><label>To<input type="text" inputmode="numeric" value="€250"></label></div></fieldset><fieldset><legend>Colour</legend><div class="swatches"><button type="button" class="sw" style="--c:#0A1033" aria-label="Navy"></button><button type="button" class="sw" style="--c:#2747F5" aria-label="Cobalt"></button><button type="button" class="sw" style="--c:#9CC3F0" aria-label="Sky"></button><button type="button" class="sw" style="--c:#FFFFFF" aria-label="White"></button><button type="button" class="sw" style="--c:#3A3F4B" aria-label="Graphite"></button><button type="button" class="sw" style="--c:#1F8A4C" aria-label="Green"></button><button type="button" class="sw" style="--c:#111111" aria-label="Black"></button></div></fieldset></aside>
+    <div class="coll-main">
+      <div class="toolbar">
+        <button type="button" class="btn-ghost only-phone">Filter and sort</button>
+        <div class="active-f"><span class="af">In stock <button type="button" aria-label="Remove In stock">×</button></span><span class="af">4 stars and up <button type="button" aria-label="Remove rating filter">×</button></span><a href="?view=collection" class="text-link small">Clear all</a></div>
+        <label class="sort">Sort by <select><option>Best selling</option><option>Newest</option><option>Price, low to high</option><option>Price, high to low</option><option>Top rated</option></select></label>
+      </div>
+      <p class="muted showing">Showing 1–24 of 1,862 matching</p>
+      <ul class="grid grid-5"><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-headphones-360.jpg" srcset="assets/p-headphones-360.jpg 360w, assets/p-headphones-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Quiet Hours wireless headphones" loading="lazy" decoding="async"></span><span class="prod-name">Quiet Hours wireless headphones</span></a><span class="prod-meta"><span class="stars" style="--r:4.6" role="img" aria-label="Rated 4.6 out of 5"></span><span class="muted">4.6 · 128</span></span><span class="prod-price">€174</span><button class="quick-add" type="button" data-add="headphones" aria-label="Add Quiet Hours wireless headphones to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-sneakers-360.jpg" srcset="assets/p-sneakers-360.jpg 360w, assets/p-sneakers-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Everyday knit runner" loading="lazy" decoding="async"></span><span class="prod-name">Everyday knit runner</span></a><span class="prod-meta"><span class="stars" style="--r:4.5" role="img" aria-label="Rated 4.5 out of 5"></span><span class="muted">4.5 · 212</span></span><span class="prod-price">€88</span><button class="quick-add" type="button" data-add="sneakers" aria-label="Add Everyday knit runner to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-bottle-360.jpg" srcset="assets/p-bottle-360.jpg 360w, assets/p-bottle-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Keep-cold steel bottle, 750 ml" loading="lazy" decoding="async"></span><span class="prod-name">Keep-cold steel bottle, 750 ml</span></a><span class="prod-meta"><span class="stars" style="--r:4.8" role="img" aria-label="Rated 4.8 out of 5"></span><span class="muted">4.8 · 340</span></span><span class="prod-price">€31</span><button class="quick-add" type="button" data-add="bottle" aria-label="Add Keep-cold steel bottle, 750 ml to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-backpack-360.jpg" srcset="assets/p-backpack-360.jpg 360w, assets/p-backpack-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Roll-top commuter pack" loading="lazy" decoding="async"></span><span class="prod-name">Roll-top commuter pack</span></a><span class="prod-meta"><span class="stars" style="--r:4.4" role="img" aria-label="Rated 4.4 out of 5"></span><span class="muted">4.4 · 86</span></span><span class="prod-price">€109</span><button class="quick-add" type="button" data-add="backpack" aria-label="Add Roll-top commuter pack to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-watch-360.jpg" srcset="assets/p-watch-360.jpg 360w, assets/p-watch-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Pulse fitness watch" loading="lazy" decoding="async"></span><span class="prod-name">Pulse fitness watch</span></a><span class="prod-meta"><span class="stars" style="--r:4.3" role="img" aria-label="Rated 4.3 out of 5"></span><span class="muted">4.3 · 97</span></span><span class="prod-price">€137</span><button class="quick-add" type="button" data-add="watch" aria-label="Add Pulse fitness watch to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-lamp-360.jpg" srcset="assets/p-lamp-360.jpg 360w, assets/p-lamp-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Slim arm desk lamp" loading="lazy" decoding="async"></span><span class="prod-name">Slim arm desk lamp</span></a><span class="prod-meta"><span class="stars" style="--r:4.6" role="img" aria-label="Rated 4.6 out of 5"></span><span class="muted">4.6 · 64</span></span><span class="prod-price">€66</span><button class="quick-add" type="button" data-add="lamp" aria-label="Add Slim arm desk lamp to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-plant-360.jpg" srcset="assets/p-plant-360.jpg 360w, assets/p-plant-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Monstera in a matte pot" loading="lazy" decoding="async"></span><span class="prod-name">Monstera in a matte pot</span></a><span class="prod-meta"><span class="stars" style="--r:4.7" role="img" aria-label="Rated 4.7 out of 5"></span><span class="muted">4.7 · 51</span></span><span class="prod-price">€44</span><button class="quick-add" type="button" data-add="plant" aria-label="Add Monstera in a matte pot to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-towels-360.jpg" srcset="assets/p-towels-360.jpg 360w, assets/p-towels-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Cotton bath towel trio" loading="lazy" decoding="async"></span><span class="prod-name">Cotton bath towel trio</span></a><span class="prod-meta"><span class="stars" style="--r:4.7" role="img" aria-label="Rated 4.7 out of 5"></span><span class="muted">4.7 · 143</span></span><span class="prod-price">€53</span><button class="quick-add" type="button" data-add="towels" aria-label="Add Cotton bath towel trio to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-sunglasses-360.jpg" srcset="assets/p-sunglasses-360.jpg 360w, assets/p-sunglasses-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Harbour sunglasses" loading="lazy" decoding="async"></span><span class="prod-name">Harbour sunglasses</span></a><span class="prod-meta"><span class="stars" style="--r:4.4" role="img" aria-label="Rated 4.4 out of 5"></span><span class="muted">4.4 · 73</span></span><span class="prod-price">€59</span><button class="quick-add" type="button" data-add="sunglasses" aria-label="Add Harbour sunglasses to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-blender-360.jpg" srcset="assets/p-blender-360.jpg 360w, assets/p-blender-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Glass jug blender" loading="lazy" decoding="async"></span><span class="prod-name">Glass jug blender</span></a><span class="prod-meta"><span class="stars" style="--r:4.5" role="img" aria-label="Rated 4.5 out of 5"></span><span class="muted">4.5 · 58</span></span><span class="prod-price">€119</span><button class="quick-add" type="button" data-add="blender" aria-label="Add Glass jug blender to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-mugs-360.jpg" srcset="assets/p-mugs-360.jpg 360w, assets/p-mugs-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Enamel mug pair" loading="lazy" decoding="async"></span><span class="prod-name">Enamel mug pair</span></a><span class="prod-meta"><span class="stars" style="--r:4.8" role="img" aria-label="Rated 4.8 out of 5"></span><span class="muted">4.8 · 190</span></span><span class="prod-price">€26</span><button class="quick-add" type="button" data-add="mugs" aria-label="Add Enamel mug pair to bag">Add</button></li><li class="prod more-tile"><a href="?view=collection"><strong>1,851 more</strong><span class="muted">Keep scrolling or load the next 24</span></a></li></ul>
+      <div class="pager"><a href="?view=collection" class="btn btn-ghost">Load 24 more</a><span class="muted">Page 1 of 78</span></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="view" data-view="product" hidden>
+<div class="wrap pdp">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="?view=home">Home</a> / <a href="?view=collection">Audio</a> / <span>Quiet Hours wireless headphones</span></nav>
+  <div class="pdp-grid">
+    <div class="gallery">
+      <img class="g-main" src="assets/p-headphones-600.jpg" width="600" height="600" loading="lazy" alt="Quiet Hours wireless headphones in midnight navy">
+      <div class="g-thumbs"><img src="assets/p-headphones-360.jpg" width="360" height="360" alt="Studio view" loading="lazy"><img src="assets/arrive-720.jpg" width="720" height="540" alt="Being unboxed on a balcony" loading="lazy"><img src="assets/p-headphones-360.jpg" class="flip" width="360" height="360" alt="Side view" loading="lazy"></div>
+    </div>
+    <div class="buy">
+      <h1 class="h1-view">Quiet Hours wireless headphones</h1>
+      <a href="#reviews" class="rating-link"><span class="stars" style="--r:4.6" role="img" aria-label="Rated 4.6 out of 5"></span> <span>4.6 from 128 reviews</span></a>
+      <p class="price-big">€174</p>
+      <p>Soft over-ear headphones with noise cancelling that hushes trains, planes and open offices. Up to 40 hours on a charge, and they fold flat for travel.</p>
+      <fieldset class="opt"><legend>Colour: <strong>Midnight</strong></legend><div class="swatches"><button type="button" class="sw on" style="--c:#1B2552" aria-label="Midnight"></button><button type="button" class="sw" style="--c:#E9ECF3" aria-label="Cloud"></button><button type="button" class="sw" style="--c:#3A3F4B" aria-label="Graphite"></button></div></fieldset>
+      <div class="buy-row"><div class="qty" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One fewer">−</button><span>1</span><button type="button" data-q="1" aria-label="One more">+</button></div>
+      <button type="button" class="btn btn-main grow" data-add="headphones">Add to bag</button></div>
+      <div class="estimate"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v3h4l4 5v5h-2.2a3 3 0 0 1-5.6 0H9.8a3 3 0 0 1-5.6 0H2V5Zm2 2v9h.2a3 3 0 0 1 5.6 0H12V7H4Zm10 3v6h.2a3 3 0 0 1 5.6 0h.2v-2.3L17 10h-3ZM7 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg><div><label for="est-c">Deliver to</label> <select id="est-c" class="est-sel"><option>Greece</option><option>Australia</option><option>Canada</option><option>Germany</option><option>India</option><option>Japan</option><option>United Kingdom</option><option>United States</option></select>
+      <p class="est-out"><strong>Arrives Thu 10 Dec</strong> with Express, €11. Duties and VAT included.</p></div></div>
+      <details open><summary>What's in the box</summary><p>Headphones, travel case, charging cable and an audio cable for flights.</p></details>
+      <details><summary>Care and warranty</summary><p>Two-year warranty. Wipe the ear cushions with a dry cloth; replacement cushions are sold separately.</p></details>
+    </div>
+  </div>
+  <section class="reviews" data-feeling="spoilt" id="reviews" aria-labelledby="rev-h">
+    <div class="rev-sum"><h2 id="rev-h">What people say</h2><p class="rev-avg">4.6 <span class="stars stars-lg" style="--r:4.6" role="img" aria-label="Rated 4.6 out of 5"></span></p><p class="muted">From 128 reviews</p><ul class="dist"><li><span>5 star</span><span class="bar"><i style="width:64%"></i></span><span class="muted">82</span></li><li><span>4 star</span><span class="bar"><i style="width:24%"></i></span><span class="muted">31</span></li><li><span>3 star</span><span class="bar"><i style="width:7%"></i></span><span class="muted">9</span></li><li><span>2 star</span><span class="bar"><i style="width:3%"></i></span><span class="muted">4</span></li><li><span>1 star</span><span class="bar"><i style="width:2%"></i></span><span class="muted">2</span></li></ul><button type="button" class="btn btn-ghost">Write a review</button></div>
+    <ul class="rev-list"><li class="rev"><div class="rev-top"><span class="stars" style="--r:5" role="img" aria-label="Rated 5 out of 5"></span><strong>Quiet on the train, warm on the ears</strong></div><p>I wear them on a 40-minute commute. The noise cancelling takes the edge off the train completely, and they fold flat into my bag.</p><p class="muted small">Lena, Berlin · Verified purchase</p></li><li class="rev"><div class="rev-top"><span class="stars" style="--r:4" role="img" aria-label="Rated 4 out of 5"></span><strong>Great sound, case could be smaller</strong></div><p>Battery easily lasts my working week. Took off a star only because the case is bulky for travel.</p><p class="muted small">Arjun, Pune · Verified purchase</p></li><li class="rev"><div class="rev-top"><span class="stars" style="--r:5" role="img" aria-label="Rated 5 out of 5"></span><strong>Arrived three days after I ordered</strong></div><p>Tracked it the whole way. Lovely packaging, and the navy looks even better in person.</p><p class="muted small">Nikos, Paros · Verified purchase</p></li></ul>
+  </section>
+  <section class="pairs" aria-labelledby="pairs-h"><h2 id="pairs-h">Often bought together</h2><ul class="grid grid-4"><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-backpack-360.jpg" srcset="assets/p-backpack-360.jpg 360w, assets/p-backpack-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Roll-top commuter pack" loading="lazy" decoding="async"></span><span class="prod-name">Roll-top commuter pack</span></a><span class="prod-meta"><span class="stars" style="--r:4.4" role="img" aria-label="Rated 4.4 out of 5"></span><span class="muted">4.4 · 86</span></span><span class="prod-price">€109</span><button class="quick-add" type="button" data-add="backpack" aria-label="Add Roll-top commuter pack to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-sunglasses-360.jpg" srcset="assets/p-sunglasses-360.jpg 360w, assets/p-sunglasses-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Harbour sunglasses" loading="lazy" decoding="async"></span><span class="prod-name">Harbour sunglasses</span></a><span class="prod-meta"><span class="stars" style="--r:4.4" role="img" aria-label="Rated 4.4 out of 5"></span><span class="muted">4.4 · 73</span></span><span class="prod-price">€59</span><button class="quick-add" type="button" data-add="sunglasses" aria-label="Add Harbour sunglasses to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-bottle-360.jpg" srcset="assets/p-bottle-360.jpg 360w, assets/p-bottle-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Keep-cold steel bottle, 750 ml" loading="lazy" decoding="async"></span><span class="prod-name">Keep-cold steel bottle, 750 ml</span></a><span class="prod-meta"><span class="stars" style="--r:4.8" role="img" aria-label="Rated 4.8 out of 5"></span><span class="muted">4.8 · 340</span></span><span class="prod-price">€31</span><button class="quick-add" type="button" data-add="bottle" aria-label="Add Keep-cold steel bottle, 750 ml to bag">Add</button></li><li class="prod"><a href="?view=product" class="prod-link"><span class="prod-img"><img src="assets/p-watch-360.jpg" srcset="assets/p-watch-360.jpg 360w, assets/p-watch-600.jpg 600w" sizes="(max-width:700px) 46vw, 240px" width="600" height="600" alt="Pulse fitness watch" loading="lazy" decoding="async"></span><span class="prod-name">Pulse fitness watch</span></a><span class="prod-meta"><span class="stars" style="--r:4.3" role="img" aria-label="Rated 4.3 out of 5"></span><span class="muted">4.3 · 97</span></span><span class="prod-price">€137</span><button class="quick-add" type="button" data-add="watch" aria-label="Add Pulse fitness watch to bag">Add</button></li></ul></section>
+</div>
+</div>
+<div class="view" data-view="checkout" hidden>
+<div class="wrap co" data-feeling="reassured">
+  <div class="co-main">
+    <h1 class="h1-view">Checkout</h1>
+    <a class="co-mini only-phone" href="#bag">Your bag · 3 items <strong id="t-mini"></strong></a>
+    <ol class="co-steps" aria-label="Checkout progress"><li class="done">Bag</li><li class="now">Details and delivery</li><li>Payment</li></ol>
+    <form class="co-form" onsubmit="return false">
+      <fieldset><legend>Contact</legend><label>Email<input type="email" value="nikos.p@example.gr" autocomplete="email"></label>
+      <label class="inline"><input type="checkbox" checked> Email me order and delivery updates</label></fieldset>
+      <fieldset><legend>Delivery</legend>
+        <label class="ship-to">Ship to <svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1.9 2.2A8 8 0 0 0 4.1 11h3.4c.2-2.6.9-5 2.6-6.8Zm3.8 0c1.7 1.8 2.4 4.2 2.6 6.8h3.4a8 8 0 0 0-6-6.8ZM12 4.6c-1.6 1.6-2.3 3.8-2.5 6.4h5c-.2-2.6-.9-4.8-2.5-6.4ZM4.1 13a8 8 0 0 0 6 6.8c-1.7-1.8-2.4-4.2-2.6-6.8H4.1Zm5.4 0c.2 2.6.9 4.8 2.5 6.4 1.6-1.6 2.3-3.8 2.5-6.4h-5Zm7 0c-.2 2.6-.9 5-2.6 6.8a8 8 0 0 0 6-6.8h-3.4Z"/></svg><select id="co-country"><option selected>Greece</option><option>Australia</option><option>Canada</option><option>Germany</option><option>India</option><option>Japan</option><option>United Kingdom</option><option>United States</option></select></label>
+        <div id="co-opts" class="ship-opts" role="radiogroup" aria-label="Delivery speed"></div><p class="muted small" id="co-tax"></p>
+        <div class="two"><label>First name<input value="Nikos"></label><label>Last name<input value="Papadakis"></label></div>
+        <label>Address<input value="Odos Agias Annas 12"></label>
+        <div class="two"><label>Town<input value="Naoussa, Paros"></label><label>Postcode<input value="844 01"></label></div>
+      </fieldset>
+      <fieldset><legend>Payment</legend><p class="muted small"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h2v12H5V10h2Zm2 0h6V8a3 3 0 0 0-6 0v2Zm-2 2v8h10v-8H7Z"/></svg> Every payment is encrypted. We never see your full card number.</p>
+        <div class="pay-opts"><label class="pay on"><input type="radio" name="pay" checked> Card</label><label class="pay"><input type="radio" name="pay"> Phone wallet</label><label class="pay"><input type="radio" name="pay"> Pay in 4</label></div>
+        <label>Card number<input inputmode="numeric" value="4242 4242 4242 4242"></label>
+        <div class="two"><label>Expiry<input value="09 / 28"></label><label>Security code<input value="•••"></label></div>
+      </fieldset>
+      <button class="btn btn-main wide" type="button" id="pay-now">Pay now</button>
+    </form>
+  </div>
+  <aside class="co-sum" id="bag" aria-label="Your bag">
+    <h2 class="h2-small">Your bag</h2>
+    <ul class="bag-lines">
+      <li data-price="189"><span class="bl-img"><img src="assets/p-headphones-360.jpg" width="360" height="360" alt="" loading="lazy"></span><span class="bl-name">Quiet Hours wireless headphones<span class="muted small">Midnight</span></span><span class="qty sm"><button type="button" data-q="-1" aria-label="One fewer">−</button><span>1</span><button type="button" data-q="1" aria-label="One more">+</button></span><span class="bl-p"></span></li>
+      <li data-price="34"><span class="bl-img"><img src="assets/p-bottle-360.jpg" width="360" height="360" alt="" loading="lazy"></span><span class="bl-name">Keep-cold steel bottle, 750 ml<span class="muted small">Cobalt</span></span><span class="qty sm"><button type="button" data-q="-1" aria-label="One fewer">−</button><span>2</span><button type="button" data-q="1" aria-label="One more">+</button></span><span class="bl-p"></span></li>
+    </ul>
+    <div class="disc"><label class="sr" for="dc">Discount code</label><input id="dc" placeholder="Discount code or gift card"><button type="button" class="btn-ghost">Apply</button></div>
+    <dl class="totals"><div><dt>Subtotal</dt><dd id="t-sub"></dd></div><div><dt>Delivery</dt><dd id="t-ship"></dd></div><div><dt>Duties and taxes</dt><dd id="t-tax">Included</dd></div><div class="grand"><dt>Total</dt><dd id="t-total"></dd></div></dl>
+  </aside>
+</div>
+</div>
+<div class="view" data-view="account" hidden>
+<div class="wrap acct" data-feeling="thrilled">
+  <aside class="acct-nav" aria-label="Account"><p class="acct-hi">Hi Nikos</p><a class="on" href="?view=account">Orders</a><a href="?view=account">Addresses</a><a href="?view=account">Reviews</a><a href="?view=account">Returns</a><a href="?view=account">Settings</a></aside>
+  <div class="acct-main">
+    <h1 class="h1-view">Your parcel has landed</h1>
+    <p class="muted">Order MD-20418, placed Monday 23 November. Updates are live, and we email you at every step.</p>
+    <div class="track" data-track="g2"><div class="track-globe"><svg class="globe" viewBox="0 0 400 400" role="img" aria-label="Globe with delivery routes leaving the fulfilment centre for cities worldwide, one parcel heading to Paros"><defs><radialGradient id="g2-sea" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#2140C9"/><stop offset=".55" stop-color="#14247A"/><stop offset="1" stop-color="#0A1033"/></radialGradient><clipPath id="g2-clip"><circle cx="200" cy="200" r="178"/></clipPath></defs><circle cx="200" cy="200" r="186" fill="none" stroke="#2747F5" stroke-opacity=".35" stroke-width="1"/><circle cx="200" cy="200" r="178" fill="url(#g2-sea)"/><g clip-path="url(#g2-clip)" fill="none" stroke="#8EA4FF" stroke-opacity=".22" stroke-width="1"><ellipse cx="200" cy="200" rx="40" ry="178"/><ellipse cx="200" cy="200" rx="90" ry="178"/><ellipse cx="200" cy="200" rx="135" ry="178"/><ellipse cx="200" cy="200" rx="170" ry="178"/><ellipse cx="200" cy="60" rx="112" ry="13"/><ellipse cx="200" cy="110" rx="156" ry="19"/><ellipse cx="200" cy="160" rx="175" ry="21"/><ellipse cx="200" cy="200" rx="178" ry="21"/><ellipse cx="200" cy="240" rx="175" ry="21"/><ellipse cx="200" cy="290" rx="156" ry="19"/><ellipse cx="200" cy="340" rx="112" ry="13"/></g><g clip-path="url(#g2-clip)" fill="#B9C6FF" fill-opacity=".28"><circle cx="95.4" cy="163.9" r="1.6"/><circle cx="96.4" cy="141.3" r="1.6"/><circle cx="72.6" cy="144.6" r="1.6"/><circle cx="141.6" cy="160.2" r="1.6"/><circle cx="140.2" cy="156.1" r="1.6"/><circle cx="120.0" cy="155.1" r="1.6"/><circle cx="60.5" cy="166.6" r="1.6"/><circle cx="123.5" cy="163.3" r="1.6"/><circle cx="67.7" cy="122.0" r="1.6"/><circle cx="74.3" cy="138.3" r="1.6"/><circle cx="116.7" cy="148.7" r="1.6"/><circle cx="123.6" cy="133.3" r="1.6"/><circle cx="116.6" cy="160.8" r="1.6"/><circle cx="87.2" cy="183.7" r="1.6"/><circle cx="122.7" cy="177.7" r="1.6"/><circle cx="83.4" cy="131.3" r="1.6"/><circle cx="91.8" cy="147.0" r="1.6"/><circle cx="128.2" cy="156.6" r="1.6"/><circle cx="89.8" cy="126.3" r="1.6"/><circle cx="88.5" cy="178.2" r="1.6"/><circle cx="76.2" cy="156.3" r="1.6"/><circle cx="117.7" cy="117.8" r="1.6"/><circle cx="106.5" cy="180.3" r="1.6"/><circle cx="54.2" cy="144.1" r="1.6"/><circle cx="101.2" cy="128.7" r="1.6"/><circle cx="123.8" cy="148.3" r="1.6"/><circle cx="63.3" cy="167.1" r="1.6"/><circle cx="127.2" cy="172.8" r="1.6"/><circle cx="148.6" cy="158.0" r="1.6"/><circle cx="108.8" cy="119.8" r="1.6"/><circle cx="126.8" cy="134.2" r="1.6"/><circle cx="90.7" cy="121.0" r="1.6"/><circle cx="72.4" cy="137.0" r="1.6"/><circle cx="133.6" cy="117.2" r="1.6"/><circle cx="60.8" cy="155.3" r="1.6"/><circle cx="147.8" cy="162.5" r="1.6"/><circle cx="72.0" cy="118.2" r="1.6"/><circle cx="117.8" cy="130.8" r="1.6"/><circle cx="71.1" cy="171.5" r="1.6"/><circle cx="142.0" cy="153.8" r="1.6"/><circle cx="114.3" cy="161.9" r="1.6"/><circle cx="149.9" cy="162.7" r="1.6"/><circle cx="123.8" cy="164.5" r="1.6"/><circle cx="65.2" cy="173.6" r="1.6"/><circle cx="137.2" cy="163.0" r="1.6"/><circle cx="55.8" cy="138.5" r="1.6"/><circle cx="126.6" cy="116.3" r="1.6"/><circle cx="98.7" cy="175.4" r="1.6"/><circle cx="72.3" cy="179.2" r="1.6"/><circle cx="125.6" cy="145.9" r="1.6"/><circle cx="116.8" cy="167.2" r="1.6"/><circle cx="109.0" cy="177.7" r="1.6"/><circle cx="81.1" cy="139.1" r="1.6"/><circle cx="140.6" cy="150.7" r="1.6"/><circle cx="76.8" cy="172.0" r="1.6"/><circle cx="148.7" cy="140.3" r="1.6"/><circle cx="62.0" cy="146.9" r="1.6"/><circle cx="99.3" cy="141.7" r="1.6"/><circle cx="144.2" cy="129.2" r="1.6"/><circle cx="139.6" cy="124.7" r="1.6"/><circle cx="77.9" cy="165.8" r="1.6"/><circle cx="139.9" cy="169.3" r="1.6"/><circle cx="118.2" cy="154.0" r="1.6"/><circle cx="110.7" cy="165.6" r="1.6"/><circle cx="98.2" cy="157.7" r="1.6"/><circle cx="126.4" cy="150.0" r="1.6"/><circle cx="131.7" cy="164.4" r="1.6"/><circle cx="155.8" cy="156.0" r="1.6"/><circle cx="89.0" cy="139.9" r="1.6"/><circle cx="104.5" cy="173.6" r="1.6"/><circle cx="92.3" cy="160.6" r="1.6"/><circle cx="136.9" cy="117.6" r="1.6"/><circle cx="67.6" cy="155.9" r="1.6"/><circle cx="120.1" cy="156.6" r="1.6"/><circle cx="89.4" cy="167.2" r="1.6"/><circle cx="115.5" cy="135.9" r="1.6"/><circle cx="158.1" cy="155.6" r="1.6"/><circle cx="84.3" cy="147.3" r="1.6"/><circle cx="96.3" cy="148.2" r="1.6"/><circle cx="51.4" cy="143.0" r="1.6"/><circle cx="135.0" cy="124.7" r="1.6"/><circle cx="102.7" cy="174.2" r="1.6"/><circle cx="129.1" cy="180.5" r="1.6"/><circle cx="57.5" cy="142.8" r="1.6"/><circle cx="140.9" cy="272.8" r="1.6"/><circle cx="165.0" cy="199.4" r="1.6"/><circle cx="171.6" cy="210.5" r="1.6"/><circle cx="164.3" cy="207.0" r="1.6"/><circle cx="154.2" cy="289.1" r="1.6"/><circle cx="145.8" cy="257.4" r="1.6"/><circle cx="170.8" cy="255.1" r="1.6"/><circle cx="148.1" cy="295.7" r="1.6"/><circle cx="175.8" cy="240.1" r="1.6"/><circle cx="186.7" cy="228.9" r="1.6"/><circle cx="173.2" cy="240.7" r="1.6"/><circle cx="153.5" cy="275.7" r="1.6"/><circle cx="155.9" cy="273.5" r="1.6"/><circle cx="123.0" cy="213.3" r="1.6"/><circle cx="164.9" cy="217.9" r="1.6"/><circle cx="129.5" cy="209.7" r="1.6"/><circle cx="178.0" cy="272.7" r="1.6"/><circle cx="179.8" cy="223.9" r="1.6"/><circle cx="150.0" cy="212.0" r="1.6"/><circle cx="165.4" cy="294.0" r="1.6"/><circle cx="132.3" cy="292.8" r="1.6"/><circle cx="174.8" cy="243.9" r="1.6"/><circle cx="118.3" cy="281.1" r="1.6"/><circle cx="147.4" cy="227.6" r="1.6"/><circle cx="160.9" cy="265.3" r="1.6"/><circle cx="179.7" cy="222.2" r="1.6"/><circle cx="172.1" cy="289.7" r="1.6"/><circle cx="182.2" cy="244.5" r="1.6"/><circle cx="132.5" cy="282.9" r="1.6"/><circle cx="153.2" cy="254.8" r="1.6"/><circle cx="181.7" cy="241.9" r="1.6"/><circle cx="111.9" cy="241.2" r="1.6"/><circle cx="115.8" cy="270.7" r="1.6"/><circle cx="158.5" cy="227.6" r="1.6"/><circle cx="149.8" cy="279.8" r="1.6"/><circle cx="151.8" cy="292.0" r="1.6"/><circle cx="148.5" cy="285.5" r="1.6"/><circle cx="175.9" cy="288.5" r="1.6"/><circle cx="133.6" cy="279.6" r="1.6"/><circle cx="117.1" cy="223.8" r="1.6"/><circle cx="116.3" cy="275.2" r="1.6"/><circle cx="120.8" cy="249.6" r="1.6"/><circle cx="144.6" cy="248.9" r="1.6"/><circle cx="134.1" cy="258.6" r="1.6"/><circle cx="185.7" cy="251.2" r="1.6"/><circle cx="162.9" cy="283.4" r="1.6"/><circle cx="145.4" cy="209.5" r="1.6"/><circle cx="136.8" cy="285.2" r="1.6"/><circle cx="116.7" cy="233.4" r="1.6"/><circle cx="173.5" cy="275.5" r="1.6"/><circle cx="150.2" cy="278.9" r="1.6"/><circle cx="154.0" cy="211.2" r="1.6"/><circle cx="117.7" cy="231.9" r="1.6"/><circle cx="172.7" cy="230.9" r="1.6"/><circle cx="128.4" cy="224.6" r="1.6"/><circle cx="116.8" cy="246.5" r="1.6"/><circle cx="122.1" cy="261.8" r="1.6"/><circle cx="111.6" cy="257.3" r="1.6"/><circle cx="138.3" cy="201.1" r="1.6"/><circle cx="169.0" cy="240.0" r="1.6"/><circle cx="113.8" cy="230.5" r="1.6"/><circle cx="157.9" cy="232.8" r="1.6"/><circle cx="169.2" cy="275.3" r="1.6"/><circle cx="167.6" cy="261.9" r="1.6"/><circle cx="179.3" cy="270.0" r="1.6"/><circle cx="158.0" cy="199.1" r="1.6"/><circle cx="169.1" cy="288.4" r="1.6"/><circle cx="141.9" cy="232.4" r="1.6"/><circle cx="179.2" cy="213.7" r="1.6"/><circle cx="157.4" cy="302.7" r="1.6"/><circle cx="127.6" cy="272.9" r="1.6"/><circle cx="186.4" cy="246.8" r="1.6"/><circle cx="163.9" cy="280.7" r="1.6"/><circle cx="126.8" cy="246.9" r="1.6"/><circle cx="157.5" cy="279.3" r="1.6"/><circle cx="149.0" cy="242.4" r="1.6"/><circle cx="125.0" cy="237.8" r="1.6"/><circle cx="172.9" cy="253.6" r="1.6"/><circle cx="129.6" cy="222.4" r="1.6"/><circle cx="186.5" cy="271.5" r="1.6"/><circle cx="159.4" cy="197.4" r="1.6"/><circle cx="166.3" cy="267.3" r="1.6"/><circle cx="184.2" cy="262.0" r="1.6"/><circle cx="148.2" cy="269.6" r="1.6"/><circle cx="171.3" cy="182.5" r="1.6"/><circle cx="213.5" cy="157.1" r="1.6"/><circle cx="227.7" cy="191.7" r="1.6"/><circle cx="174.8" cy="159.9" r="1.6"/><circle cx="213.1" cy="173.6" r="1.6"/><circle cx="195.1" cy="153.1" r="1.6"/><circle cx="239.8" cy="181.9" r="1.6"/><circle cx="181.2" cy="151.3" r="1.6"/><circle cx="237.0" cy="183.0" r="1.6"/><circle cx="238.9" cy="180.6" r="1.6"/><circle cx="182.7" cy="174.7" r="1.6"/><circle cx="168.6" cy="161.2" r="1.6"/><circle cx="203.4" cy="180.0" r="1.6"/><circle cx="185.7" cy="167.7" r="1.6"/><circle cx="217.4" cy="177.1" r="1.6"/><circle cx="222.1" cy="173.9" r="1.6"/><circle cx="196.6" cy="184.3" r="1.6"/><circle cx="206.3" cy="154.9" r="1.6"/><circle cx="188.1" cy="170.0" r="1.6"/><circle cx="201.9" cy="173.1" r="1.6"/><circle cx="205.0" cy="173.5" r="1.6"/><circle cx="201.8" cy="149.3" r="1.6"/><circle cx="215.2" cy="187.9" r="1.6"/><circle cx="217.0" cy="166.4" r="1.6"/><circle cx="216.0" cy="153.3" r="1.6"/><circle cx="168.5" cy="170.8" r="1.6"/><circle cx="182.7" cy="182.4" r="1.6"/><circle cx="189.9" cy="144.3" r="1.6"/><circle cx="184.9" cy="191.3" r="1.6"/><circle cx="196.4" cy="148.5" r="1.6"/><circle cx="185.5" cy="179.3" r="1.6"/><circle cx="218.6" cy="173.4" r="1.6"/><circle cx="236.1" cy="180.4" r="1.6"/><circle cx="204.4" cy="181.3" r="1.6"/><circle cx="236.6" cy="183.0" r="1.6"/><circle cx="227.5" cy="153.3" r="1.6"/><circle cx="201.1" cy="183.5" r="1.6"/><circle cx="197.8" cy="188.3" r="1.6"/><circle cx="219.7" cy="185.6" r="1.6"/><circle cx="201.7" cy="197.4" r="1.6"/><circle cx="234.1" cy="166.5" r="1.6"/><circle cx="206.4" cy="197.5" r="1.6"/><circle cx="196.3" cy="185.6" r="1.6"/><circle cx="234.8" cy="250.2" r="1.6"/><circle cx="192.6" cy="255.1" r="1.6"/><circle cx="221.9" cy="280.5" r="1.6"/><circle cx="231.4" cy="250.7" r="1.6"/><circle cx="232.1" cy="265.2" r="1.6"/><circle cx="219.6" cy="251.7" r="1.6"/><circle cx="209.8" cy="270.5" r="1.6"/><circle cx="195.0" cy="233.2" r="1.6"/><circle cx="215.1" cy="213.5" r="1.6"/><circle cx="208.6" cy="208.8" r="1.6"/><circle cx="201.0" cy="266.4" r="1.6"/><circle cx="227.3" cy="248.3" r="1.6"/><circle cx="210.9" cy="214.4" r="1.6"/><circle cx="243.1" cy="261.2" r="1.6"/><circle cx="234.7" cy="227.6" r="1.6"/><circle cx="212.1" cy="209.7" r="1.6"/><circle cx="229.8" cy="275.0" r="1.6"/><circle cx="185.8" cy="248.9" r="1.6"/><circle cx="224.8" cy="211.5" r="1.6"/><circle cx="188.9" cy="228.6" r="1.6"/><circle cx="204.1" cy="215.8" r="1.6"/><circle cx="215.7" cy="257.9" r="1.6"/><circle cx="227.9" cy="270.1" r="1.6"/><circle cx="238.1" cy="275.2" r="1.6"/><circle cx="191.3" cy="237.2" r="1.6"/><circle cx="196.5" cy="223.5" r="1.6"/><circle cx="213.2" cy="250.2" r="1.6"/><circle cx="223.2" cy="212.8" r="1.6"/><circle cx="191.6" cy="249.4" r="1.6"/><circle cx="210.6" cy="240.3" r="1.6"/><circle cx="213.7" cy="227.5" r="1.6"/><circle cx="229.7" cy="260.5" r="1.6"/><circle cx="213.1" cy="229.8" r="1.6"/><circle cx="213.0" cy="205.6" r="1.6"/><circle cx="195.2" cy="251.1" r="1.6"/><circle cx="188.8" cy="254.9" r="1.6"/><circle cx="217.7" cy="214.9" r="1.6"/><circle cx="209.4" cy="240.2" r="1.6"/><circle cx="224.7" cy="268.1" r="1.6"/><circle cx="214.2" cy="225.2" r="1.6"/><circle cx="211.7" cy="247.9" r="1.6"/><circle cx="230.4" cy="258.7" r="1.6"/><circle cx="202.5" cy="217.0" r="1.6"/><circle cx="207.2" cy="228.3" r="1.6"/><circle cx="193.3" cy="246.8" r="1.6"/><circle cx="204.2" cy="253.3" r="1.6"/><circle cx="226.2" cy="237.6" r="1.6"/><circle cx="245.7" cy="244.0" r="1.6"/><circle cx="236.5" cy="253.3" r="1.6"/><circle cx="228.4" cy="209.9" r="1.6"/><circle cx="199.2" cy="257.3" r="1.6"/><circle cx="222.8" cy="292.4" r="1.6"/><circle cx="221.0" cy="283.3" r="1.6"/><circle cx="229.6" cy="275.3" r="1.6"/><circle cx="226.1" cy="245.2" r="1.6"/><circle cx="308.3" cy="144.2" r="1.6"/><circle cx="328.1" cy="148.1" r="1.6"/><circle cx="296.6" cy="207.6" r="1.6"/><circle cx="280.6" cy="170.5" r="1.6"/><circle cx="332.1" cy="170.6" r="1.6"/><circle cx="258.6" cy="176.7" r="1.6"/><circle cx="312.3" cy="188.1" r="1.6"/><circle cx="267.8" cy="203.6" r="1.6"/><circle cx="342.0" cy="170.4" r="1.6"/><circle cx="301.0" cy="158.3" r="1.6"/><circle cx="335.3" cy="154.9" r="1.6"/><circle cx="316.3" cy="157.5" r="1.6"/><circle cx="263.9" cy="188.0" r="1.6"/><circle cx="336.1" cy="169.8" r="1.6"/><circle cx="264.8" cy="190.1" r="1.6"/><circle cx="287.9" cy="178.7" r="1.6"/><circle cx="334.0" cy="191.8" r="1.6"/><circle cx="277.1" cy="207.7" r="1.6"/><circle cx="290.1" cy="190.6" r="1.6"/><circle cx="263.9" cy="168.8" r="1.6"/><circle cx="248.9" cy="197.9" r="1.6"/><circle cx="330.4" cy="146.0" r="1.6"/><circle cx="251.0" cy="142.0" r="1.6"/><circle cx="331.4" cy="159.2" r="1.6"/><circle cx="287.5" cy="161.3" r="1.6"/><circle cx="285.5" cy="143.3" r="1.6"/><circle cx="290.8" cy="137.9" r="1.6"/><circle cx="287.0" cy="178.6" r="1.6"/><circle cx="309.2" cy="163.7" r="1.6"/><circle cx="255.4" cy="174.1" r="1.6"/><circle cx="274.7" cy="202.8" r="1.6"/><circle cx="320.3" cy="167.0" r="1.6"/><circle cx="271.7" cy="151.8" r="1.6"/><circle cx="254.7" cy="161.1" r="1.6"/><circle cx="302.0" cy="184.0" r="1.6"/><circle cx="304.9" cy="206.7" r="1.6"/><circle cx="261.9" cy="170.3" r="1.6"/><circle cx="339.8" cy="147.8" r="1.6"/><circle cx="268.7" cy="174.6" r="1.6"/><circle cx="296.4" cy="181.3" r="1.6"/><circle cx="280.1" cy="180.1" r="1.6"/><circle cx="292.1" cy="190.3" r="1.6"/><circle cx="238.8" cy="154.0" r="1.6"/><circle cx="289.9" cy="144.3" r="1.6"/><circle cx="252.8" cy="184.9" r="1.6"/><circle cx="265.0" cy="186.3" r="1.6"/><circle cx="319.2" cy="178.0" r="1.6"/><circle cx="310.8" cy="167.1" r="1.6"/><circle cx="242.4" cy="169.3" r="1.6"/><circle cx="308.2" cy="155.9" r="1.6"/><circle cx="286.1" cy="189.8" r="1.6"/><circle cx="257.6" cy="185.7" r="1.6"/><circle cx="343.0" cy="159.5" r="1.6"/><circle cx="296.2" cy="165.8" r="1.6"/><circle cx="339.5" cy="176.8" r="1.6"/><circle cx="322.7" cy="153.2" r="1.6"/><circle cx="289.3" cy="169.7" r="1.6"/><circle cx="245.1" cy="194.3" r="1.6"/><circle cx="315.4" cy="137.1" r="1.6"/><circle cx="319.5" cy="166.5" r="1.6"/><circle cx="308.3" cy="179.9" r="1.6"/><circle cx="240.9" cy="165.4" r="1.6"/><circle cx="337.6" cy="157.8" r="1.6"/><circle cx="258.5" cy="142.0" r="1.6"/><circle cx="247.0" cy="177.9" r="1.6"/><circle cx="341.4" cy="178.7" r="1.6"/><circle cx="296.3" cy="208.1" r="1.6"/><circle cx="269.8" cy="152.5" r="1.6"/><circle cx="310.9" cy="184.5" r="1.6"/><circle cx="257.1" cy="144.7" r="1.6"/><circle cx="302.1" cy="176.9" r="1.6"/><circle cx="244.7" cy="165.3" r="1.6"/><circle cx="268.4" cy="182.2" r="1.6"/><circle cx="285.1" cy="167.6" r="1.6"/><circle cx="277.0" cy="195.7" r="1.6"/><circle cx="336.6" cy="161.8" r="1.6"/><circle cx="320.8" cy="151.6" r="1.6"/><circle cx="292.8" cy="189.8" r="1.6"/><circle cx="338.8" cy="161.8" r="1.6"/><circle cx="286.9" cy="175.5" r="1.6"/><circle cx="240.7" cy="170.3" r="1.6"/><circle cx="263.3" cy="179.8" r="1.6"/><circle cx="261.4" cy="136.6" r="1.6"/><circle cx="291.6" cy="177.3" r="1.6"/><circle cx="269.6" cy="192.1" r="1.6"/><circle cx="279.0" cy="153.8" r="1.6"/><circle cx="305.0" cy="137.1" r="1.6"/><circle cx="262.8" cy="169.4" r="1.6"/><circle cx="322.9" cy="165.8" r="1.6"/><circle cx="302.3" cy="152.6" r="1.6"/><circle cx="299.3" cy="204.3" r="1.6"/><circle cx="273.7" cy="207.5" r="1.6"/><circle cx="300.3" cy="300.3" r="1.6"/><circle cx="318.7" cy="314.0" r="1.6"/><circle cx="298.2" cy="281.5" r="1.6"/><circle cx="327.9" cy="311.0" r="1.6"/><circle cx="322.7" cy="321.1" r="1.6"/><circle cx="319.9" cy="303.9" r="1.6"/><circle cx="334.8" cy="305.1" r="1.6"/><circle cx="340.6" cy="287.7" r="1.6"/><circle cx="311.3" cy="278.2" r="1.6"/><circle cx="332.7" cy="294.7" r="1.6"/><circle cx="328.0" cy="319.6" r="1.6"/><circle cx="314.9" cy="296.1" r="1.6"/><circle cx="304.3" cy="288.4" r="1.6"/><circle cx="301.3" cy="309.0" r="1.6"/><circle cx="315.9" cy="301.0" r="1.6"/><circle cx="311.2" cy="312.8" r="1.6"/><circle cx="326.5" cy="297.9" r="1.6"/><circle cx="330.1" cy="297.8" r="1.6"/><circle cx="295.9" cy="315.6" r="1.6"/><circle cx="324.8" cy="287.0" r="1.6"/><circle cx="337.3" cy="304.6" r="1.6"/><circle cx="292.3" cy="315.1" r="1.6"/><circle cx="322.2" cy="312.4" r="1.6"/><circle cx="319.7" cy="297.7" r="1.6"/><circle cx="289.1" cy="310.5" r="1.6"/><circle cx="315.7" cy="295.6" r="1.6"/><circle cx="323.3" cy="301.2" r="1.6"/><circle cx="330.1" cy="294.6" r="1.6"/><circle cx="254.2" cy="99.1" r="1.6"/><circle cx="241.1" cy="129.7" r="1.6"/><circle cx="292.9" cy="115.5" r="1.6"/><circle cx="251.8" cy="138.6" r="1.6"/><circle cx="244.4" cy="130.6" r="1.6"/><circle cx="298.5" cy="120.5" r="1.6"/><circle cx="289.5" cy="111.2" r="1.6"/><circle cx="262.3" cy="118.8" r="1.6"/><circle cx="258.5" cy="135.1" r="1.6"/><circle cx="302.0" cy="114.2" r="1.6"/><circle cx="236.1" cy="127.2" r="1.6"/><circle cx="223.2" cy="126.6" r="1.6"/><circle cx="274.2" cy="115.9" r="1.6"/><circle cx="268.9" cy="102.1" r="1.6"/><circle cx="274.4" cy="102.6" r="1.6"/><circle cx="232.6" cy="112.1" r="1.6"/><circle cx="242.3" cy="132.0" r="1.6"/><circle cx="257.8" cy="113.9" r="1.6"/><circle cx="269.1" cy="138.1" r="1.6"/><circle cx="255.2" cy="125.6" r="1.6"/><circle cx="291.3" cy="123.5" r="1.6"/><circle cx="232.3" cy="139.4" r="1.6"/><circle cx="292.0" cy="105.4" r="1.6"/><circle cx="253.6" cy="126.4" r="1.6"/><circle cx="284.0" cy="128.8" r="1.6"/><circle cx="246.6" cy="105.8" r="1.6"/><circle cx="258.2" cy="134.1" r="1.6"/><circle cx="225.1" cy="107.6" r="1.6"/><circle cx="254.4" cy="99.8" r="1.6"/><circle cx="246.1" cy="113.4" r="1.6"/><circle cx="269.6" cy="110.0" r="1.6"/><circle cx="227.1" cy="114.5" r="1.6"/><circle cx="253.3" cy="110.2" r="1.6"/><circle cx="255.4" cy="130.9" r="1.6"/><circle cx="281.8" cy="137.0" r="1.6"/><circle cx="229.8" cy="114.1" r="1.6"/><circle cx="215.4" cy="133.3" r="1.6"/><circle cx="231.0" cy="119.5" r="1.6"/><circle cx="269.5" cy="103.4" r="1.6"/><circle cx="271.0" cy="119.6" r="1.6"/><circle cx="210.3" cy="123.1" r="1.6"/><circle cx="280.8" cy="102.3" r="1.6"/></g><path class="route" style="--d:0.0s" d="M128 228 Q110 52 92 112"/><circle class="city" cx="92" cy="112" r="3.5"/><text class="city-l" x="84" y="116" text-anchor="end">Toronto</text><path class="route" style="--d:0.4s" d="M128 228 Q96 108 64 168"/><circle class="city" cx="64" cy="168" r="3.5"/><text class="city-l" x="56" y="172" text-anchor="end">New York</text><path class="route" style="--d:0.8s" d="M128 228 Q162 168 196 300"/><circle class="city" cx="196" cy="300" r="3.5"/><text class="city-l" x="196" y="318" text-anchor="middle">Lagos</text><path class="route" style="--d:1.2s" d="M128 228 Q214 168 300 262"/><circle class="city" cx="300" cy="262" r="3.5"/><text class="city-l" x="308" y="266" text-anchor="start">Singapore</text><path class="route" style="--d:1.6s" d="M128 228 Q230 72 332 132"/><circle class="city" cx="332" cy="132" r="3.5"/><text class="city-l" x="340" y="136" text-anchor="start">Tokyo</text><path class="route" style="--d:2.0s" d="M128 228 Q223 168 318 322"/><circle class="city" cx="318" cy="322" r="3.5"/><text class="city-l" x="326" y="326" text-anchor="start">Sydney</text><path class="route route-main" id="g2-main" d="M128 228 Q170 92 262 158"/><circle class="hub" cx="128" cy="228" r="6"/><text class="city-l strong" x="128" y="250" text-anchor="middle">Fulfilment centre</text><circle class="dest" cx="262" cy="158" r="5"/><text class="city-l lime" x="272" y="176">Paros</text><g class="parcel" data-path="g2-main"><circle r="11" class="parcel-glow"/><rect x="-6" y="-6" width="12" height="12" rx="2" class="parcel-box"/></g></svg></div><div class="track-side"><p class="track-order">Order MD-20418 · Quiet Hours wireless headphones</p><ol class="steps"><li class="step" data-i="0"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Order placed</span><span class="step-when">Mon 23 Nov, 09:12</span><span class="step-note">Nikos ordered the Quiet Hours headphones.</span></li><li class="step" data-i="1"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Packed and labelled</span><span class="step-when">Mon 23 Nov, 15:40</span><span class="step-note">Picked from aisle 14 and packed at the fulfilment centre.</span></li><li class="step" data-i="2"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Left the warehouse</span><span class="step-when">Mon 23 Nov, 21:05</span><span class="step-note">On the overnight flight with 2 other parcels for Greece.</span></li><li class="step" data-i="3"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Cleared in Athens</span><span class="step-when">Wed 25 Nov, 06:30</span><span class="step-note">Duties were paid at checkout, so nothing to pay on arrival.</span></li><li class="step" data-i="4"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Out for delivery</span><span class="step-when">Thu 26 Nov, 08:15</span><span class="step-note">With the island courier on Paros.</span></li><li class="step" data-i="5"><span class="dot"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></span><span class="step-t">Delivered</span><span class="step-when">Thu 26 Nov, 11:42</span><span class="step-note">Handed to Nikos at the door.</span></li></ol><figure class="arrive"><img src="assets/arrive-720.jpg" srcset="assets/arrive-720.jpg 720w, assets/arrive-960.jpg 960w" sizes="(max-width:700px) 92vw, 460px" width="960" height="720" loading="lazy" decoding="async" alt="Hands lifting navy headphones out of a white box on a sunny balcony above a harbour"><figcaption class="arrive-note"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg> Delivered to Paros, 3 days after the order</figcaption></figure><button type="button" class="replay">Watch it again</button></div></div>
+    <h2 class="h2-small">Earlier orders</h2>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Status</th><th></th></tr></thead><tbody><tr><td>MD-19876</td><td>12 Oct</td><td>Cotton bath towel trio</td><td><span class="st st-ok">Delivered</span></td><td><a href="?view=account" class="text-link small">Buy again</a></td></tr><tr><td>MD-18342</td><td>2 Sep</td><td>Enamel mug pair, Keep-cold steel bottle</td><td><span class="st st-ok">Delivered</span></td><td><a href="?view=account" class="text-link small">Buy again</a></td></tr><tr><td>MD-17051</td><td>18 Jul</td><td>Everyday knit runner</td><td><span class="st st-mid">Returned, refunded</span></td><td><a href="?view=account" class="text-link small">Buy again</a></td></tr></tbody></table></div>
+  </div>
+</div>
+</div>
+<div class="view" data-view="admin" hidden>
+<div class="admin">
+  <div class="ad-top"><span class="ad-store"><span class="wm-mark sm" aria-hidden="true"></span> Meridian</span><label class="ad-search"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Zm7.2 11.3 3.6 3.6-1.4 1.4-3.6-3.6 1.4-1.4Z"/></svg><input aria-label="Search the admin" placeholder="Search orders, products, customers"></label><span class="ad-user">MR</span></div>
+  <div class="ad-body">
+    <nav class="ad-nav" aria-label="Admin"><a href="?view=admin"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8Z"/></svg> Home</a><a href="?view=admin"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l1 14H3L4 7h3Zm2 0h6V6a3 3 0 0 0-6 0v1ZM5.9 9l-.7 10h13.6l-.7-10H5.9Z"/></svg> Orders <span class="cnt">38</span></a><a class="on" href="?view=admin"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11V3Zm4 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg> Products</a><a href="?view=admin"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM4 20c0-3.9 3.6-6 8-6s8 2.1 8 6v1H4v-1Zm2.1-1h11.8c-.5-1.9-2.9-3-5.9-3s-5.4 1.1-5.9 3Z"/></svg> Customers</a><a href="?view=email"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm2 2v.5l7 4.7 7-4.7V7H5Zm14 2.9-7 4.6-7-4.6V17h14V9.9Z"/></svg> Emails</a><a href="?view=admin"><svg class="ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h2v14h14v2H4Zm4-4v-5h2v5H8Zm4 0V8h2v8h-2Zm4 0v-3h2v3h-2Z"/></svg> Analytics</a></nav>
+    <div class="ad-main">
+      <div class="ad-head"><h1 class="h1-admin">Products</h1><div class="ad-actions"><button type="button" class="btn-ghost">Export</button><button type="button" class="btn-ghost on">Import</button><button type="button" class="btn btn-main sm">Add product</button></div></div>
+      <div class="import" role="region" aria-label="Import products">
+        <div class="imp-head"><h2 class="h2-small">Import products from a spreadsheet</h2><span class="muted small">Matched by product handle</span></div>
+        <div class="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 15V6.8L7.7 10 6.3 8.6 12 2.9l5.7 5.7-1.4 1.4L13 6.8V15h-2Zm-7 2h2v3h12v-3h2v5H4v-5Z"/></svg><div><strong>autumn-range.csv</strong><span class="muted small">3,240 rows · 1.8 MB · uploaded just now</span></div><button type="button" class="btn-ghost sm">Replace file</button></div>
+        <label class="inline"><input type="checkbox" checked> Update products that already exist</label>
+        <label class="inline"><input type="checkbox" checked> Publish new products to the online store</label>
+        <div class="prog" aria-live="polite"><div class="prog-top"><span id="imp-n">Importing 0 of 3,240</span><span class="muted small" id="imp-eta">about 2 minutes left</span></div><div class="prog-bar"><i id="imp-bar"></i></div></div>
+        <div class="tbl-wrap"><table class="tbl tbl-sm"><caption class="sr">First rows of the file</caption><thead><tr><th>Handle</th><th>Title</th><th>SKU</th><th>Price</th><th>Inventory</th></tr></thead><tbody><tr><td>quiet-hours-headphones</td><td>Quiet Hours wireless headphones</td><td>MD-AU-0142</td><td>189.00</td><td>312</td></tr><tr><td>knit-runner-white</td><td>Everyday knit runner</td><td>MD-FW-2210</td><td>96.00</td><td>1,084</td></tr><tr><td>steel-bottle-750</td><td>Keep-cold steel bottle, 750 ml</td><td>MD-OD-0907</td><td>34.00</td><td>2,450</td></tr><tr><td>rolltop-pack</td><td>Roll-top commuter pack</td><td>MD-BG-0331</td><td>118.00</td><td class=warn>0</td></tr><tr><td>towel-trio</td><td>Cotton bath towel trio</td><td>MD-BT-1188</td><td>58.00</td><td>640</td></tr></tbody></table></div>
+        <p class="muted small imp-foot">3,212 rows look good. 28 rows have a missing price and will be saved as drafts for you to check.</p>
+      </div>
+      <div class="ad-list"><div class="ad-tabs"><a class="on" href="?view=admin">All 2,418</a><a href="?view=admin">Active 2,377</a><a href="?view=admin">Draft 41</a><a href="?view=admin">Low stock 63</a></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Product</th><th>Status</th><th>Inventory</th><th>Category</th></tr></thead><tbody><tr><td class="ad-prod"><img src="assets/p-headphones-360.jpg" width="40" height="40" alt="" loading="lazy">Quiet Hours wireless headphones</td><td><span class="st st-ok">Active</span></td><td>312 in stock across 2 locations</td><td>Audio</td></tr><tr><td class="ad-prod"><img src="assets/p-sneakers-360.jpg" width="40" height="40" alt="" loading="lazy">Everyday knit runner</td><td><span class="st st-ok">Active</span></td><td>1,084 in stock across 14 sizes</td><td>Footwear</td></tr><tr><td class="ad-prod"><img src="assets/p-backpack-360.jpg" width="40" height="40" alt="" loading="lazy">Roll-top commuter pack</td><td><span class="st st-ok">Active</span></td><td class=warn>Out of stock, 400 arriving Fri</td><td>Bags</td></tr><tr><td class="ad-prod"><img src="assets/p-lamp-360.jpg" width="40" height="40" alt="" loading="lazy">Slim arm desk lamp</td><td><span class="st st-mid">Draft</span></td><td>90 in stock</td><td>Home office</td></tr><tr><td class="ad-prod"><img src="assets/p-mugs-360.jpg" width="40" height="40" alt="" loading="lazy">Enamel mug pair</td><td><span class="st st-ok">Active</span></td><td>1,920 in stock</td><td>Kitchen</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="view" data-view="email" hidden>
+<div class="wrap mail">
+  <aside class="mail-list" aria-label="Automatic emails"><h1 class="h1-view">Automatic emails</h1><p class="muted">Each one goes out by itself, in the shopper's language and currency.</p><ul><li class=""><a href="?view=email"><strong>Order confirmation</strong><span class="muted small">Sent the moment an order is paid</span></a><span class="st st-ok">On</span></li><li class="on"><a href="?view=email"><strong>On its way</strong><span class="muted small">Sent when the parcel leaves the warehouse</span></a><span class="st st-ok">On</span></li><li class=""><a href="?view=email"><strong>Out for delivery</strong><span class="muted small">Sent the morning it arrives</span></a><span class="st st-ok">On</span></li><li class=""><a href="?view=email"><strong>Delivered, how was it?</strong><span class="muted small">Asks for a review 5 days later</span></a><span class="st st-ok">On</span></li><li class=""><a href="?view=email"><strong>Still in your bag</strong><span class="muted small">Sent 4 hours after a bag is left</span></a><span class="st st-ok">On</span></li></ul></aside>
+  <div class="mail-view">
+    <div class="mail-meta"><p><strong>Your order is on its way</strong></p><p class="muted small">From Meridian · to nikos.p@example.gr · Mon 23 Nov, 21:06</p></div>
+    <article class="email" aria-label="Email preview">
+      <p class="em-wm"><span class="wm-mark" aria-hidden="true"></span> Meridian</p>
+      <h2 class="em-h">Good news, Nikos. Your parcel is on its way to Paros.</h2>
+      <p>It left our warehouse tonight and should be with you on <strong>Thursday 26 November</strong>. Duties were paid at checkout, so there is nothing to pay at the door.</p>
+      <div class="em-route" aria-label="Delivery progress"><span class="er on">Packed</span><span class="er on">On its way</span><span class="er">Athens</span><span class="er">Out for delivery</span><span class="er">Delivered</span></div>
+      <a class="btn btn-main" href="?view=account">Track your parcel</a>
+      <div class="em-item"><img src="assets/p-headphones-360.jpg" width="360" height="360" alt="" loading="lazy"><div><strong>Quiet Hours wireless headphones</strong><span class="muted small">Midnight · Qty 1</span></div><span>€174.00</span></div>
+      <p class="muted small">Questions? Just reply to this email and a real person on our team will answer.</p>
+    </article>
+  </div>
+</div>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-news"><p class="foot-t">New arrivals, once a week</p><form onsubmit="return false" class="news"><label class="sr" for="nl">Email address</label><input id="nl" type="email" placeholder="Your email"><button class="btn btn-main sm" type="button">Sign up</button></form></div>
+    <div class="foot-cols"><div><p class="foot-t">Shop</p><a href="?view=collection">Shop everything</a><a href="?view=collection">New in</a><a href="?view=collection">Gifts</a></div><div><p class="foot-t">Help</p><a href="?view=account">Track an order</a><a href="?view=account">Returns</a><a href="?view=checkout">Delivery and duties</a></div><div><p class="foot-t">Meridian</p><a href="?view=home">About us</a><a href="?view=home">Contact</a></div></div>
+  </div>
+  <p class="foot-legal">© 2026 Meridian · Prices shown in your currency at checkout</p>
+</footer>
+<div class="drawer" id="drawer" hidden><div class="drawer-in" role="dialog" aria-modal="true" aria-label="Your bag"><div class="drawer-head"><p class="h2-small">Added to your bag</p><button type="button" class="icon-btn" id="drawer-x" aria-label="Close">×</button></div><div id="drawer-item" class="drawer-item"></div><a href="?view=checkout" class="btn btn-main wide">Check out</a><button type="button" class="btn-ghost wide" id="drawer-keep">Keep shopping</button></div></div>
+<script>(function(){
+var q=new URLSearchParams(location.search),v=q.get('view')||'home';
+var views=document.querySelectorAll('.view');
+if(!document.querySelector('.view[data-view="'+v+'"]'))v='home';
+views.forEach(function(el){el.hidden=el.dataset.view!==v});
+document.querySelectorAll('.rail-links a').forEach(function(a){if(a.dataset.v===v){a.classList.add('on');a.setAttribute('aria-current','page')}});
+if(v==='admin'){document.querySelector('.top').hidden=true;document.querySelector('.foot').hidden=true}
+
+/* tracking */
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setupTrack(t){
+  var steps=t.querySelectorAll('.step'),arrive=t.querySelector('.arrive'),svg=t.querySelector('svg');
+  var parcel=t.querySelector('.parcel'),path=svg&&document.getElementById(parcel.dataset.path),len=path?path.getTotalLength():0;
+  var timer=null,cur=-1,anim=null;
+  function place(f){if(!path)return;var p=path.getPointAtLength(len*f);parcel.setAttribute('transform','translate('+p.x+' '+p.y+')')}
+  function moveTo(f){if(anim)cancelAnimationFrame(anim);var from=parcel._f||0,st=null;
+    function tick(ts){if(!st)st=ts;var k=Math.min(1,(ts-st)/900);var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;var x=from+(f-from)*e;place(x);parcel._f=x;if(k<1)anim=requestAnimationFrame(tick)}
+    anim=requestAnimationFrame(tick)}
+  var stops=[0,.08,.3,.62,.88,1];
+  function show(i){cur=i;steps.forEach(function(s,j){s.classList.toggle('lit',j<=i)});moveTo(stops[i]);arrive.classList.toggle('show',i===steps.length-1)}
+  function run(){clearInterval(timer);parcel._f=0;place(0);show(0);timer=setInterval(function(){if(cur>=steps.length-1){clearInterval(timer);return}show(cur+1)},1100)}
+  function finish(){clearInterval(timer);steps.forEach(function(s){s.classList.add('lit')});place(1);parcel._f=1;arrive.classList.add('show');cur=steps.length-1}
+  place(0);
+  t.querySelector('.replay').addEventListener('click',run);
+  if(reduce){finish();return}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();run()}},{threshold:.25});io.observe(t)}else finish();
+}
+document.querySelectorAll('.view:not([hidden]) .track').forEach(setupTrack);
+
+/* bag drawer */
+var bagN=2,drawer=document.getElementById('drawer'),di=document.getElementById('drawer-item');
+var names={headphones:['Quiet Hours wireless headphones',189],sneakers:['Everyday knit runner',96],bottle:['Keep-cold steel bottle, 750 ml',34],backpack:['Roll-top commuter pack',118],watch:['Pulse fitness watch',149],lamp:['Slim arm desk lamp',72],plant:['Monstera in a matte pot',48],towels:['Cotton bath towel trio',58],sunglasses:['Harbour sunglasses',64],blender:['Glass jug blender',129],mugs:['Enamel mug pair',28]};
+function closeD(){drawer.hidden=true}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-add]');
+  if(b){var k=b.dataset.add,n=names[k];bagN++;document.getElementById('bag-n').textContent=bagN;
+    di.innerHTML='<img src="assets/p-'+k+'-360.jpg" width="84" height="84" alt=""><div><strong>'+n[0]+'</strong><p class="muted small" style="margin:4px 0 0">€'+Math.round(n[1]*0.92)+' · Qty 1</p><p class="small" style="margin:6px 0 0;color:#0B7A41;font-weight:600">In stock, ships today</p></div>';
+    drawer.hidden=false;document.getElementById('drawer-x').focus();return}
+  var qb=e.target.closest('[data-q]');
+  if(qb){var s=qb.parentNode.querySelector('span'),n2=Math.max(0,parseInt(s.textContent,10)+parseInt(qb.dataset.q,10));s.textContent=n2;if(qb.closest('.bag-lines'))price();return}
+  if(e.target===drawer||e.target.id==='drawer-x'||e.target.id==='drawer-keep')closeD();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeD()});
+document.querySelector('.bag-btn').addEventListener('click',function(){location.search='?view=checkout'});
+
+/* checkout pricing */
+var C=[{"n": "Greece", "cur": "EUR", "sym": "\u20ac", "rate": 0.92, "opts": [["Standard", "Tue 15 \u2013 Thu 17 Dec", 0], ["Express", "Thu 10 Dec", 11]], "tax": "Duties and VAT included"}, {"n": "Australia", "cur": "AUD", "sym": "A$", "rate": 1.53, "opts": [["Standard", "Mon 14 \u2013 Fri 18 Dec", 0], ["Express", "Fri 11 Dec", 19]], "tax": "GST included"}, {"n": "Canada", "cur": "CAD", "sym": "C$", "rate": 1.39, "opts": [["Standard", "Mon 14 \u2013 Wed 16 Dec", 0], ["Express", "Thu 10 Dec", 17]], "tax": "Duties and taxes included"}, {"n": "Germany", "cur": "EUR", "sym": "\u20ac", "rate": 0.92, "opts": [["Standard", "Mon 14 \u2013 Wed 16 Dec", 0], ["Express", "Wed 9 Dec", 11]], "tax": "VAT included"}, {"n": "India", "cur": "INR", "sym": "\u20b9", "rate": 84, "opts": [["Standard", "Fri 11 \u2013 Tue 15 Dec", 0], ["Express", "Wed 9 Dec", 900]], "tax": "GST included"}, {"n": "Japan", "cur": "JPY", "sym": "\u00a5", "rate": 150, "opts": [["Standard", "Mon 14 \u2013 Wed 16 Dec", 0], ["Express", "Thu 10 Dec", 1800]], "tax": "Consumption tax included"}, {"n": "United Kingdom", "cur": "GBP", "sym": "\u00a3", "rate": 0.79, "opts": [["Standard", "Fri 11 \u2013 Tue 15 Dec", 0], ["Express", "Wed 9 Dec", 9]], "tax": "VAT included"}, {"n": "United States", "cur": "USD", "sym": "$", "rate": 1, "opts": [["Standard", "Fri 11 \u2013 Tue 15 Dec", 0], ["Express", "Wed 9 Dec", 12]], "tax": "Sales tax calculated at payment"}],sel=document.getElementById('co-country'),opts=document.getElementById('co-opts'),pick=0;
+function fmt(c,usd){var x=usd*c.rate;var d=(c.cur==='JPY'||c.cur==='INR')?0:2;return c.sym+x.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fmtL(c,local){var d=(c.cur==='JPY'||c.cur==='INR')?0:2;return c.sym+local.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function price(){if(!sel)return;var c=C.filter(function(x){return x.n===sel.value})[0];
+  opts.innerHTML=c.opts.map(function(o,i){return '<label class="ship-opt'+(i===pick?' on':'')+'"><input type="radio" name="ship" value="'+i+'"'+(i===pick?' checked':'')+'><span class="so-t">'+o[0]+'<span>Arrives '+o[1]+'</span></span><strong>'+(o[2]?fmtL(c,o[2]):'Free')+'</strong></label>'}).join('');
+  var sub=0;document.querySelectorAll('.bag-lines li').forEach(function(li){var unit=Math.round(li.dataset.price*c.rate),q=parseInt(li.querySelector('.qty span').textContent,10),t=unit*q;sub+=t;li.querySelector('.bl-p').textContent=fmtL(c,t)});
+  var ship=c.opts[pick][2];
+  document.getElementById('t-sub').textContent=fmtL(c,sub);
+  document.getElementById('t-ship').textContent=ship?fmtL(c,ship):'Free';
+  document.getElementById('t-tax').textContent=c.cur==='USD'?'At payment':'Included';
+  document.getElementById('t-total').textContent=c.cur+' '+fmtL(c,sub+ship);document.getElementById('t-mini').textContent=fmtL(c,sub+ship);
+  document.getElementById('co-tax').textContent=c.tax+'. Shipping to '+c.n+' in '+c.cur+'.';
+}
+if(sel){sel.addEventListener('change',function(){pick=0;price()});opts.addEventListener('change',function(e){pick=+e.target.value;price()});price()}
+
+/* product delivery estimate */
+var est=document.querySelector('.est-sel');
+if(est)est.addEventListener('change',function(){var c=C.filter(function(x){return x.n===est.value})[0];var o=c.opts[1];document.querySelector('.est-out').innerHTML='<strong>Arrives '+o[1]+'</strong> with Express, '+fmtL(c,o[2])+'. '+c.tax+'.'});
+
+/* admin import progress */
+var bar=document.getElementById('imp-bar');
+if(bar&&v==='admin'){var n=0,total=3240,el=document.getElementById('imp-n'),eta=document.getElementById('imp-eta');
+  var it=setInterval(function(){n=Math.min(total,n+Math.round(30+Math.random()*40));bar.style.width=(n/total*100)+'%';el.textContent=n<total?'Importing '+n.toLocaleString('en')+' of 3,240':'3,240 rows imported';eta.textContent=n<total?'about '+Math.max(1,Math.ceil((total-n)/1500))+' minute'+((total-n)>1500?'s':'')+' left':'Done. 28 saved as drafts.';if(n>=total)clearInterval(it)},200);
+  if(reduce){n=total-1}}
+})();
+</script>
+</body>
+</html>
