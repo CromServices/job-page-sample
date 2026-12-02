@@ -1,0 +1,6 @@
+empty_block: FAIL 1440x900 band=5 bbox=(0,4609)-(640,5009) rect=20%; 1440x900 half-empty-right bbox=(0,4152)-(1312,4435)
+visible_notes: PASS
+client_photo: PASS
+headline: PASS
+slop: PASS score=23
+proofs_present: PASS
