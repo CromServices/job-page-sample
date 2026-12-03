@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent optical, two practices (sample)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="One independent UK optical business with two physical practices and one shared online eyewear store.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rethink-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/home-m.jpg" media="(max-width:760px)">
+<link rel="preload" as="image" href="assets/home-d.jpg" media="(min-width:761px)">
+<style>
+@font-face{font-family:"Rethink Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/rethink-latin.woff2) format("woff2")}
+:root{
+--ink:#1C1916;--white:#fff;--teal:#0A7C84;--tealb:#2BB5BC;--tint:#E3F3F4;--petrol:#0D3B46;--deep:#092A33;--aqua:#8FD3D6;--muted:#4B5F63;--line:#D5E3E5;--pale:#E9F0F1;--gap:#DCE8EA;--mutedl:#B9D3D7;--linel:#2A6A78;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+--t1:15px;--t2:17px;--t3:20px;--t4:24px;--t5:30px;--t6:40px;--t7:56px;
+--f:"Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:6px;--wrap:1248px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 "Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;
+--acc:#0A7C84;--btn:#0A7C84;--btnfg:#fff;--bar:#2BB5BC;--hd:#fff;--hdfg:#1C1916;--hdline:#D5E3E5;--ring:#0A7C84;--m1:#0A7C84;--m2:#0D3B46}
+body[data-room=premium]{--bar:#8FD3D6;--hd:#0D3B46;--hdfg:#fff;--hdline:#1F5663;--ring:#8FD3D6;--m1:#8FD3D6;--m2:#fff}
+body[data-room=premium] .lt{--acc:#0D3B46;--btn:#0D3B46;--btnfg:#fff;--ring:#0D3B46}
+.lt{color:var(--ink)}
+.tt,.hero.c,.room.cm{--acc:#076B73}
+.stp .n{color:#076B73}
+
+.dk{--acc:#8FD3D6;--btn:#8FD3D6;--btnfg:#092A33;--ring:#8FD3D6;--m1:#8FD3D6;--m2:#fff;color:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:var(--s3);top:-80px;background:var(--ink);color:#fff;padding:var(--s3) var(--s4);border-radius:var(--r);z-index:90}.skip:focus{top:var(--s3)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(var(--wrap),100% - 64px);margin-inline:auto}
+[hidden]{display:none!important}
+/* type */
+.h1{font-weight:700;font-size:var(--t7);line-height:1.08;letter-spacing:-.025em}
+.h1m{font-size:52px}
+.h2{font-weight:700;font-size:var(--t6);line-height:1.12;letter-spacing:-.02em}
+.h3{font-weight:700;font-size:var(--t5);line-height:1.2;letter-spacing:-.02em}
+.lede{font-size:var(--t3);line-height:1.5}
+.muted{color:var(--muted)}.dk .muted{color:var(--mutedl)}
+/* header */
+.top{position:sticky;top:0;z-index:40;background:var(--hd);color:var(--hdfg);border-bottom:1px solid var(--hdline);border-top:6px solid var(--bar)}
+.top .in{display:flex;align-items:center;gap:var(--s5);min-height:72px}
+.brand{display:inline-flex;align-items:center;gap:var(--s3);text-decoration:none;color:inherit;min-height:44px}
+.brand b{font-size:21px;letter-spacing:-.02em;line-height:1}
+.mk{width:46px;height:30px;flex:none}.r1,.r2{fill:none;stroke-width:4}.r1{stroke:var(--m1)}.r2{stroke:var(--m2)}
+nav.main{display:flex;gap:var(--s6);margin-left:auto;margin-right:var(--s5)}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;border-bottom:3px solid transparent;padding-top:3px}
+nav.main a[aria-current=page]{border-bottom-color:var(--bar)}
+nav.main .sm,.btn .sm{display:none}
+/* buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:52px;padding:0 var(--s5);border-radius:var(--r);background:var(--btn);color:var(--btnfg);border:2px solid var(--btn);font:700 17px/1.2 var(--f);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.s{min-height:44px;font-size:16px;padding:0 var(--s4)}
+.btn.o{background:transparent;color:var(--acc);border-color:var(--acc)}
+.btn.c{background:var(--tealb);border-color:var(--tealb);color:var(--ink)}
+.btn.blk{width:100%}
+.lnk{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-weight:700;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.lnk:hover{border-bottom-color:currentColor}
+.ar{width:20px;height:20px;flex:none}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5)}
+/* hero (home, community) */
+.hero{display:grid;grid-template-columns:1fr 52%;min-height:600px}
+.hero .txt{padding:var(--s8) var(--s7) var(--s8) max(32px,calc((100vw - var(--wrap))/2));align-self:center}
+.hero .txt .lede{margin-top:var(--s5);max-width:30em}
+.hero .txt .row{margin-top:var(--s6)}
+.hero picture,.hero .ph{display:block;height:100%}.hero img{width:100%;height:100%;object-fit:cover}
+.hero.c{grid-template-columns:52% 1fr;background:var(--tint);min-height:620px}
+.hero.c .txt{padding:var(--s8) max(32px,calc((100vw - var(--wrap))/2)) var(--s8) var(--s7)}
+.hero.c .txt .h1{font-size:48px}
+/* sections */
+.sec{padding:var(--s9) 0}
+.sec.tt{background:var(--tint)}.sec.pl{background:var(--pale)}.sec.pt{background:var(--petrol)}.sec.dp{background:var(--deep)}
+.sec .h2+.muted,.sec .h2+p{margin-top:var(--s3)}
+.heri{display:grid;grid-template-columns:1fr 600px;gap:var(--s8);align-items:center}
+.heri .tri{margin-top:var(--s6)}
+.heri .tri li{display:grid;grid-template-columns:150px 1fr;gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.heri .tri li:last-child{border-bottom:1px solid var(--line)}
+.heri .tri b{font-size:var(--t3)}
+.ph{border-radius:var(--r);overflow:hidden;background:var(--gap)}.ph img{width:100%;height:100%;object-fit:cover}
+.rooms{display:grid;grid-template-columns:7fr 5fr;gap:var(--s6);align-items:start;margin-top:var(--s7)}
+.room{border-radius:var(--r);overflow:hidden}
+.room .ph{border-radius:0;aspect-ratio:7/4}
+.room .bd{padding:var(--s6)}
+.room p{margin-top:var(--s3)}
+.room .row{margin-top:var(--s5)}
+.room.cm{background:var(--tint)}
+.room.pm{background:var(--petrol);margin-top:var(--s7)}.room.pm .ph{aspect-ratio:516/300}
+.store{display:grid;grid-template-columns:640px 1fr;gap:var(--s8);align-items:center}
+.store .ph{aspect-ratio:16/9}
+.cats{display:grid;gap:var(--s2);margin:var(--s5) 0;max-width:340px}
+.cats a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 var(--s4);background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-weight:600;color:var(--ink)}
+.cats a .ar{color:var(--teal)}
+.band .h2{max-width:20em}.band .row{margin-top:var(--s5)}
+/* request bar */
+.rbar{position:relative;z-index:2;margin-top:calc(var(--s8) * -1)}
+.rbar form{display:grid;grid-template-columns:1.2fr 1fr auto;gap:var(--s4);align-items:end;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:var(--s5) var(--s6);box-shadow:0 8px 24px rgba(13,59,70,.08)}
+.rbar .lg{grid-column:1/-1;font-weight:700;font-size:var(--t1);color:var(--teal)}
+.fld{display:grid;gap:var(--s2)}
+.fld label,.fld legend{font-weight:600;font-size:var(--t2)}
+input,select,textarea{font:400 17px/1.3 var(--f);color:var(--ink);background:#fff;border:2px solid #6E8589;border-radius:var(--r);min-height:50px;padding:0 var(--s4);width:100%}
+textarea{padding:var(--s3) var(--s4);min-height:96px}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#A1180B}
+.err{color:#A1180B;font-weight:600;font-size:var(--t2)}
+/* services */
+.svs{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin-top:var(--s6)}
+.sv{border:1px solid var(--line);border-top:5px solid var(--tealb);border-radius:var(--r);padding:var(--s5);background:#fff}
+.sv>svg{color:var(--teal);width:36px;height:36px}
+.sv h3{font-size:21px;margin-top:var(--s3);line-height:1.3}
+.sv p{margin-top:var(--s2);font-size:var(--t2);color:var(--muted)}
+.sv .lnk{margin-top:var(--s3)}
+.exp{display:grid;grid-template-columns:600px 1fr;gap:var(--s8);align-items:center}
+.exp .ph{aspect-ratio:4/3}
+.stp li{display:grid;grid-template-columns:40px 1fr;gap:var(--s4);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.stp .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tint);font-weight:700}
+.stp b{font-size:var(--t3);display:block}
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);margin-top:var(--s5)}
+.gc{border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);background:#fff;display:grid;gap:var(--s3);min-height:140px;align-content:start}
+.dk .gc{background:var(--petrol);border-color:var(--linel)}
+.gb{display:block;height:12px;border-radius:6px;background:var(--gap)}.dk .gb{background:#1F5663}
+.gb.w1{width:55%}.gb.w2{width:40%;height:10px}.gb.w3{width:70%}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);margin-top:var(--s6)}
+.door{display:block;text-decoration:none;color:var(--ink)}
+.door .ph{aspect-ratio:4/3}
+.door span{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);font-weight:700;font-size:var(--t3)}
+.door span .ar{color:var(--teal)}
+.cross .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);flex-wrap:wrap}
+.cross .h3{font-size:28px;max-width:26em}
+/* premium */
+.phero img{width:100%;height:520px;object-fit:cover}
+.phero .tx{display:grid;grid-template-columns:1fr 380px;gap:var(--s8);align-items:end;padding:var(--s7) 0 var(--s8)}
+.phero .lede{color:#D3E6E8;font-size:19px}
+.phero .btn{margin-top:var(--s5)}
+.care{display:grid;grid-template-columns:1fr 704px;gap:var(--s8)}
+.care li{display:grid;grid-template-columns:1fr auto;gap:var(--s4);align-items:start;padding:var(--s5) 0;border-top:1px solid var(--linel)}
+.care li:last-child{border-bottom:1px solid var(--linel)}
+.care b{font-size:26px;display:block;line-height:1.3}
+.care p{color:var(--mutedl);margin-top:var(--s2)}
+.pdet{display:grid;grid-template-columns:700px 1fr;gap:var(--s8);align-items:center}
+.pdet .ph{aspect-ratio:4/3}.pdet p{margin:var(--s4) 0 var(--s5);color:var(--mutedl)}
+.pbook .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);flex-wrap:wrap}
+.pbook .h3{color:var(--petrol);max-width:24em;font-size:34px}
+/* booking */
+.pg{padding:var(--s8) 0 var(--s9)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3);margin:var(--s6) 0 var(--s7)}
+.steps li{border-top:5px solid var(--line);padding-top:var(--s2);font-weight:600;font-size:var(--t1);color:var(--muted)}
+.steps li.done,.steps li[aria-current=step]{border-top-color:var(--btn);color:var(--acc)}
+.steps li[aria-current=step]{font-weight:700}
+.bk{display:grid;grid-template-columns:1fr 464px;gap:var(--s8);align-items:start}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);padding:var(--s2);background:var(--tint);border-radius:var(--r);max-width:700px}
+.tabs button{min-height:46px;border:2px solid transparent;border-radius:4px;background:transparent;font:600 16px/1.2 var(--f);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;border-color:var(--btn);color:var(--acc);font-weight:700}
+.pane{max-width:700px;margin-top:var(--s6)}
+.pane .h3{margin-bottom:var(--s4)}
+.opts{display:grid;gap:var(--s3)}
+.opt{display:flex;align-items:center;gap:var(--s4);min-height:64px;padding:0 var(--s5);border:2px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;font-weight:600;font-size:var(--t3)}
+.opt input{width:22px;height:22px;min-height:0;accent-color:var(--btn)}
+.opt:has(input:checked){border-color:var(--btn);background:var(--tint)}
+.opt:has(input:focus-visible){outline:3px solid var(--ring);outline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.acts{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;margin-top:var(--s6)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.choice{display:block;text-decoration:none;border:2px solid var(--line);border-radius:var(--r);overflow:hidden;color:var(--ink);background:#fff}
+.choice .ph{aspect-ratio:16/9;border-radius:0}
+.choice b{display:flex;align-items:center;justify-content:space-between;padding:var(--s4) var(--s5);font-size:var(--t3)}
+.choice:hover{border-color:var(--teal)}
+.sum{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;position:sticky;top:120px}
+.sum .ph{aspect-ratio:464/240;border-radius:0}
+.sum .bd{padding:var(--s5) var(--s6) var(--s6)}
+.sum h2{font-size:var(--t4);font-weight:700;letter-spacing:-.01em}
+.sum dl{margin-top:var(--s3)}
+.sum dl div{display:grid;grid-template-columns:110px 1fr;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.sum dt{color:var(--muted);font-size:var(--t1);padding-top:2px}.sum dd{font-weight:600}
+.ok{max-width:700px}.ok p{margin-top:var(--s3)}
+/* store */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.chips button{min-height:46px;padding:0 var(--s5);border-radius:23px;border:2px solid var(--line);background:#fff;font:600 16px/1.2 var(--f);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin-top:var(--s5)}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);background:#fff;display:grid;gap:var(--s3)}
+.tile .im{display:grid;place-items:center;aspect-ratio:1;border-radius:4px;background:var(--tint);color:var(--teal)}
+.tile .im svg{width:52px;height:52px}
+.tile .gb{margin:0 var(--s2)}
+/* footer */
+.foot{background:var(--deep);color:#fff;padding:var(--s8) 0 var(--s7)}
+.foot .in{display:grid;grid-template-columns:1fr 300px 300px;gap:var(--s6);align-items:start}
+.foot .brand b{color:#fff}
+.foot h2{font-size:var(--t2);font-weight:700}
+.foot .gb{background:#1F5663;margin-top:var(--s3)}
+.foot .gb.w1{width:80%}.foot .gb.w2{width:60%}.foot .gb.w3{width:45%}
+.foot ul.fl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--s6);margin-top:var(--s4)}
+.foot ul.fl a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--aqua)}
+.foot :focus-visible{outline-color:var(--aqua)}
+@media(max-width:1100px){
+ .hero{grid-template-columns:1fr 46%}.hero.c{grid-template-columns:46% 1fr}
+ .h1{font-size:48px}.hero.c .txt .h1{font-size:42px}.h1m{font-size:44px}
+ .heri,.store,.exp,.pdet,.care{grid-template-columns:1fr 1fr;gap:var(--s7)}
+ .svs{grid-template-columns:1fr 1fr}.shelf{grid-template-columns:repeat(3,1fr)}
+ .bk{grid-template-columns:1fr 380px;gap:var(--s7)}
+ nav.main{gap:var(--s4)}
+ .foot .in{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:900px){
+ .rooms{grid-template-columns:1fr}.room.pm{margin-top:0}
+ .heri,.store,.exp,.pdet,.care,.bk{grid-template-columns:1fr}
+ .sum{position:static}
+ .rbar form{grid-template-columns:1fr}
+ .phero .tx{grid-template-columns:1fr;gap:var(--s5)}
+}
+@media(max-width:760px){
+ body{font-size:17px}
+ .wrap{width:min(var(--wrap),100% - 40px)}
+ .top .in{flex-wrap:wrap;gap:0 var(--s3);min-height:0;padding-top:var(--s2)}
+ .brand b{font-size:19px}.mk{width:40px;height:26px}
+ .top .in>.btn{margin-left:auto}
+ nav.main{order:3;flex:0 0 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:var(--s2) 0 0}
+ nav.main a{justify-content:center;font-size:15px;padding:3px 0 0;text-align:center}
+ nav.main .lg,.btn .lg{display:none}nav.main .sm,.btn .sm{display:inline}
+ .hero,.hero.c{grid-template-columns:1fr;min-height:0}
+ .hero picture,.hero .ph{order:-1;height:auto}.hero picture img{height:360px}
+ .hero .txt,.hero.c .txt{padding:var(--s6) 20px var(--s7)}
+ .hero .row .btn{width:100%}
+ .h1,.h1m,.hero.c .txt .h1{font-size:36px}
+ .h2{font-size:30px}.h3{font-size:24px}.lede{font-size:18px}
+ .sec{padding:var(--s7) 0}
+ .heri .tri li{grid-template-columns:1fr;gap:var(--s2)}
+ .rooms{margin-top:var(--s6)}.room .bd{padding:var(--s5)}.room .ph{aspect-ratio:16/9}.room .row .btn{width:100%}
+ .svs,.gaps,.doors,.choices,.two{grid-template-columns:1fr}
+ .shelf{grid-template-columns:1fr 1fr}
+ .rbar{margin-top:0;padding-top:var(--s5)}.rbar form{padding:var(--s5)}
+ .band .row .btn,.cross .btn,.pbook .btn,.pdet .btn{width:100%}
+ .phero img{height:360px}.phero .tx{padding:var(--s6) 0 var(--s7)}
+ .care b{font-size:22px}
+ .pbook .h3{font-size:28px}.cross .h3{font-size:24px}
+ .steps{gap:var(--s2)}.steps li{font-size:13px}
+ .foot .in{grid-template-columns:1fr}
+ .foot ul.fl{display:block;margin-top:var(--s2)}.foot ul.fl a{display:flex;border-top:1px solid #1F5663}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body data-room="house">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="ar" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="gl" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="13" cy="28" r="8"/><circle cx="35" cy="28" r="8"/><path d="M21 27c2-2 4-2 6 0M5 26l3-10M43 26l-3-10"/></g></symbol>
+<symbol id="mk" viewBox="0 0 46 30"><circle class="r1" cx="14" cy="15" r="11"/><circle class="r2" cx="32" cy="15" r="11"/></symbol>
+</defs></svg>
+<header class="top">
+ <div class="wrap in">
+  <a class="brand" href="?view=home" data-go="home"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg><b>Independent optical</b></a>
+  <nav class="main" aria-label="Main">
+   <a href="?view=home" data-go="home" data-nav="home">Home</a>
+   <a href="?view=community" data-go="community" data-nav="community"><span class="lg">Community practice</span><span class="sm">Community</span></a>
+   <a href="?view=premium" data-go="premium" data-nav="premium"><span class="lg">Premium practice</span><span class="sm">Premium</span></a>
+   <a href="?view=store" data-go="store" data-nav="store"><span class="lg">Eyewear store</span><span class="sm">Store</span></a>
+  </nav>
+  <a class="btn s" href="?view=book" data-go="book" data-bookbtn><span class="lg">Book an appointment</span><span class="sm">Book</span></a>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<div data-view-pane="home" data-feeling="familiar">
+ <section class="hero" aria-label="Independent optical">
+  <div class="txt">
+   <h1 class="h1">Independent eye care for over 20 years, in two practices.</h1>
+   <p class="lede">One independent UK optical business with two physical practices and one shared online eyewear store. Choose the practice that suits you.</p>
+   <div class="row"><a class="btn" href="?view=book" data-go="book">Book an appointment</a><a class="lnk" href="?view=store" data-go="store">Enter the eyewear store <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></div>
+  </div>
+  <picture><source media="(max-width:760px)" srcset="assets/home-m.jpg"><img src="assets/home-d.jpg" width="1280" height="720" alt="A bright, open practice waiting room with a deep teal wall and a pale green armchair" fetchpriority="high"></picture>
+ </section>
+ <section class="sec" aria-labelledby="h-her" style="padding-top:var(--s8)" data-feeling="familiar">
+  <div class="wrap heri">
+   <div>
+    <h2 class="h2" id="h-her">Heritage, ethos and expertise</h2>
+    <ul class="tri">
+     <li><b>Heritage</b><span>An established independent UK optical business with over 20 years of experience.</span></li>
+     <li><b>Ethos</b><span>Personalised care in whichever practice suits you.</span></li>
+     <li><b>Expertise</b><span>Comprehensive community eye care, and curated eyewear for those who want it.</span></li>
+    </ul>
+   </div>
+   <div class="ph" style="aspect-ratio:600/460"><img loading="lazy" src="assets/heritage.jpg" width="900" height="675" alt="Hands adjusting a pair of clear-framed glasses"></div>
+  </div>
+ </section>
+ <section class="sec tt" aria-labelledby="h-two" style="padding-top:var(--s8)" data-feeling="welcomed">
+  <div class="wrap">
+   <h2 class="h2" id="h-two">Two practices to choose from</h2>
+   <div class="rooms">
+    <article class="room cm">
+     <div class="ph"><picture><source media="(max-width:760px)" srcset="assets/community-m.jpg"><img loading="lazy" src="assets/community-d.jpg" width="1280" height="720" alt="The community practice waiting area with soft seating by large windows"></picture></div>
+     <div class="bd">
+      <h3 class="h3">The community practice</h3>
+      <p>Accessible, comprehensive eye care. Easy to visit, easy to book.</p>
+      <div class="row"><a class="btn" href="?view=book&room=community" data-go="book">Book an appointment</a><a class="lnk" href="?view=community" data-go="community">Visit the community practice <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></div>
+     </div>
+    </article>
+    <article class="room pm dk">
+     <div class="ph"><picture><source media="(max-width:760px)" srcset="assets/premium-m.jpg"><img loading="lazy" src="assets/premium-d.jpg" width="1280" height="720" alt="The premium practice, a quieter room with a single armchair and glass display"></picture></div>
+     <div class="bd">
+      <h3 class="h3">The premium practice</h3>
+      <p>Personalised care and curated eyewear, in a quieter room.</p>
+      <div class="row"><a class="btn" href="?view=book&room=premium" data-go="book">Book an appointment</a><a class="lnk" href="?view=premium" data-go="premium">Visit the premium practice <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></div>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+ <section class="sec pl" aria-labelledby="h-st" data-feeling="trusted">
+  <div class="wrap store">
+   <div class="ph"><img src="assets/store-glasses.jpg" width="900" height="675" alt="A tray of glasses frames laid out on a pale surface"></div>
+   <div>
+    <h2 class="h2" id="h-st">The eyewear store</h2>
+    <p class="muted" style="margin-top:var(--s3)">One shared online store for both practices. Prescription glasses, sunglasses and optical products.</p>
+    <div class="cats">
+     <a href="?view=store&cat=rx" data-go="store">Prescription glasses <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
+     <a href="?view=store&cat=sun" data-go="store">Sunglasses <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
+     <a href="?view=store&cat=care" data-go="store">Optical products <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
+    </div>
+    <a class="btn" href="?view=store" data-go="store">Enter the eyewear store</a>
+   </div>
+  </div>
+ </section>
+ <section class="sec pt dk band" aria-labelledby="h-bk" data-feeling="easy">
+  <div class="wrap">
+   <h2 class="h2" id="h-bk">Book an in-store appointment</h2>
+   <div class="row"><a class="btn c" href="?view=book&room=community" data-go="book">The community practice</a><a class="btn o" href="?view=book&room=premium" data-go="book">The premium practice</a></div>
+  </div>
+ </section>
+</div>
+
+<!-- COMMUNITY -->
+<div data-view-pane="community" data-feeling="welcomed" hidden>
+ <section class="hero c" aria-label="The community practice">
+  <picture><source media="(max-width:760px)" srcset="assets/community-m.jpg"><img src="assets/community-d.jpg" width="1280" height="720" alt="A bright community practice with a long reception desk and soft seating" loading="lazy"></picture>
+  <div class="txt">
+   <div class="h1 h1m" role="heading" aria-level="1">Accessible, comprehensive community eye care.</div>
+   <p class="lede">Easy to reach, easy to book, and looked after by the community practice.</p>
+   <div class="row"><a class="btn" href="?view=book&room=community" data-go="book">Book an appointment</a><a class="lnk" href="?view=store" data-go="store">Browse eyewear <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></div>
+  </div>
+ </section>
+ <div class="wrap rbar">
+  <form id="rb" novalidate aria-label="Request an appointment at the community practice">
+   <div class="lg" aria-hidden="true">Request an appointment</div>
+   <div class="fld"><label for="rb-s">Service</label><select id="rb-s"></select></div>
+   <div class="fld"><label for="rb-d">Preferred day</label><input id="rb-d" type="date"></div>
+   <button class="btn" type="submit">Continue</button>
+  </form>
+ </div>
+ <section class="sec" aria-labelledby="h-cs" style="padding-bottom:var(--s8)" data-feeling="easy">
+  <div class="wrap">
+   <h2 class="h2" id="h-cs">Services</h2>
+   <ul class="svs" id="svs"></ul>
+  </div>
+ </section>
+ <section class="sec pl" aria-labelledby="h-we" style="padding:var(--s8) 0" data-feeling="welcomed">
+  <div class="wrap exp">
+   <div class="ph"><img loading="lazy" src="assets/community-exam.jpg" width="1152" height="864" alt="A bright examination room with a chair and eye test equipment"></div>
+   <div>
+    <h2 class="h2" id="h-we">What to expect</h2>
+    <ol class="stp" style="margin-top:var(--s5)">
+     <li><span class="n" aria-hidden="true">1</span><span><b>Request a time</b>Choose a service and a day that suits you.</span></li>
+     <li><span class="n" aria-hidden="true">2</span><span><b>Visit the practice</b>Come in and be seen in a bright, open room.</span></li>
+     <li><span class="n" aria-hidden="true">3</span><span><b>Leave with a clear plan</b>Your care and your eyewear options, explained.</span></li>
+    </ol>
+   </div>
+  </div>
+ </section>
+ <section class="sec" aria-labelledby="h-cp" style="padding:var(--s8) 0" data-feeling="trusted">
+  <div class="wrap">
+   <h2 class="h2" id="h-cp">Promotions</h2>
+   <p class="muted">Current offers at the community practice.</p>
+   <div class="gaps" aria-hidden="true"><div class="gc"><span class="gb w1"></span><span class="gb w3"></span><span class="gb w2"></span></div><div class="gc"><span class="gb w1"></span><span class="gb w3"></span><span class="gb w2"></span></div></div>
+  </div>
+ </section>
+ <section class="sec tt" aria-labelledby="h-cst" style="padding:var(--s8) 0">
+  <div class="wrap">
+   <h2 class="h2" id="h-cst">The eyewear store</h2>
+   <div class="doors">
+    <a class="door" href="?view=store&cat=rx" data-go="store"><div class="ph"><img loading="lazy" src="assets/cat-rx.jpg" width="640" height="480" alt=""></div><span>Prescription glasses <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a>
+    <a class="door" href="?view=store&cat=sun" data-go="store"><div class="ph"><img loading="lazy" src="assets/cat-sun.jpg" width="640" height="480" alt=""></div><span>Sunglasses <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a>
+    <a class="door" href="?view=store&cat=care" data-go="store"><div class="ph"><img loading="lazy" src="assets/cat-care.jpg" width="640" height="480" alt=""></div><span>Optical products <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a>
+   </div>
+  </div>
+ </section>
+ <section class="sec pt dk cross" style="padding:var(--s7) 0" aria-labelledby="h-cx">
+  <div class="wrap in"><h2 class="h3" id="h-cx">Looking for personalised, premium eye care?</h2><a class="btn" href="?view=premium" data-go="premium">Visit the premium practice</a></div>
+ </section>
+</div>
+
+<!-- PREMIUM -->
+<div data-view-pane="premium" class="dk" style="background:var(--petrol)" data-feeling="considered" hidden>
+ <section class="phero" aria-label="The premium practice">
+  <picture><source media="(max-width:760px)" srcset="assets/premium-m.jpg"><img src="assets/premium-d.jpg" width="1280" height="720" alt="A quiet room with a single white armchair and a glass display case against a deep teal wall" loading="lazy"></picture>
+  <div class="wrap tx">
+   <div class="h1 h1m" role="heading" aria-level="1" style="max-width:14em">Personalised, premium eye care and curated eyewear.</div>
+   <div><p class="lede">A quieter room, and time to talk it through.</p><a class="btn" href="?view=book&room=premium" data-go="book">Book an appointment</a></div>
+  </div>
+ </section>
+ <section class="sec" style="background:var(--deep);padding:var(--s8) 0" aria-labelledby="h-pc" data-feeling="considered">
+  <div class="wrap care">
+   <h2 class="h2" id="h-pc">Care and eyewear</h2>
+   <ul>
+    <li><span><b>Personalised eye care</b><p>Time and attention for every eye in the room.</p></span><svg class="ar" aria-hidden="true" style="margin-top:12px"><use href="#ar"/></svg></li>
+    <li><span><b>Curated eyewear</b><p>A considered selection, close at hand.</p></span><svg class="ar" aria-hidden="true" style="margin-top:12px"><use href="#ar"/></svg></li>
+    <li><span><b>Lenses and fitting</b><p>Lenses and frames matched to you.</p></span><svg class="ar" aria-hidden="true" style="margin-top:12px"><use href="#ar"/></svg></li>
+   </ul>
+  </div>
+ </section>
+ <section class="sec" aria-labelledby="h-pd" style="padding:var(--s8) 0" data-feeling="trusted">
+  <div class="wrap pdet">
+   <div class="ph"><img loading="lazy" src="assets/premium-detail.jpg" width="1152" height="864" alt="A single pair of dark-framed glasses on a pale stone surface"></div>
+   <div>
+    <h2 class="h2" id="h-pd">Curated eyewear, close at hand.</h2>
+    <p class="lede">A short, considered range, with the whole eyewear store behind it.</p>
+    <a class="btn" href="?view=store" data-go="store">Enter the eyewear store</a>
+   </div>
+  </div>
+ </section>
+ <section class="sec" aria-labelledby="h-pp" style="padding:0 0 var(--s8)">
+  <div class="wrap">
+   <h2 class="h2" id="h-pp">Promotions</h2>
+   <p class="muted">Current offers at the premium practice.</p>
+   <div class="gaps" aria-hidden="true"><div class="gc"><span class="gb w1"></span><span class="gb w3"></span><span class="gb w2"></span></div><div class="gc"><span class="gb w1"></span><span class="gb w3"></span><span class="gb w2"></span></div></div>
+  </div>
+ </section>
+ <section class="sec tt pbook lt" style="padding:var(--s7) 0" aria-labelledby="h-pb">
+  <div class="wrap in"><h2 class="h3" id="h-pb">Book an appointment at the premium practice</h2><a class="btn" href="?view=book&room=premium" data-go="book">Book an appointment</a></div>
+ </section>
+ <section class="sec pl cross lt" style="padding:var(--s7) 0" aria-labelledby="h-px">
+  <div class="wrap in"><h2 class="h3" id="h-px">Looking for accessible, comprehensive community eye care?</h2><a class="btn" href="?view=community" data-go="community">Visit the community practice</a></div>
+ </section>
+</div>
+
+<!-- BOOK -->
+<div data-view-pane="book" class="lt" data-feeling="easy" hidden>
+ <div class="wrap pg">
+  <div class="h1 h1m" role="heading" aria-level="1" id="bk-h" style="font-size:44px">Book an appointment</div>
+  <ol class="steps" id="steps" aria-label="Progress">
+   <li>Practice</li><li>Service</li><li>Day</li><li>Your details</li><li>Sent</li>
+  </ol>
+  <div class="bk">
+   <div>
+    <div class="tabs" id="bk-tabs" role="group" aria-label="Practice" hidden>
+     <button type="button" data-room="community" aria-pressed="false">The community practice</button>
+     <button type="button" data-room="premium" aria-pressed="false">The premium practice</button>
+    </div>
+    <div class="pane" id="p1">
+     <div class="h3" role="heading" aria-level="2" tabindex="-1">Choose your practice</div>
+     <div class="choices">
+      <a class="choice" href="?view=book&room=community" data-pick="community"><div class="ph"><img loading="lazy" src="assets/community-d.jpg" width="1280" height="720" alt=""></div><b>The community practice <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></b></a>
+      <a class="choice" href="?view=book&room=premium" data-pick="premium"><div class="ph"><img loading="lazy" src="assets/premium-d.jpg" width="1280" height="720" alt=""></div><b>The premium practice <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></b></a>
+     </div>
+    </div>
+    <form class="pane" id="p2" novalidate hidden>
+     <fieldset style="border:0;padding:0;margin:0"><legend class="h3" tabindex="-1" style="padding:0;margin-bottom:var(--s4)">Choose a service</legend>
+      <div class="opts" id="svc-opts"></div><p class="err" id="e2" role="alert" hidden>Choose a service to continue.</p></fieldset>
+     <div class="acts"><button class="btn" type="submit">Continue</button><button class="btn o" type="button" data-back="1">Back</button></div>
+    </form>
+    <form class="pane" id="p3" novalidate hidden>
+     <div class="h3" role="heading" aria-level="2" tabindex="-1">Choose a day</div>
+     <div class="two">
+      <div class="fld"><label for="f-day">Preferred day</label><input id="f-day" type="date" required aria-describedby="e3"></div>
+      <div class="fld"><label for="f-part">Part of the day</label><select id="f-part"><option>Morning</option><option>Afternoon</option><option selected>Either</option></select></div>
+     </div>
+     <p class="err" id="e3" role="alert" hidden></p>
+     <div class="acts"><button class="btn" type="submit">Continue</button><button class="btn o" type="button" data-back="2">Back</button></div>
+    </form>
+    <form class="pane" id="p4" novalidate hidden>
+     <div class="h3" role="heading" aria-level="2" tabindex="-1">Your details</div>
+     <div class="two">
+      <div class="fld"><label for="f-n">Name</label><input id="f-n" autocomplete="name" required aria-describedby="e4n"><p class="err" id="e4n" hidden>Enter your name.</p></div>
+      <div class="fld"><label for="f-e">Email</label><input id="f-e" type="email" autocomplete="email" required aria-describedby="e4e"><p class="err" id="e4e" hidden>Enter a valid email address.</p></div>
+      <div class="fld"><label for="f-p">Phone (optional)</label><input id="f-p" type="tel" autocomplete="tel"></div>
+     </div>
+     <div class="acts"><button class="btn" type="submit">Send request</button><button class="btn o" type="button" data-back="3">Back</button></div>
+    </form>
+    <div class="pane ok" id="p5" hidden>
+     <div class="h3" role="heading" aria-level="2" tabindex="-1" id="ok-h">Request sent</div>
+     <p id="ok-p"></p>
+     <div class="acts"><a class="btn" id="ok-a" href="?view=home" data-go="home">Back to the practice</a><a class="lnk" href="?view=store" data-go="store">Enter the eyewear store <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></div>
+    </div>
+   </div>
+   <aside class="sum" aria-label="Your request">
+    <div class="ph"><img id="sum-i" src="assets/home-d.jpg" width="1280" height="720" alt="" loading="lazy"></div>
+    <div class="bd"><h2 id="sum-h">Your appointment</h2>
+     <dl><div><dt>Practice</dt><dd id="s-r">To choose</dd></div><div><dt>Service</dt><dd id="s-s">To choose</dd></div><div><dt>Day</dt><dd id="s-d">To choose</dd></div><div><dt>Part of day</dt><dd id="s-t">Either</dd></div></dl>
+    </div>
+   </aside>
+  </div>
+ </div>
+</div>
+
+<!-- STORE -->
+<div data-view-pane="store" data-feeling="trusted" hidden>
+ <section class="sec tt" style="padding:var(--s8) 0 var(--s7)">
+  <div class="wrap">
+   <div class="h1 h1m" role="heading" aria-level="1" style="font-size:48px">The eyewear store</div>
+   <p class="lede" style="margin-top:var(--s3)">One shared store for both practices.</p>
+   <div class="chips" id="chips" role="group" aria-label="Shop by"></div>
+  </div>
+ </section>
+ <section class="sec" style="padding:var(--s7) 0" aria-labelledby="h-doors">
+  <div class="wrap">
+   <h2 class="h2" id="h-doors">Shop by</h2>
+   <div class="doors">
+    <a class="door" href="?view=store&cat=rx" data-go="store"><div class="ph"><img loading="lazy" src="assets/cat-rx.jpg" width="640" height="480" alt=""></div><span>Prescription glasses <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a>
+    <a class="door" href="?view=store&cat=sun" data-go="store"><div class="ph"><img loading="lazy" src="assets/cat-sun.jpg" width="640" height="480" alt=""></div><span>Sunglasses <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a>
+    <a class="door" href="?view=store&cat=care" data-go="store"><div class="ph"><img loading="lazy" src="assets/cat-care.jpg" width="640" height="480" alt=""></div><span>Optical products <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a>
+   </div>
+  </div>
+ </section>
+ <section class="sec pl" style="padding:var(--s7) 0" aria-labelledby="h-shelf">
+  <div class="wrap">
+   <h2 class="h2" id="h-shelf" tabindex="-1">Prescription glasses</h2>
+   <div class="shelf" id="shelf" aria-hidden="true"></div>
+  </div>
+ </section>
+ <section class="sec pt dk cross" style="padding:var(--s7) 0" aria-labelledby="h-sb" data-feeling="easy">
+  <div class="wrap in"><h2 class="h3" id="h-sb">Book an in-store appointment</h2><span class="row"><a class="btn c" href="?view=book&room=community" data-go="book">The community practice</a><a class="btn o" href="?view=book&room=premium" data-go="book">The premium practice</a></span></div>
+ </section>
+</div>
+
+</main>
+<footer class="foot dk">
+ <div class="wrap in">
+  <a class="brand" href="?view=home" data-go="home"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg><b>Independent optical</b></a>
+  <div><h2>The community practice</h2><span class="gb w1" aria-hidden="true"></span><span class="gb w2" aria-hidden="true"></span><span class="gb w3" aria-hidden="true"></span></div>
+  <div><h2>The premium practice</h2><span class="gb w1" aria-hidden="true"></span><span class="gb w2" aria-hidden="true"></span><span class="gb w3" aria-hidden="true"></span></div>
+  <ul class="fl"><li><a href="?view=home" data-go="home">Home</a></li><li><a href="?view=community" data-go="community">Community practice</a></li><li><a href="?view=premium" data-go="premium">Premium practice</a></li><li><a href="?view=store" data-go="store">Eyewear store</a></li><li><a href="?view=book" data-go="book">Book an appointment</a></li></ul>
+ </div>
+</footer>
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var VIEWS=["home","community","premium","book","store"];
+var BASE="Independent optical, two practices (sample)";
+var TITLES={home:BASE,community:"The community practice | Independent optical",premium:"The premium practice | Independent optical",book:"Book an appointment | Independent optical",store:"The eyewear store | Independent optical"};
+var SV={community:["Eye examination","Glasses and lenses","Contact lenses","Advice for your eyes"],premium:["Personalised eye care","Curated eyewear","Lenses and fitting"]};
+var SVT={"Eye examination":"A comprehensive eye examination.","Glasses and lenses":"Frames and lenses for every day.","Contact lenses":"Fitting and advice.","Advice for your eyes":"Answers to your questions."};
+var RM={community:{n:"The community practice",img:"assets/community-d.jpg",v:"community"},premium:{n:"The premium practice",img:"assets/premium-d.jpg",v:"premium"}};
+var CATS=[["rx","Prescription glasses"],["sun","Sunglasses"],["care","Optical products"],["tryon","Virtual try-on"],["advice","Frame advice"]];
+var B={room:"",svc:"",day:"",part:"Either",name:"",step:1,done:false};
+var state={view:"home",cat:"rx"};
+var started=false;
+function q(){var o={};location.search.replace(/^\?/,"").split("&").forEach(function(p){if(!p)return;var a=p.split("=");o[decodeURIComponent(a[0])]=decodeURIComponent((a[1]||"").replace(/\+/g," "))});return o}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function say(t){$("#live").textContent="";setTimeout(function(){$("#live").textContent=t},30)}
+/* build static parts */
+(function(){
+ var s=$("#rb-s");SV.community.forEach(function(n,i){var o=document.createElement("option");o.value=i;o.textContent=n;s.appendChild(o)});
+ $("#rb-d").min=today();$("#f-day").min=today();
+ var ul=$("#svs");SV.community.forEach(function(n,i){var li=document.createElement("li");li.className="sv";li.innerHTML='<svg aria-hidden="true"><use href="#gl"/></svg><h3></h3><p></p><a class="lnk" data-go="book" href="?view=book&room=community&s='+i+'">Book <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>';$("h3",li).textContent=n;$("p",li).textContent=SVT[n];$("a",li).setAttribute("aria-label","Book "+n.toLowerCase());ul.appendChild(li)});
+ var ch=$("#chips");CATS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c[1];b.setAttribute("data-cat",c[0]);b.setAttribute("aria-pressed","false");ch.appendChild(b)});
+})();
+function shelf(){
+ var c=CATS.filter(function(x){return x[0]===state.cat})[0]||CATS[0];
+ $("#h-shelf").textContent=c[1];
+ $$("#chips button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===c[0]?"true":"false")});
+ var h="";for(var i=0;i<8;i++)h+='<div class="tile"><div class="im"><svg aria-hidden="true"><use href="#gl"/></svg></div><span class="gb w3"></span><span class="gb w2"></span></div>';
+ $("#shelf").innerHTML=h;
+}
+function theme(){
+ var r="house";
+ if(state.view==="community")r="community";
+ else if(state.view==="premium")r="premium";
+ else if(state.view==="book"&&B.room)r=B.room;
+ document.body.setAttribute("data-room",r);
+}
+function setSteps(){
+ var n=B.done?5:B.step;
+ $$("#steps li").forEach(function(li,i){li.classList.toggle("done",i+1<n);if(i+1===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current")});
+}
+function book(focus){
+ var ro=B.room;
+ $("#bk-tabs").hidden=!ro||B.done;
+ $$("#bk-tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-room")===ro?"true":"false")});
+ var st=B.done?5:(ro?B.step:1);if(!ro)st=1;
+ B.step=st>5?5:st;
+ ["p1","p2","p3","p4","p5"].forEach(function(id,i){$("#"+id).hidden=(i+1)!==(B.done?5:st)});
+ setSteps();
+ if(ro){
+  var o=$("#svc-opts");if(o.getAttribute("data-room")!==ro){o.setAttribute("data-room",ro);o.innerHTML="";SV[ro].forEach(function(n,i){var l=document.createElement("label");l.className="opt";l.innerHTML='<input type="radio" name="svc"><span></span>';$("input",l).value=n;$("span",l).textContent=n;o.appendChild(l)});}
+  $$("#svc-opts input").forEach(function(i){i.checked=(i.value===B.svc)});
+  $("#sum-i").src=RM[ro].img;
+ }
+ $("#s-r").textContent=ro?RM[ro].n:"To choose";
+ $("#s-s").textContent=B.svc||"To choose";
+ $("#s-d").textContent=B.day?fmt(B.day):"To choose";
+ $("#s-t").textContent=B.part;
+ $("#f-day").value=B.day;$("#f-part").value=B.part;
+ $("#bk-h").textContent=B.done?"Request sent":"Book an appointment";
+ if(B.done){var f=(B.name||"").split(" ")[0];$("#ok-h").textContent="Thank you"+(f?", "+f:"")+".";$("#ok-p").textContent="Your request has gone to "+RM[ro].n.toLowerCase()+": "+B.svc.toLowerCase()+", "+fmt(B.day)+", "+B.part.toLowerCase()+". The practice will be in touch to confirm a time.";var a=$("#ok-a");a.textContent="Back to "+RM[ro].n.toLowerCase();a.setAttribute("href","?view="+ro);a.setAttribute("data-go",ro)}
+ if(focus){var t=$("#p"+(B.done?5:st)+" [tabindex='-1']");if(t)t.focus({preventScroll:false})}
+}
+function fmt(d){var p=d.split("-");var m=["January","February","March","April","May","June","July","August","September","October","November","December"];return parseInt(p[2],10)+" "+m[parseInt(p[1],10)-1]+" "+p[0]}
+function show(v,opts){
+ opts=opts||{};
+ if(VIEWS.indexOf(v)<0)v="home";
+ state.view=v;
+ $$("[data-view-pane]").forEach(function(p){p.hidden=p.getAttribute("data-view-pane")!==v});
+ $$("[data-nav]").forEach(function(a){if(a.getAttribute("data-nav")===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $$("[data-bookbtn]").forEach(function(a){if(v==="book")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.body.setAttribute("data-view",v);
+ theme();
+ document.title=TITLES[v];
+ if(v==="store")shelf();
+ if(v==="book")book(false);
+ if(started&&!opts.noscroll){window.scrollTo(0,0);var m=$("#main");m.focus({preventScroll:true});say(TITLES[v].split(" | ")[0])}
+}
+function url(v){var u="?view="+v;if(v==="book"&&B.room)u+="&room="+B.room;if(v==="store"&&state.cat!=="rx")u+="&cat="+state.cat;return u}
+function go(href,push,initial){
+ var p=href.split("?")[1]||"";var o={};p.split("&").forEach(function(x){if(!x)return;var a=x.split("=");o[a[0]]=decodeURIComponent(a[1]||"")});
+ var v=o.view||"home";
+ if(v==="book"){
+  if(o.room&&RM[o.room]){if(B.room!==o.room){B.room=o.room;B.svc=""}B.done=false;B.step=2;
+   if(o.s!==undefined&&SV[B.room][+o.s]){B.svc=SV[B.room][+o.s];B.step=3}
+   if(o.day&&o.day>=today()){B.day=o.day}
+  }else if(!B.room||B.done){B.room="";B.done=false;B.step=1}
+ }
+ if(v==="store"){state.cat=CATS.some(function(c){return c[0]===o.cat})?o.cat:(o.cat===undefined?state.cat:"rx")}
+ if(push)history.pushState({},"",url(v));
+ started=!initial;show(v);
+}
+document.addEventListener("click",function(e){
+ var a=e.target.closest&&e.target.closest("a[data-go]");
+ if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();go(a.getAttribute("href"),true)}
+});
+window.addEventListener("popstate",function(){started0=true;initFromUrl()});
+$("#rb").addEventListener("submit",function(e){e.preventDefault();var i=+$("#rb-s").value;var d=$("#rb-d").value;var h="?view=book&room=community&s="+i;if(d&&d>=today())h+="&day="+d;go(h,true)});
+$("#bk-tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var r=b.getAttribute("data-room");if(r===B.room)return;B.room=r;B.svc="";B.step=2;theme();history.replaceState({},"",url("book"));book(true);say(RM[r].n)});
+$$("[data-back]").forEach(function(b){b.addEventListener("click",function(){B.step=+b.getAttribute("data-back");book(true)})});
+$("#p2").addEventListener("submit",function(e){e.preventDefault();var c=$("#svc-opts input:checked");if(!c){$("#e2").hidden=false;$("#svc-opts input").focus();return}$("#e2").hidden=true;B.svc=c.value;B.step=3;book(true)});
+$("#svc-opts").addEventListener("change",function(e){if(e.target.checked){B.svc=e.target.value;$("#e2").hidden=true;$("#s-s").textContent=B.svc}});
+$("#f-day").addEventListener("change",function(e){$("#s-d").textContent=e.target.value?fmt(e.target.value):"To choose"});
+$("#f-part").addEventListener("change",function(e){$("#s-t").textContent=e.target.value});
+$("#p3").addEventListener("submit",function(e){e.preventDefault();var d=$("#f-day").value,er=$("#e3");
+ if(!d){er.textContent="Choose a day to continue.";er.hidden=false;$("#f-day").setAttribute("aria-invalid","true");$("#f-day").focus();return}
+ if(d<today()){er.textContent="Choose a day that has not passed.";er.hidden=false;$("#f-day").setAttribute("aria-invalid","true");$("#f-day").focus();return}
+ er.hidden=true;$("#f-day").removeAttribute("aria-invalid");B.day=d;B.part=$("#f-part").value;B.step=4;book(true)});
+$("#p4").addEventListener("submit",function(e){e.preventDefault();var n=$("#f-n"),m=$("#f-e"),bad=null;
+ var okn=n.value.trim().length>1,oke=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim());
+ $("#e4n").hidden=okn;n.setAttribute("aria-invalid",okn?"false":"true");$("#e4e").hidden=oke;m.setAttribute("aria-invalid",oke?"false":"true");
+ if(!okn)bad=n;else if(!oke)bad=m;
+ if(bad){bad.focus();return}
+ B.name=n.value.trim();B.done=true;book(true);say("Request sent")});
+$("#chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;state.cat=b.getAttribute("data-cat");history.replaceState({},"",url("store"));shelf();say($("#h-shelf").textContent)});
+var started0=false;
+function initFromUrl(){var o=q();var v=VIEWS.indexOf(o.view)>=0?o.view:"home";go("?"+location.search.replace(/^\?/,""),false,!started0);started0=true;}
+initFromUrl();
+})();
+</script>
+</body>
+</html>
