@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marlow Physio &amp; Pilates site (sample)</title>
+<meta name="description" content="Physiotherapy, Clinical Pilates and sports massage in one calm studio. Pick a service, choose a time, and it lands in your calendar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Marlow Physio &amp; Pilates site (sample)">
+<meta property="og:image" content="proofs/desktop-1440-full.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero-m.jpg" media="(max-width:760px)">
+<link rel="preload" as="image" href="assets/hero-d.jpg" media="(min-width:761px)">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Marlow Physio & Pilates","description":"Physiotherapy, Clinical Pilates and sports massage in one calm studio.","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Physiotherapy"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Clinical Pilates"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sports massage"}}]}</script>
+<style>
+@font-face{font-family:"Lexend";font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/lexend-latin.woff2) format("woff2")}
+:root{--ink:#14101F;--orchid:#8A25A8;--orchid-d:#651B7F;--tint:#F4EEFA;--soft:#EDE3F6;--muted:#5A5468;--line:#E2D9EE;--white:#fff;--shadow:0 14px 34px rgba(20,16,31,.12)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orchid);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;z-index:60}
+.skip:focus{left:12px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;height:80px;gap:36px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.03em}
+.brand svg{flex:none}
+nav{margin-left:auto}
+nav ul{display:flex;gap:34px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current=page]{border-bottom-color:var(--orchid)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;border:2px solid var(--orchid);background:var(--orchid);color:#fff;font-weight:500;font-size:17px;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--orchid-d);border-color:var(--orchid-d);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.s{min-height:44px;padding:0 22px;font-size:15px}
+.btn.wh{background:#fff;color:var(--ink);border-color:#fff}
+.btn.wh:hover{background:var(--soft)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.link{font-weight:500;color:var(--orchid-d);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+h1{font-size:64px;line-height:1.04;font-weight:700;letter-spacing:-.045em}
+h2{font-size:42px;line-height:1.1;font-weight:700;letter-spacing:-.04em}
+h3{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.03em}
+.lede{font-size:20px;color:var(--muted);line-height:1.55}
+section.pad{padding:84px 0}
+.band{background:var(--tint)}
+/* hero */
+.hero{background:var(--tint);padding:48px 0 70px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero .lede{margin-top:26px;max-width:28em}
+.pick{margin-top:34px}
+.pick p{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:26px;background:#fff;border:2px solid var(--line);font-size:16px;font-weight:500;text-decoration:none}
+.chip:hover{border-color:var(--orchid)}
+.cta{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
+.arch{position:relative;justify-self:end;width:min(520px,100%)}
+.arch picture,.arch img{width:100%}
+.arch img{aspect-ratio:4/5;object-fit:cover;border-radius:260px 260px 28px 28px;background:var(--soft)}
+.booked{position:absolute;left:-90px;bottom:28px;width:340px;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px;display:flex;gap:14px;align-items:center}
+.booked .t{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
+.booked b{display:block;font-size:16px;line-height:1.3}.booked span{display:block;font-size:14px;color:var(--muted);line-height:1.3;margin-top:3px}
+/* cards */
+.sub{margin-top:14px;color:var(--muted);max-width:36em}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.card{display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:24px;padding:12px 12px 26px;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--orchid);box-shadow:var(--shadow)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--soft)}
+.card h3{margin:20px 14px 0}
+.card p{margin:8px 14px 0;color:var(--muted);font-size:17px}
+.card .more{margin:16px 14px 0;font-weight:500;color:var(--orchid-d);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:16px}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--orchid);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.steps h3{font-size:20px}.steps p{margin-top:6px;color:var(--muted);font-size:17px}
+.ctaband{margin:0 auto;background:var(--orchid);color:#fff;border-radius:32px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.faces{display:flex;margin-left:auto}.faces img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:4px solid var(--orchid);margin-left:-18px}.ctaband h2{font-size:38px;color:#fff}.ctaband p{margin-top:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:84px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+/* service */
+.crumb{font-size:15px;color:var(--muted);padding-top:26px}
+.crumb a{text-decoration:none;color:var(--muted)}.crumb a:hover{text-decoration:underline}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:28px 0 72px}
+.sv h1{font-size:54px}
+.sv .lede{font-size:19px;margin-top:22px}
+.ticks{margin-top:26px}
+.ticks li{position:relative;padding-left:30px;margin-top:12px}
+.ticks li:before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--orchid)}
+.sv .btn{margin-top:32px}
+.sv img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;background:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:24px;margin-top:40px}
+.gal button{padding:0;border:0;background:var(--soft);border-radius:20px;overflow:hidden;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+.gal .g1{grid-column:1/6;grid-row:1/3}.gal .g2{grid-column:6/9;grid-row:1/3}.gal .g3{grid-column:9/13;grid-row:1/2}.gal .g4{grid-column:9/13;grid-row:2/3}
+.gal.n3 .g3{grid-row:1/3}.gal.n3 .g4{display:none}
+.gal.n3 .g1{grid-column:1/7}.gal.n3 .g2{grid-column:7/10}.gal.n3 .g3{grid-column:10/13}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(820px,94vw);width:100%;background:#fff;box-shadow:0 30px 80px rgba(20,16,31,.4)}
+dialog::backdrop{background:rgba(20,16,31,.7)}
+dialog img{width:100%;max-height:78vh;object-fit:contain;background:var(--ink)}
+.lb{display:flex;justify-content:space-between;gap:12px;padding:14px 16px}
+.lb .btn{min-height:44px;padding:0 20px;font-size:15px}
+.more2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.more2 a{display:block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px 28px;text-decoration:none}
+.more2 a:hover{border-color:var(--orchid)}
+.more2 p{margin-top:6px;color:var(--muted);font-size:17px}
+/* booking */
+.bk{display:grid;grid-template-columns:1fr 400px;gap:64px;padding:48px 0 0;align-items:start}
+.prog{display:flex;gap:14px;margin:22px 0 34px}
+.prog li{flex:1;font-size:14px;font-weight:500;color:var(--muted)}
+.prog li:before{content:"";display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:8px}
+.prog li.on{color:var(--orchid-d)}.prog li.on:before{background:var(--orchid)}
+.bk h2{font-size:24px;letter-spacing:-.03em;margin-top:34px}
+.bk h2:first-of-type{margin-top:0}
+.rows{margin-top:16px;display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 16px 10px 10px;cursor:pointer}
+.row img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.row b{display:block;font-size:19px;letter-spacing:-.02em}.row span.d{display:block;font-size:15px;color:var(--muted);line-height:1.35}
+.row .rd{margin-left:auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none}
+.row[aria-checked=true]{border-color:var(--orchid);background:var(--soft)}
+.row[aria-checked=true] .rd{background:var(--orchid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--orchid)}
+.days,.times{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.pill{min-height:52px;padding:0 22px;border-radius:26px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:500;cursor:pointer}
+.pill:hover{border-color:var(--orchid)}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.times .pill{border-radius:14px;min-width:150px}
+.times .pill[aria-pressed=true]{background:var(--orchid);border-color:var(--orchid)}
+.fld{margin-top:16px}
+.fld label{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;min-height:52px;border:2px solid #8F879D;border-radius:14px;padding:12px 16px;background:#fff;font-size:17px}
+.fld textarea{min-height:140px;resize:vertical}
+.fld input[aria-invalid=true],.fld textarea[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-size:15px;margin-top:6px;font-weight:500}
+.sum{position:sticky;top:104px;background:#fff;border:2px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+.sum h3{font-size:22px}
+.sum dl{margin:18px 0 0;display:grid;gap:14px}
+.sum dt{font-size:14px;color:var(--muted)}.sum dd{margin:2px 0 0;font-weight:500;font-size:18px}
+.sum hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.sum p.n{font-size:16px;color:var(--muted)}
+.sum .btn{width:100%;margin-top:22px}
+/* done */
+.done{background:var(--tint);padding:64px 0 84px}
+.dcard{max-width:680px;margin:0 auto;background:#fff;border-radius:32px;box-shadow:var(--shadow);padding:44px 48px;text-align:center}
+.dcard .big{width:60px;height:60px;border-radius:50%;background:var(--orchid);display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.dcard h1{font-size:42px}
+.dcard .lede{font-size:18px;margin-top:12px}
+.ev{position:relative;text-align:left;margin:30px 0 22px;background:var(--tint);border:2px solid var(--line);border-radius:20px;padding:22px 26px 22px 34px;overflow:hidden}
+.ev:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--orchid)}
+.ev b{display:block;font-size:22px;letter-spacing:-.03em}.ev span{display:block;margin-top:4px}.ev span.m{color:var(--muted);font-size:16px}
+.sync{display:inline-flex;align-items:center;gap:10px;background:var(--soft);color:var(--orchid-d);padding:12px 20px;border-radius:26px;font-weight:600;font-size:16px}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:56px 0 0;align-items:start}
+.ct h1{font-size:50px}
+.ct .lede{font-size:19px;margin-top:20px}
+.ct form{margin-top:12px}
+.sent{margin-top:20px;padding:18px 22px;background:var(--soft);border-radius:16px;font-weight:500}
+.map{position:relative;aspect-ratio:3/3.4;border-radius:28px;background:var(--soft);overflow:hidden}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.map .pinb{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%)}
+.map .lab{position:absolute;left:50%;top:48%;transform:translateX(-50%);background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:16px 22px;font-weight:600;font-size:16px;white-space:nowrap}
+.map .zm{position:absolute;right:16px;top:16px;display:grid;background:#fff;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.map .zm button{width:44px;height:44px;border:0;background:#fff;font-size:22px;font-weight:600;cursor:pointer}
+.map .zm button+button{border-top:1px solid var(--line)}
+.sticky{display:none}
+@media (max-width:1000px){
+ h1{font-size:50px}
+ .hero .wrap,.sv,.bk,.ct{grid-template-columns:1fr;gap:40px}
+ .booked{left:16px}
+ .svc,.steps{grid-template-columns:1fr}
+ .sum{position:static}
+ .ctaband{flex-direction:column;align-items:flex-start}.faces{margin-left:0}.faces img:first-child{margin-left:0}
+}
+@media (max-width:760px){
+ body{font-size:17px;padding-bottom:96px}
+ body[data-view=done]{padding-bottom:0}
+ .wrap{width:calc(100% - 40px)}
+ .top .wrap{height:64px;gap:12px}.top .btn{display:none}nav ul{gap:0}nav li:not(:last-child){display:none}nav a{padding:0 4px}
+ .brand{font-size:16px}.brand svg{width:32px;height:32px}
+ h1{font-size:38px;letter-spacing:-.05em}
+ h2{font-size:30px}
+ h3{font-size:21px}
+ .lede{font-size:17px}
+ .hero{padding:0 0 36px}
+ .hero .wrap{width:100%;gap:0;display:flex;flex-direction:column}
+ .arch{order:-1;width:100%;justify-self:auto}
+ .arch img{aspect-ratio:640/717;border-radius:0 0 36px 36px}
+ .booked{display:none}
+ .hero .txt{padding:26px 20px 0}
+ .hero .lede{margin-top:16px}
+ .pick{margin-top:22px}
+ .chip{min-height:48px;padding:0 18px;font-size:15px}
+ .hero .cta{display:none}
+ section.pad{padding:52px 0}
+ .svc{margin-top:28px}
+ .card h3{margin-top:16px}
+ .steps{gap:26px;margin-top:30px}
+ .ctaband{padding:30px 24px;border-radius:26px}.faces{width:100%;justify-content:space-between}.faces img{width:calc(33.3% - 8px);height:auto;aspect-ratio:1;margin-left:0!important}.ctaband .btn{width:100%}.ctaband h2{font-size:28px}.ctaband h2{font-size:30px}
+ footer{margin-top:52px}
+ .sv{padding:10px 0 44px;gap:22px}
+ .sv.has .vis{order:-1;margin:0 -20px}
+ .sv .vis img{border-radius:0;aspect-ratio:4/3}
+ .sv h1{font-size:34px}
+ .sv .btn{display:none}
+ .crumb{padding-top:0}
+ .gal{grid-auto-rows:116px;gap:12px;margin-top:26px}
+ .gal .g1{grid-column:1/13;grid-row:auto;height:262px}
+ .gal .g2{grid-column:1/7;grid-row:auto;height:226px}
+ .gal .g3{grid-column:7/13;grid-row:auto;height:108px}
+ .gal .g4{grid-column:7/13;grid-row:auto;height:108px}
+ .gal{display:grid;grid-template-rows:262px 108px 108px}
+ .gal.n3 .g1{grid-column:1/13}.gal.n3 .g2{grid-column:1/7}.gal.n3 .g3{grid-column:7/13}
+ .more2{grid-template-columns:1fr;gap:14px;margin-top:24px}.more2 a{padding:20px}
+ .bk{padding-top:24px;gap:28px}
+ .times .pill{min-width:0;flex:1 1 calc(50% - 6px)}
+ .days{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 6px}
+ .days .pill{flex:none;padding:0 18px}
+ .sum{padding:22px;border-radius:22px;box-shadow:none}
+ .sum .btn.inl{display:none}
+ .done{padding:28px 0 44px}
+ .dcard{padding:32px 22px;border-radius:26px}.dcard h1{font-size:34px}
+ .ct{padding-top:28px;gap:30px}.ct h1{font-size:34px}
+ .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(20,16,31,.10)}
+ .sticky .btn{width:100%}
+ .hero .wrap,.sv,.bk,.ct{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap>*,.sv>*,.bk>*,.ct>*{min-width:0}
+ body[data-view=done] .sticky{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.gal img{transition:none}}
+</style>
+</head>
+<body data-view="home">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="?view=home" data-go="home" aria-label="Marlow Physio and Pilates, home"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 33V17a13 13 0 0 1 26 0v16" stroke="#8A25A8" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="21" r="4.4" fill="#8A25A8"/></svg><span>Marlow Physio &amp; Pilates</span></a>
+  <nav aria-label="Main"><ul>
+   <li><a href="?view=home" data-go="home">Home</a></li>
+   <li><a href="?view=service&amp;svc=pilates" data-go="service">Services</a></li>
+   <li><a href="?view=contact" data-go="contact">Contact</a></li>
+  </ul></nav>
+  <a class="btn s" href="?view=book" data-go="book" data-cta="top">Book a time</a>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<div id="v-home" data-view-pane="home">
+ <section class="hero" data-feeling="confident" aria-label="Welcome">
+  <div class="wrap">
+   <div class="txt">
+    <h1>Get back to the things you love.</h1>
+    <p class="lede">Physio, Pilates and sports massage in one calm studio. Pick a service, choose a time, and it lands in your calendar.</p>
+    <div class="pick"><p id="pick-l">Choose a service</p>
+     <div class="chips" role="group" aria-labelledby="pick-l">
+      <a class="chip" href="?view=service&amp;svc=physio" data-go="service" data-svc="physio">Physiotherapy</a>
+      <a class="chip" href="?view=service&amp;svc=pilates" data-go="service" data-svc="pilates">Clinical Pilates</a>
+      <a class="chip" href="?view=service&amp;svc=massage" data-go="service" data-svc="massage">Sports massage</a>
+     </div></div>
+    <div class="cta"><a class="btn" href="?view=book" data-go="book" data-cta="hero">Book a time</a><a class="link" href="#services">See our services</a></div>
+   </div>
+   <div class="arch">
+    <picture><source media="(max-width:760px)" srcset="assets/hero-m.jpg" width="640" height="717"><img src="assets/hero-d.jpg" width="768" height="1024" fetchpriority="high" alt="A woman in a lilac jacket laughing as she strides along a clifftop path above the sea."></picture>
+    <div class="booked"><span class="t"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#8A25A8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Booked: Clinical Pilates</b><span>Tue 8 Dec, 9:30 am. In your calendar.</span></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="pad" id="services" data-feeling="clear" aria-labelledby="svc-h">
+  <div class="wrap">
+   <h2 id="svc-h">What we do</h2>
+   <p class="sub">Three services, one calm studio. Open one to see the room and book.</p>
+   <div class="svc">
+    <a class="card" href="?view=service&amp;svc=physio" data-go="service" data-svc="physio"><img src="assets/card-physio.jpg" width="640" height="480" loading="lazy" alt="A physiotherapist guiding a patient's knee stretch in a bright studio."><h3>Physiotherapy</h3><p>Fix the cause, not just the ache.</p><span class="more">Read more</span></a>
+    <a class="card" href="?view=service&amp;svc=pilates" data-go="service" data-svc="pilates"><img src="assets/card-pilates.jpg" width="640" height="480" loading="lazy" alt="Two women working on Pilates reformers with lilac straps."><h3>Clinical Pilates</h3><p>Stronger every week, one steady session at a time.</p><span class="more">Read more</span></a>
+    <a class="card" href="?view=service&amp;svc=massage" data-go="service" data-svc="massage"><img src="assets/card-massage.jpg" width="640" height="480" loading="lazy" alt="A therapist giving a sports massage to a client's shoulder."><h3>Sports massage</h3><p>Recover faster and train again.</p><span class="more">Read more</span></a>
+   </div>
+  </div>
+ </section>
+ <section class="pad band" aria-labelledby="how-h">
+  <div class="wrap">
+   <h2 id="how-h">Booked in three steps</h2>
+   <ol class="steps">
+    <li><span class="n">1</span><div><h3>Pick a service</h3><p>Physio, Pilates or sports massage.</p></div></li>
+    <li><span class="n">2</span><div><h3>Choose a time</h3><p>See open times and pick one.</p></div></li>
+    <li><span class="n">3</span><div><h3>It lands in your calendar</h3><p>Added to your Google Calendar and emailed to you.</p></div></li>
+   </ol>
+  </div>
+ </section>
+ <section class="pad" style="padding-bottom:0"><div class="wrap"><div class="ctaband"><div><h2>Ready when you are.</h2><p>Pick a service and a time. It takes a minute.</p></div><div class="faces" aria-hidden="true"><img src="assets/thumb-physio.jpg" width="96" height="96" alt="" loading="lazy"><img src="assets/thumb-pilates.jpg" width="96" height="96" alt="" loading="lazy"><img src="assets/thumb-massage.jpg" width="96" height="96" alt="" loading="lazy"></div><a class="btn wh" href="?view=book" data-go="book" data-cta="band">Book a time</a></div></div></section>
+</div>
+
+<!-- SERVICE -->
+<div id="v-service" data-view-pane="service" hidden>
+ <div class="wrap">
+  <p class="crumb"><a href="?view=home" data-go="home">Home</a> / <a href="?view=service&amp;svc=pilates" data-go="service" data-svc="pilates">Services</a> / <span id="sv-crumb">Clinical Pilates</span></p>
+  <div class="sv has">
+   <div class="txt">
+    <h1 id="sv-h">Stronger every week, one steady session at a time.</h1>
+    <p class="lede" id="sv-copy"></p>
+    <ul class="ticks" id="sv-ticks"></ul>
+    <a class="btn" id="sv-book" href="?view=book&amp;svc=pilates" data-go="book" data-cta="service">Book Clinical Pilates</a>
+   </div>
+   <div class="vis"><img id="sv-img" loading="lazy" src="assets/pilates-hero.jpg" width="1000" height="750" alt=""></div>
+  </div>
+ </div>
+ <section class="pad band" style="padding-top:64px" data-feeling="reassured" aria-labelledby="gal-h">
+  <div class="wrap">
+   <h2 id="gal-h">Inside the studio</h2>
+   <div class="gal" id="gal"></div>
+  </div>
+ </section>
+ <section class="pad" style="padding-bottom:0" aria-labelledby="more-h">
+  <div class="wrap"><h2 id="more-h" style="font-size:32px">Also at the studio</h2><div class="more2" id="more2"></div></div>
+ </section>
+ <dialog id="lb" aria-label="Photo gallery"><img id="lb-img" src="" alt=""><div class="lb"><button class="btn ghost" type="button" id="lb-prev">Previous</button><button class="btn ghost" type="button" id="lb-close">Close</button><button class="btn ghost" type="button" id="lb-next">Next</button></div></dialog>
+</div>
+
+<!-- BOOK -->
+<div id="v-book" data-view-pane="book" hidden>
+ <div class="wrap" data-feeling="easy">
+  <div class="bk">
+   <div>
+    <h1 style="font-size:46px">Book a time</h1>
+    <ol class="prog" aria-label="Progress"><li class="on" id="pg1">Service</li><li id="pg2">Time</li><li id="pg3">Details</li><li>Done</li></ol>
+    <h2 id="b-s">1  Choose a service</h2>
+    <div class="rows" role="radiogroup" aria-labelledby="b-s" id="b-rows"></div>
+    <h2 id="b-t">2  Pick a time</h2>
+    <div class="days" role="group" aria-label="Day" id="b-days"></div>
+    <div class="times" role="group" aria-label="Time" id="b-times"></div>
+    <p class="err" id="err-time" hidden>Please pick a time.</p>
+    <h2 id="b-d">3  Your details</h2>
+    <div class="fld"><label for="b-name">Your name</label><input id="b-name" autocomplete="name" aria-describedby="err-name"><p class="err" id="err-name" hidden>Please add your name.</p></div>
+    <div class="fld"><label for="b-email">Email</label><input id="b-email" type="email" autocomplete="email" inputmode="email" aria-describedby="err-email"><p class="err" id="err-email" hidden>Please add a valid email.</p></div>
+   </div>
+   <aside class="sum" aria-label="Your booking">
+    <h3>Your booking</h3>
+    <dl><div><dt>Service</dt><dd id="s-svc">Clinical Pilates</dd></div><div><dt>When</dt><dd id="s-when">Pick a time</dd></div><div><dt>Where</dt><dd>Marlow Physio &amp; Pilates</dd></div></dl>
+    <hr><p class="n">We add it to your Google Calendar and email you a confirmation.</p>
+    <button class="btn inl" type="button" id="confirm-d">Confirm booking</button>
+   </aside>
+  </div>
+ </div>
+</div>
+
+<!-- DONE -->
+<div id="v-done" data-view-pane="done" hidden>
+ <section class="done" data-feeling="settled">
+  <div class="wrap"><div class="dcard">
+   <span class="big"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+   <h1 id="d-h" tabindex="-1">You are booked in.</h1>
+   <p class="lede" id="d-mail">A confirmation is on its way to your email.</p>
+   <div class="ev"><b id="d-svc">Clinical Pilates</b><span id="d-when">Tue 8 Dec, 9:30 am</span><span class="m">Marlow Physio &amp; Pilates</span></div>
+   <span class="sync"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="21" height="19" rx="4" stroke="#651B7F" stroke-width="2.4"/><path d="M3.5 11.5h21M9.5 3v5M18.5 3v5" stroke="#651B7F" stroke-width="2.4" stroke-linecap="round"/></svg>Added to Google Calendar</span>
+   <div class="acts"><a class="btn" href="?view=home" data-go="home">Back to home</a><a class="btn ghost" href="?view=book" data-go="book" data-fresh="1">Book another time</a></div>
+  </div></div>
+ </section>
+</div>
+
+<!-- CONTACT -->
+<div id="v-contact" data-view-pane="contact" hidden>
+ <div class="wrap"><div class="ct">
+  <div>
+   <h1>Say hello, or come and find us.</h1>
+   <p class="lede">Send a message and we reply by email. Prefer to book? <a class="link" href="?view=book" data-go="book">Pick a time</a>.</p>
+   <form id="cform" novalidate>
+    <div class="fld"><label for="c-name">Your name</label><input id="c-name" autocomplete="name"><p class="err" id="ce-name" hidden>Please add your name.</p></div>
+    <div class="fld"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" inputmode="email"><p class="err" id="ce-email" hidden>Please add a valid email.</p></div>
+    <div class="fld"><label for="c-phone">Phone (optional)</label><input id="c-phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <div class="fld"><label for="c-msg">Message</label><textarea id="c-msg"></textarea><p class="err" id="ce-msg" hidden>Please write a short message.</p></div>
+    <button class="btn" type="submit" style="margin-top:24px">Send message</button>
+    <p class="sent" id="c-sent" role="status" hidden>Thank you. Your message is on its way and we will reply by email.</p>
+   </form>
+  </div>
+  <div class="map" role="group" aria-label="Map of the studio location">
+   <svg class="m" viewBox="0 0 560 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="560" height="640" fill="#EDE3F6"/><rect x="330" y="230" width="190" height="140" rx="18" fill="#DCCCEB"/><rect x="40" y="420" width="150" height="120" rx="18" fill="#DCCCEB"/><g fill="#fff"><rect x="0" y="180" width="560" height="22"/><rect x="0" y="420" width="560" height="16"/><rect x="200" y="0" width="22" height="640"/><rect x="400" y="0" width="16" height="640"/><rect x="0" y="560" width="560" height="10"/></g></svg>
+   <svg class="pinb" width="48" height="60" viewBox="0 0 44 56" fill="none" aria-hidden="true"><path d="M22 54C22 54 4 34 4 21a18 18 0 0 1 36 0c0 13-18 33-18 33z" fill="#8A25A8"/><circle cx="22" cy="21" r="7" fill="#fff"/></svg>
+   <div class="lab">Marlow Physio &amp; Pilates</div>
+   <div class="zm"><button type="button" aria-label="Zoom in" id="zin">+</button><button type="button" aria-label="Zoom out" id="zout">&minus;</button></div>
+  </div>
+ </div></div>
+</div>
+
+</main>
+<footer><div class="wrap"><p>Marlow Physio &amp; Pilates</p><p>Physiotherapy · Clinical Pilates · Sports massage</p></div></footer>
+<div class="sticky" id="sticky"><a class="btn" id="sticky-a" href="?view=book" data-go="book" data-cta="sticky">Book a time</a></div>
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+<script>
+(function(){
+var SV={physio:{n:"Physiotherapy",h:"Fix the cause, not just the ache.",c:"A clear assessment, a plan you understand and hands-on care that gets you moving. You leave each visit knowing what to do next.",t:["A thorough first assessment","A plan written for your goals","Hands-on treatment and simple home exercises"],d:"A clear assessment, a plan you understand and hands-on care that gets you moving.",img:"card-physio.jpg",alt:"A physiotherapist guiding a patient's knee stretch in a bright studio.",thumb:"thumb-physio.jpg",gal:[["card-physio.jpg","Physiotherapy session in the studio"],["gal-studio.jpg","The bright studio with reformers by the window"],["gal-detail.jpg","Hands resting on a reformer carriage"]]},
+pilates:{n:"Clinical Pilates",h:"Stronger every week, one steady session at a time.",c:"Small, guided sessions on reformers, built around your body and your goals. Gentle enough to start, strong enough to keep surprising you.",t:["Small groups, guided by a physio","A programme matched to you","Progress you can feel"],d:"Small guided sessions built around your body and your goals.",img:"pilates-hero.jpg",alt:"Two women working on Pilates reformers with lilac straps.",thumb:"thumb-pilates.jpg",gal:[["gal-plank.jpg","A client in a steady side plank with a light hand adjusting her hip"],["gal-detail.jpg","Hands resting on a reformer carriage with lilac springs"],["gal-studio.jpg","The bright studio with reformers by the window"],["card-pilates.jpg","Two clients working on reformers"]]},
+massage:{n:"Sports massage",h:"Recover faster and train again.",c:"Focused massage for tight, tired muscles, before or after your sport or a long week. Targeted work, a calm room, no rush.",t:["Targeted to where you are tight","Pressure that suits you","Tips to keep the gains"],d:"Focused massage for tight, tired muscles, in a calm room with no rush.",img:"card-massage.jpg",alt:"A therapist giving a sports massage to a client's shoulder.",thumb:"thumb-massage.jpg",gal:[["card-massage.jpg","Sports massage on the shoulder"],["gal-studio.jpg","The bright studio with reformers by the window"],["card-physio.jpg","Treatment room with a window and soft light"]]}};
+var DAYS=["Mon 7 Dec","Tue 8 Dec","Wed 9 Dec","Thu 10 Dec","Fri 11 Dec"],TIMES=["8:00 am","9:30 am","11:00 am","1:30 pm","3:00 pm","4:30 pm"];
+var S={svc:"pilates",day:1,time:-1},cur="home",gi=0,lbList=[];
+var $=function(i){return document.getElementById(i)};
+function qs(s){return new URLSearchParams(s||location.search)}
+function setTitle(v){var t="Marlow Physio & Pilates (sample)";if(v==="service")t=SV[S.svc].n+" | Marlow Physio & Pilates (sample)";else if(v==="book")t="Book a time | Marlow Physio & Pilates (sample)";else if(v==="done")t="You are booked in | Marlow Physio & Pilates (sample)";else if(v==="contact")t="Contact | Marlow Physio & Pilates (sample)";document.title=t;
+ var d=document.querySelector('meta[name=description]');d.content=v==="service"?SV[S.svc].c:"Physiotherapy, Clinical Pilates and sports massage in one calm studio. Pick a service, choose a time, and it lands in your calendar."}
+function paintService(){var s=SV[S.svc];$("sv-crumb").textContent=s.n;$("sv-h").textContent=s.h;$("sv-copy").textContent=s.c;$("sv-ticks").innerHTML=s.t.map(function(x){return"<li>"+x+"</li>"}).join("");var im=$("sv-img");im.src="assets/"+s.img;im.alt=s.alt;$("sv-book").textContent="Book "+s.n;$("sv-book").href="?view=book&svc="+S.svc;
+ lbList=s.gal;var g=$("gal");g.className="gal"+(s.gal.length===3?" n3":"");g.innerHTML=s.gal.map(function(p,i){return'<button type="button" class="g'+(i+1)+'" data-i="'+i+'" aria-label="Open photo '+(i+1)+' of '+s.gal.length+'"><img src="assets/'+p[0]+'" alt="'+p[1]+'" loading="lazy"></button>'}).join("");
+ $("more2").innerHTML=Object.keys(SV).filter(function(k){return k!==S.svc}).map(function(k){return'<a href="?view=service&svc='+k+'" data-go="service" data-svc="'+k+'"><h3>'+SV[k].n+'</h3><p>'+SV[k].h+'</p></a>'}).join("")}
+function paintBook(){$("b-rows").innerHTML=Object.keys(SV).map(function(k){var s=SV[k];return'<button type="button" role="radio" class="row" data-k="'+k+'" aria-checked="'+(k===S.svc)+'"><img src="assets/'+s.thumb+'" width="64" height="64" alt=""><span><b>'+s.n+'</b><span class="d">'+s.d+'</span></span><span class="rd" aria-hidden="true"></span></button>'}).join("");
+ $("b-days").innerHTML=DAYS.map(function(d,i){return'<button type="button" class="pill" data-d="'+i+'" aria-pressed="'+(i===S.day)+'">'+d+'</button>'}).join("");
+ $("b-times").innerHTML=TIMES.map(function(t,i){return'<button type="button" class="pill" data-t="'+i+'" aria-pressed="'+(i===S.time)+'">'+t+'</button>'}).join("");sum()}
+function when(){return S.time<0?"Pick a time":DAYS[S.day]+", "+TIMES[S.time]}
+function sum(){$("s-svc").textContent=SV[S.svc].n;$("s-when").textContent=when();$("pg2").className=S.time>=0?"on":"";$("pg3").className=S.time>=0?"on":"";var ok=S.time>=0;void ok}
+function show(v,push,fresh){if(!/^(home|service|book|done|contact)$/.test(v))v="home";if(v==="book"&&fresh){S.time=-1;$("b-name").value="";$("b-email").value=""}
+ cur=v;document.body.dataset.view=v;document.querySelectorAll("[data-view-pane]").forEach(function(p){p.hidden=p.dataset.viewPane!==v});
+ if(v==="service")paintService();if(v==="book")paintBook();
+ document.querySelectorAll("nav a").forEach(function(a){var on=(a.dataset.go===v)||(v==="done"&&false);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ var st=$("sticky-a");if(v==="book"){st.textContent="Confirm booking";st.dataset.mode="confirm";st.href="?view=done"}else if(v==="service"){st.textContent="Book "+SV[S.svc].n;st.dataset.mode="";st.href="?view=book&svc="+S.svc}else{st.textContent="Book a time";st.dataset.mode="";st.href="?view=book"}
+ if(v==="contact"){st.textContent="Book a time";st.href="?view=book";st.dataset.mode=""}
+ setTitle(v);
+ if(push){var u="?view="+v+((v==="service"||v==="book")?"&svc="+S.svc:"");history.pushState({v:v,svc:S.svc},"",u)}
+ window.scrollTo(0,0);if(push){var m=$("main");m.focus({preventScroll:true})}}
+function valid(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)}
+function confirm(){var ok=true;var n=$("b-name").value.trim(),e=$("b-email").value.trim();
+ $("err-time").hidden=S.time>=0;if(S.time<0){ok=false}
+ $("err-name").hidden=!!n;$("b-name").setAttribute("aria-invalid",n?"false":"true");if(!n)ok=false;
+ var ev=valid(e);$("err-email").hidden=ev;$("b-email").setAttribute("aria-invalid",ev?"false":"true");if(!ev)ok=false;
+ if(!ok){var f=document.querySelector(".err:not([hidden])");if(f)f.scrollIntoView({block:"center"});$("live").textContent="Please check the highlighted details.";return}
+ $("d-svc").textContent=SV[S.svc].n;$("d-when").textContent=when();$("d-mail").textContent="A confirmation is on its way to "+e+".";show("done",true);$("d-h").focus({preventScroll:true});$("live").textContent="You are booked in. Added to Google Calendar."}
+document.addEventListener("click",function(ev){var a=ev.target.closest("[data-go]");
+ if(a&&a.dataset.cta==="sticky"&&a.dataset.mode==="confirm"){ev.preventDefault();confirm();return}
+ if(a){ev.preventDefault();var v=a.dataset.go;if(a.dataset.svc)S.svc=a.dataset.svc;else{var m=/svc=(\w+)/.exec(a.getAttribute("href"));if(m&&SV[m[1]])S.svc=m[1]}show(v,true,a.dataset.fresh==="1");return}
+ var r=ev.target.closest(".row");if(r&&r.dataset.k){S.svc=r.dataset.k;paintBook();return}
+ var d=ev.target.closest("[data-d]");if(d){S.day=+d.dataset.d;paintBook();return}
+ var t=ev.target.closest("[data-t]");if(t){S.time=+t.dataset.t;paintBook();$("err-time").hidden=true;return}
+ var g=ev.target.closest("#gal button");if(g){gi=+g.dataset.i;openLb();return}});
+$("confirm-d").addEventListener("click",confirm);
+function openLb(){var p=lbList[gi];$("lb-img").src="assets/"+p[0];$("lb-img").alt=p[1];var d=$("lb");if(!d.open)d.showModal()}
+$("lb-prev").onclick=function(){gi=(gi+lbList.length-1)%lbList.length;openLb()};$("lb-next").onclick=function(){gi=(gi+1)%lbList.length;openLb()};$("lb-close").onclick=function(){$("lb").close()};
+$("lb").addEventListener("click",function(e){if(e.target===this)this.close()});
+var zoom=1;function z(d){zoom=Math.min(1.6,Math.max(.8,zoom+d));document.querySelector(".map svg.m").style.transform="scale("+zoom+")"}
+$("zin").onclick=function(){z(.2)};$("zout").onclick=function(){z(-.2)};
+$("cform").addEventListener("submit",function(e){e.preventDefault();var n=$("c-name").value.trim(),em=$("c-email").value.trim(),m=$("c-msg").value.trim(),ok=true;
+ [["c-name","ce-name",!!n],["c-email","ce-email",valid(em)],["c-msg","ce-msg",!!m]].forEach(function(x){$(x[1]).hidden=x[2];$(x[0]).setAttribute("aria-invalid",x[2]?"false":"true");if(!x[2])ok=false});
+ if(!ok){document.querySelector("#cform .err:not([hidden])").scrollIntoView({block:"center"});return}
+ $("c-sent").hidden=false;$("cform").reset();$("c-sent").scrollIntoView({block:"center"})});
+window.addEventListener("popstate",function(e){var q=qs();var sv=q.get("svc");if(sv&&SV[sv])S.svc=sv;show(q.get("view")||"home",false)});
+var q=qs();if(q.get("svc")&&SV[q.get("svc")])S.svc=q.get("svc");show(q.get("view")||"home",false);
+if(q.get("view")==="done"){/* direct link to the confirmation shows a sample booking */S.time=1;$("d-when").textContent=when();$("d-svc").textContent=SV[S.svc].n}
+})();
+</script>
+</body>
+</html>
