@@ -71,7 +71,7 @@ nav.main a[aria-current=page]{border-bottom-color:var(--gold);color:var(--gold)}
 .sec.d{background:var(--deep);color:#fff}
 .table{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin-top:var(--s7)}
 .tile{display:block;text-decoration:none;color:inherit}
-.tile .ph{aspect-ratio:4/3;overflow:hidden;background:#0A3322;border-radius:var(--r)}
+.tile .ph{aspect-ratio:4/3;overflow:hidden;background:var(--mist);border-radius:var(--r)}
 .tile img{width:100%;height:100%;object-fit:cover}
 .tile b{display:block;margin-top:var(--s3);font-size:20px;font-weight:600}
 .tile span{display:block;margin-top:4px;color:var(--gold);font-size:15px}
@@ -92,14 +92,14 @@ input[aria-invalid=true]{border-color:#A1180B}
 .chips button{min-height:44px;padding:0 var(--s5);border-radius:var(--r);border:2px solid var(--line);background:#fff;font:600 15px/1.2 var(--f);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--bottle);border-color:var(--bottle);color:#fff}
 .cat{display:grid;gap:0}
-.cat li{display:grid;grid-template-columns:200px 1fr auto;gap:var(--s6);align-items:center;padding:var(--s5) 0;border-top:1px solid var(--line)}
+.cat li{display:grid;grid-template-columns:240px 1fr auto;gap:var(--s6);align-items:center;padding:var(--s5) 0;border-top:1px solid var(--line)}
 .cat .ph{aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);background:var(--pale)}
 .cat img{width:100%;height:100%;object-fit:cover}
 .cat a.name{font-weight:600;font-size:22px;text-decoration:none}
 .cat .price{font-weight:600;font-size:20px;margin:var(--s2) 0}
 /* product */
 .prod{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s8);align-items:start;padding:var(--s8) 0 var(--s9)}
-.prod .ph{border-radius:var(--r);overflow:hidden;background:var(--deep)}
+.prod .ph{border-radius:var(--r);overflow:hidden;background:var(--mist)}
 .prod .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .prod .price{font-size:28px;font-weight:600;margin:var(--s5) 0}
 .qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:var(--r)}
@@ -107,7 +107,7 @@ input[aria-invalid=true]{border-color:#A1180B}
 .qty input{width:52px;min-height:44px;border:0;text-align:center;padding:0}
 /* cart */
 .cart{display:grid;grid-template-columns:1fr 360px;gap:var(--s8);align-items:start;padding:var(--s8) 0 var(--s9)}
-.lines li{display:grid;grid-template-columns:120px 1fr auto;gap:var(--s5);align-items:center;padding:var(--s5) 0;border-top:1px solid var(--line)}
+.lines li{display:grid;grid-template-columns:160px 1fr auto;gap:var(--s5);align-items:center;padding:var(--s5) 0;border-top:1px solid var(--line)}
 .lines .ph{aspect-ratio:1;overflow:hidden;border-radius:var(--r);background:var(--pale)}
 .lines img{width:100%;height:100%;object-fit:cover}
 .sum{border:1px solid var(--line);border-radius:var(--r);padding:var(--s6);background:var(--mist);position:sticky;top:96px}
@@ -116,7 +116,7 @@ input[aria-invalid=true]{border-color:#A1180B}
 /* stock */
 .stock{padding:var(--s8) 0 var(--s9)}
 .shelf{display:grid;gap:var(--s3);margin-top:var(--s6)}
-.shelf li{display:grid;grid-template-columns:140px 1fr 160px 180px;gap:var(--s5);align-items:center;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.shelf li{display:grid;grid-template-columns:180px 1fr 160px 180px;gap:var(--s5);align-items:center;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:#fff}
 .shelf .ph{aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);background:var(--pale)}
 .shelf img{width:100%;height:100%;object-fit:cover}
 .tog{display:flex;align-items:center;gap:var(--s3);min-height:44px;font-weight:600;cursor:pointer}
@@ -132,7 +132,7 @@ input[aria-invalid=true]{border-color:#A1180B}
 .preview span{color:var(--muted);font-size:16px}
 @media(max-width:1100px){
  .table{grid-template-columns:1fr 1fr}
- .cat li,.shelf li{grid-template-columns:140px 1fr;gap:var(--s4)}
+ .cat li,.shelf li{grid-template-columns:180px 1fr;gap:var(--s4)}
  .cat li .acts,.shelf li .fld,.shelf li .tog{grid-column:2}
  .prod,.cart,.mail{grid-template-columns:1fr}
  .sum{position:static}
