@@ -1,0 +1,16 @@
+1440 ?view=home clean
+1440 ?view=service&svc=physio clean
+1440 ?view=service&svc=pilates clean
+1440 ?view=service&svc=massage clean
+1440 ?view=book clean
+1440 ?view=done clean
+1440 ?view=contact clean
+1440 ERR clean
+390 ?view=home clean
+390 ?view=service&svc=physio clean
+390 ?view=service&svc=pilates clean
+390 ?view=service&svc=massage clean
+390 ?view=book clean
+390 ?view=done clean
+390 ?view=contact clean
+390 ERR clean
