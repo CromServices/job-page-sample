@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Davies Automotive Equipment</title>
+<title>Davies Automotive Equipment (sample)</title>
 <meta name="description" content="Quality automotive equipment, Australia wide. Vehicle hoists supplied, installed and serviced.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlowcond-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -641,7 +641,7 @@ $("#rail").hidden=!(v==="category"||v==="product"||v==="shop");
 $$("[data-nav]").forEach(function(a){if(a.dataset.nav===(v==="category"||v==="product"?"shop":v==="book"?"fitout":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 $$("[data-rail]").forEach(function(a){if(v==="category"||v==="product")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 if(v==="category")renderGrid();if(v==="product")renderProduct();if(v==="cart")renderCart();if(v==="fitout")renderFitout();if(v==="book")renderBook();badge();
-document.title=(v==="product"?byId[state.p].name+" | ":v==="category"?"Vehicle Hoists | ":v==="shop"?"Shop | ":v==="cart"?"Cart | ":v==="fitout"?"Plan your fitout | ":v==="book"?"Book a time | ":"")+"Davies Automotive Equipment";
+document.title=(v==="product"?byId[state.p].name+" | ":v==="category"?"Vehicle Hoists | ":v==="shop"?"Shop | ":v==="cart"?"Cart | ":v==="fitout"?"Plan your fitout | ":v==="book"?"Book a time | ":"")+"Davies Automotive Equipment (sample)";
 $("#nav").classList.remove("open");$("#burger").setAttribute("aria-expanded","false")}
 function toast(msg,link){var t=$("#toast");t.innerHTML=esc(msg)+(link?' <a href="?view=cart" data-go="cart">View cart</a>':"");t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},4200)}
 function addCart(id){var l=cart.filter(function(x){return x.id===id})[0];if(l)l.q++;else cart.push({id:id,q:1});badge();toast(byId[id].name+" added to cart.",true);if(state.view==="cart"){renderCart()}}
