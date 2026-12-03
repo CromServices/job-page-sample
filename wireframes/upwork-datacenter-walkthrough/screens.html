@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cill — Dedicated GPU compute, in a hall you can walk</title>
+  <meta name="description" content="Cill houses dedicated GPU clusters and private halls in the US and the EU. Walk the aisle, inspect the tray, and ask about a rack.">
+  <meta name="theme-color" content="#0E1113">
+  <link rel="canonical" href="https://cill.example/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cill — Dedicated GPU compute, in a hall you can walk">
+  <meta property="og:description" content="Dedicated GPU clusters and private halls in the US and the EU. Ask about a rack.">
+  <meta property="og:image" content="assets/img/og.webp">
+  <meta property="og:image:alt" content="A long cold aisle between tall dark racks, lights reflecting on the polished floor.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/stage-01-390.avif" as="image" type="image/avif" media="(max-width: 799.98px)">
+  <link rel="preload" href="assets/img/stage-01.avif" as="image" type="image/avif" media="(min-width: 800px)">
+  <style>
+    @font-face{font-family:Manrope;src:url("assets/fonts/manrope.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+    @font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/ibm-plex-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+    :root{
+      --bg:#0E1113;--surface:#161A1D;--line:#2C3439;
+      --ink:#E8EEF0;--muted:#B7C0C5;--quiet:#8E989E;
+      --copper:#E0A35A;--scrim:rgba(8,10,12,.78);
+      --btn:#E8EEF0;--btn-ink:#0E1113;
+      --font:Manrope,system-ui,sans-serif;
+      --mono:"IBM Plex Mono",ui-monospace,monospace;
+      --max:1120px;--header:4.25rem;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:auto}
+    html.reduced-motion{scroll-behavior:auto}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:400;font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+    @media (min-width:800px){html,body{font-size:18px}}
+    img,picture{display:block;max-width:100%;height:auto}
+    a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.18em}
+    a:hover{color:var(--copper)}
+    :focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+    .skip{position:absolute;left:1rem;top:-6rem;background:var(--btn);color:var(--btn-ink);padding:.6rem 1rem;z-index:80}
+    .skip:focus{top:1rem}
+    .wrap{width:min(100% - 2rem,var(--max));margin-inline:auto}
+    @media (min-width:800px){.wrap{width:min(100% - 3.5rem,var(--max))}}
+
+    .site-header{position:sticky;top:0;z-index:40;height:var(--header);display:flex;align-items:center;background:linear-gradient(to bottom,rgba(8,10,12,.88),rgba(8,10,12,.55) 70%,transparent);border-bottom:1px solid transparent}
+    .site-header.is-solid{background:rgba(14,17,19,.94);border-bottom-color:var(--line);backdrop-filter:blur(8px)}
+    .site-header .bar{width:min(100% - 2rem,var(--max));margin-inline:auto;display:flex;align-items:center;gap:1rem}
+    .wordmark{font-weight:700;font-size:1.15rem;letter-spacing:.08em;text-transform:none;color:var(--ink);text-decoration:none;flex:0 0 auto}
+    .wordmark:hover{color:var(--ink)}
+    #site-nav{margin-left:auto;display:flex;align-items:center;gap:1.35rem}
+    #site-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem}
+    #site-nav a:hover{color:var(--copper)}
+    #site-nav a.btn{color:var(--btn-ink);background:var(--btn)}
+    #site-nav a.btn:hover{color:var(--btn-ink);filter:brightness(1.06)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:.95rem;line-height:1.2;padding:.7rem 1.05rem;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;min-height:2.75rem;font-family:inherit}
+    .btn:hover{color:var(--btn-ink);filter:brightness(1.06)}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+    .btn-ghost:hover{color:var(--ink);border-color:var(--muted)}
+    #menu-toggle{display:none;margin-left:.25rem;background:transparent;color:var(--ink);border:1px solid var(--line);font:600 .9rem var(--font);padding:.55rem .8rem;min-height:2.75rem;cursor:pointer}
+    @media (min-width:800px){
+      .header-cta{display:none}
+    }
+    @media (max-width:799.98px){
+      #menu-toggle{display:inline-flex;align-items:center}
+      #site-nav{display:none;position:absolute;top:var(--header);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(14,17,19,.96);padding:.75rem 1rem 1.1rem;border-bottom:1px solid var(--line)}
+      #site-nav.is-open{display:flex}
+      #site-nav a{padding:.75rem 0;border-bottom:1px solid var(--line)}
+      #site-nav .btn{margin-top:.75rem;width:100%}
+      .site-header .bar{width:calc(100% - 2rem)}
+      .header-cta{margin-left:auto}
+    }
+
+    .walk{position:relative;height:500vh;background:var(--bg);color:var(--ink)}
+    .walk-sticky{position:sticky;top:0;height:100vh;height:100dvh;max-height:100svh;overflow:hidden}
+    .walk-visual{position:absolute;inset:0}
+    .walk-stage{position:absolute;inset:0;opacity:0;transition:opacity .18s linear;pointer-events:none}
+    .walk-stage.is-on{opacity:1}
+    .walk-stage img,.walk-stage picture,.walk-stage picture img{width:100%;height:100%;object-fit:cover}
+    .walk-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,12,.88) 0%,rgba(8,10,12,.55) 28%,rgba(8,10,12,.18) 52%,rgba(8,10,12,.35) 100%);pointer-events:none}
+    .walk-copy{position:absolute;left:0;right:0;bottom:0;padding:0 0 3.4rem;z-index:2}
+    .walk-copy .wrap{display:grid;gap:.55rem;align-items:end}
+    .kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin:0}
+    .walk-copy h1{margin:0;font-weight:700;font-size:clamp(1.85rem,2.6vw + .7rem,3.25rem);line-height:1.12;letter-spacing:-.025em;max-width:11.5em;text-wrap:balance}
+    .deck{margin:0;max-width:28rem;color:var(--ink);font-size:1.02rem}
+    .walk-actions{display:flex;flex-wrap:wrap;gap:.65rem .85rem;align-items:center;margin-top:.15rem}
+    .caption{margin:0;color:var(--ink);font-size:1.05rem;max-width:28rem;min-height:1.6em}
+    .stage-label{font-family:var(--mono);font-size:.75rem;color:var(--quiet);letter-spacing:.08em;text-transform:uppercase;margin:0}
+    .callouts{position:absolute;left:0;top:calc(var(--header) + 1rem);transform:none;z-index:3;width:min(22rem,46vw);padding-left:clamp(1rem,4vw,3.5rem);list-style:none;margin:0;opacity:0;transition:opacity .25s ease;pointer-events:none}
+    .callouts.is-on{opacity:1}
+    .callouts li{color:var(--ink);font-family:var(--mono);font-size:.82rem;line-height:1.45;padding:.28rem 0 .28rem .8rem;border-left:2px solid var(--copper)}
+    .callouts .note{display:block;font-family:var(--font);font-size:.75rem;color:var(--muted);border:0;padding:.6rem 0 0;max-width:20rem}
+    .walk-progress{position:absolute;right:clamp(.8rem,3vw,2rem);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:.45rem}
+    .walk-progress button{width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+    .walk-progress button::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);background:transparent;display:block}
+    .walk-progress button[aria-current="true"]::before{background:var(--ink)}
+    .stills-link{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font-weight:400}
+    .stills-link:hover{color:var(--ink)}
+
+    .walk-stills{display:none;background:var(--bg);padding:1.5rem 0 3rem}
+    .walk-stills h2{margin:0 0 1.25rem;font-size:1.65rem}
+    .still{margin:0 0 1.75rem}
+    .still img,.still picture,.still picture img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+    .still figcaption{margin-top:.6rem;color:var(--muted);font-size:.95rem}
+
+    html.no-pin .walk{height:auto}
+    html.no-pin .walk-sticky{position:relative;height:min(100vh,100svh)}
+    html.reduced-motion .walk{height:auto}
+    html.reduced-motion .walk-sticky{display:none}
+    html.reduced-motion .walk-stills{display:block}
+    html.reduced-motion .walk-stills .hero-intro{margin-bottom:2rem}
+    html.reduced-motion .walk-stills .hero-intro h1{font-size:clamp(2.05rem,3.2vw + .9rem,3.6rem);line-height:1.12;letter-spacing:-.025em;max-width:11.5em;margin:.35rem 0 .7rem}
+
+    .section{padding:4.5rem 0;scroll-margin-top:calc(var(--header) + .4rem)}
+    @media (min-width:800px){.section{padding:6rem 0}}
+    .section h2{margin:0 0 .5rem;font-size:clamp(1.7rem,2vw + 1rem,2.4rem);letter-spacing:-.02em;line-height:1.15}
+    .lede{margin:0 0 2rem;color:var(--muted);max-width:36rem}
+    .flagship{display:grid;gap:1.5rem;background:var(--surface);border:1px solid var(--line);margin-bottom:1.25rem}
+    @media (min-width:800px){.flagship{grid-template-columns:1.15fr 1fr;align-items:stretch}}
+    .flagship img,.flagship picture,.flagship picture img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+    .flagship .pad,.card .pad{padding:1.35rem 1.25rem 1.5rem}
+    @media (min-width:800px){.flagship .pad{padding:2rem}}
+    .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin:0 0 .4rem}
+    .flagship h3,.card h3{margin:0 0 .5rem;font-size:1.35rem;letter-spacing:-.015em}
+    .cards{display:grid;gap:1rem}
+    @media (min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--surface);border:1px solid var(--line)}
+    .card ul,.flagship ul{margin:.7rem 0 1rem;padding:0 0 0 1.1rem;color:var(--ink)}
+    .card li,.flagship li{margin:.25rem 0}
+    .best{margin:0;color:var(--muted);font-size:.95rem}
+    .best strong{color:var(--ink);font-weight:600}
+
+    .why{display:grid;gap:1rem}
+    @media (min-width:700px){.why{grid-template-columns:repeat(2,1fr)}}
+    @media (min-width:1100px){.why{grid-template-columns:repeat(3,1fr)}}
+    .why article{border:1px solid var(--line);background:var(--surface);padding:1.25rem 1.2rem 1.4rem}
+    .why h3{margin:0 0 .4rem;font-size:1.12rem}
+    .why p{margin:0;color:var(--muted)}
+    .num{font-family:var(--mono);color:var(--copper);font-size:.78rem;letter-spacing:.08em;display:block;margin-bottom:.35rem}
+
+    .places{display:grid;gap:1rem}
+    @media (min-width:800px){.places{grid-template-columns:repeat(3,1fr)}}
+    .place{position:relative;color:var(--ink);text-decoration:none;min-height:16rem;overflow:hidden}
+    .place img,.place picture,.place picture img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;min-height:16rem}
+    .place .label{position:absolute;left:0;right:0;bottom:0;padding:1.1rem 1rem 1.15rem;background:linear-gradient(to top,rgba(8,10,12,.88),rgba(8,10,12,.2) 70%,transparent)}
+    .place h3{margin:0;font-size:1.25rem}
+    .place p{margin:.2rem 0 0;color:var(--ink);font-size:.92rem}
+
+    .cols{display:grid;gap:1.25rem}
+    @media (min-width:800px){.cols{grid-template-columns:repeat(3,1fr);gap:2rem}}
+    .cols article{border-top:2px solid var(--copper);padding-top:1rem}
+    .cols h3{margin:0 0 .4rem;font-size:1.2rem}
+    .cols p{margin:0;color:var(--muted)}
+
+    .lead-card{display:grid;gap:1.25rem;border:1px solid var(--line);background:var(--surface)}
+    @media (min-width:700px){.lead-card{grid-template-columns:16rem 1fr;align-items:stretch}}
+    .photo-slot{background:#121518;min-height:18rem;display:flex;align-items:center;justify-content:center;color:var(--quiet);text-align:center;padding:1rem;border-right:1px solid var(--line)}
+    .photo-slot span{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+    .lead-card .pad{padding:1.5rem 1.25rem}
+    @media (min-width:700px){.lead-card .pad{padding:2rem}}
+    .lead-card h3,.lead-card p{margin:0 0 .4rem}
+    .role{color:var(--muted);margin:0 0 1rem}
+
+    .faq{border-top:1px solid var(--line)}
+    .faq details{border-bottom:1px solid var(--line)}
+    .faq summary{cursor:pointer;padding:1.05rem 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"+";font-family:var(--mono);color:var(--copper);font-weight:400}
+    .faq details[open] summary::after{content:"–"}
+    .faq .ans{padding:0 0 1.2rem;color:var(--muted);max-width:40rem}
+
+    .cta-band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    form{display:grid;gap:.9rem;max-width:36rem}
+    label{display:grid;gap:.3rem;font-weight:600;font-size:.92rem}
+    input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:.7rem .8rem;width:100%}
+    textarea{min-height:8rem;resize:vertical}
+    .form-note,.form-ok{margin:.2rem 0 0;color:var(--quiet);font-size:.9rem}
+    .form-ok{color:var(--ink);display:none}
+    form.is-sent .form-ok{display:block}
+
+    footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
+    .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:flex-start}
+    .foot nav{display:flex;flex-wrap:wrap;gap:.2rem 1.25rem}
+    .foot a{color:var(--muted);text-decoration:none}
+    .foot a:hover{color:var(--ink)}
+    .legal{margin:1.5rem 0 0;color:var(--quiet);font-size:.85rem}
+
+    @media (max-height: 760px){
+      .walk-copy{padding-bottom:2.4rem}
+      .walk-copy h1{font-size:clamp(1.6rem,5.5vh,2.5rem)}
+      .caption{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .walk-stage{transition:none}
+      .callouts{transition:none}
+    }
+    @media (max-width:799.98px){
+      .callouts{width:min(20rem,88vw);top:auto;bottom:38%;transform:none;padding-left:1rem}
+      .walk-copy{padding-bottom:4rem}
+      .walk-sticky .stills-link{display:none}
+      .walk-copy h1{font-size:clamp(1.75rem,7.2vw,2.35rem)}
+      .walk-progress{top:auto;bottom:1.3rem;right:auto;left:auto;flex-direction:row;width:100%;justify-content:center;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#services">Skip to services</a>
+  <header class="site-header" id="site-header">
+    <div class="bar">
+      <a class="wordmark" href="#top">Cill</a>
+      <a class="btn header-cta" href="#enquire">Ask about a rack</a>
+      <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#why">Why Cill</a>
+        <a href="#footprint">Footprint</a>
+        <a href="#enquire">Enquire</a>
+        <a class="btn" href="#enquire">Ask about a rack</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="walk" id="walk" aria-label="A walk through the hall">
+      <div class="walk-sticky" id="walk-sticky">
+        <div class="walk-visual">
+          <div class="walk-stage is-on" data-stage="1">
+            <picture>
+              <source media="(min-width: 800px)" type="image/avif" srcset="assets/img/stage-01.avif">
+              <source media="(min-width: 800px)" type="image/webp" srcset="assets/img/stage-01.webp">
+              <source type="image/avif" srcset="assets/img/stage-01-390.avif">
+              <source type="image/webp" srcset="assets/img/stage-01-390.webp">
+              <img src="assets/img/stage-01-390.webp" width="800" height="450" alt="A long cold aisle between tall dark racks, cool overhead lights reflecting on the polished floor." fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <div class="walk-stage" data-stage="2" hidden></div>
+          <div class="walk-stage" data-stage="3" hidden></div>
+          <div class="walk-stage" data-stage="4" hidden></div>
+          <div class="walk-stage" data-stage="5" hidden></div>
+          <div class="walk-scrim"></div>
+          <ul class="callouts" id="callouts">
+            <li>NVIDIA H200 SXM</li>
+            <li>141 GB HBM3e</li>
+            <li>4.8 TB/s memory bandwidth</li>
+            <li>Up to 700 W TDP</li>
+            <li>NVLink 900 GB/s</li>
+            <li class="note">Indicative figures from the published specification. A confirmed configuration will sit here.</li>
+          </ul>
+          <div class="walk-progress">
+            <button type="button" data-go="1" aria-current="true" aria-label="Stage 1, the aisle"></button>
+            <button type="button" data-go="2" aria-label="Stage 2, down the aisle"></button>
+            <button type="button" data-go="3" aria-label="Stage 3, the rack"></button>
+            <button type="button" data-go="4" aria-label="Stage 4, the tray"></button>
+            <button type="button" data-go="5" aria-label="Stage 5, the hall"></button>
+          </div>
+        </div>
+        <div class="walk-copy">
+          <div class="wrap">
+            <p class="kicker" id="walk-kicker">The aisle</p>
+            <h1>Dedicated GPU compute, in a hall you can walk.</h1>
+            <p class="deck">Private clusters and halls in the US and the EU.</p>
+            <p class="caption" id="walk-caption"></p>
+            <div class="walk-actions">
+              <a class="btn" href="#enquire">Ask about a rack</a>
+              <button type="button" class="stills-link" id="stills-toggle">View the hall as stills</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="walk-stills" id="walk-stills">
+        <div class="wrap">
+          <div class="hero-intro">
+            <p class="kicker">Cill</p>
+            <h1>Dedicated GPU compute, in a hall you can walk.</h1>
+            <p class="deck">Private clusters and halls in the US and the EU.</p>
+            <div class="walk-actions">
+              <a class="btn" href="#enquire">Ask about a rack</a>
+              <button type="button" class="stills-link" id="motion-toggle">View the walkthrough</button>
+            </div>
+          </div>
+          <h2>The hall, in five stills</h2>
+          <figure class="still">
+            <picture>
+              <source type="image/avif" data-srcset="assets/img/stage-01-390.avif 800w, assets/img/stage-01.avif 1280w" sizes="(min-width:800px) 1120px, 100vw">
+              <source type="image/webp" data-srcset="assets/img/stage-01-390.webp 800w, assets/img/stage-01.webp 1280w" sizes="(min-width:800px) 1120px, 100vw">
+              <img data-still-src="assets/img/stage-01-390.webp" width="1280" height="720" alt="A long cold aisle between tall dark racks, cool overhead lights reflecting on the polished floor." loading="lazy">
+            </picture>
+            <figcaption>The aisle. Arrival: scale and quiet, the threshold crossed.</figcaption>
+          </figure>
+          <figure class="still">
+            <picture>
+              <source type="image/avif" data-srcset="assets/img/stage-02.avif">
+              <source type="image/webp" data-srcset="assets/img/stage-02.webp">
+              <img data-still-src="assets/img/stage-02.webp" width="1280" height="720" alt="The same aisle, closer in, racks rising on both sides." loading="lazy">
+            </picture>
+            <figcaption>Down the aisle. Intent: you are being taken to a specific row.</figcaption>
+          </figure>
+          <figure class="still">
+            <picture>
+              <source type="image/avif" data-srcset="assets/img/stage-03.avif">
+              <source type="image/webp" data-srcset="assets/img/stage-03.webp">
+              <img data-still-src="assets/img/stage-03.webp" width="1280" height="720" alt="A single rack with its door open, dense chassis, cable combs and status lights, the aisle continuing beyond." loading="lazy">
+            </picture>
+            <figcaption>The rack. Inspection: density, liquid lines, the craft of the install.</figcaption>
+          </figure>
+          <figure class="still">
+            <picture>
+              <source type="image/avif" data-srcset="assets/img/stage-04.avif">
+              <source type="image/webp" data-srcset="assets/img/stage-04.webp">
+              <img data-still-src="assets/img/stage-04.webp" width="1280" height="720" alt="A close view of an unbranded accelerator tray and cold plate, with space beside it for specification labels." loading="lazy">
+            </picture>
+            <figcaption>The tray, at inspection distance. Indicative figures for an NVIDIA H200 SXM sit with the still: 141 GB HBM3e, 4.8 TB/s memory bandwidth, up to 700 W TDP, NVLink 900 GB/s, from the published specification. A confirmed configuration will sit here.</figcaption>
+          </figure>
+          <figure class="still">
+            <picture>
+              <source type="image/avif" data-srcset="assets/img/stage-05.avif">
+              <source type="image/webp" data-srcset="assets/img/stage-05.webp">
+              <img data-still-src="assets/img/stage-05.webp" width="1280" height="720" alt="A wider view of the hall from a crossing aisle, rows of racks under cool overhead lights." loading="lazy">
+            </picture>
+            <figcaption>The hall. Then the work.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <p class="eyebrow">Services</p>
+        <h2>The work of the hall.</h2>
+        <p class="lede">Dedicated silicon, a private footprint, a path on and off the floor, and hands when the tray needs them.</p>
+
+        <article class="flagship">
+          <picture>
+            <source type="image/avif" srcset="assets/img/stage-03.avif">
+            <source type="image/webp" srcset="assets/img/stage-03.webp">
+            <img src="assets/img/stage-03.webp" width="1280" height="720" alt="A rack with its door open, dense chassis and cable combs along a cold aisle." loading="lazy">
+          </picture>
+          <div class="pad">
+            <p class="eyebrow">Flagship</p>
+            <h3>Dedicated GPU clusters</h3>
+            <p>H100, H200 and B200 class accelerators, in private clusters. You set the work. We keep the hall.</p>
+            <ul>
+              <li>Dedicated tenancy, not a shared queue</li>
+              <li>Liquid-ready racks where the tray needs them</li>
+              <li>Halls in the US and the EU</li>
+            </ul>
+            <p class="best"><strong>Best for</strong> labs and teams that need a block of silicon, not a burst on a public cloud.</p>
+          </div>
+        </article>
+
+        <div class="cards">
+          <article class="card">
+            <div class="pad">
+              <h3>Private halls</h3>
+              <p>Customer-owned kit in a dedicated footprint. Cages and private rooms as required.</p>
+              <ul>
+                <li>A footprint sized to the kit, not to a catalogue row</li>
+                <li>You keep the keys to the cage</li>
+                <li>Power and cooling designed for this generation of GPUs</li>
+              </ul>
+              <p class="best"><strong>Best for</strong> teams bringing their own nodes.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="pad">
+              <h3>Interconnect</h3>
+              <p>Private networking and cross-connects, so a cluster can sit on a path you already trust.</p>
+              <ul>
+                <li>Private links into the hall</li>
+                <li>Cross-connects on request</li>
+                <li>An on-net list will sit here once agreed</li>
+              </ul>
+              <p class="best"><strong>Best for</strong> joining a cluster to an existing backbone.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="pad">
+              <h3>Deploy and hands</h3>
+              <p>Rack, cable, and remote hands on the floor, so the install is done by people who already work the aisle.</p>
+              <ul>
+                <li>Receive, rack and cable</li>
+                <li>Remote hands for planned work</li>
+                <li>An on-call arrangement will sit here</li>
+              </ul>
+              <p class="best"><strong>Best for</strong> teams without a local engineer at the hall.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <p class="eyebrow">Why Cill</p>
+        <h2>What a buyer actually checks.</h2>
+        <p class="lede">Density, cooling, tenancy, place, hands, and a way to ask. Not a slogan.</p>
+        <div class="why">
+          <article>
+            <span class="num">01</span>
+            <h3>Density for this generation</h3>
+            <p>Racks and feeds sized for modern accelerators, not for a hall built around yesterday’s nodes.</p>
+          </article>
+          <article>
+            <span class="num">02</span>
+            <h3>Liquid, ready where it is needed</h3>
+            <p>Cold plates and facility water where the tray asks for them, with air still in the aisle.</p>
+          </article>
+          <article>
+            <span class="num">03</span>
+            <h3>You keep the keys</h3>
+            <p>Single-tenant options, private cages, and no shared queue for the silicon you have reserved.</p>
+          </article>
+          <article>
+            <span class="num">04</span>
+            <h3>Halls in the US and the EU</h3>
+            <p>Three regions, so work can sit where it needs to sit. A specific facility list will sit here.</p>
+          </article>
+          <article>
+            <span class="num">05</span>
+            <h3>Hands on the floor</h3>
+            <p>People who already work the aisle, for the install and for the work that has to happen at the rack.</p>
+          </article>
+          <article>
+            <span class="num">06</span>
+            <h3>A direct enquiry</h3>
+            <p>You write to the hall. There is no marketplace bid, and no ticket with nobody behind it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="footprint">
+      <div class="wrap">
+        <p class="eyebrow">Footprint</p>
+        <h2>Three regions. US and EU.</h2>
+        <p class="lede">Regions only, until a facility list is agreed.</p>
+        <div class="places">
+          <article class="place">
+            <picture>
+              <source type="image/avif" srcset="assets/img/loc-us-east.avif">
+              <source type="image/webp" srcset="assets/img/loc-us-east.webp">
+              <img src="assets/img/loc-us-east.webp" width="1280" height="720" alt="An anonymous windowless hall under a damp, overcast sky, with no signage." loading="lazy">
+            </picture>
+            <div class="label">
+              <h3>US East</h3>
+              <p>A region. A specific hall will sit here.</p>
+            </div>
+          </article>
+          <article class="place">
+            <picture>
+              <source type="image/avif" srcset="assets/img/loc-us-west.avif">
+              <source type="image/webp" srcset="assets/img/loc-us-west.webp">
+              <img src="assets/img/loc-us-west.webp" width="1280" height="720" alt="An anonymous windowless hall in dry late light, with no signage." loading="lazy">
+            </picture>
+            <div class="label">
+              <h3>US West</h3>
+              <p>A region. A specific hall will sit here.</p>
+            </div>
+          </article>
+          <article class="place">
+            <picture>
+              <source type="image/avif" srcset="assets/img/loc-eu-west.avif">
+              <source type="image/webp" srcset="assets/img/loc-eu-west.webp">
+              <img src="assets/img/loc-eu-west.webp" width="1280" height="720" alt="An anonymous hall under grey northern daylight, wet pavement, with no signage." loading="lazy">
+            </picture>
+            <div class="label">
+              <h3>EU West</h3>
+              <p>A region. A specific hall will sit here.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="serve">
+      <div class="wrap">
+        <p class="eyebrow">Who we serve</p>
+        <h2>Teams that need the hall, not a shared queue.</h2>
+        <div class="cols">
+          <article>
+            <h3>Research labs and institutes</h3>
+            <p>A reserved block of silicon, in a region that fits the work, with hands on the floor for the install.</p>
+          </article>
+          <article>
+            <h3>Product teams</h3>
+            <p>Teams training and serving their own models, who want a cluster they can walk to, not a burst they cannot inspect.</p>
+          </article>
+          <article>
+            <h3>Funds and private trainers</h3>
+            <p>Private capacity, a clear tenancy, and a hall that can take the density this generation asks for.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="leadership">
+      <div class="wrap">
+        <p class="eyebrow">Leadership</p>
+        <h2>The house.</h2>
+        <article class="lead-card">
+          <div class="photo-slot"><span>Your photo here</span></div>
+          <div class="pad">
+            <h3>Name will sit here</h3>
+            <p class="role">Role will sit here</p>
+            <p>A short line about the house will sit here. No invented biography, no invented previous post, and no invented result.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <p class="eyebrow">Questions</p>
+        <h2>What people ask first.</h2>
+        <div class="faq">
+          <details>
+            <summary>What does dedicated mean here?</summary>
+            <p class="ans">A reserved cluster, or a private footprint, that is not shared with other tenants’ work. You set the work. The hall is kept running around it.</p>
+          </details>
+          <details>
+            <summary>Which accelerators do you run?</summary>
+            <p class="ans">H100, H200 and B200 class trays, in private clusters. Indicative published figures for an NVIDIA H200 SXM — 141 GB HBM3e, 4.8 TB/s memory bandwidth, up to 700 W TDP, NVLink 900 GB/s — are shown on the walkthrough. A confirmed configuration will sit here.</p>
+          </details>
+          <details>
+            <summary>Where are the halls?</summary>
+            <p class="ans">In three regions: US East, US West and EU West. A specific facility list will sit here. Street addresses are not published on this page.</p>
+          </details>
+          <details>
+            <summary>Who owns the hardware?</summary>
+            <p class="ans">Either the house, on a dedicated cluster, or you, in a private hall. The tenancy is agreed before anything is racked.</p>
+          </details>
+          <details>
+            <summary>How do I enquire, and what happens next?</summary>
+            <p class="ans">Write through the form on this page, or use Ask about a rack. A person at the house will answer. A lead time will sit here once agreed.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band" id="enquire">
+      <div class="wrap">
+        <p class="eyebrow">Enquire</p>
+        <h2>Ask about a rack.</h2>
+        <p class="lede">Tell us what you need to house, and in which region. A sending address will sit here.</p>
+        <form id="enquire-form" action="#" method="post" novalidate>
+          <label>Name <input type="text" name="name" autocomplete="name" required></label>
+          <label>Email <input type="email" name="email" autocomplete="email" required></label>
+          <label>Organisation <input type="text" name="org" autocomplete="organization"></label>
+          <label>Message <textarea name="message" required></textarea></label>
+          <button class="btn" type="submit">Send an enquiry</button>
+          <p class="form-note">A sending address will sit here.</p>
+          <p class="form-ok" role="status">A confirmation will sit here.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="wordmark" href="#top">Cill</a>
+      <nav aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#why">Why Cill</a>
+        <a href="#footprint">Footprint</a>
+        <a href="#enquire">Enquire</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <p class="legal">A registered address will sit here.</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var STAGES = {
+      2: { avif: "assets/img/stage-02.avif", webp: "assets/img/stage-02.webp", alt: "The same aisle, closer in, racks rising on both sides." },
+      3: { avif: "assets/img/stage-03.avif", webp: "assets/img/stage-03.webp", alt: "A single rack with its door open, dense chassis, cable combs and status lights, the aisle continuing beyond." },
+      4: { avif: "assets/img/stage-04.avif", webp: "assets/img/stage-04.webp", alt: "A close view of an unbranded accelerator tray and cold plate, with space beside it for specification labels." },
+      5: { avif: "assets/img/stage-05.avif", webp: "assets/img/stage-05.webp", alt: "A wider view of the hall from a crossing aisle, rows of racks under cool overhead lights." }
+    };
+    var COPY = {
+      1: { kicker: "The aisle", caption: "" },
+      2: { kicker: "Down the aisle", caption: "Intent: a specific row, not a tour." },
+      3: { kicker: "The rack", caption: "Inspection: density, and the craft of the install." },
+      4: { kicker: "The tray", caption: "Proof at close range. Indicative published figures." },
+      5: { kicker: "The hall", caption: "Then the work." }
+    };
+
+    var html = document.documentElement;
+    var walk = document.getElementById("walk");
+    var loaded = false;
+    var current = 1;
+
+    function prefersReduced() {
+      return html.classList.contains("reduced-motion") ||
+        location.hash === "#still" || location.hash === "#stills" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function hydrateStills() {
+      document.querySelectorAll(".walk-stills source[data-srcset]").forEach(function (s) {
+        if (!s.getAttribute("srcset")) s.setAttribute("srcset", s.getAttribute("data-srcset"));
+      });
+      document.querySelectorAll(".walk-stills img[data-still-src]").forEach(function (img) {
+        if (!img.getAttribute("src")) img.setAttribute("src", img.getAttribute("data-still-src"));
+      });
+    }
+
+    function setReduced(on) {
+      html.classList.toggle("reduced-motion", !!on);
+      if (on) hydrateStills();
+      var t = document.getElementById("stills-toggle");
+      if (t) t.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+
+    function stageMarkup(n) {
+      var s = STAGES[n];
+      return '<picture><source type="image/avif" srcset="' + s.avif +
+        '"><source type="image/webp" srcset="' + s.webp +
+        '"><img src="' + s.webp + '" width="1280" height="720" alt="' + s.alt +
+        '" decoding="async"></picture>';
+    }
+
+    function loadStages() {
+      if (loaded) return Promise.resolve();
+      loaded = true;
+      [2, 3, 4, 5].forEach(function (n) {
+        var el = document.querySelector('.walk-stage[data-stage="' + n + '"]');
+        if (!el || el.firstChild) return;
+        el.hidden = false;
+        el.innerHTML = stageMarkup(n);
+      });
+      var pending = Array.prototype.filter.call(document.images, function (img) {
+        return img.getAttribute("src") || (img.currentSrc && img.currentSrc.length);
+      });
+      return Promise.all(pending.map(function (img) {
+        if (img.complete && img.naturalWidth) return Promise.resolve(true);
+        return new Promise(function (res) {
+          img.addEventListener("load", function () { res(true); });
+          img.addEventListener("error", function () { res(false); });
+        });
+      }));
+    }
+
+    function setStage(n) {
+      n = Math.max(1, Math.min(5, n | 0));
+      current = n;
+      document.querySelectorAll(".walk-stage").forEach(function (el) {
+        el.classList.toggle("is-on", Number(el.getAttribute("data-stage")) === n);
+      });
+      var c = document.getElementById("callouts");
+      if (c) c.classList.toggle("is-on", n === 4);
+      document.querySelectorAll(".walk-progress button").forEach(function (b) {
+        b.setAttribute("aria-current", Number(b.getAttribute("data-go")) === n ? "true" : "false");
+      });
+      var copy = COPY[n];
+      var k = document.getElementById("walk-kicker");
+      var cap = document.getElementById("walk-caption");
+      if (k) k.textContent = copy.kicker;
+      if (cap) cap.textContent = copy.caption;
+    }
+
+    function scrollToStage(n) {
+      var span = walk.offsetHeight - window.innerHeight;
+      var start = walk.getBoundingClientRect().top + window.scrollY;
+      var t = (n - 1) / 4;
+      window.scrollTo(0, start + span * t);
+    }
+
+    function progressFromScroll() {
+      var span = walk.offsetHeight - window.innerHeight;
+      if (span <= 0) return 0;
+      return Math.min(1, Math.max(0, -walk.getBoundingClientRect().top / span));
+    }
+
+    function onScroll() {
+      var header = document.getElementById("site-header");
+      if (header) header.classList.toggle("is-solid", window.scrollY > 24);
+      if (prefersReduced()) return;
+      if (!loaded && progressFromScroll() > 0.012) loadStages();
+      var p = progressFromScroll();
+      var stage = Math.min(5, Math.max(1, Math.floor(p * 4.999) + 1));
+      if (stage !== current) setStage(stage);
+    }
+
+    document.querySelectorAll(".walk-progress button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        loadStages().then(function () {
+          scrollToStage(Number(b.getAttribute("data-go")));
+          setStage(Number(b.getAttribute("data-go")));
+        });
+      });
+    });
+
+    var stillsBtn = document.getElementById("stills-toggle");
+    if (stillsBtn) stillsBtn.addEventListener("click", function () {
+      setReduced(true);
+      if (history.replaceState) history.replaceState(null, "", "#still");
+      else location.hash = "still";
+      var el = document.getElementById("walk-stills");
+      if (el) el.scrollIntoView();
+    });
+    var motionBtn = document.getElementById("motion-toggle");
+    if (motionBtn) motionBtn.addEventListener("click", function () {
+      setReduced(false);
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+      if (walk) walk.scrollIntoView();
+    });
+
+    var toggle = document.getElementById("menu-toggle");
+    var nav = document.getElementById("site-nav");
+    if (toggle && nav) {
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.textContent = open ? "Close" : "Menu";
+      });
+      nav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.textContent = "Menu";
+        });
+      });
+    }
+
+    var form = document.getElementById("enquire-form");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.classList.add("is-sent");
+    });
+
+    window.__cillLoadStages = loadStages;
+    window.__cillSetStage = function (n) {
+      return loadStages().then(function () {
+        setStage(n);
+        if (!prefersReduced()) scrollToStage(n);
+      });
+    };
+    window.__cillShowStage = function (n) {
+      return loadStages().then(function () { setStage(n); });
+    };
+    window.__cillReducedMotion = function (on) { setReduced(!!on); };
+    window.__cillNoPin = function (on) { html.classList.toggle("no-pin", !!on); };
+
+    function sizeWalk() {
+      var el = document.getElementById("walk-sticky");
+      if (!el) return;
+      if (prefersReduced()) { el.style.height = ""; return; }
+      el.style.height = window.innerHeight + "px";
+    }
+    if (prefersReduced()) setReduced(true);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { sizeWalk(); onScroll(); });
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { sizeWalk(); onScroll(); });
+    } else {
+      sizeWalk();
+      onScroll();
+    }
+  })();
+  </script>
+</body>
+</html>
