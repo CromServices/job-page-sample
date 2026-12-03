@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private vehicle storage — Broxbourne, Nazeing and Hoddesdon</title>
+  <style>
+    @font-face {
+      font-family: "Manrope";
+      src: url("fonts/manrope-latin.woff2") format("woff2");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --ink: #111214;
+      --field: #161617;
+      --wall: #19191a;
+      --floor: #262729;
+      --cloth: #e8e9ed;
+      --cloth-mid: #919697;
+      --mute: #a8abae;
+      --silver: #c5c8cc;
+      --nav-h: 56px;
+      --pad: 40px;
+      --space: 16px;
+      --space-2: 24px;
+      --space-3: 32px;
+      --space-4: 48px;
+      --space-5: 64px;
+      --fs-body: 18px;
+      --fs-small: 14px;
+      --fs-lede: 20px;
+      --fs-h1: 44px;
+      --fs-h2: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--field);
+      color: var(--cloth);
+      font-family: "Manrope", sans-serif;
+      font-size: var(--fs-body);
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .first {
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--field);
+    }
+
+    .site-nav {
+      flex: 0 0 auto;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 0 var(--pad);
+      background: var(--field);
+      border-bottom: 1px solid var(--floor);
+    }
+
+    .brand {
+      font-size: var(--fs-small);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px var(--space-2);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: var(--fs-small);
+      font-weight: 500;
+    }
+
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover,
+    .brand:hover { color: var(--silver); }
+
+    .hero {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(26rem, 38%) minmax(0, 1fr);
+      grid-template-areas: "copy photo";
+      background: var(--field);
+    }
+
+    .hero-copy {
+      grid-area: copy;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: var(--space);
+      padding: var(--space-3) var(--pad) var(--space-4);
+      background: var(--field);
+      min-height: 0;
+      overflow: auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: var(--fs-h1);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .lede {
+      margin: 0;
+      font-size: var(--fs-lede);
+      line-height: 1.45;
+      color: var(--silver);
+    }
+
+    .hero-copy .action { margin-top: 8px; align-self: flex-start; }
+
+    .hero-fill {
+      margin: 8px 0 0;
+      max-width: 28em;
+    }
+
+    .hero-fill p { margin: 0 0 var(--space); }
+    .hero-fill p:last-child { margin-bottom: 0; }
+
+    .action {
+      display: inline-block;
+      padding: var(--space) var(--space-2);
+      background: var(--cloth);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: var(--fs-body);
+      font-weight: 500;
+      line-height: 1.25;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .action:hover { background: var(--silver); }
+
+    .action:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--cloth);
+      outline-offset: 3px;
+    }
+
+    .hero-photo {
+      grid-area: photo;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .hero-still {
+      margin-top: auto;
+      width: 100%;
+      height: 220px;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .hero-still picture,
+    .hero-still img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      object-position: 35% 55%;
+    }
+
+    .hero-photo picture,
+    .still-frame picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      object-position: 40% 68%;
+    }
+
+    main section { padding: var(--space-5) var(--pad); }
+
+    h2 {
+      margin: 0 0 var(--space);
+      max-width: 20em;
+      font-size: var(--fs-h2);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      text-align: left;
+    }
+
+    .prose { max-width: 36em; }
+    .prose p { margin: 0 0 var(--space); }
+    .prose p:last-child { margin-bottom: 0; }
+
+    .still {
+      padding: var(--space-4) var(--pad);
+    }
+
+    .still-frame {
+      width: 100%;
+      max-width: 1280px;
+      height: 70vh;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .still-frame img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      object-position: 35% 55%;
+    }
+
+    .enquiry { background: var(--ink); }
+
+    form {
+      margin-top: var(--space-3);
+      max-width: 32em;
+    }
+
+    .field { margin: 0 0 var(--space-2); }
+
+    label {
+      display: block;
+      margin: 0 0 8px;
+      font-size: var(--fs-small);
+      font-weight: 500;
+      color: var(--mute);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 0;
+      background: transparent;
+      color: var(--cloth);
+      font-family: inherit;
+      font-size: var(--fs-body);
+      line-height: 1.45;
+      border: 0;
+      border-bottom: 1px solid var(--cloth-mid);
+      border-radius: 0;
+      appearance: none;
+    }
+
+    select {
+      background: var(--ink) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23a8abae' d='M1 1l5 5 5-5'/></svg>") no-repeat right 8px center;
+    }
+
+    textarea { min-height: 6em; resize: vertical; }
+
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space);
+      margin: 0 0 var(--space-3);
+      font-size: var(--fs-body);
+    }
+
+    .check input { margin: 6px 0 0; accent-color: var(--cloth); }
+    .check label { margin: 0; color: var(--cloth); font-weight: 400; font-size: var(--fs-body); }
+
+    .foot {
+      padding: var(--space-3) var(--pad);
+      border-top: 1px solid var(--floor);
+      font-size: var(--fs-small);
+      color: var(--mute);
+    }
+
+    .foot p { margin: 0; }
+    .foot p + p { margin-top: 8px; }
+
+    @media (max-width: 700px) {
+      :root {
+        --nav-h: auto;
+        --fs-body: 17px;
+        --fs-lede: 17px;
+        --fs-h1: 32px;
+        --fs-h2: 24px;
+        --pad: 24px;
+      }
+
+      body { font-size: var(--fs-body); }
+
+      .site-nav {
+        height: auto;
+        min-height: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 12px var(--pad) 10px;
+        gap: 8px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "photo"
+          "copy";
+      }
+
+      .hero-photo img { object-position: 38% 62%; }
+
+      .hero-copy {
+        padding: var(--space-2) var(--pad) var(--space-3);
+        gap: 12px;
+        overflow: visible;
+      }
+
+      .hero-fill,
+      .hero-still { display: none; }
+
+      .still-frame { height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="first">
+  <nav class="site-nav" aria-label="Site">
+    <a class="brand" href="#top">Private vehicle storage</a>
+    <ul class="nav-links">
+      <li><a href="#storage">Storage</a></li>
+      <li><a href="#concierge">Concierge</a></li>
+      <li><a href="#motorcycles">Motorcycles</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#enquiries">Enquiries</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>You can leave the car and mean it.</h1>
+      <p class="lede">Private storage and concierge care in the Broxbourne, Nazeing and Hoddesdon area. The facility is not yet open.</p>
+      <a class="action" href="#enquiries">Register your interest</a>
+      <div class="hero-fill">
+        <p>A prestige or classic car should not have to wait on a driveway or in a conventional self-storage unit. Here it stays in a private bay — dry, still, and looked after — until you want it back.</p>
+        <p>Collection, servicing coordination and the rest of the concierge work sit with the storage, so you are not running that yourself from a distance.</p>
+      </div>
+      <div class="hero-still">
+        <picture>
+          <source type="image/webp"
+            srcset="assets/02-close-cover-800.webp 800w, assets/02-close-cover-1200.webp 1200w"
+            sizes="547px">
+          <img
+            src="assets/02-close-cover-800.jpg"
+            srcset="assets/02-close-cover-800.jpg 800w, assets/02-close-cover-1200.jpg 1200w"
+            sizes="547px"
+            alt="A closer view of the same pale cover on the same dark coupe in the same private bay."
+            width="1200"
+            height="900">
+        </picture>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <picture>
+        <source type="image/webp"
+          srcset="assets/01-hero-cover-800.webp 800w, assets/01-hero-cover-1280.webp 1280w"
+          sizes="(max-width: 700px) 100vw, 62vw">
+        <img
+          src="assets/01-hero-cover-800.jpg"
+          srcset="assets/01-hero-cover-800.jpg 800w, assets/01-hero-cover-1280.jpg 1280w"
+          sizes="(max-width: 700px) 100vw, 62vw"
+          alt="A dark coupe at rest in a private storage bay, with a pale cover on the haunch and signs of a visit just finished."
+          width="1280"
+          height="720">
+      </picture>
+    </div>
+  </div>
+  </div>
+
+  <main id="top">
+    <section id="storage">
+      <h2>A private bay, not a warehouse</h2>
+      <div class="prose">
+        <p>Short-term and long-term places are offered as dry storage, with enhanced and temperature-controlled options for owners who want the bay itself kept still.</p>
+        <p>Classic and prestige cars, supercars and performance vehicles are stored with the same quiet attention: battery maintenance and vehicle health checks, tyre pressure monitoring, and the ordinary upkeep that keeps a car ready to drive.</p>
+      </div>
+    </section>
+
+    <section class="still" aria-label="The same bay, closer">
+      <div class="still-frame">
+        <picture>
+          <source type="image/webp"
+            srcset="assets/02-close-cover-800.webp 800w, assets/02-close-cover-1200.webp 1200w"
+            sizes="(max-width: 1280px) 100vw, 1280px">
+          <img
+            src="assets/02-close-cover-800.jpg"
+            srcset="assets/02-close-cover-800.jpg 800w, assets/02-close-cover-1200.jpg 1200w"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            alt="A closer view of the same pale cover on the same dark coupe in the same private bay."
+            width="1200"
+            height="900">
+        </picture>
+      </div>
+    </section>
+
+    <section id="concierge">
+      <h2>The care continues while the car is here</h2>
+      <div class="prose">
+        <p>Storage is only part of the work. The concierge side covers MOT and servicing coordination, collection and delivery, and detailing or specialist maintenance through trusted partners. Personal vehicle concierge is there for the ownership tasks you would rather not leave to chance.</p>
+      </div>
+    </section>
+
+    <section id="motorcycles">
+      <h2>Motorcycles are stored here too</h2>
+      <div class="prose">
+        <p>Classic and prestige motorcycles have their own storage, with the same discreet, professionally managed care as the cars.</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>The facility is not yet open</h2>
+      <div class="prose">
+        <p>The business is based in the Broxbourne, Nazeing and Hoddesdon area of Hertfordshire. It is being built as a discreet, secure and professionally managed environment for people who expect a careful level of service — a complete vehicle ownership support service, not a row of lock-up units.</p>
+        <p>You can register your interest, request a storage quotation, and tell us about your vehicle before the doors open.</p>
+      </div>
+    </section>
+
+    <section id="enquiries" class="enquiry">
+      <h2>Register your interest</h2>
+      <div class="prose">
+        <p>Share a little about the vehicle and how you would like it stored.</p>
+      </div>
+      <form action="#enquiries" method="get">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Telephone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="vehicle">Tell us about your vehicle</label>
+          <textarea id="vehicle" name="vehicle" required></textarea>
+        </div>
+        <div class="field">
+          <label for="duration">Preferred storage duration</label>
+          <select id="duration" name="duration">
+            <option value="">Please choose</option>
+            <option value="short-term">Short-term</option>
+            <option value="long-term">Long-term</option>
+            <option value="not-sure">I am not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="collection">Vehicle collection requirements</label>
+          <textarea id="collection" name="collection"></textarea>
+        </div>
+        <div class="check">
+          <input id="quote" name="quote" type="checkbox" value="yes">
+          <label for="quote">I would like a storage quotation</label>
+        </div>
+        <button class="action" type="submit">Register your interest</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Private vehicle storage</p>
+    <p>Broxbourne, Nazeing and Hoddesdon, Hertfordshire</p>
+  </footer>
+</body>
+</html>
