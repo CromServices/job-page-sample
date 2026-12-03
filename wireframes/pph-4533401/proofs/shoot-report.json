@@ -1,0 +1,29 @@
+{
+  "console": [],
+  "home-1440x900-firstview": {
+    "decoded": 277985,
+    "transfer": 280385,
+    "files": [
+      "outfit-latin.woff2 32592",
+      "hero-d.jpg 103726",
+      "bag-1-sm.jpg 21467",
+      "bag-2-sm.jpg 29148",
+      "truffles-sm.jpg 30121",
+      "box-sm.jpg 34291",
+      "favicon.svg 535"
+    ]
+  },
+  "home-390x844-firstview": {
+    "decoded": 273083,
+    "transfer": 275483,
+    "files": [
+      "outfit-latin.woff2 32592",
+      "hero-m.jpg 98824",
+      "bag-1-sm.jpg 21467",
+      "bag-2-sm.jpg 29148",
+      "truffles-sm.jpg 30121",
+      "box-sm.jpg 34291",
+      "favicon.svg 535"
+    ]
+  }
+}
