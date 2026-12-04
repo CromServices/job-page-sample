@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar kits for business | Your Solar (sample)</title>
+<meta name="description" content="Complete solar kits for business. Search by size, use and battery, see what is in the box, and order with trade pricing, a bulk quote, invoice or purchase order.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/publicsans-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sora;src:url(fonts/sora-var.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(fonts/publicsans-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#10161E;--ind:#1B2530;--paper:#EEF2F5;--line:#D3DAE0;--muted:#4A5560;--acc:#A31478;--acc-h:#860F63;--accl:#F59AD8;--pad:clamp(20px,3vw,40px);--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:72px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:400 18px/1.55 "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,.h,[role=heading]{font-family:Sora,"Public Sans",sans-serif;font-weight:700;margin:0;line-height:1.15;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.dk :focus-visible,.rail :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:60}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* rail */
+.shell{position:relative}
+.rail{position:absolute;left:0;top:0;bottom:0;width:240px;background:var(--ink);color:#fff;z-index:40}
+.rail-in{position:sticky;top:0;height:100vh;padding:var(--s5) 12px var(--s4);display:flex;flex-direction:column;overflow-y:auto}
+.rail .top{display:block;padding:0 16px var(--s5);position:relative}
+.brand{display:block;text-decoration:none;font:700 22px/1.2 Sora,sans-serif;position:relative;padding-left:40px;color:#fff}
+.brand:before{content:"";position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--accl)}
+.menu{display:none;min-height:44px;padding:0 18px;font:700 16px/1 "Public Sans",sans-serif;background:transparent;border:2px solid #fff;color:#fff;border-radius:8px;cursor:pointer;position:absolute;right:16px;top:-6px}
+.rail nav a{display:block;padding:12px 16px;margin-bottom:8px;border-radius:8px;text-decoration:none;font-weight:600;font-size:17px;color:#DCE3E8;min-height:48px}
+.rail nav a:hover{background:var(--ind);color:#fff}
+.rail nav a[aria-current=page]{background:var(--ind);color:var(--accl)}
+.side{margin-top:var(--s4);padding:0 16px}.side .sh{font:700 15px/1.3 Sora,sans-serif;color:#fff;margin:var(--s4) 0 var(--s2);letter-spacing:.02em}.side .sh:first-child{margin-top:0}.rl{display:block;background:none;border:0;color:#DCE3E8;font:600 16px/1.3 "Public Sans",sans-serif;padding:10px 0;min-height:44px;cursor:pointer;text-align:left}.rl:hover{color:var(--accl)}.st2{color:#DCE3E8;font-size:16px;line-height:1.5}
+.rail .acct{margin-top:auto;display:block;text-align:center;background:var(--accl);color:var(--ink);font-weight:700;text-decoration:none;border-radius:8px;padding:13px 12px;font-size:16px}
+.rail .acct:hover{background:#FAB8E5}
+.main{margin-left:240px;min-height:100vh}
+.wrap{padding:var(--s5) var(--pad)}
+/* buttons */
+.btn{display:inline-block;text-align:center;min-height:52px;padding:14px 24px;font:700 17px/1.2 "Public Sans",sans-serif;background:var(--acc);color:#fff;border:2px solid var(--acc);border-radius:8px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.btn.sm{min-height:44px;padding:10px 18px;font-size:16px}
+.btn.lt{background:var(--accl);border-color:var(--accl);color:var(--ink)}.btn.lt:hover{background:#FAB8E5;border-color:#FAB8E5}
+.btn.gh{background:#fff;color:var(--ink);border-color:var(--ink)}.btn.gh:hover{background:var(--ink);color:#fff}
+.btn.blk{display:block;width:100%}
+.dk{background:var(--ink);color:#fff}
+/* finder hero */
+.finder{background:var(--ink);color:#fff;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.finder .tx{padding:var(--s6) var(--s6) var(--s6)}
+.finder h1{font-size:clamp(32px,3.3vw,46px);line-height:1.1}
+.finder .lede{color:#DCE3E8;margin-top:var(--s3);max-width:560px}
+.sform{margin-top:var(--s4);max-width:560px}
+.sform label{display:block;font-weight:600;font-size:16px;margin-bottom:var(--s2)}
+.sform .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2)}
+.in{width:100%;min-height:52px;padding:10px 14px;font:400 18px/1.3 "Public Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid #8793A0;border-radius:8px}
+.finder .quick{margin-top:var(--s4);font-size:16px;color:#DCE3E8}
+.chip{min-height:44px;padding:8px 18px;margin:8px 8px 0 0;font:600 16px/1.2 "Public Sans",sans-serif;background:var(--ind);color:#fff;border:2px solid #5C6A78;border-radius:22px;cursor:pointer}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed=true]{background:var(--accl);border-color:var(--accl);color:var(--ink)}
+.finder .pic{background:#0B1016;position:relative;min-height:320px}.finder .pic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+/* catalogue */
+.cat{margin-top:var(--s5);display:grid;grid-template-columns:260px minmax(0,1fr);gap:var(--s4);align-items:start}
+.filt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s4)}
+.filt .h{font-size:22px}
+.filt fieldset{border:0;margin:var(--s4) 0 0;padding:0;min-width:0}
+.filt legend{font-weight:700;font-size:17px;padding:0}
+.filt .chip{background:#fff;color:var(--ink);border-color:#6D7986}
+.filt .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filt .clr{margin-top:var(--s4)}
+.res .h{font-size:24px;margin-bottom:var(--s3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--s3)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px var(--s4)}
+.card .ph{border-radius:8px;overflow:hidden;background:#C9D2DA}.card .ph img{display:block;width:100%;height:auto}
+.card .b{padding:var(--s3) 10px 0}
+.card h3{font-size:20px}.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.tags{color:var(--muted);font-size:16px;margin-top:var(--s2)}
+.pr{margin-top:var(--s3);font-size:16px;color:var(--muted)}
+.pr b{display:block;font:700 22px/1.2 Sora,sans-serif;color:var(--ink)}
+.pr a{color:var(--acc);font-weight:600}
+.pr s{margin-right:6px}
+.acts{margin-top:var(--s3)}.acts .btn{margin:0 8px 8px 0}
+.empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s5)}
+.band{margin-top:var(--s5);border-radius:16px;padding:var(--s5) var(--s6)}
+.band .h{font-size:clamp(24px,2.6vw,32px);max-width:640px}
+.band p{color:#DCE3E8;margin-top:var(--s2);max-width:640px}.band .btn{margin-top:var(--s3)}
+/* kit */
+.crumb{font-size:16px;color:var(--muted);margin-bottom:var(--s3)}.crumb a{color:var(--acc);font-weight:600}
+.kit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.kit .ph{border-radius:14px;overflow:hidden;background:#C9D2DA}.kit .ph img{display:block;width:100%;height:auto}
+.buy{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s5)}
+.buy h1,.pg{font-size:clamp(28px,3vw,40px)}
+.buy .sum{margin-top:var(--s2);color:var(--muted)}
+.buy .pr{margin-top:var(--s4)}.buy .pr b{font-size:28px}
+.qty{margin-top:var(--s4)}.qty label{display:block;font-weight:600;font-size:16px;margin-bottom:var(--s2)}
+.qty .in{width:120px}
+.buy .acts{margin-top:var(--s4)}.buy .acts .btn{display:block;width:100%;margin:0 0 12px}
+.tabs{margin-top:var(--s6);border-bottom:2px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:12px 4px;margin-right:var(--s4);font:700 18px/1.2 "Public Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:48px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc);color:var(--acc)}
+.tp{margin-top:var(--s4)}
+.items{list-style:none;margin:0;padding:0}
+.items li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:var(--s3) var(--s4);margin-bottom:var(--s2)}
+.items b{display:block;font-size:19px}.items span{color:var(--muted);font-size:17px}
+.spec{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+.spec th,.spec td{text-align:left;padding:14px var(--s4);border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{width:34%;font-weight:700}
+.note{color:var(--muted);font-size:16px;margin-top:var(--s3);max-width:760px}
+/* forms */
+.card2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s5)}
+.card2 .h{font-size:24px;margin-bottom:var(--s3)}
+.f{margin-top:var(--s3)}.f label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+.f .in[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-size:16px;font-weight:600;margin-top:6px}
+.hint{color:var(--muted);font-size:16px;margin-top:6px}
+textarea.in{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
+.co{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s4);align-items:start}
+.pay{margin:var(--s3) 0 0;padding:0;border:0}.pay legend{font-weight:700;font-size:18px;padding:0 0 4px}
+.po{display:block;border:2px solid #6D7986;border-radius:10px;padding:14px var(--s3);margin-top:10px;cursor:pointer;background:#fff}
+.po input{margin-right:10px;width:20px;height:20px;vertical-align:-4px;accent-color:var(--acc)}
+.po:has(input:checked){border-color:var(--ink);background:#F7F9FA}
+.po small{display:block;color:var(--muted);font-size:16px;margin-left:30px}
+.sumbox{background:var(--ink);color:#fff;border-radius:12px;padding:var(--s5)}
+.sumbox .h{font-size:24px}
+.line{padding:var(--s3) 0;border-bottom:1px solid #34414F}
+.line b{display:block;font-size:18px}.line .m{color:#DCE3E8;font-size:16px;margin-top:4px}
+.line .btn{margin:10px 8px 0 0}
+.tot{margin-top:var(--s3);font-size:16px;color:#DCE3E8}.tot b{display:block;font:700 28px/1.2 Sora,sans-serif;color:#fff;margin-top:4px}
+.sumbox .btn{margin-top:var(--s4)}
+.sumbox a{color:var(--accl)}
+/* orders */
+.ord{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s4);margin-bottom:var(--s3)}
+.ord .t{font:700 22px/1.2 Sora,sans-serif}.ord .st{display:inline-block;margin-left:12px;font:700 16px/1.2 "Public Sans",sans-serif;color:var(--acc)}
+.ord .it{color:var(--muted);margin:6px 0 var(--s3)}
+.steps{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.steps li{border-top:6px solid var(--line);padding-top:10px;font-weight:600;font-size:16px;color:var(--muted)}
+.steps li.on{border-top-color:var(--acc);color:var(--ink)}
+.steps li.on:before{content:"Done: ";font-weight:400}
+/* footer */
+.ftr{background:var(--ink);color:#DCE3E8;padding:var(--s5) var(--pad);font-size:16px}
+.ftr b{font:700 20px/1.2 Sora,sans-serif;color:#fff;display:block;margin-bottom:var(--s2)}
+.ftr a{color:#fff;margin-right:var(--s3);display:inline-block;padding:8px 0}
+.live{font-size:16px;color:var(--muted)}
+@media(max-width:1100px){.finder{grid-template-columns:minmax(0,1fr)}.finder .pic{min-height:0;aspect-ratio:16/9}.cat{grid-template-columns:minmax(0,1fr)}.kit,.co,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+.rail{position:sticky;top:0;bottom:auto;width:auto}.rail-in{position:static;height:auto;display:block;padding:12px 20px;overflow:visible}
+.rail .top{padding:6px 0 0;min-height:48px}.brand{padding-top:6px}.brand:before{top:4px}
+.menu{display:block;right:0;top:0}
+.rail nav,.rail .acct,.side{display:none}.rail.open nav{display:block;margin-top:var(--s3)}.rail.open .side{display:block}.rail.open .acct{display:block;margin-top:var(--s2)}
+.main{margin-left:0}
+}
+@media(max-width:640px){
+body{font-size:17px}.wrap{padding-top:var(--s4)}
+.finder .tx{padding:var(--s5) 20px}
+.sform .row{grid-template-columns:minmax(0,1fr)}
+.band{padding:var(--s5) 20px}.buy,.card2,.sumbox{padding:var(--s4) 20px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spec th{width:40%}.spec th,.spec td{padding:12px 14px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="rail" id="rail" data-feeling="organised"><div class="rail-in">
+ <div class="top"><a class="brand" href="?view=shop" data-go="shop">Your Solar</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="railnav">Menu</button></div>
+ <nav id="railnav" aria-label="Main">
+  <a href="?view=shop" data-go="shop">Kits</a>
+  <a href="?view=account" data-go="account">Business account</a>
+  <a href="?view=checkout" data-go="checkout">Basket <span id="bcount">(0)</span></a>
+  <a href="?view=quote" data-go="quote">Request a quote</a>
+ </nav>
+ <div class="side" id="side"><p class="sh">Browse by use</p><button class="rl" type="button" data-use="Roof array">Roof array</button><button class="rl" type="button" data-use="Backup power">Backup power</button><button class="rl" type="button" data-use="Remote site">Remote site</button><p class="sh">For business buyers</p><p class="st2">Trade pricing after sign-in. Bulk quotes. Pay by card, invoice or purchase order.</p></div>
+ <a class="acct" id="acct" href="?view=account" data-go="account">Sign in</a>
+</div></aside>
+<div class="main">
+<main id="main">
+
+<!-- SHOP -->
+<section data-v="shop" class="wrap">
+ <div class="finder" data-feeling="confident">
+  <div class="tx">
+   <h1 id="h-shop" tabindex="-1">Complete solar kits for business, every part in the box.</h1>
+   <p class="lede">Find the right kit by size, use and battery, see exactly what comes in the box, and order on trade terms.</p>
+   <form class="sform" id="sform" role="search" novalidate>
+    <label for="q">Search kits</label>
+    <div class="row"><input class="in" id="q" name="q" type="search" placeholder="For example: backup, roof, pallet" autocomplete="off"><button class="btn lt" type="submit">Search</button></div>
+   </form>
+   <p class="quick">Start with how you will use it:<br><button class="chip" type="button" data-use="Roof array">Roof array</button><button class="chip" type="button" data-use="Backup power">Backup power</button><button class="chip" type="button" data-use="Remote site">Remote site</button></p>
+  </div>
+  <div class="pic"><img src="img/hero.webp" width="1200" height="675" alt="Rows of dark solar panels on a flat warehouse roof at dawn, with an inverter fixed to the wall" fetchpriority="high"></div>
+ </div>
+ <div class="cat" id="results" data-feeling="informed">
+  <aside class="filt" aria-label="Filters">
+   <div class="h" role="heading" aria-level="2">Filters</div>
+   <fieldset><legend>System size</legend><button class="chip" type="button" data-f="size" data-val="Small" aria-pressed="false">Small</button><button class="chip" type="button" data-f="size" data-val="Medium" aria-pressed="false">Medium</button><button class="chip" type="button" data-f="size" data-val="Large" aria-pressed="false">Large</button></fieldset>
+   <fieldset><legend>Use</legend><button class="chip" type="button" data-f="use" data-val="Backup power" aria-pressed="false">Backup power</button><button class="chip" type="button" data-f="use" data-val="Roof array" aria-pressed="false">Roof array</button><button class="chip" type="button" data-f="use" data-val="Remote site" aria-pressed="false">Remote site</button></fieldset>
+   <fieldset><legend>Battery</legend><button class="chip" type="button" data-f="bat" data-val="With battery" aria-pressed="false">With battery</button><button class="chip" type="button" data-f="bat" data-val="No battery" aria-pressed="false">No battery</button></fieldset>
+   <button class="btn sm gh clr" type="button" id="clear">Clear filters</button>
+  </aside>
+  <div class="res">
+   <div class="h" role="heading" aria-level="2" id="count" tabindex="-1">5 kits</div>
+   <div class="grid" id="grid"></div>
+   <div class="empty" id="none" hidden><div class="h" role="heading" aria-level="3">No kit matches those filters</div><p class="note">Clear the filters to see every kit, or tell us what you need and we will find it.</p><p class="acts"><button class="btn sm" type="button" id="clear2">Clear filters</button><a class="btn sm gh" href="?view=quote" data-go="quote">Request a quote</a></p></div>
+  </div>
+ </div>
+ <div class="band dk" data-feeling="supported">
+  <div class="h" role="heading" aria-level="2">Buying for more than one site?</div>
+  <p>Ask for a bulk quote and we will price the kits together. Trade pricing shows once you sign in, and orders can be paid on invoice or with a purchase order.</p>
+  <a class="btn lt" href="?view=quote" data-go="quote">Request a bulk quote</a>
+ </div>
+</section>
+
+<!-- KIT -->
+<section data-v="kit" class="wrap" hidden>
+ <p class="crumb"><a href="?view=shop" data-go="shop">Kits</a> / <span id="crumb"></span></p>
+ <div class="kit" data-feeling="informed">
+  <div class="ph"><img id="kimg" width="800" height="600" alt=""></div>
+  <div class="buy">
+   <div class="pg" role="heading" aria-level="1" id="h-kit" tabindex="-1"></div>
+   <p class="sum" id="ksum"></p>
+   <div class="pr" id="kpr"></div>
+   <div class="qty"><label for="kq">Quantity</label><input class="in" id="kq" type="number" min="1" max="99" value="1" inputmode="numeric"></div>
+   <div class="acts"><button class="btn" type="button" id="kadd">Add to basket</button><a class="btn gh" id="kquote" href="?view=quote" data-go="quote">Request a bulk quote</a></div>
+   <p class="live" id="kmsg" role="status"></p>
+  </div>
+ </div>
+ <div class="tabs" role="tablist" aria-label="Kit details">
+  <button type="button" role="tab" id="t-box" aria-controls="p-box" aria-selected="true" data-tab="box">What is in the box</button><button type="button" role="tab" id="t-spec" aria-controls="p-spec" aria-selected="false" data-tab="spec" tabindex="-1">Specs</button><button type="button" role="tab" id="t-del" aria-controls="p-del" aria-selected="false" data-tab="del" tabindex="-1">Delivery and payment</button>
+ </div>
+ <div class="tp" role="tabpanel" id="p-box" aria-labelledby="t-box"><ul class="items" id="kbox"></ul></div>
+ <div class="tp" role="tabpanel" id="p-spec" aria-labelledby="t-spec" hidden><table class="spec"><tbody id="kspec"></tbody></table><p class="note">Output, battery capacity and warranty are set by the business for each kit.</p></div>
+ <div class="tp" role="tabpanel" id="p-del" aria-labelledby="t-del" hidden>
+  <ul class="items"><li><b>Delivery</b><span>Cost and lead time are quoted for your site before the order is confirmed.</span></li><li><b>Pay on your terms</b><span>Pay by card, on invoice with account terms, or with a purchase order number.</span></li><li><b>Trade pricing</b><span>Sign in to a business account to see trade prices on every kit.</span></li></ul>
+ </div>
+</section>
+
+<!-- ACCOUNT -->
+<section data-v="account" class="wrap" hidden>
+ <div class="pg" role="heading" aria-level="1" id="h-account" tabindex="-1">Business account</div>
+ <p class="note" id="acsub"></p>
+ <div class="two" id="authbox" data-feeling="supported" style="margin-top:24px">
+  <form class="card2" id="fcreate" novalidate>
+   <div class="h" role="heading" aria-level="2">Create a business account</div>
+   <div class="f"><label for="c-co">Company name</label><input class="in" id="c-co" name="co" autocomplete="organization" required data-msg="Enter your company name."><p class="err" hidden></p></div>
+   <div class="f"><label for="c-nm">Your name</label><input class="in" id="c-nm" name="nm" autocomplete="name" required data-msg="Enter your name."><p class="err" hidden></p></div>
+   <div class="f"><label for="c-em">Work email</label><input class="in" id="c-em" name="em" type="email" autocomplete="email" required data-msg="Enter a work email, like name@company.com."><p class="err" hidden></p></div>
+   <div class="f"><label for="c-pw">Password</label><input class="in" id="c-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required data-msg="Choose a password of at least 8 characters."><p class="hint">At least 8 characters.</p><p class="err" hidden></p></div>
+   <p style="margin-top:24px"><button class="btn" type="submit">Create account</button></p>
+  </form>
+  <form class="card2" id="fsign" novalidate>
+   <div class="h" role="heading" aria-level="2">Sign in</div>
+   <p class="note" style="margin-top:0">Already have an account? Sign in to see trade prices, invoice terms and your orders.</p>
+   <div class="f"><label for="s-em">Work email</label><input class="in" id="s-em" name="em" type="email" autocomplete="email" required data-msg="Enter your work email."><p class="err" hidden></p></div>
+   <div class="f"><label for="s-pw">Password</label><input class="in" id="s-pw" name="pw" type="password" autocomplete="current-password" required data-msg="Enter your password."><p class="err" hidden></p></div>
+   <p style="margin-top:24px"><button class="btn" type="submit">Sign in</button></p>
+  </form>
+ </div>
+ <div id="dash" hidden data-feeling="organised" style="margin-top:24px">
+  <div class="band dk" style="margin-top:0"><div class="h" role="heading" aria-level="2" id="dwel">Welcome back</div><p>Trade prices now show on every kit, and you can pay by invoice or purchase order at checkout.</p><a class="btn lt" href="?view=shop" data-go="shop">Browse kits</a> <button class="btn gh" type="button" id="signout" style="margin-top:16px">Sign out</button></div>
+  <div class="h" role="heading" aria-level="2" style="font-size:26px;margin:32px 0 16px">Your orders</div>
+  <div id="olist"></div>
+ </div>
+</section>
+
+<!-- CHECKOUT -->
+<section data-v="checkout" class="wrap" hidden>
+ <div class="pg" role="heading" aria-level="1" id="h-checkout" tabindex="-1">Checkout</div>
+ <div class="co" id="cogrid" data-feeling="confident" style="margin-top:24px">
+  <form class="card2" id="fco" novalidate>
+   <div class="h" role="heading" aria-level="2">Company and delivery</div>
+   <div class="f"><label for="o-co">Company name</label><input class="in" id="o-co" autocomplete="organization" required data-msg="Enter your company name."><p class="err" hidden></p></div>
+   <div class="f"><label for="o-nm">Contact name</label><input class="in" id="o-nm" autocomplete="name" required data-msg="Enter a contact name."><p class="err" hidden></p></div>
+   <div class="f"><label for="o-em">Work email</label><input class="in" id="o-em" type="email" autocomplete="email" required data-msg="Enter a work email, like name@company.com."><p class="err" hidden></p></div>
+   <div class="f"><label for="o-ad">Delivery address</label><input class="in" id="o-ad" autocomplete="street-address" required data-msg="Enter the delivery address for the site."><p class="err" hidden></p></div>
+   <fieldset class="pay"><legend>Payment</legend>
+    <label class="po"><input type="radio" name="pay" value="card" checked>Card<small>Pay now with a business card.</small></label>
+    <label class="po"><input type="radio" name="pay" value="inv">Invoice, account terms<small>For business accounts. The invoice follows the order.</small></label>
+    <label class="po"><input type="radio" name="pay" value="po">Purchase order<small>Give us your purchase order number.</small></label>
+   </fieldset>
+   <div id="payc">
+    <div class="f"><label for="o-cn">Card number</label><input class="in" id="o-cn" inputmode="numeric" autocomplete="cc-number" data-msg="Enter the card number." data-need="card"><p class="err" hidden></p></div>
+    <div class="two" style="gap:16px"><div class="f"><label for="o-ex">Expiry</label><input class="in" id="o-ex" autocomplete="cc-exp" placeholder="MM/YY" data-msg="Enter the expiry date." data-need="card"><p class="err" hidden></p></div><div class="f"><label for="o-cv">Security code</label><input class="in" id="o-cv" inputmode="numeric" autocomplete="cc-csc" data-msg="Enter the security code." data-need="card"><p class="err" hidden></p></div></div>
+   </div>
+   <div id="payp" hidden><div class="f"><label for="o-po">Purchase order number</label><input class="in" id="o-po" data-msg="Enter your purchase order number." data-need="po"><p class="err" hidden></p></div></div>
+   <div id="payi" hidden><p class="note">An invoice with account terms is issued for business accounts. Sign in first if you have not yet.</p></div>
+   <p class="err" id="coerr" role="alert" hidden></p>
+   <p style="margin-top:24px"><button class="btn" type="submit">Place order</button></p>
+  </form>
+  <div class="sumbox" id="sumbox"><div class="h" role="heading" aria-level="2">Your basket</div><div id="lines"></div><div class="tot">Total<b id="total">$0</b></div><p class="tot" id="tnote"></p></div>
+ </div>
+ <div class="card2" id="codone" role="status" hidden data-feeling="supported" style="margin-top:24px"><div class="h" role="heading" aria-level="2" id="codt">Your order is placed</div><p class="note" id="codp"></p><p class="acts"><a class="btn" href="?view=account&in=1" data-go="account" data-in="1">Track this order</a> <a class="btn gh" href="?view=shop" data-go="shop">Back to kits</a></p></div>
+</section>
+
+<!-- QUOTE -->
+<section data-v="quote" class="wrap" hidden>
+ <div class="pg" role="heading" aria-level="1" id="h-quote" tabindex="-1">Request a quote</div>
+ <p class="note">Tell us what you need and for how many sites. We reply with trade pricing and lead times.</p>
+ <div class="co" style="margin-top:24px" data-feeling="supported" id="qgrid">
+  <form class="card2" id="fq" novalidate>
+   <div class="f" style="margin-top:0"><label for="q-co">Company name</label><input class="in" id="q-co" autocomplete="organization" required data-msg="Enter your company name."><p class="err" hidden></p></div>
+   <div class="f"><label for="q-em">Work email</label><input class="in" id="q-em" type="email" autocomplete="email" required data-msg="Enter a work email, like name@company.com."><p class="err" hidden></p></div>
+   <div class="f"><label for="q-k">Kit</label><select class="in" id="q-k"></select></div>
+   <div class="f"><label for="q-n">How many kits</label><input class="in" id="q-n" type="number" min="1" value="10" inputmode="numeric" required data-msg="Enter how many kits you need."><p class="err" hidden></p></div>
+   <div class="f"><label for="q-lo">Delivery location</label><input class="in" id="q-lo" required data-msg="Enter where the kits are going."><p class="err" hidden></p></div>
+   <div class="f"><label for="q-nt">Anything else we should know</label><textarea class="in" id="q-nt"></textarea></div>
+   <p style="margin-top:24px"><button class="btn" type="submit">Send request</button></p>
+  </form>
+  <div class="sumbox"><div class="h" role="heading" aria-level="2">Bulk and trade orders</div><p style="margin-top:12px;color:#DCE3E8">Trade pricing, invoice terms and purchase orders are available to business accounts.</p><a class="btn lt" href="?view=account" data-go="account">Create a business account</a></div>
+ </div>
+ <div class="card2" id="qdone" role="status" hidden style="margin-top:24px"><div class="h" role="heading" aria-level="2">Your request is in</div><p class="note" id="qdp"></p><p class="acts"><a class="btn" href="?view=shop" data-go="shop">Back to kits</a></p></div>
+</section>
+
+</main>
+<footer class="ftr"><b>Your Solar</b><p>Solar kits for business.</p><p><a href="?view=shop" data-go="shop">Kits</a><a href="?view=account" data-go="account">Business account</a><a href="?view=quote" data-go="quote">Request a quote</a></p></footer>
+</div>
+</div>
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var NAME="Your Solar";
+var BOX={p:["Solar panels","Framed panels, ready to fix to the rails."],i:["Inverter","Turns the panels' power into power your building can use."],b:["Battery","Stores power for use when the sun is down."],c:["Cable sets","Join the panels to the inverter and the battery."],r:["Mounting rails","Aluminium rails that hold the panels on the roof."],f:["Ground-mount frame","Holds the panels at an angle on open ground."]};
+var K={
+k1:{n:"Roof Starter Kit",use:"Roof array",bat:"No battery",size:"Medium",list:3400,sum:"Panels, an inverter, cables and mounting rails for a business roof.",alt:"Roof Starter Kit laid out on a warehouse floor: four stacked panels, one inverter, two cable coils and aluminium mounting rails.",box:[["4 solar panels",BOX.p[1]],["1 inverter",BOX.i[1]],["2 cable sets",BOX.c[1]],["Mounting rails",BOX.r[1]]],spec:[["Panels","4"],["Inverter","1"],["Battery","None"],["Cable sets","2"],["Mounting","Aluminium rails for a roof"]]},
+k2:{n:"Backup Starter Kit",use:"Backup power",bat:"With battery",size:"Small",list:4900,sum:"A small kit with a battery, so the lights stay on when the grid does not.",alt:"Backup Starter Kit laid out on a warehouse floor: three panels, one tall inverter, one grey battery box, two cable coils and rails.",box:[["3 solar panels",BOX.p[1]],["1 inverter",BOX.i[1]],["1 battery",BOX.b[1]],["2 cable sets",BOX.c[1]],["Mounting rails",BOX.r[1]]],spec:[["Panels","3"],["Inverter","1"],["Battery","1"],["Cable sets","2"],["Mounting","Aluminium rails for a roof"]]},
+k3:{n:"Roof Pallet Kit",use:"Roof array",bat:"No battery",size:"Large",list:9800,sum:"A full pallet of panels with an inverter for a large business roof.",alt:"Roof Pallet Kit on a warehouse floor: a pallet of stacked panels, one inverter, four cable coils and aluminium rails.",box:[["A pallet of solar panels",BOX.p[1]],["1 inverter",BOX.i[1]],["4 cable sets",BOX.c[1]],["Mounting rails",BOX.r[1]]],spec:[["Panels","A full pallet"],["Inverter","1"],["Battery","None"],["Cable sets","4"],["Mounting","Aluminium rails for a roof"]]},
+k4:{n:"Roof Pallet Kit with Storage",use:"Backup power",bat:"With battery",size:"Large",list:14600,sum:"A full pallet of panels with two batteries for a large site that cannot go dark.",alt:"Roof Pallet Kit with Storage on a warehouse floor: a pallet of stacked panels, one tall inverter, two white battery units, four cable coils and rails.",box:[["A pallet of solar panels",BOX.p[1]],["1 inverter",BOX.i[1]],["2 batteries",BOX.b[1]],["4 cable sets",BOX.c[1]],["Mounting rails",BOX.r[1]]],spec:[["Panels","A full pallet"],["Inverter","1"],["Battery","2"],["Cable sets","4"],["Mounting","Aluminium rails for a roof"]]},
+k5:{n:"Remote Site Kit",use:"Remote site",bat:"With battery",size:"Small",list:3900,sum:"Power for a site with no grid: panels on a ground frame, a battery and an inverter.",alt:"Remote Site Kit on a warehouse floor: two panels on a ground-mount frame, a tall grey battery cabinet, a white inverter box and a cable coil.",box:[["2 solar panels",BOX.p[1]],["Ground-mount frame",BOX.f[1]],["1 battery cabinet",BOX.b[1]],["1 inverter",BOX.i[1]],["1 cable set",BOX.c[1]]],spec:[["Panels","2"],["Inverter","1"],["Battery","1 cabinet"],["Cable sets","1"],["Mounting","Ground-mount frame"]]}
+};
+var IDS=["k1","k2","k3","k4","k5"];
+var TRADE=0.9;
+var state={signed:false,co:"",cart:{},placed:[],f:{size:"",use:"",bat:"",q:""},kid:"k1",view:"shop",next:2043};
+var T={shop:"Solar kits for business",kit:"",account:"Business account",checkout:"Checkout",quote:"Request a quote"};
+function money(n){return"$"+Math.round(n).toLocaleString("en-US")}
+function unit(id){return state.signed?K[id].list*TRADE:K[id].list}
+function priceHTML(id){var k=K[id];
+ if(state.signed)return'<s>List '+money(k.list)+'</s><b>Trade price '+money(k.list*TRADE)+'</b>';
+ return'List price<b>'+money(k.list)+'</b><a href="?view=account" data-go="account">Sign in for trade price</a>'}
+function cartCount(){var n=0;for(var k in state.cart)n+=state.cart[k];return n}
+function updBadge(){$("#bcount").textContent="("+cartCount()+")";var a=$("#acct");a.textContent=state.signed?"Your account":"Sign in"}
+function match(id){var k=K[id],f=state.f,q=f.q.trim().toLowerCase();
+ if(f.size&&k.size!==f.size)return false;if(f.use&&k.use!==f.use)return false;if(f.bat&&k.bat!==f.bat)return false;
+ if(q){var hay=(k.n+" "+k.use+" "+k.bat+" "+k.size+" "+k.sum).toLowerCase();return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1})}
+ return true}
+function renderCards(){
+ var ids=IDS.filter(match);
+ $("#grid").innerHTML=ids.map(function(id,i){var k=K[id];return'<article class="card"><div class="ph"><img src="img/'+id+'.webp" width="800" height="600" alt="'+k.alt+'"'+(i>1?' loading="lazy"':'')+'></div><div class="b"><h3><a href="?view=kit&k='+id+'" data-go="kit" data-k="'+id+'">'+k.n+'</a></h3><p class="tags">'+k.use+' / '+k.bat+' / '+k.size+'</p><div class="pr">'+priceHTML(id)+'</div><p class="acts"><a class="btn sm" href="?view=kit&k='+id+'" data-go="kit" data-k="'+id+'">View kit</a><button class="btn sm gh" type="button" data-add="'+id+'">Add to basket</button></p></div></article>'}).join("");
+ $("#grid").hidden=!ids.length;$("#none").hidden=!!ids.length;
+ $("#count").textContent=ids.length===IDS.length?"5 kits":ids.length+(ids.length===1?" kit matches":" kits match");
+ $$("[data-f]").forEach(function(b){b.setAttribute("aria-pressed",String(state.f[b.getAttribute("data-f")]===b.getAttribute("data-val")))});
+}
+function renderKit(){var id=state.kid,k=K[id];
+ $("#h-kit").textContent=k.n;$("#crumb").textContent=k.n;$("#ksum").textContent=k.sum;
+ var im=$("#kimg");im.src="img/"+id+".webp";im.alt=k.alt;
+ $("#kpr").innerHTML=priceHTML(id);$("#kquote").setAttribute("data-k",id);$("#kq").value=1;$("#kmsg").textContent="";
+ $("#kbox").innerHTML=k.box.map(function(r){return"<li><b>"+r[0]+"</b><span>"+r[1]+"</span></li>"}).join("");
+ var rows=[["System size",k.size],["Best for",k.use],["Battery",k.bat]].concat(k.spec);
+ $("#kspec").innerHTML=rows.map(function(r){return"<tr><th scope=row>"+r[0]+"</th><td>"+r[1]+"</td></tr>"}).join("");
+ tab("box");
+}
+function tab(t){["box","spec","del"].forEach(function(x){var on=x===t;$("#t-"+x).setAttribute("aria-selected",String(on));$("#t-"+x).tabIndex=on?0:-1;$("#p-"+x).hidden=!on})}
+function addCart(id,n){state.cart[id]=Math.min(99,(state.cart[id]||0)+n);updBadge()}
+function renderCheckout(){
+ var ids=Object.keys(state.cart).filter(function(k){return state.cart[k]>0}),tot=0;
+ $("#lines").innerHTML=ids.length?ids.map(function(id){var q=state.cart[id],l=unit(id)*q;tot+=l;return'<div class="line"><b>'+K[id].n+'</b><div class="m">'+q+' x '+money(unit(id))+' = '+money(l)+'</div><button class="btn sm lt" type="button" data-q="'+id+'" data-d="-1" aria-label="One fewer '+K[id].n+'">Fewer</button><button class="btn sm lt" type="button" data-q="'+id+'" data-d="1" aria-label="One more '+K[id].n+'">More</button><button class="btn sm gh" type="button" data-rm="'+id+'" aria-label="Remove '+K[id].n+'">Remove</button></div>'}).join(""):'<p style="margin:16px 0;color:#DCE3E8">Your basket is empty. <a href="?view=shop" data-go="shop">Choose a kit</a>.</p>';
+ $("#total").textContent=money(tot);
+ $("#tnote").innerHTML=(state.signed?"Trade prices applied. ":'List prices. <a href="?view=account" data-go="account">Sign in for trade prices</a>. ')+"Delivery is quoted for your site after the order.";
+ if(state.signed){if(!$("#o-co").value)$("#o-co").value=state.co;}
+ payUI();$("#coerr").hidden=true;
+}
+function payUI(){var v=$('input[name=pay]:checked').value;$("#payc").hidden=v!=="card";$("#payp").hidden=v!=="po";$("#payi").hidden=v!=="inv"}
+var STEPS=["Ordered","Packed","On its way","Delivered"];
+var SEED=[{no:2041,step:2,items:"Roof Pallet Kit, 2 kits"},{no:2036,step:3,items:"Remote Site Kit, 1 kit"}];
+var openOrd={2041:true};
+function ordHTML(o){var open=!!openOrd[o.no];return'<div class="ord"><div><span class="t">Order '+o.no+'</span><span class="st">'+STEPS[o.step]+'</span></div><p class="it">'+o.items+'</p><button class="btn sm gh" type="button" data-track="'+o.no+'" aria-expanded="'+open+'">'+(open?"Hide tracking":"Show tracking")+'</button>'+(open?'<ol class="steps" aria-label="Order '+o.no+' progress">'+STEPS.map(function(s,i){return'<li'+(i<=o.step?' class="on"':'')+'>'+s+'</li>'}).join("")+'</ol>':'')+'</div>'}
+function renderAccount(){var s=state.signed;
+ $("#authbox").hidden=s;$("#dash").hidden=!s;
+ $("#acsub").textContent=s?"Trade prices are on. Your orders and where they are:":"Create a business account to see trade prices, pay on invoice and follow every order.";
+ if(s){$("#dwel").textContent="Welcome back, "+(state.co||"your team");$("#olist").innerHTML=state.placed.concat(SEED).map(ordHTML).join("")}
+}
+function show(v,push,k){
+ if(!T.hasOwnProperty(v))v="shop";
+ if(v==="kit"){if(k&&K[k])state.kid=k;renderKit()}
+ if(v==="shop")renderCards();
+ if(v==="account")renderAccount();
+ if(v==="checkout"){$("#cogrid").hidden=false;$("#codone").hidden=true;renderCheckout()}
+ if(v==="quote"){$("#qgrid").hidden=false;$("#qdone").hidden=true;$("#q-k").innerHTML=IDS.map(function(id){return'<option value="'+id+'">'+K[id].n+'</option>'}).join("")+'<option value="">Not sure yet</option>';if(k&&K[k])$("#q-k").value=k}
+ state.view=v;
+ $$("[data-v]").forEach(function(s){s.hidden=s.getAttribute("data-v")!==v});
+ var nav=v==="kit"?"shop":v;
+ $$("#railnav a").forEach(function(a){if(a.getAttribute("data-go")===nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=(v==="kit"?K[state.kid].n:T[v])+" | "+NAME+" (sample)";
+ $("#rail").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+ updBadge();
+ if(push){var q="?view="+v+(v==="kit"?"&k="+state.kid:"");try{history.replaceState(null,"",q)}catch(e){}}
+}
+function focusH(id){window.scrollTo(0,0);var h=$(id);if(h)h.focus({preventScroll:true})}
+function checkForm(f){var bad=null;
+ $$("input[data-msg],select[data-msg]",f).forEach(function(i){var need=i.getAttribute("data-need");var p=i.parentNode.querySelector(".err");var msg="";
+  if(need){var v=$('input[name=pay]:checked').value;if(v!==need){i.removeAttribute("aria-invalid");p.hidden=true;return}}
+  var val=i.value.trim();
+  if(!val)msg=i.getAttribute("data-msg");
+  else if(i.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val))msg=i.getAttribute("data-msg");
+  else if(i.type==="password"&&i.minLength>0&&val.length<i.minLength)msg=i.getAttribute("data-msg");
+  else if(i.type==="number"&&(+val<1))msg=i.getAttribute("data-msg");
+  if(msg){p.textContent=msg;p.hidden=false;i.setAttribute("aria-invalid","true");if(!bad)bad=i}else{p.hidden=true;i.removeAttribute("aria-invalid")}});
+ if(bad)bad.focus();return!bad}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[data-go]");
+ if(a){e.preventDefault();var v=a.getAttribute("data-go");if(a.getAttribute("data-in")){}show(v,true,a.getAttribute("data-k"));focusH("#h-"+v);return}
+ var b=e.target.closest("button");if(!b)return;
+ if(b.id==="menu"){var o=$("#rail").classList.toggle("open");b.setAttribute("aria-expanded",String(o));return}
+ if(b.hasAttribute("data-use")){if(state.view!=="shop"){show("shop",true)}state.f.use=b.getAttribute("data-use");renderCards();$("#count").scrollIntoView();$("#count").focus({preventScroll:true});return}
+ if(b.hasAttribute("data-f")){var g=b.getAttribute("data-f"),v2=b.getAttribute("data-val");state.f[g]=state.f[g]===v2?"":v2;renderCards();return}
+ if(b.id==="clear"||b.id==="clear2"){state.f={size:"",use:"",bat:"",q:""};$("#q").value="";renderCards();return}
+ if(b.hasAttribute("data-add")){addCart(b.getAttribute("data-add"),1);var t=b.textContent;b.textContent="Added to basket";setTimeout(function(){b.textContent=t},1600);return}
+ if(b.id==="kadd"){var n=Math.max(1,Math.min(99,parseInt($("#kq").value,10)||1));addCart(state.kid,n);$("#kmsg").textContent=n+" x "+K[state.kid].n+" added. Open Basket to check out.";return}
+ if(b.hasAttribute("data-tab")){tab(b.getAttribute("data-tab"));return}
+ if(b.hasAttribute("data-q")){var id=b.getAttribute("data-q");state.cart[id]=Math.max(0,(state.cart[id]||0)+parseInt(b.getAttribute("data-d"),10));if(!state.cart[id])delete state.cart[id];updBadge();renderCheckout();return}
+ if(b.hasAttribute("data-rm")){delete state.cart[b.getAttribute("data-rm")];updBadge();renderCheckout();return}
+ if(b.hasAttribute("data-track")){var no=b.getAttribute("data-track");openOrd[no]=!openOrd[no];renderAccount();var nb=$('[data-track="'+no+'"]');if(nb)nb.focus();return}
+ if(b.id==="signout"){state.signed=false;state.co="";updBadge();renderAccount();$("#h-account").focus();return}
+});
+document.querySelector(".tabs").addEventListener("keydown",function(e){var order=["box","spec","del"];var cur=order.indexOf(document.activeElement.getAttribute("data-tab"));if(cur<0)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=order[(cur+(e.key==="ArrowRight"?1:2))%3];tab(n);$("#t-"+n).focus();e.preventDefault()}});
+$("#sform").addEventListener("submit",function(e){e.preventDefault();state.f.q=$("#q").value;renderCards();$("#count").scrollIntoView();$("#count").focus({preventScroll:true})});
+$("#q").addEventListener("input",function(){state.f.q=this.value;renderCards()});
+$$('input[name=pay]').forEach(function(r){r.addEventListener("change",payUI)});
+$("#fcreate").addEventListener("submit",function(e){e.preventDefault();if(!checkForm(this))return;state.signed=true;state.co=$("#c-co").value.trim();updBadge();renderAccount();focusH("#h-account")});
+$("#fsign").addEventListener("submit",function(e){e.preventDefault();if(!checkForm(this))return;state.signed=true;state.co=state.co||"your team";updBadge();renderAccount();focusH("#h-account")});
+$("#fco").addEventListener("submit",function(e){e.preventDefault();var ids=Object.keys(state.cart);var er=$("#coerr");
+ if(!ids.length){er.textContent="Your basket is empty. Add a kit before you place the order.";er.hidden=false;return}
+ if(!checkForm(this))return;
+ var v=$('input[name=pay]:checked').value;
+ if(v==="inv"&&!state.signed){er.textContent="Invoice terms are for business accounts. Sign in or create an account, or choose card or purchase order.";er.hidden=false;return}
+ er.hidden=true;
+ var items=ids.map(function(id){return K[id].n+", "+state.cart[id]+(state.cart[id]>1?" kits":" kit")}).join("; ");
+ var no=state.next++;state.placed.unshift({no:no,step:0,items:items});openOrd[no]=true;state.cart={};updBadge();
+ $("#cogrid").hidden=true;$("#codone").hidden=false;
+ $("#codp").textContent="Order "+no+" is placed and paid by "+(v==="card"?"card":v==="inv"?"invoice on account terms":"purchase order")+". Follow it from your business account.";
+ window.scrollTo(0,0)});
+$("#fq").addEventListener("submit",function(e){e.preventDefault();if(!checkForm(this))return;
+ var k=$("#q-k").value;$("#qgrid").hidden=true;$("#qdone").hidden=false;
+ $("#qdp").textContent="Thank you, "+$("#q-co").value.trim()+". Your request for "+$("#q-n").value+" x "+(k?K[k].n:"a kit we will recommend")+" is in. We reply to "+$("#q-em").value.trim()+" with a price and lead time.";window.scrollTo(0,0)});
+var qs=new URLSearchParams(location.search);
+state.signed=false;
+show(qs.get("view")||"shop",false,qs.get("k"));
+})();
+</script>
+</body>
+</html>
