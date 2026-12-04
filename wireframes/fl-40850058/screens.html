@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Store: shop, delivery choice and brand kit</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Onest";src:url(fonts/onest.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --ink:#0F1115;--graphite:#1B1F26;--paper:#F2F3F5;--white:#FFFFFF;--line:#C9CDD3;--muted:#4B5059;--soft:#B6BBC4;
+  --signal:#FFD400;--signal-hover:#E6BF00;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;
+  --pad:80px;--body:18px;--lh:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Onest",system-ui,sans-serif;font-size:var(--body);line-height:var(--lh);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+h1{font-size:64px;line-height:68px}
+h2{font-size:40px;line-height:46px}
+h3{font-size:24px;line-height:30px;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--signal)}
+.dark :focus-visible,.bar :focus-visible,.hero-l :focus-visible{outline-color:var(--white);box-shadow:none}
+.skip{position:absolute;left:var(--s3);top:-80px;background:var(--signal);color:var(--ink);padding:var(--s2) var(--s3);font-weight:700;z-index:30}
+.skip:focus{top:var(--s2)}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+/* header */
+.bar{background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:0 var(--pad);height:72px;border-bottom:4px solid var(--signal)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--white)}
+.logo svg{width:32px;height:32px;flex:none}
+.bar nav{display:flex;gap:var(--s5);align-items:center}
+.bar nav a,.bar nav button{font:inherit;font-weight:600;font-size:17px;color:var(--white);background:none;border:0;border-bottom:3px solid transparent;padding:var(--s2) 0;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:var(--s2)}
+.bar nav [aria-current=page]{border-bottom-color:var(--signal)}
+.count{background:var(--signal);color:var(--ink);min-width:26px;height:26px;display:inline-grid;place-items:center;font-size:15px;font-weight:800;padding:0 6px}
+/* buttons */
+.btn{font:inherit;font-weight:700;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:52px;padding:0 var(--s4);border:2px solid var(--ink);background:var(--signal);color:var(--ink);text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--signal-hover)}
+.btn.ink{background:var(--ink);color:var(--white)}
+.btn.ink:hover{background:var(--graphite)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--white)}
+.btn.sm{min-height:44px;font-size:16px;padding:0 var(--s3)}
+.hero-l .btn.ghost{color:var(--white);border-color:var(--white)}
+.hero-l .btn.ghost:hover{background:var(--graphite)}
+.view{display:none}
+.view.on{display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:560px;border-bottom:2px solid var(--ink)}
+.hero-l{background:var(--ink);color:var(--white);padding:var(--s8) var(--pad) var(--s7);display:flex;flex-direction:column;justify-content:center;gap:var(--s5)}
+.hero-l h1 mark{background:linear-gradient(transparent 62%,var(--signal) 62%);color:inherit;padding:0}
+.hero-l p{color:var(--soft);max-width:440px}
+.hero-l .row{display:flex;gap:var(--s3);flex-wrap:wrap}
+.hero-r{position:relative;overflow:hidden;background:var(--graphite)}
+.hero-r img{width:100%;height:100%;object-fit:cover}
+/* choice strip */
+.choice{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--ink);background:var(--white)}
+.choice>div{padding:var(--s5) var(--pad);display:flex;gap:var(--s4);align-items:flex-start}
+.choice>div+div{border-left:2px solid var(--ink)}
+.choice svg{width:44px;height:44px;flex:none}
+.choice h3{margin-bottom:var(--s1)}
+.choice p{color:var(--muted)}
+/* shop */
+.shop{display:grid;grid-template-columns:240px 1fr;gap:var(--s7);padding:var(--s7) var(--pad) var(--s8);align-items:start}
+.rail{position:sticky;top:var(--s4)}
+.rail h2{font-size:28px;line-height:34px;margin-bottom:var(--s3)}
+.rail ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rail li button{font:inherit;font-weight:600;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:var(--s3) var(--s2);min-height:52px;cursor:pointer;display:flex;justify-content:space-between;color:var(--ink)}
+.rail li button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.rail li button:hover:not([aria-pressed=true]){background:var(--white)}
+.ledger{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ledger li{display:grid;grid-template-columns:160px 1fr auto;gap:var(--s5);align-items:center;padding:var(--s4) 0;border-bottom:2px solid var(--ink)}
+.ledger li[hidden]{display:none}
+.ledger img{width:160px;height:160px;object-fit:cover;background:var(--white)}
+.ledger h3 a{text-decoration:none}
+.ledger h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--signal)}
+.ledger p{color:var(--muted);margin-top:var(--s1)}
+.buy{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3)}
+.price{font-weight:800;font-size:28px;line-height:32px;font-variant-numeric:tabular-nums}
+/* product */
+.crumb{padding:var(--s4) var(--pad) 0}
+.crumb a{font-weight:600}
+.pdp{display:grid;grid-template-columns:7fr 5fr;gap:var(--s7);padding:var(--s4) var(--pad) var(--s8);align-items:start}
+.pdp-img{background:var(--white);border:2px solid var(--ink)}
+.pdp-img img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.pdp-r{display:flex;flex-direction:column;gap:var(--s4)}
+.pdp-r .price{font-size:36px;line-height:40px}
+.spec{border-top:2px solid var(--ink);margin:0}
+.spec div{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0;font-weight:600;text-align:right}
+.qty{display:inline-flex;border:2px solid var(--ink);background:var(--white)}
+.qty button{font:inherit;font-weight:700;width:52px;min-height:52px;border:0;background:none;cursor:pointer;font-size:22px}
+.qty button:hover{background:var(--signal)}
+.qty output{min-width:56px;display:grid;place-items:center;font-weight:700;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.row{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.status{color:var(--muted);min-height:28px}
+/* delivery box */
+.box{border:2px solid var(--ink);background:var(--white);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.box h3{font-size:22px}
+label,.lab{font-weight:600;display:block;margin-bottom:var(--s1)}
+input[type=text],input[type=email]{font:inherit;width:100%;min-height:52px;padding:0 var(--s3);border:2px solid var(--ink);background:var(--white);color:var(--ink);border-radius:0}
+.field{display:flex;flex-direction:column}
+.hint{color:var(--muted);font-size:16px;line-height:24px}
+.msg{font-weight:600;min-height:28px}
+.msg.ok::before{content:"";display:inline-block;width:12px;height:12px;background:var(--ink);margin-right:10px;box-shadow:inset 0 0 0 3px var(--signal)}
+.msg.no{border-left:6px solid var(--ink);padding-left:var(--s3)}
+.pc{display:flex;gap:var(--s2);align-items:flex-end}
+.pc .field{flex:1}
+/* checkout */
+.co{display:grid;grid-template-columns:1fr 420px;gap:var(--s7);padding:var(--s6) var(--pad) var(--s8);align-items:start}
+.co-main{display:flex;flex-direction:column;gap:var(--s6)}
+.co-main h1{font-size:48px;line-height:52px}
+.blk{border-top:2px solid var(--ink);padding-top:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.blk>h2{font-size:28px;line-height:34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.opt{display:grid;grid-template-columns:28px 1fr auto;gap:var(--s3);align-items:start;padding:var(--s3) var(--s4);border:2px solid var(--ink);background:var(--white);cursor:pointer}
+.opt:has(input:checked){background:var(--signal)}
+.opt input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink)}
+.opt b{display:block;font-weight:700}
+.opt small{display:block;font-size:16px;line-height:24px;color:var(--muted)}
+.opt:has(input:checked) small{color:var(--ink)}
+.opt .price{font-size:22px;line-height:28px}
+.stack{display:flex;flex-direction:column;gap:var(--s2)}
+.sub{margin-left:var(--s5);display:flex;flex-direction:column;gap:var(--s3);border-left:6px solid var(--ink);padding-left:var(--s4)}
+.sub[hidden]{display:none}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.slots .opt{grid-template-columns:24px 1fr;padding:var(--s3)}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.days .opt{grid-template-columns:24px 1fr;padding:var(--s3)}
+.slip{background:var(--ink);color:var(--white);padding:var(--s5);position:sticky;top:var(--s4);display:flex;flex-direction:column;gap:var(--s3);border-top:12px solid var(--signal)}
+.slip h2{font-size:28px;line-height:34px}
+.slip ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s3)}
+.slip li{display:grid;grid-template-columns:64px 1fr auto;gap:var(--s3);align-items:center}
+.slip li img{width:64px;height:64px;object-fit:cover;background:var(--white)}
+.slip li small{display:block;color:var(--soft);font-size:16px;line-height:22px}
+.slip .rm{font:inherit;font-size:16px;background:none;border:0;color:var(--white);text-decoration:underline;cursor:pointer;padding:0;min-height:32px}
+.sum{border-top:2px dashed var(--soft);padding-top:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.sum div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.sum .tot{font-weight:800;font-size:28px;line-height:34px;border-top:2px solid var(--white);padding-top:var(--s3);margin-top:var(--s2)}
+.slip .hint{color:var(--soft)}
+.err{font-weight:700;color:var(--ink);background:var(--signal);padding:var(--s2) var(--s3);display:none}
+.err.on{display:block}
+.done{padding:var(--s8) var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:var(--s7);align-items:start}
+.done .box{background:var(--white)}
+/* kit */
+.kit{padding-bottom:var(--s8)}
+.kit-h{background:var(--ink);color:var(--white);padding:var(--s7) var(--pad);border-bottom:4px solid var(--signal)}
+.kit-h p{color:var(--soft);max-width:640px;margin-top:var(--s3)}
+.kit-nav{display:flex;gap:var(--s2);padding:var(--s3) var(--pad);background:var(--white);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.kit-nav a{font-weight:600;text-decoration:none;padding:0 var(--s3);min-height:44px;display:inline-flex;align-items:center;border:2px solid transparent}
+.kit-nav a:hover{border-color:var(--ink)}
+.sec{padding:var(--s7) var(--pad) 0;display:flex;flex-direction:column;gap:var(--s5);scroll-margin-top:72px}
+.sec>h2{border-top:2px solid var(--ink);padding-top:var(--s4)}
+.sec .lead{color:var(--muted);max-width:720px}
+.plates{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5)}
+.plate{border:2px solid var(--ink);background:var(--white);padding:var(--s5);display:grid;place-items:center;min-height:300px}
+.clear{position:relative;padding:48px;outline:2px dashed var(--ink);outline-offset:-1px;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(15,17,21,.05) 10px 11px)}
+.clear .logo{color:var(--ink);background:var(--white);font-size:44px}
+.clear .logo svg{width:64px;height:64px}
+.clear i{position:absolute;font-style:normal;font-weight:700;font-size:16px;background:var(--signal);padding:0 6px;line-height:22px}
+.clear i:nth-of-type(1){left:50%;top:12px;transform:translateX(-50%)}
+.clear i:nth-of-type(2){left:8px;top:50%;transform:translateY(-50%)}
+.rules{display:flex;flex-direction:column;gap:var(--s3);justify-content:center}
+.rules h3{margin-bottom:var(--s1)}
+.rules ul,.lay ul{margin:0;padding-left:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.dd{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.dd figure{margin:0;border:2px solid var(--ink);background:var(--white)}
+.dd .t{height:150px;display:grid;place-items:center;overflow:hidden}
+.dd .t .logo{font-size:22px;color:var(--ink)}
+.dd .t .logo svg{width:32px;height:32px}
+.dd figcaption{border-top:2px solid var(--ink);padding:var(--s2) var(--s3);font-weight:600;font-size:16px;line-height:24px;display:flex;gap:var(--s2);align-items:center}
+.dd figcaption::before{content:"";width:14px;height:14px;flex:none}
+.dd .yes figcaption::before{background:var(--signal);box-shadow:inset 0 0 0 3px var(--ink)}
+.dd .no figcaption::before{background:linear-gradient(45deg,transparent 42%,var(--ink) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--ink) 42% 58%,transparent 58%)}
+.dd .stretch .logo{transform:scaleX(1.5)}
+.dd .tilt .logo{transform:rotate(-12deg)}
+.dd .recolor .logo{filter:hue-rotate(160deg)}
+.dd .busy{background:url(img/throw.webp) center/cover}
+.dd .busy .logo{color:var(--ink)}
+.dd .dark{background:var(--ink)}
+.dd .dark .logo{color:var(--white)}
+.dd .tight{background:var(--white)}
+.dd .tight .logo{background:var(--signal);padding:0 2px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:2px solid var(--ink)}
+.sw>div{display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;padding:var(--s3)}
+.sw>div+div{border-left:2px solid var(--ink)}
+.sw b{font-size:22px;line-height:28px}
+.sw span{font-size:16px;line-height:24px}
+.sw .tint{margin-top:var(--s3);font-size:15px;line-height:22px}
+.type{border-top:2px solid var(--ink)}
+.type>div{display:grid;grid-template-columns:200px 1fr;gap:var(--s4);align-items:baseline;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.type small{font-size:16px;line-height:24px;color:var(--muted)}
+.lay{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5)}
+.grid12{border:2px solid var(--ink);background:var(--white);padding:var(--s3);display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:220px}
+.grid12 i{background:rgba(255,212,0,.55);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.steps{display:flex;align-items:flex-end;gap:var(--s3);margin-top:var(--s3);flex-wrap:wrap}
+.lay>*,.plates>*{min-width:0}
+.steps span{background:var(--ink);display:block}
+.cat{display:grid;grid-template-columns:5fr 7fr;border:2px solid var(--ink);background:var(--white)}
+.cat img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.cat>div{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);justify-content:center}
+footer{background:var(--ink);color:var(--white);padding:var(--s6) var(--pad);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;align-items:center}
+footer p{color:var(--soft);font-size:16px;line-height:24px;max-width:520px}
+footer a{color:var(--white)}
+@media (max-width:900px){
+  :root{--pad:20px;--body:17px;--lh:26px}
+  h1{font-size:40px;line-height:44px}
+  h2{font-size:30px;line-height:36px}
+  .bar{height:auto;padding:var(--s2) var(--pad);flex-wrap:wrap}
+  .logo{font-size:20px}
+  .bar nav{gap:var(--s3);width:100%;justify-content:space-between}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-l{padding:var(--s6) var(--pad);order:2}
+  .hero-r{order:1;height:240px}
+  .choice{grid-template-columns:1fr}
+  .choice>div{padding:var(--s4) var(--pad)}
+  .choice>div+div{border-left:0;border-top:2px solid var(--ink)}
+  .shop{grid-template-columns:1fr;gap:var(--s4);padding:var(--s5) var(--pad) var(--s7)}
+  .rail{position:static}
+  .rail ul{display:flex;gap:var(--s2);border:0;flex-wrap:wrap}
+  .rail li{flex:1 1 auto}
+  .rail li button{border:2px solid var(--ink);justify-content:center;gap:var(--s2)}
+  .ledger li{grid-template-columns:96px 1fr;gap:var(--s3);align-items:start}
+  .ledger img{width:96px;height:96px}
+  .buy{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .pdp,.co,.done,.plates,.lay{grid-template-columns:1fr;gap:var(--s5)}
+  .pdp,.co{padding:var(--s4) var(--pad) var(--s7)}
+  .co-main h1{font-size:34px;line-height:40px}
+  .two,.slots,.days{grid-template-columns:1fr}
+  .sub{margin-left:var(--s2);padding-left:var(--s3)}
+  .slip{position:static;padding:var(--s4)}
+  .done{padding:var(--s6) var(--pad)}
+  .kit-h{padding:var(--s6) var(--pad)}
+  .kit-nav{position:static}
+  .sec{padding:var(--s6) var(--pad) 0}
+  .dd{grid-template-columns:1fr 1fr}
+  .sw{grid-template-columns:1fr 1fr}
+  .sw>div{min-height:200px}
+  .sw>div+div{border-left:0}
+  .sw>div:nth-child(even){border-left:2px solid var(--ink)}
+  .sw>div:nth-child(n+3){border-top:2px solid var(--ink)}
+  .sw>div:nth-child(5){grid-column:1/-1;border-left:0}
+  .type>div{grid-template-columns:1fr;gap:var(--s1)}
+  .cat{grid-template-columns:1fr}
+  .cat img{min-height:240px;height:240px}
+  .clear{padding:32px 24px}
+  .grid12{gap:4px;padding:var(--s2)}
+  .steps{gap:var(--s2)}
+  .clear .logo{font-size:30px}
+  .clear .logo svg{width:44px;height:44px}
+  footer{padding:var(--s5) var(--pad)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mk" viewBox="0 0 32 32"><rect width="32" height="32" fill="currentColor"/><rect x="13" y="0" width="6" height="32" fill="#FFD400"/></symbol>
+</defs></svg>
+
+<header class="bar">
+  <a class="logo" href="#shop" data-go="shop" aria-label="Your Store, home"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</a>
+  <nav aria-label="Main">
+    <a href="#shop" data-go="shop">Shop</a>
+    <a href="#kit" data-go="kit">Brand kit</a>
+    <a href="#cart" data-go="cart">Cart <span class="count" id="count" aria-label="items in cart">2</span></a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- SHOP -->
+<section class="view on" id="v-shop" aria-labelledby="t-shop">
+  <div class="hero" data-feeling="eager">
+    <div class="hero-l">
+      <h1 id="t-shop">Choose how it gets <mark>to you.</mark></h1>
+      <p>Pick shipping or local delivery at checkout, see the cost and the time before you pay.</p>
+      <div class="row">
+        <a class="btn" href="#list" data-scroll="list">Shop now</a>
+        <a class="btn ghost" href="#cart" data-go="cart">Go to cart</a>
+      </div>
+    </div>
+    <div class="hero-r">
+      <picture>
+        <source media="(max-width:900px)" srcset="img/hero-m.webp">
+        <img src="img/hero.webp" width="1280" height="720" alt="Hands opening a white box on a doorstep to find a matte black mug wrapped in tissue">
+      </picture>
+    </div>
+  </div>
+  <div class="choice">
+    <div>
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="12" width="26" height="22" fill="none" stroke="#0F1115" stroke-width="3"/><path d="M28 18h8l6 7v9H28z" fill="#FFD400" stroke="#0F1115" stroke-width="3"/><circle cx="12" cy="36" r="4" fill="#0F1115"/><circle cx="35" cy="36" r="4" fill="#0F1115"/></svg>
+      <div><h3>Shipping</h3><p>Standard or express to any address.</p></div>
+    </div>
+    <div>
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 6 20v21h32V20z" fill="#FFD400" stroke="#0F1115" stroke-width="3" stroke-linejoin="round"/><rect x="17" y="26" width="10" height="15" fill="#0F1115"/></svg>
+      <div><h3>Local delivery</h3><p>Check your postcode, then pick a time slot.</p></div>
+    </div>
+  </div>
+  <div class="shop" id="list" data-feeling="eager">
+    <aside class="rail" aria-label="Categories">
+      <h2>Shop</h2>
+      <ul>
+        <li><button type="button" data-cat="all" aria-pressed="true">All <span>4</span></button></li>
+        <li><button type="button" data-cat="kitchen" aria-pressed="false">Kitchen <span>3</span></button></li>
+        <li><button type="button" data-cat="home" aria-pressed="false">Home <span>1</span></button></li>
+      </ul>
+    </aside>
+    <ul class="ledger" id="ledger"></ul>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="view" id="v-product" aria-labelledby="t-pdp" data-feeling="confident">
+  <p class="crumb"><a href="#shop" data-go="shop">Back to shop</a></p>
+  <div class="pdp">
+    <div class="pdp-img"><img id="p-img" src="img/mug.webp" width="800" height="800" alt=""></div>
+    <div class="pdp-r">
+      <h1 id="t-pdp" style="font-size:48px;line-height:52px">Mug</h1>
+      <p class="price" id="p-price">24.00</p>
+      <p id="p-desc"></p>
+      <dl class="spec" id="p-spec"></dl>
+      <div class="row">
+        <div class="qty" role="group" aria-label="Quantity"><button type="button" id="q-minus" aria-label="Fewer">&minus;</button><output id="q" aria-live="polite">1</output><button type="button" id="q-plus" aria-label="More">+</button></div>
+        <button type="button" class="btn" id="add">Add to cart</button>
+      </div>
+      <p class="status" id="p-status" role="status"></p>
+      <div class="box">
+        <h3>Delivery to you</h3>
+        <div class="pc">
+          <div class="field"><label for="pdp-pc">Your postcode</label><input id="pdp-pc" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="e.g. 3000"></div>
+          <button type="button" class="btn ink" id="pdp-check">Check</button>
+        </div>
+        <p class="msg" id="pdp-msg" role="status"></p>
+        <p class="hint">Sample rates and sample delivery area. You set both in your store settings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART / CHECKOUT -->
+<section class="view" id="v-cart" aria-labelledby="t-cart">
+  <div class="co">
+    <form class="co-main" id="form" novalidate>
+      <h1 id="t-cart">Checkout</h1>
+      <div class="blk">
+        <h2>Contact</h2>
+        <div class="two">
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h2>Address</h2>
+        <div class="field"><label for="f-street">Street address</label><input id="f-street" type="text" autocomplete="street-address" required></div>
+        <div class="two">
+          <div class="field"><label for="f-town">Town or suburb</label><input id="f-town" type="text" autocomplete="address-level2" required></div>
+          <div class="field"><label for="f-pc">Postcode</label><input id="f-pc" type="text" inputmode="numeric" autocomplete="postal-code" required></div>
+        </div>
+      </div>
+      <div class="blk" data-feeling="assured">
+        <h2>How should it get to you?</h2>
+        <fieldset style="border:0;padding:0;margin:0" class="stack">
+          <legend class="sr">Delivery method</legend>
+          <label class="opt"><input type="radio" name="method" value="ship" checked><span><b>Shipping</b><small>To your address, tracked.</small></span></label>
+          <div class="sub" id="sub-ship">
+            <div class="stack" role="radiogroup" aria-label="Shipping speed">
+              <label class="opt"><input type="radio" name="speed" value="std" checked><span><b>Standard shipping</b><small>Sample time: 3 to 5 working days</small></span><span class="price">8.00</span></label>
+              <label class="opt"><input type="radio" name="speed" value="exp"><span><b>Express shipping</b><small>Sample time: 1 to 2 working days</small></span><span class="price">16.00</span></label>
+            </div>
+          </div>
+          <label class="opt"><input type="radio" name="method" value="local"><span><b>Local delivery</b><small>Hand delivered in your area, on a time you choose.</small></span><span class="price">6.00</span></label>
+          <div class="sub" id="sub-local" hidden>
+            <div class="pc">
+              <div class="field"><label for="l-pc">Check your postcode</label><input id="l-pc" type="text" inputmode="numeric" placeholder="e.g. 3000"></div>
+              <button type="button" class="btn ink" id="l-check">Check area</button>
+            </div>
+            <p class="msg" id="l-msg" role="status"></p>
+            <div id="l-slots" hidden>
+              <span class="lab" id="day-l">Day</span>
+              <div class="days" role="radiogroup" aria-labelledby="day-l">
+                <label class="opt"><input type="radio" name="day" value="Tomorrow" checked><span><b>Tomorrow</b></span></label>
+                <label class="opt"><input type="radio" name="day" value="The day after"><span><b>The day after</b></span></label>
+              </div>
+              <span class="lab" id="slot-l" style="margin-top:16px">Time slot</span>
+              <div class="slots" role="radiogroup" aria-labelledby="slot-l">
+                <label class="opt"><input type="radio" name="slot" value="9am to 12pm"><span><b>9am to 12pm</b></span></label>
+                <label class="opt"><input type="radio" name="slot" value="12pm to 4pm"><span><b>12pm to 4pm</b></span></label>
+                <label class="opt"><input type="radio" name="slot" value="4pm to 7pm"><span><b>4pm to 7pm</b></span></label>
+              </div>
+            </div>
+            <p class="hint">Sample delivery area and sample slots. You set the real ones.</p>
+          </div>
+        </fieldset>
+        <p class="hint">Sample rates. You set them.</p>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div><button type="submit" class="btn" id="place">Place order</button></div>
+    </form>
+    <aside class="slip" aria-labelledby="t-slip">
+      <h2 id="t-slip">Your order</h2>
+      <ul id="slip-items"></ul>
+      <p id="slip-empty" hidden>Your cart is empty. <a href="#shop" data-go="shop">Back to the shop</a></p>
+      <div class="sum">
+        <div><span>Items</span><span id="s-sub">0.00</span></div>
+        <div><span id="s-dl">Shipping, standard</span><span id="s-ship">8.00</span></div>
+        <div class="tot"><span>Total</span><span id="s-tot">0.00</span></div>
+      </div>
+      <p class="hint" id="s-when"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- DONE -->
+<section class="view" id="v-done" aria-labelledby="t-done">
+  <div class="done" data-feeling="reassured">
+    <div>
+      <h1 id="t-done" style="font-size:48px;line-height:52px">Thank you, your order is in.</h1>
+      <p style="margin-top:16px;color:var(--muted)" id="d-line"></p>
+      <p style="margin-top:24px"><a class="btn" href="#shop" data-go="shop">Keep shopping</a></p>
+    </div>
+    <div class="box">
+      <h3>Order summary</h3>
+      <ul id="d-items" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"></ul>
+      <div class="sum" style="border-top-color:var(--ink)"><div><span id="d-how"></span><span id="d-ship"></span></div><div class="tot" style="border-top-color:var(--ink)"><span>Total</span><span id="d-tot"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section class="view kit" id="v-kit" aria-labelledby="t-kit">
+  <div class="kit-h" data-feeling="consistent">
+    <h1 id="t-kit">Brand design language kit</h1>
+    <p>One logo, one palette, one typeface and a few layout rules, applied the same way on the website and in every catalogue.</p>
+  </div>
+  <nav class="kit-nav" aria-label="Kit sections"><a href="#k-logo" data-scroll="k-logo">Logo</a><a href="#k-colour" data-scroll="k-colour">Colour</a><a href="#k-type" data-scroll="k-type">Type</a><a href="#k-layout" data-scroll="k-layout">Layout</a><a href="#k-cat" data-scroll="k-cat">In a catalogue</a></nav>
+
+  <section class="sec" id="k-logo" aria-labelledby="h-logo">
+    <h2 id="h-logo">Logo use</h2>
+    <p class="lead">The mark is an ink square with one signal stripe, like a parcel with tape. It always sits beside the wordmark in Onest ExtraBold.</p>
+    <div class="plates">
+      <div class="plate"><div class="clear"><span class="logo"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</span><i>1x</i><i>1x</i></div></div>
+      <div class="rules">
+        <h3>Clear space and size</h3>
+        <ul>
+          <li>Keep clear space equal to the height of the mark, 1x, on every side.</li>
+          <li>Smallest size: mark 24px, with wordmark 120px wide.</li>
+          <li>Ink on light surfaces, white on ink or photographs with calm areas.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd">
+      <figure class="yes"><div class="t"><span class="logo"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</span></div><figcaption>Ink on white</figcaption></figure>
+      <figure class="yes"><div class="t dark"><span class="logo"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</span></div><figcaption>White on ink</figcaption></figure>
+      <figure class="no stretch"><div class="t"><span class="logo"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</span></div><figcaption>Do not stretch</figcaption></figure>
+      <figure class="no tilt"><div class="t"><span class="logo"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</span></div><figcaption>Do not rotate</figcaption></figure>
+      <figure class="no recolor"><div class="t"><span class="logo"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</span></div><figcaption>Do not recolour</figcaption></figure>
+      <figure class="no"><div class="t busy"><span class="logo"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</span></div><figcaption>Do not place on texture</figcaption></figure>
+      <figure class="no tight"><div class="t"><span class="logo"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</span></div><figcaption>Do not crowd the clear space</figcaption></figure>
+      <figure class="no"><div class="t" style="background:var(--signal)"><span class="logo"><svg aria-hidden="true" style="outline:3px solid var(--ink)"><use href="#mk"/></svg>Your Store</span></div><figcaption>Do not add outlines or boxes</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="k-colour" aria-labelledby="h-colour">
+    <h2 id="h-colour">Colour</h2>
+    <p class="lead">Ink and paper carry the page. Signal yellow marks the one thing to do next, and always carries ink text.</p>
+    <div class="sw">
+      <div style="background:var(--ink);color:var(--white)"><b>Ink</b><span>#0F1115</span><span class="tint">Text, headers. 18.9:1 with white.</span></div>
+      <div style="background:var(--graphite);color:var(--white)"><b>Graphite</b><span>#1B1F26</span><span class="tint">Raised dark panels. 16.5:1 with white.</span></div>
+      <div style="background:var(--paper)"><b>Paper</b><span>#F2F3F5</span><span class="tint">Page. 17.0:1 with ink.</span></div>
+      <div style="background:var(--line)"><b>Line</b><span>#C9CDD3</span><span class="tint">Hairlines only, never text.</span></div>
+      <div style="background:var(--signal)"><b>Signal</b><span>#FFD400</span><span class="tint">Buttons and markers. 13.2:1 with ink.</span></div>
+    </div>
+    <p class="hint">Secondary text is #4B5059, 7.3:1 on paper. Signal is never used as text on a light surface.</p>
+  </section>
+
+  <section class="sec" id="k-type" aria-labelledby="h-type">
+    <h2 id="h-type">Type scale</h2>
+    <p class="lead">Onest, one family. ExtraBold for headings, Regular for text. Body is 18px on desktop and 17px on phone.</p>
+    <div class="type">
+      <div><small>Display, 64/68 ExtraBold</small><span style="font-weight:800;font-size:64px;line-height:68px;letter-spacing:-.02em">Your Store</span></div>
+      <div><small>Heading 1, 48/52 ExtraBold</small><span style="font-weight:800;font-size:48px;line-height:52px;letter-spacing:-.02em">Checkout</span></div>
+      <div><small>Heading 2, 40/46 ExtraBold</small><span style="font-weight:800;font-size:40px;line-height:46px;letter-spacing:-.02em">Logo use</span></div>
+      <div><small>Heading 3, 24/30 ExtraBold</small><span style="font-weight:800;font-size:24px;line-height:30px">Local delivery</span></div>
+      <div><small>Body, 18/28 Regular</small><span>Pick shipping or local delivery at checkout.</span></div>
+      <div><small>Small, 16/24 Regular, the smallest size</small><span style="font-size:16px;line-height:24px">Prices include tax where it applies.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="k-layout" aria-labelledby="h-layout">
+    <h2 id="h-layout">Layout rules</h2>
+    <div class="lay">
+      <div>
+        <div class="grid12" aria-label="Twelve column grid diagram" role="img"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="steps" role="img" aria-label="Spacing steps 4, 8, 16, 24, 32, 48, 64, 96 pixels"><span style="width:4px;height:4px"></span><span style="width:8px;height:8px"></span><span style="width:16px;height:16px"></span><span style="width:24px;height:24px"></span><span style="width:32px;height:32px"></span><span style="width:48px;height:48px"></span><span style="width:64px;height:64px"></span><span style="width:96px;height:96px"></span></div>
+      </div>
+      <ul>
+        <li>Twelve columns, 80px side margins on desktop and 20px on phone.</li>
+        <li>Spacing steps: 4, 8, 16, 24, 32, 48, 64, 96.</li>
+        <li>Square corners. Structure comes from 2px ink rules, not boxes or shadows.</li>
+        <li>Products sit in ledger rows: picture, name, price, one button.</li>
+        <li>One signal button per view. Buttons are at least 48px tall.</li>
+        <li>Product pictures: square, on cool grey, soft light from the left. Hero: wide, calm, with room for a headline.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="k-cat" aria-labelledby="h-cat">
+    <h2 id="h-cat">In a catalogue</h2>
+    <p class="lead">The same rules on a printed page: ledger rows, ink rules, one signal marker.</p>
+    <div class="cat">
+      <img src="img/carafe.webp" width="800" height="800" alt="Glass carafe with a glass on top, on pale grey">
+      <div>
+        <h3>Carafe</h3>
+        <p class="price">38.00</p>
+        <dl class="spec"><div><dt>Material</dt><dd>Clear glass</dd></div><div><dt>Includes</dt><dd>Matching glass</dd></div><div><dt>Delivery</dt><dd>Shipping or local</dd></div></dl>
+        <p><span class="btn sm" style="pointer-events:none">Order online</span></p>
+      </div>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#shop" data-go="shop" aria-label="Your Store, home"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</a>
+  <p>Prices and delivery rates on this page are sample values. You set the real ones.</p>
+</footer>
+
+<script>
+(function(){
+  var P={
+    mug:{n:"Mug",c:"kitchen",p:24,img:"img/mug.webp",alt:"Matte black stoneware mug on pale grey",d:"Matte black stoneware with a rounded handle.",s:[["Material","Stoneware"],["Finish","Matte black"],["Delivery","Shipping or local"]]},
+    carafe:{n:"Carafe",c:"kitchen",p:38,img:"img/carafe.webp",alt:"Glass carafe with a glass on top, on pale grey",d:"Clear glass carafe with a matching glass on top.",s:[["Material","Clear glass"],["Includes","Matching glass"],["Delivery","Shipping or local"]]},
+    bottle:{n:"Bottle",c:"kitchen",p:32,img:"img/bottle.webp",alt:"Brushed steel bottle with a black cap on pale grey",d:"Brushed steel bottle with a black screw cap.",s:[["Material","Brushed steel"],["Cap","Black, screw"],["Delivery","Shipping or local"]]},
+    throw:{n:"Throw",c:"home",p:96,img:"img/throw.webp",alt:"Folded pale grey wool throw on pale grey",d:"Pale grey wool throw with a plain edge.",s:[["Material","Wool"],["Colour","Pale grey"],["Delivery","Shipping or local"]]}
+  };
+  var RATE={std:8,exp:16,local:6};
+  var cart={mug:1,carafe:1};
+  var cur="mug",q=1,area=false,$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var money=function(n){return n.toFixed(2)};
+  var titles={shop:"Your Store: shop",product:"Your Store: product",cart:"Your Store: checkout",done:"Your Store: order placed",kit:"Your Store: brand design language kit"};
+  function show(v,noPush){
+    if(!$("#v-"+v)) v="shop";
+    $$(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v)});
+    $$(".bar nav a").forEach(function(a){var g=a.getAttribute("data-go");a.removeAttribute("aria-current");if(g===v||(v==="product"&&g==="shop")||(v==="done"&&g==="cart"))a.setAttribute("aria-current","page")});
+    document.title=titles[v];
+    if(!noPush) history.replaceState(null,"","#"+(v==="shop"?"shop":v));
+    window.scrollTo(0,0);
+    if(v==="cart") renderCart();
+  }
+  // ledger
+  function renderLedger(cat){
+    var h="";
+    Object.keys(P).forEach(function(k){var p=P[k];
+      h+='<li data-c="'+p.c+'"'+(cat!=="all"&&cat!==p.c?" hidden":"")+'><a href="#product" data-p="'+k+'" aria-label="'+p.n+'"><img src="'+p.img+'" width="160" height="160" alt="'+p.alt+'" loading="lazy"></a><div><h3><a href="#product" data-p="'+k+'">'+p.n+'</a></h3><p>'+p.d+'</p></div><div class="buy"><span class="price">'+money(p.p)+'</span><button type="button" class="btn sm" data-add="'+k+'">Add to cart</button></div></li>';
+    });
+    $("#ledger").innerHTML=h;
+  }
+  function count(){var n=0;for(var k in cart)n+=cart[k];$("#count").textContent=n}
+  function openProduct(k){
+    cur=k;q=1;var p=P[k];
+    $("#p-img").src=p.img;$("#p-img").alt=p.alt;$("#t-pdp").textContent=p.n;$("#p-price").textContent=money(p.p);$("#p-desc").textContent=p.d;$("#q").textContent=1;$("#p-status").textContent="";
+    $("#p-spec").innerHTML=p.s.map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>"}).join("");
+    $("#pdp-msg").textContent="";$("#pdp-msg").className="msg";
+    show("product");
+  }
+  // postcode rule (sample): four digits starting with 3
+  function inArea(v){return /^3\d{3}$/.test(v.trim())}
+  function check(v,el){
+    el.className="msg";
+    if(!/^\d{4}$/.test(v.trim())){el.className="msg no";el.textContent="Enter a four digit postcode.";return null}
+    if(inArea(v)){el.className="msg ok";el.textContent="Yes, we deliver locally to "+v.trim()+".";return true}
+    el.className="msg no";el.textContent="Local delivery does not reach "+v.trim()+". Shipping does.";return false;
+  }
+  function method(){return $('input[name=method]:checked').value}
+  function shipCost(){var m=method();return m==="local"?RATE.local:RATE[$('input[name=speed]:checked').value]}
+  function renderCart(){
+    var keys=Object.keys(cart).filter(function(k){return cart[k]>0}),sub=0,h="";
+    keys.forEach(function(k){var p=P[k],n=cart[k];sub+=p.p*n;
+      h+='<li><img src="'+p.img+'" alt="" width="64" height="64"><span>'+p.n+'<small>Qty '+n+'</small><button type="button" class="rm" data-rm="'+k+'">Remove</button></span><span>'+money(p.p*n)+'</span></li>';});
+    $("#slip-items").innerHTML=h;
+    $("#slip-empty").hidden=keys.length>0;$("#place").disabled=!keys.length;
+    var m=method(),s=keys.length?shipCost():0;
+    $("#s-sub").textContent=money(sub);
+    $("#s-dl").textContent=m==="local"?"Local delivery":($('input[name=speed]:checked').value==="exp"?"Shipping, express":"Shipping, standard");
+    $("#s-ship").textContent=money(s);$("#s-tot").textContent=money(sub+s);
+    var w="";
+    if(m==="local"){var sl=$('input[name=slot]:checked');w=area&&sl?("Arrives "+$('input[name=day]:checked').value.toLowerCase()+", "+sl.value+"."):"Check your postcode and pick a time slot."}
+    else w=$('input[name=speed]:checked').value==="exp"?"Sample time: 1 to 2 working days.":"Sample time: 3 to 5 working days.";
+    $("#s-when").textContent=w;
+    count();
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target.closest("[data-go],[data-p],[data-add],[data-rm],[data-cat],[data-scroll]");
+    if(!t) return;
+    if(t.hasAttribute("data-go")){e.preventDefault();show(t.getAttribute("data-go"));return}
+    if(t.hasAttribute("data-p")){e.preventDefault();openProduct(t.getAttribute("data-p"));return}
+    if(t.hasAttribute("data-add")){var k=t.getAttribute("data-add");cart[k]=(cart[k]||0)+1;count();var o=t.textContent;t.textContent="Added";setTimeout(function(){t.textContent=o},1200);return}
+    if(t.hasAttribute("data-rm")){delete cart[t.getAttribute("data-rm")];renderCart();return}
+    if(t.hasAttribute("data-cat")){var c=t.getAttribute("data-cat");$$("[data-cat]").forEach(function(b){b.setAttribute("aria-pressed",b===t?"true":"false")});$$("#ledger li").forEach(function(li){li.hidden=!(c==="all"||li.getAttribute("data-c")===c)});return}
+    if(t.hasAttribute("data-scroll")){e.preventDefault();var el=document.getElementById(t.getAttribute("data-scroll"));if(el)el.scrollIntoView({behavior:"smooth"});return}
+  });
+  $("#q-plus").onclick=function(){q++;$("#q").textContent=q};
+  $("#q-minus").onclick=function(){q=Math.max(1,q-1);$("#q").textContent=q};
+  $("#add").onclick=function(){cart[cur]=(cart[cur]||0)+q;count();$("#p-status").innerHTML='Added to your cart. <a href="#cart" data-go="cart">Go to checkout</a>'};
+  $("#pdp-check").onclick=function(){var el=$("#pdp-msg"),r=check($("#pdp-pc").value,el);if(r===true)el.textContent+=" Choose a time slot at checkout.";if(r===false)el.textContent+=" Standard shipping is available."};
+  $("#pdp-pc").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#pdp-check").click()}});
+  // checkout
+  $$('input[name=method],input[name=speed],input[name=slot],input[name=day]').forEach(function(i){i.addEventListener("change",function(){
+    var m=method();$("#sub-ship").hidden=m!=="ship"?true:false;$("#sub-local").hidden=m!=="local";renderCart();
+  })});
+  $("#l-check").onclick=function(){var v=$("#l-pc").value,r=check(v,$("#l-msg"));area=r===true;$("#l-slots").hidden=!area;if(area&&!$("#f-pc").value)$("#f-pc").value=v.trim();renderCart()};
+  $("#l-pc").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#l-check").click()}});
+  $("#l-pc").addEventListener("input",function(){area=false;$("#l-slots").hidden=true;$("#l-msg").className="msg";$("#l-msg").textContent="";renderCart()});
+  $("#f-pc").addEventListener("input",function(){if(!$("#l-pc").value)$("#l-pc").value=this.value});
+  $("#form").addEventListener("submit",function(e){
+    e.preventDefault();var err=$("#err"),miss=[];
+    [["f-name","name"],["f-email","email"],["f-street","street address"],["f-town","town or suburb"],["f-pc","postcode"]].forEach(function(f){if(!$("#"+f[0]).value.trim())miss.push(f[1])});
+    var m=method(),msg="";
+    if(miss.length)msg="Please add your "+miss.join(", ")+".";
+    else if(m==="local"&&!area)msg="Check your postcode for local delivery, or choose shipping.";
+    else if(m==="local"&&!$('input[name=slot]:checked'))msg="Pick a time slot for local delivery.";
+    if(msg){err.textContent=msg;err.className="err on";return}
+    err.className="err";
+    var keys=Object.keys(cart).filter(function(k){return cart[k]>0}),sub=0;
+    $("#d-items").innerHTML=keys.map(function(k){sub+=P[k].p*cart[k];return "<li style='display:flex;justify-content:space-between'><span>"+P[k].n+" x "+cart[k]+"</span><span>"+money(P[k].p*cart[k])+"</span></li>"}).join("");
+    $("#d-how").textContent=$("#s-dl").textContent;$("#d-ship").textContent=money(shipCost());$("#d-tot").textContent=money(sub+shipCost());
+    var sl=$('input[name=slot]:checked');
+    $("#d-line").textContent=m==="local"?("Local delivery, "+$('input[name=day]:checked').value.toLowerCase()+", "+sl.value+". A confirmation is on its way to "+$("#f-email").value.trim()+"."):("Shipping to "+$("#f-town").value.trim()+". A confirmation is on its way to "+$("#f-email").value.trim()+".");
+    cart={};count();show("done");
+  });
+  renderLedger("all");count();renderCart();
+  var qv=new URLSearchParams(location.search).get("view")||location.hash.slice(1);
+  if(qv==="product")openProduct("mug");else if(["kit","cart"].indexOf(qv)>-1)show(qv,true);
+})();
+</script>
+</body>
+</html>
