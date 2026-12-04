@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home | Mayfair FM (sample)</title>
+<meta name="description" content="Bespoke Facilities Management for luxury property assets. Get a quote or start a conversation.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-var.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#0E1318;--gr:#171D24;--paper:#F4F6F7;--line:#D5DADD;--muted:#4C555C;--acc:#2E7D32;--acc-h:#1F5E23;--accl:#8ED69A;--pad:clamp(20px,5vw,72px);--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font:400 18px/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.h,[role=heading]{font-weight:700;margin:0;line-height:1.08;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.dk :focus-visible,.hdr :focus-visible,.ftr :focus-visible{outline-color:var(--accl)}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:30}
+[hidden]{display:none!important}
+/* header */
+.hdr{background:var(--ink);color:#fff;position:relative;z-index:20}
+.hdr .in{display:flex;align-items:center;justify-content:space-between;height:80px;gap:var(--s3)}
+.hdr .side{display:flex;align-items:center;gap:var(--s4);flex:1 1 0}
+.hdr .side.r{justify-content:flex-end}
+.brand{font-weight:800;font-size:24px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.nav a{display:inline-block;font-weight:500;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:#5B666F}.nav a[aria-current=page]{border-bottom-color:var(--accl)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s4);font:700 18px/1 "Schibsted Grotesk",sans-serif;background:var(--acc);color:#fff;border:2px solid var(--acc);border-radius:2px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.btn.sm{min-height:44px;padding:0 var(--s3);font-size:16px}
+.btn.lt{background:var(--accl);border-color:var(--accl);color:var(--ink)}.btn.lt:hover{background:#B2E6BA;border-color:#B2E6BA}
+.btn.ol{background:transparent;border-color:#fff;color:#fff}.btn.ol:hover{background:#fff;color:var(--ink)}
+.menu{display:none;min-height:44px;padding:0 20px;font:700 16px/1 "Schibsted Grotesk",sans-serif;background:transparent;border:2px solid #fff;border-radius:2px;color:#fff;cursor:pointer}
+.dk{background:var(--ink);color:#fff}
+/* hero */
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;background:var(--ink);color:#fff;overflow:hidden}
+.hero .media{position:absolute;inset:0}.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,19,24,.94) 0,rgba(14,19,24,.82) 42%,rgba(14,19,24,.15) 78%)}
+.hero .tx{position:relative;padding-top:var(--s6);padding-bottom:var(--s6);max-width:calc(660px + var(--pad)*2)}
+.hero h1{font-size:clamp(40px,4.8vw,68px);line-height:1.04}
+.hero .lede{font-size:20px;color:#DCE3E8;margin-top:var(--s3);max-width:560px}
+.btns{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
+/* sections */
+.sec{padding-top:var(--s6);padding-bottom:var(--s6)}.sec.pp{background:var(--paper)}
+.h2{font-size:clamp(32px,3.6vw,48px)}
+.kick{font-weight:600;font-size:16px;color:var(--acc);letter-spacing:.02em}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:center}
+.intro p{color:var(--muted);margin-top:var(--s3);max-width:560px;font-size:19px}
+.intro img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px}
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:var(--s5);background:#fff}
+.mx .c{padding:var(--s4) var(--s4) var(--s4);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.mx .n{font-weight:700;color:var(--acc);font-size:18px}
+.mx .h{font-size:28px;margin-top:var(--s2);line-height:1.2}
+.mx p{color:var(--muted);margin-top:var(--s2);font-size:17px;flex:1}
+.mx a{margin-top:var(--s3);font-weight:600;color:var(--acc);text-underline-offset:4px}
+/* services sheet */
+.ph{background:var(--paper);padding-top:var(--s6);padding-bottom:var(--s5)}
+.ph [role=heading]{font-size:clamp(46px,5.6vw,80px)}
+.ph .kick{margin-top:var(--s3);font-size:24px;font-weight:600}
+.sheet{border-top:1px solid var(--ink)}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.sr .nm{display:flex;gap:var(--s3);align-items:baseline}.sr .nm .h{font-size:30px}
+.sr .nm .n{font-weight:700;color:var(--acc);font-size:20px;min-width:34px}
+.sr p{color:var(--muted)}.sr a{display:inline-block;margin-top:var(--s2);font-weight:600;color:var(--acc);text-underline-offset:4px}
+/* detail */
+.dg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.sd{background:var(--paper);padding:var(--s5) var(--pad) var(--s5)}
+.sd .t{font-weight:600;font-size:16px;color:var(--muted);margin-bottom:var(--s2)}
+.sd a{display:block;font-size:21px;font-weight:500;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.sd a[aria-current=page]{color:var(--acc);font-weight:700}.sd a:hover{text-decoration:underline}
+.dc{padding:var(--s6) var(--pad) var(--s6) var(--s6)}
+.dc .big{font-size:96px;font-weight:800;color:var(--acc);line-height:1}
+.dc [role=heading]{font-size:clamp(40px,4.8vw,68px);margin-top:var(--s2)}
+.dc .ln{font-size:24px;color:var(--muted);margin-top:var(--s3);max-width:720px;line-height:1.5}
+.dc .h2{font-size:32px;margin-top:var(--s6)}
+/* forms */
+form label{display:block;font-weight:600;font-size:16px;margin:var(--s3) 0 6px}
+input,select,textarea{display:block;width:100%;min-height:52px;padding:12px 16px;font:400 18px/1.3 "Schibsted Grotesk",sans-serif;color:var(--ink);background:#fff;border:1px solid #6E7981;border-radius:2px}
+textarea{min-height:140px;resize:vertical}
+[aria-invalid=true]{border:2px solid #B3261E}
+.fs{font-size:17px;margin-top:var(--s2);min-height:26px;font-weight:600}.fs.err{color:#9F1D17}.fs.ok{color:var(--acc)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s3)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:var(--s6);padding-top:var(--s6);padding-bottom:var(--s6);align-items:start}
+.fg .h2{font-size:36px}
+.side-card{background:var(--paper);padding:var(--s4)}.side-card.dk{background:var(--ink)}
+.side-card .kick{display:block;margin-top:var(--s3)}.side-card .kick:first-child{margin-top:0}
+.side-card .v{font-size:22px;font-weight:700;line-height:1.3;margin-top:4px}.side-card .v a{text-underline-offset:4px}
+.side-card.dk .h{font-size:26px}.side-card.dk p{color:#CBD3D9;margin-top:var(--s2)}
+.cta{padding-top:var(--s6);padding-bottom:var(--s6)}
+.cta .h2{color:#fff;max-width:760px}
+.ctg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s6);align-items:center}
+.vis .kick{display:block;color:var(--accl);margin-top:var(--s3)}.vis .kick:first-child{margin-top:0}.vis .v{font-size:24px;font-weight:700;line-height:1.3;margin-top:4px;color:#fff}.vis .v a{text-underline-offset:4px}
+.ftr{background:var(--gr);color:#fff}
+.ftr .in{display:flex;justify-content:space-between;gap:var(--s5);padding-top:var(--s5);padding-bottom:var(--s5);flex-wrap:wrap}
+.ftr .brand{display:block}.ftr address{font-style:normal;color:#CBD3D9;margin-top:var(--s2);line-height:1.6}.ftr address a{text-underline-offset:4px}
+.ftr .nav{display:flex;gap:var(--s4);flex-wrap:wrap;align-self:flex-start}.ftr .nav a{color:#CBD3D9}.ftr .nav a:hover{color:#fff}
+@media(max-width:1100px){.hdr .side.l .nav,.hdr .side.r .nav{display:none}.menu{display:block}.hdr .side.r .btn{display:none}.hdr .in{justify-content:space-between}.hdr .side{flex:0 0 auto}
+ .mnav.open{display:flex}
+ .mx{grid-template-columns:repeat(2,minmax(0,1fr))}.dg,.fg{grid-template-columns:1fr}.dc{padding:var(--s5) var(--pad)}.sd{padding-top:var(--s4);padding-bottom:var(--s3)}}
+.mnav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ink);flex-direction:column;padding:8px var(--pad) 20px;border-top:1px solid #2A333B}
+.mnav a{padding:14px 0;border-bottom:1px solid #2A333B;text-decoration:none;font-weight:500}.mnav a[aria-current=page]{color:var(--accl)}
+@media(max-width:800px){
+ .intro,.sr,.ctg{grid-template-columns:1fr;gap:var(--s3)}.mx{grid-template-columns:1fr}
+ .hero{min-height:0;display:block}.hero .media{position:static}.hero .bg{position:static;display:block;height:auto;aspect-ratio:16/9;object-position:60% 50%}.hero .shade{display:none}.hero .tx{padding-top:var(--s4);padding-bottom:var(--s5);max-width:none}
+ .hdr .in{height:64px}.brand{font-size:20px}
+}
+@media(max-width:600px){
+ body{font-size:17px}.hero h1{font-size:40px}.hero .lede{font-size:17px}
+ .btns{flex-direction:column}.btns .btn{width:100%}
+ .sec,.cta{padding-top:var(--s5);padding-bottom:var(--s5)}.ph{padding-top:var(--s5);padding-bottom:var(--s4)}.ph .kick{font-size:20px}
+ .g2{grid-template-columns:1fr}.dc .big{font-size:72px}.dc .ln{font-size:20px}.mx .c{padding:var(--s3)}
+ .ftr .in{flex-direction:column;gap:var(--s3)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- Wix: Header strip (Home, Services | logo | Contact, Get a Quote button); mobile hamburger menu -->
+<header class="hdr" data-wix="Header"><div class="in wrap">
+ <div class="side l"><nav class="nav" aria-label="Main"><a href="?view=home" data-go="home">Home</a> <a href="?view=services" data-go="services" style="margin-left:var(--s4)">Services</a></nav></div>
+ <a class="brand" href="?view=home" data-go="home">MAYFAIR FM</a>
+ <div class="side r"><nav class="nav" aria-label="Contact"><a href="?view=contact" data-go="contact">Contact</a></nav><a class="btn lt sm" href="?view=quote" data-go="quote">Get a Quote</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div>
+ <nav class="mnav" id="mnav" aria-label="Menu"><a href="?view=home" data-go="home">Home</a><a href="?view=services" data-go="services">Services</a><a href="?view=contact" data-go="contact">Contact</a><a href="?view=quote" data-go="quote">Get a Quote</a></nav>
+</div></header>
+<main id="main">
+
+<section data-v="home" data-feeling="assured">
+ <!-- Wix: Hero strip with full-width image, text box and two buttons -->
+ <div class="hero" data-wix="Hero strip">
+  <div class="media"><img class="bg" src="img/hero.webp" width="1280" height="720" alt="A Mayfair terrace at blue hour with lit windows" fetchpriority="high"><div class="shade"></div></div>
+  <div class="tx wrap">
+   <h1>Bespoke Facilities Management</h1>
+   <p class="lede">With 20 years of precision-led experience, we provide artisanal maintenance and management for luxury property assets worldwide.</p>
+   <div class="btns"><a class="btn lt" href="?view=quote" data-go="quote">Get a Quote</a><a class="btn ol" href="?view=services" data-go="services">Our services</a></div>
+  </div>
+ </div>
+ <!-- Wix: Strip with text left, image right -->
+ <div class="sec wrap" data-wix="Strip: About" data-feeling="calm">
+  <div class="intro">
+   <div><h2 class="h2">20 Years of Excellence</h2><p>With two decades of unwavering commitment, Mayfair Facilities Management has redefined the standards of luxury property upkeep. Our journey began with a vision to provide bespoke solutions for prestigious assets, blending traditional craftsmanship with corporate futurism.</p><p>Our mission is to safeguard and enhance the value of premium property portfolios through precision-led maintenance and seamless service integration, ensuring every technical finish reflects our client's excellence.</p></div>
+   <div><img src="img/hall.webp" width="960" height="720" loading="lazy" alt="A quiet entrance hall with a lamp lit on a desk"></div>
+  </div>
+ </div>
+ <!-- Wix: Strip with a 3 by 2 grid of text boxes -->
+ <div class="sec pp wrap" data-wix="Strip: Services grid" data-feeling="respected">
+  <h2 class="h2">Prime Facilities Care</h2>
+  <div class="mx" id="mx"></div>
+ </div>
+ <div class="dk cta wrap" data-wix="Strip: Call to action" data-feeling="unhurried">
+  <div class="ctg"><div><h2 class="h2">Experience Bespoke Excellence for Your Luxury Assets</h2>
+  <div class="btns"><a class="btn lt" href="?view=contact" data-go="contact">Start a Conversation</a><a class="btn ol" href="?view=quote" data-go="quote">Get a Quote</a></div></div>
+  <div class="vis"><span class="kick">Visit</span><p class="v">45 Albemarle Street, London W1S 4J</p><span class="kick">Email</span><p class="v"><a href="mailto:info@mayfairfm.com">info@mayfairfm.com</a></p></div></div>
+ </div>
+</section>
+
+<section data-v="services" data-feeling="respected" hidden>
+ <div class="ph wrap" data-wix="Page title strip"><div role="heading" aria-level="1">Our services</div><p class="kick">Prime Facilities Care</p></div>
+ <div class="sec wrap" data-wix="Strip: Services list"><div class="sheet" id="sheet"></div></div>
+ <div class="dk cta wrap" data-wix="Strip: Call to action">
+  <div class="ctg"><div><h2 class="h2">Experience Bespoke Excellence for Your Luxury Assets</h2>
+  <div class="btns"><a class="btn lt" href="?view=contact" data-go="contact">Start a Conversation</a><a class="btn ol" href="?view=quote" data-go="quote">Get a Quote</a></div></div>
+  <div class="vis"><span class="kick">Visit</span><p class="v">45 Albemarle Street, London W1S 4J</p><span class="kick">Email</span><p class="v"><a href="mailto:info@mayfairfm.com">info@mayfairfm.com</a></p></div></div>
+ </div>
+</section>
+
+<section data-v="service" data-feeling="respected" hidden>
+ <div class="dg" data-wix="Strip: Service detail with side menu">
+  <aside class="sd" aria-label="All services"><div class="t">Services</div><div id="sidelist"></div></aside>
+  <div class="dc">
+   <div class="big" id="snum"></div>
+   <div role="heading" aria-level="1" id="sname"></div>
+   <p class="ln" id="sline"></p>
+   <div class="h h2">Start a Conversation</div>
+   <form data-enq novalidate id="f-detail">
+    <div class="g2"><div><label for="d-name">Name</label><input id="d-name" name="name" autocomplete="name"></div><div><label for="d-email">Email</label><input id="d-email" name="email" type="email" autocomplete="email"></div></div>
+    <label for="d-msg">Message</label><textarea id="d-msg" name="msg"></textarea>
+    <div class="btns"><button class="btn" type="submit">Send message</button><a class="btn" id="dquote" href="?view=quote" data-go="quote" style="background:#fff;color:var(--ink);border-color:var(--ink)">Get a Quote</a></div>
+    <p class="fs" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section data-v="contact" data-feeling="calm" hidden>
+ <div class="ph wrap" data-wix="Page title strip"><div role="heading" aria-level="1">Contact</div></div>
+ <div class="fg wrap" data-wix="Strip: Form and details">
+  <div>
+   <div class="h h2">Start a Conversation</div>
+   <form data-enq novalidate id="f-contact">
+    <div class="g2"><div><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name"></div><div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email"></div></div>
+    <label for="c-msg">Message</label><textarea id="c-msg" name="msg"></textarea>
+    <div class="btns"><button class="btn" type="submit">Send message</button></div>
+    <p class="fs" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+  <div class="side-card"><span class="kick">Visit</span><p class="v">45 Albemarle Street, London W1S 4J</p><span class="kick">Email</span><p class="v"><a href="mailto:info@mayfairfm.com">info@mayfairfm.com</a></p></div>
+ </div>
+</section>
+
+<section data-v="quote" data-feeling="assured" hidden>
+ <div class="ph wrap" data-wix="Page title strip"><div role="heading" aria-level="1">Get a Quote</div></div>
+ <div class="fg wrap" data-wix="Strip: Quote form">
+  <form data-enq novalidate id="f-quote">
+   <div class="g2"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name"></div><div><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"></div></div>
+   <div class="g2"><div><label for="q-prop">Property or portfolio</label><input id="q-prop" name="prop"></div><div><label for="q-svc">Service</label><select id="q-svc" name="svc"></select></div></div>
+   <label for="q-msg">Tell us what you need</label><textarea id="q-msg" name="msg"></textarea>
+   <div class="btns"><button class="btn" type="submit">Request a quote</button></div>
+   <p class="fs" role="status" aria-live="polite"></p>
+  </form>
+  <div class="side-card dk"><div class="h">Prime Facilities Care</div><p>Critical Systems, Bespoke Concierge, Secured Logistics, ESG Strategy, Compliance Mastery and Asset Lifecycle.</p></div>
+ </div>
+</section>
+
+</main>
+<footer class="ftr" data-wix="Footer"><div class="in wrap">
+ <div><a class="brand" href="?view=home" data-go="home">MAYFAIR FM</a><address>45 Albemarle Street, London W1S 4J<br><a href="mailto:info@mayfairfm.com">info@mayfairfm.com</a></address></div>
+ <nav class="nav" aria-label="Footer"><a href="?view=home" data-go="home">Home</a><a href="?view=services" data-go="services">Services</a><a href="?view=contact" data-go="contact">Contact</a><a href="?view=quote" data-go="quote">Get a Quote</a></nav>
+</div></footer>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var S=[
+ ["critical-systems","Critical Systems","Bespoke maintenance for high-value building systems, ensuring operational continuity and precision."],
+ ["bespoke-concierge","Bespoke Concierge","Highly personalized service delivered with artisanal attention to detail for luxury residential property assets."],
+ ["secured-logistics","Secured Logistics","Integrated security protocols designed to protect property infrastructure and guarantee peace of mind for occupants."],
+ ["esg-strategy","ESG Strategy","Strategic sustainability consulting to optimize energy efficiency and elevate the environmental status of your portfolio."],
+ ["compliance-mastery","Compliance Mastery","Meticulous regulatory oversight ensuring every property exceeds the highest safety and building code standards."],
+ ["asset-lifecycle","Asset Lifecycle","Strategic procurement and asset management services tailored for prestigious estates and corporate headquarters."]];
+var T={home:["Home","Bespoke Facilities Management for luxury property assets. Get a quote or start a conversation."],services:["Services","Six services under Prime Facilities Care, from critical systems to asset lifecycle."],contact:["Contact","Start a conversation with Mayfair Facilities Management at 45 Albemarle Street, London."],quote:["Get a Quote","Tell us about your property and the services you need."]};
+var cur=0;
+var n2=function(i){return "0"+(i+1)};
+$("#mx").innerHTML=S.map(function(s,i){return '<div class="c"><span class="n">'+n2(i)+'</span><div class="h">'+s[1]+'</div><p>'+s[2]+'</p><a href="?view=service&s='+s[0]+'" data-go="service" data-s="'+s[0]+'">View service</a></div>'}).join("");
+$("#sheet").innerHTML=S.map(function(s,i){return '<div class="sr"><div class="nm"><span class="n">'+n2(i)+'</span><div class="h">'+s[1]+'</div></div><div><p>'+s[2]+'</p><a href="?view=service&s='+s[0]+'" data-go="service" data-s="'+s[0]+'">View service</a></div></div>'}).join("");
+$("#q-svc").innerHTML=S.map(function(s){return '<option>'+s[1]+'</option>'}).join("")+'<option>Not sure yet</option>';
+function renderSvc(){var s=S[cur];$("#snum").textContent=n2(cur);$("#sname").textContent=s[1];$("#sline").textContent=s[2];
+ $("#sidelist").innerHTML=S.map(function(x,i){return '<a href="?view=service&s='+x[0]+'" data-go="service" data-s="'+x[0]+'"'+(i===cur?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join("");
+ $("#dquote").setAttribute("data-svc",s[1])}
+function setMeta(t,d){document.title=t+" | Mayfair FM (sample)";$('meta[name=description]').setAttribute("content",d)}
+function show(v,push,extra){
+ extra=extra||{};
+ if(v!=="service"&&!T[v])v="home";
+ if(v==="service"){var i=S.map(function(x){return x[0]}).indexOf(extra.s);cur=i<0?0:i;renderSvc()}
+ $$("[data-v]").forEach(function(s){s.hidden=s.getAttribute("data-v")!==v});
+ var nav=v==="service"?"services":v;
+ $$(".nav a[data-go],.mnav a[data-go]").forEach(function(a){if(a.getAttribute("data-go")===nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v==="service")setMeta(S[cur][1],S[cur][2]);else setMeta(T[v][0],T[v][1]);
+ if(push){try{history.replaceState(null,"","?view="+v+(v==="service"?"&s="+S[cur][0]:""))}catch(e){}}
+ $("#mnav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+ window.scrollTo(0,0);
+}
+document.addEventListener("click",function(ev){
+ var a=ev.target.closest("a[data-go]");
+ if(a){ev.preventDefault();var sv=a.getAttribute("data-svc");show(a.getAttribute("data-go"),true,{s:a.getAttribute("data-s")});if(sv){$("#q-svc").value=sv}return}
+});
+$("#menu").addEventListener("click",function(){var o=$("#mnav").classList.toggle("open");this.setAttribute("aria-expanded",o?"true":"false")});
+$$("form[data-enq]").forEach(function(f){f.addEventListener("submit",function(e){
+ e.preventDefault();var n=f.elements.name,m=f.elements.email,st=$(".fs",f);[n,m].forEach(function(i){i.removeAttribute("aria-invalid")});st.className="fs";var bad=[];
+ if(!n.value.trim()){n.setAttribute("aria-invalid","true");bad.push("your name")}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){m.setAttribute("aria-invalid","true");bad.push("a valid email")}
+ if(bad.length){st.className="fs err";st.textContent="Please add "+bad.join(" and ")+".";(n.getAttribute("aria-invalid")?n:m).focus();return}
+ st.className="fs ok";st.textContent="Thank you, "+n.value.trim()+". We will reply to "+m.value.trim()+".";
+})});
+var q=new URLSearchParams(location.search);show(q.get("view")||"home",false,{s:q.get("s")});
+})();
+</script>
+</body>
+</html>
