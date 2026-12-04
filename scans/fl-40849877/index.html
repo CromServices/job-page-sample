@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEO quick scan: wahooart.com</title>
+  <meta name="description" content="A one-page SEO quick scan of wahooart.com by Crom Services, Australia, with a focus on artist pages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111111;
+      --body: #333333;
+      --muted: #6b6b6b;
+      --line: #e4e2dc;
+      --soft: #f3f2ef;
+      --paper: #ffffff;
+      --page: #f3f2ef;
+      --accent: #4caf78;
+      --fail: #9b2c2c;
+      --fail-bg: #f8e8e8;
+      --warn: #8a5a12;
+      --warn-bg: #f7ecd8;
+      --pass: #1f6a42;
+      --pass-bg: #e5f4eb;
+      --high: #9b2c2c;
+      --medium: #8a5a12;
+      --low: #3d4a66;
+      --font: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f4f1ea;
+        --body: #d8d4cc;
+        --muted: #9a958c;
+        --line: #3a3630;
+        --soft: #221f1b;
+        --paper: #191714;
+        --page: #11100e;
+        --accent: #6fcea0;
+        --fail: #f0a8a8;
+        --fail-bg: #3a2222;
+        --warn: #e4c07a;
+        --warn-bg: #3a301c;
+        --pass: #8ed6ad;
+        --pass-bg: #1c3328;
+        --high: #f0a8a8;
+        --medium: #e4c07a;
+        --low: #b7c0d6;
+      }
+      .logo-ink { display: none; }
+      .logo-white { display: block; }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      font-weight: 500;
+      color: var(--body);
+      background: var(--page);
+      line-height: 1.5;
+      font-size: 17px;
+    }
+    img { max-width: 100%; height: auto; border: 0; }
+    a { color: var(--ink); overflow-wrap: anywhere; word-break: break-word; }
+    td, th, p, li, .meta-line { overflow-wrap: anywhere; word-break: break-word; }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header.cover {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 28px 28px 24px;
+    }
+    .logo-ink { display: block; height: 36px; width: auto; }
+    .logo-white { display: none; height: 36px; width: auto; }
+    .kicker {
+      margin: 22px 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+    .meta-line {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    .meta-line a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+    .grade-row {
+      display: flex;
+      gap: 22px;
+      align-items: flex-start;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .grade-mark {
+      flex: 0 0 auto;
+      width: 92px;
+      height: 92px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .grade-mark .letter {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .grade-mark .score {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+    .verdict { margin: 4px 0 0; font-size: 18px; color: var(--ink); }
+    .cap { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
+    main {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 28px 28px;
+      margin-top: 16px;
+    }
+    section { padding: 20px 0; border-top: 1px solid var(--line); }
+    section:first-child { border-top: 0; }
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .issue {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: var(--soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .issue-rank { margin: 0; }
+    .issue-title { margin: 0; color: var(--ink); font-weight: 700; font-size: 17px; }
+    .issue-why { margin: 4px 0 0; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    thead th {
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 6px 8px;
+      font-weight: 700;
+    }
+    tbody th, tbody td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+      vertical-align: top;
+      text-align: left;
+      font-weight: 500;
+    }
+    tbody th { color: var(--ink); width: 28%; font-weight: 600; }
+    td.status { width: 88px; white-space: nowrap; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 99px;
+      padding: 3px 8px;
+    }
+    .pill.pass { background: var(--pass-bg); color: var(--pass); }
+    .pill.warn, .pill.medium { background: var(--warn-bg); color: var(--warn); }
+    .pill.fail, .pill.high { background: var(--fail-bg); color: var(--fail); }
+    .pill.skip { background: var(--soft); color: var(--muted); }
+    .pill.low { background: var(--soft); color: var(--low); }
+    .platform { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+    .close {
+      margin-top: 16px;
+      background: var(--soft);
+      border-left: 4px solid var(--ink);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 16px;
+    }
+    .close p { margin: 0; color: var(--ink); }
+    footer {
+      margin: 18px 4px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer p { margin: 0 0 6px; }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px 12px 36px; }
+      header.cover, main { padding-left: 16px; padding-right: 16px; }
+      h1 { font-size: 26px; }
+      .grade-row { flex-direction: column; gap: 14px; }
+      .issue { grid-template-columns: 1fr; gap: 6px; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+      tbody th, tbody td { border: 0; padding: 2px 0; width: auto; }
+      td.status { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="cover">
+      <img class="logo-ink" src="assets/crom-logo-v26-ink.png" alt="Crom Services" width="160" height="36">
+      <img class="logo-white" src="assets/crom-logo-v26-white.png" alt="Crom Services" width="160" height="36">
+      <p class="kicker">Crom Services · Australia</p>
+      <h1>SEO quick scan: wahooart.com</h1>
+      <p class="meta-line">Scanned <time datetime="2026-12-04T15:27:00+08:00">2026-12-04 15:27 AWST</time> · <a href="https://wahooart.com/">https://wahooart.com/</a></p>
+      <div class="grade-row">
+        <div class="grade-mark" aria-label="Grade B">
+          <span class="letter">B</span>
+          <span class="score">88 / 100</span>
+        </div>
+        <div>
+          <p class="verdict">Artist pages in this sample have unique titles and unique main headings, and the biographies are substantial. The site is on HTTPS, has a working robots file, and publishes a large set of sitemaps across 32 languages. Three problems stand out on artist pages: the same page in the same language can be reached at more than one address; the artist listings are very large, including extra paintings and reproductions pages; and language versions live at different addresses, while the links between them could not be checked. Lab speed scores for the homepage and artist pages were not measured, because a visitor check blocked the speed test from this environment.</p>
+          <p class="cap">Grade 88: 100, minus 8 because the same artist page in one language can be reached at more than one address, minus 4 because the artist listings are very large.</p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>What stands out</h2>
+        <ul class="issues">
+          <li class="issue">
+            <p class="issue-rank"><span class="pill high">High</span></p>
+            <div>
+              <p class="issue-title">The same artist page in the same language can be reached at more than one address</p>
+              <p class="issue-why">For Leonardo da Vinci in German, three addresses showed the same German page, with the same title (“Leonardo Da Vinci: Mona Lisa, Biografie &amp; 577 Werke”) and the same main heading. Those addresses were the one listed in the German sitemap, the English-style address without a language ending, and the French-style address. In English, both the usual address and the French-style address showed the same English page and the same title (“Leonardo da Vinci: Mona Lisa, Biography &amp; 577 Works”). The hidden tags that tell search engines which address is the main one could not be read, because a visitor check blocked access to the page code. This matters because search engines may treat the addresses as separate pages and split their attention, so the artist’s main page may not show as strongly in search.</p>
+            </div>
+          </li>
+          <li class="issue">
+            <p class="issue-rank"><span class="pill medium">Medium</span></p>
+            <div>
+              <p class="issue-title">Artist listings are very large, and each artist is listed more than once</p>
+              <p class="issue-why">The artist sitemap family has 191 language-specific files, covering 32 languages. One English file alone lists 7,862 addresses: 2,500 artist profile pages, 2,500 paintings pages, 2,206 reproductions pages, and 656 other artist-related addresses. The first German and French files are a similar size (7,863 addresses each), and the first German file also has 2,500 artist profile pages. A full count across all 191 files was not measured. This matters because a very large set of similar pages can use up the time search engines spend crawling the site, so important artist pages may be visited less often or may compete with close copies.</p>
+            </div>
+          </li>
+          <li class="issue">
+            <p class="issue-rank"><span class="pill medium">Medium</span></p>
+            <div>
+              <p class="issue-title">Language versions of the same artist live at different addresses, and the links between them could not be checked</p>
+              <p class="issue-why">The same artist is published in more than one language, and the address changes with the language. Leonardo da Vinci appears in English at /en/artists/leonardo-da-vinci/, in French at /fr/artists/leonard-de-vinci_fr/, and in German at /de/artists/leonardo-da-vinci_de/. Those pages exist, with titles and body text in the matching language. The page-code tags that should connect the language versions, including a default language, could not be read. Whether those language addresses return a normal success status and point to themselves as the main address was also not measured from this environment. This matters because, if those connections are missing or incomplete, the language versions can compete with each other instead of supporting one another in search.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>The checks</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Result</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="st-pass"><th>HTTPS and redirects</th><td class="status"><span class="pill pass">Pass</span></td><td>http://wahooart.com/ returns 301 to https://wahooart.com/. http://www.wahooart.com/ returns 301 to https://www.wahooart.com/. https://www.wahooart.com/sitemap.xml returns 301 to https://wahooart.com/sitemap.xml. The second step from https://www.wahooart.com/ on the homepage itself was not measured, because a visitor check was returned instead of the page.</td></tr>
+            <tr class="st-pass"><th>Titles</th><td class="status"><span class="pill pass">Pass</span></td><td>In a sample of English artist pages, titles were present, unique, and between 45 and 55 characters. The titles were: “Leonardo da Vinci: Mona Lisa, Biography &amp; 577 Works” (51); “Vincent van Gogh: Starry Night, Biography &amp; 2,857 Works” (55); “Pablo Picasso: Guernica, Biography &amp; 2,365 Works” (48); “Claude Monet: Water Lilies, Biography &amp; 2,448 Works” (51); “Gustav Klimt: The Kiss, Biography &amp; 744 Works” (45). A smaller artist page, Moritz Nähr, was also unique at 47 characters. The homepage title is 61 characters: “Hand-Painted Art Reproductions &amp; Canvas Prints | WahooArt.com”. French and German Leonardo titles were also unique and in the matching language.</td></tr>
+            <tr class="st-skip"><th>Listing descriptions</th><td class="status"><span class="pill skip">Not measured</span></td><td>The short texts that can appear under a search result could not be read, because a visitor check blocked access to the page code.</td></tr>
+            <tr class="st-fail"><th>Preferred address</th><td class="status"><span class="pill fail">Fail</span></td><td>The same artist page in one language was reachable at more than one address (see above). The hidden preferred-address tags in the page code were not measured.</td></tr>
+            <tr class="st-skip"><th>Language versions</th><td class="status"><span class="pill skip">Not measured</span></td><td>Language versions exist and show translated titles and body text, at different addresses. Reciprocal language tags, a default language tag, and whether each language address is marked as its own main address were not measured.</td></tr>
+            <tr class="st-pass"><th>Main headings</th><td class="status"><span class="pill pass">Pass</span></td><td>In the sample, each artist page had a main heading that matches the artist’s name, including “Leonardo da Vinci”, “Vincent van Gogh”, “Pablo Picasso”, “Claude Monet”, “Gustav Klimt”, and “Moritz Nähr”. These were unique in the sample. The homepage main heading, as shown in the visible page text, is “Hand-painted masterpieces, for your walls”.</td></tr>
+            <tr class="st-pass"><th>Thin or repeated content</th><td class="status"><span class="pill pass">Pass</span></td><td>The sampled artist pages, including a smaller catalogue (Moritz Nähr, 12 works), had long, distinct biographies. They were not thin in this sample. This does not cover every artist page on the site. Repeated live addresses for the same language page are recorded under “Preferred address”.</td></tr>
+            <tr class="st-pass"><th>robots.txt</th><td class="status"><span class="pill pass">Pass</span></td><td>https://wahooart.com/robots.txt returns 200 (42,240 bytes). Artist profile pages are not blocked. Some artist data and utility paths are blocked, including commission-artwork pages. The file lists seven sitemap families, including https://wahooart.com/sitemap.xml and https://wahooart.com/sitemap-artists.xml.</td></tr>
+            <tr class="st-pass"><th>Sitemap</th><td class="status"><span class="pill pass">Pass</span></td><td>https://wahooart.com/sitemap.xml returns 200 and lists 585 child sitemaps across 32 languages. https://wahooart.com/sitemap-artists.xml returns 200 and lists 191 artist sitemap files (22 files each for English, French, Italian, Spanish, and German, and 3 files for each of the other languages). Counts for three opened files: English file 1 has 7,862 addresses (2,500 profiles); English file 2 has 7,120 addresses; French file 1 has 7,863 addresses; German file 1 has 7,863 addresses and 2,500 profiles.</td></tr>
+            <tr class="st-skip"><th>Indexability</th><td class="status"><span class="pill skip">Not measured</span></td><td>The in-page indexing tag and the indexing header on the real artist pages and the homepage were not measured, because a visitor check blocked access to the page code and headers. The robots file does not block the artist profile pages in this sample.</td></tr>
+            <tr class="st-skip"><th>Speed and page weight</th><td class="status"><span class="pill skip">Not measured</span></td><td>A lab speed test of the homepage and of artist pages was not completed. From this environment, the HTML pages returned a visitor check instead of the real page, and a public lab-testing service also could not return scores at the time of the scan. No speed or page-weight figures are reported.</td></tr>
+          </tbody>
+        </table>
+        <p class="platform">This is a quick scan of https://wahooart.com/, with a focus on artist pages. It is not a full audit of every address in the sitemaps. Six English artist pages and language versions of the Leonardo da Vinci page were reviewed in the visible page text.</p>
+        <div class="close">
+          <p>This is a quick scan, not a full audit. Crom Services can run a full SEO audit of the site if you want the complete picture.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Crom Services, Australia.</p>
+      <p>Grade rule: Start at 100. Critical fail −15, major fail −8, major warn −4, minor fail −4, minor warn −2. A 90–100, B 80–89, C 70–79, D 55–69, F below 55. If the page is noindexed, robots.txt blocks the homepage, or the final URL is not HTTPS, the grade cannot be above D.</p>
+    </footer>
+  </div>
+</body>
+</html>
