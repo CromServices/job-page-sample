@@ -1,0 +1,8 @@
+page 20:2
+board 20:3
+Shop 20:5
+Kit 20:68
+Account 20:106
+Checkout 20:156
+Quote 20:199
+Phone 20:231
