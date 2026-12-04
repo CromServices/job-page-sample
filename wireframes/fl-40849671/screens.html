@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feel sure before you sign up.</title>
+<meta name="description" content="A clear promise, then the proof, then one short form.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%230A6B48'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Manrope;src:url("fonts/manrope-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{--ink:#14151A;--white:#FFFFFF;--paper:#F5F6F8;--pale:#ECEEF2;--line:#CDD1D9;--muted:#4A4E59;--accent:#0A6B48;--hover:#075539;--wash:#E7F5EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,sans-serif;color:var(--ink);background:var(--white);font-size:18px;line-height:1.55;font-weight:400}
+a{color:var(--ink);text-decoration:none}
+a:hover{color:var(--accent)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--white);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:1rem;top:1rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 80px;background:var(--white);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em;font-size:16px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--accent);display:block}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--white)!important;font:inherit;font-weight:600;font-size:17px;line-height:1;border:0;border-radius:2px;padding:16px 28px;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--hover)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.promise{background:var(--paper);padding:88px 80px 96px;text-align:center}
+.promise .inner{max-width:720px;margin:0 auto}
+.kicker{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:64px;line-height:1.08;letter-spacing:-.02em;margin:20px 0 24px;font-weight:700}
+.lede{color:var(--muted);font-size:18px;line-height:1.55;max-width:36em;margin:0 auto 28px}
+.proof{padding:72px 80px;background:var(--white)}
+.proof h2{font-size:36px;line-height:1.2;margin:10px 0 36px;font-weight:700}
+.points{display:flex;flex-direction:column;gap:0;max-width:800px}
+.points article{padding:22px 0;border-top:1px solid var(--line)}
+.points article:last-child{border-bottom:1px solid var(--line)}
+.points b{display:block;color:var(--accent);font-size:13px;letter-spacing:.08em;margin-bottom:8px}
+.points h3{font-size:20px;line-height:1.3;margin-bottom:8px;font-weight:700}
+.points p{color:var(--muted);font-size:17px;line-height:1.5}
+.signup{background:var(--wash);padding:80px;text-align:center}
+.signup h2{font-size:36px;line-height:1.2;margin:10px 0 28px}
+form{max-width:520px;margin:0 auto;background:var(--pale);padding:32px 40px;text-align:left;border-radius:2px}
+form h3{font-size:24px;margin-bottom:8px}
+form .hint{color:var(--muted);font-size:16px;line-height:1.5;margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:var(--white);color:var(--ink)}
+input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+form .btn{margin-top:18px}
+.fine{margin-top:14px;font-size:13px;color:var(--muted)}
+.thanks{display:none;max-width:520px;margin:0 auto;background:var(--pale);padding:32px 40px;text-align:left;border-radius:2px}
+.thanks h3{font-size:24px;margin-bottom:8px}
+footer{background:var(--ink);color:var(--white);display:flex;justify-content:space-between;align-items:center;padding:24px 80px;font-size:14px}
+footer span{color:#A8ADB8;font-size:13px}
+.cta-page{display:none;background:var(--paper);min-height:100vh;padding:64px 80px 96px}
+.cta-page h1{font-size:36px;margin:0 0 16px}
+.cta-page .lede{margin:0 0 36px;text-align:left;max-width:40em}
+.states{display:flex;flex-wrap:wrap;gap:24px}
+.states figure{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:28px 32px;min-width:220px}
+.states figcaption{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+.btn.weak{background:#B8BDC6;color:var(--ink)!important;font-size:14px;padding:8px 16px;border-radius:20px}
+.btn.weak:hover,.btn.weak:focus-visible{background:#A5AAB4}
+.btn.show-hover{background:var(--hover)}
+@media(max-width:800px){
+  body{font-size:17px}
+  header,footer,.promise,.proof,.signup,.cta-page{padding-left:20px;padding-right:20px}
+  header{padding-top:16px;padding-bottom:16px}
+  .promise{padding-top:48px;padding-bottom:56px}
+  h1{font-size:40px;line-height:1.15;margin:16px 0 18px}
+  .proof,.signup{padding-top:48px;padding-bottom:48px}
+  .proof h2,.signup h2,.cta-page h1{font-size:28px}
+  form{padding:28px 20px}
+  nav{gap:18px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="?view=home" data-nav="home"><i></i>Guide</a>
+  <nav class="main" aria-label="Page">
+    <a href="#proof">Proof</a>
+    <a href="#signup">Sign up</a>
+    <a href="?view=cta" data-nav="cta">The button</a>
+  </nav>
+</header>
+<main id="main">
+  <div id="home" data-view="home">
+    <section class="promise" data-feeling="sure">
+      <div class="inner">
+        <p class="kicker">A short lead magnet</p>
+        <h1>Feel sure before you sign up.</h1>
+        <p class="lede">A clear promise, then the proof, then one short form. Nothing extra in the way.</p>
+        <a class="btn" href="#signup">Get the guide</a>
+      </div>
+    </section>
+    <section class="proof" id="proof" data-feeling="trusted">
+      <p class="kicker">What's in the guide</p>
+      <h2>The useful parts, in one place.</h2>
+      <div class="points">
+        <article>
+          <b>01</b>
+          <h3>Plain words</h3>
+          <p>A short walk-through in language anyone can follow. No filler around the edges.</p>
+        </article>
+        <article>
+          <b>02</b>
+          <h3>The few decisions that matter</h3>
+          <p>What to look at first, and what you can leave for later.</p>
+        </article>
+        <article>
+          <b>03</b>
+          <h3>One first step</h3>
+          <p>A single, clear action so the page does not trail off.</p>
+        </article>
+      </div>
+    </section>
+    <section class="signup" id="signup" data-feeling="easy">
+      <p class="kicker">Ready when you are</p>
+      <h2>Sign up in a moment.</h2>
+      <form id="form" action="#" method="post">
+        <h3>Get the guide</h3>
+        <p class="hint">Leave a name and an email. Nothing is sent on from here.</p>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <button class="btn" type="submit">Get the guide</button>
+        <p class="fine">One email. The guide only.</p>
+      </form>
+      <div class="thanks" id="thanks" tabindex="-1">
+        <h3>You're on the list.</h3>
+        <p class="hint">Thank you. In a live page, the guide would go to that address.</p>
+      </div>
+    </section>
+  </div>
+  <div class="cta-page" id="cta" data-view="cta" hidden>
+    <h1>The button, restyled</h1>
+    <p class="lede">Larger, a colour that holds, and a clear hover. Square corners, so it does not look like a default rounded pill.</p>
+    <div class="states" data-feeling="clear">
+      <figure>
+        <figcaption>A typical button</figcaption>
+        <button class="btn weak" type="button">Submit</button>
+      </figure>
+      <figure>
+        <figcaption>Rest</figcaption>
+        <button class="btn" type="button">Get the guide</button>
+      </figure>
+      <figure>
+        <figcaption>Hover</figcaption>
+        <button class="btn show-hover" type="button">Get the guide</button>
+      </figure>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>Guide</p>
+  <span>A short landing page.</span>
+</footer>
+<script>
+(function(){
+  const home=document.getElementById('home');
+  const cta=document.getElementById('cta');
+  function show(view){
+    const isCta=view==='cta';
+    home.hidden=isCta;
+    cta.hidden=!isCta;
+    cta.style.display=isCta?'block':'none';
+    document.querySelectorAll('[data-nav]').forEach(a=>a.setAttribute('aria-current', a.getAttribute('data-nav')===(isCta?'cta':'home')?'page':null));
+  }
+  function fromUrl(){
+    const q=new URLSearchParams(location.search).get('view');
+    show(q==='cta'?'cta':'home');
+  }
+  document.querySelectorAll('a[data-nav]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const v=a.getAttribute('data-nav');
+      if(v==='home'||v==='cta'){
+        e.preventDefault();
+        history.pushState({},'',v==='cta'?'?view=cta':'?view=home');
+        show(v);
+        window.scrollTo(0,0);
+      }
+    });
+  });
+  window.addEventListener('popstate',fromUrl);
+  document.getElementById('form').addEventListener('submit',e=>{
+    e.preventDefault();
+    document.getElementById('form').style.display='none';
+    const t=document.getElementById('thanks');
+    t.style.display='block';
+    t.focus();
+  });
+  fromUrl();
+})();
+</script>
+</body>
+</html>
