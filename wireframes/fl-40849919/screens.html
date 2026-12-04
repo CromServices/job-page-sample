@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | Your Dairy (sample)</title>
+<meta name="description" content="Fresh dairy delivered to your door. Shop, create an account to track orders, and pay by card, wallet or cash on delivery.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--ink:#14163A;--ind:#23265E;--paper:#F3F4FB;--line:#D6D8EE;--muted:#4A4D70;--acc:#3B3FBF;--acc-h:#2D31A0;--accl:#B7BBFF;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:400 18px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.h,[role=heading]{font-weight:800;margin:0;line-height:1.05;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.dk :focus-visible,.ftr :focus-visible{outline-color:#fff}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:30}
+[hidden]{display:none!important}
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:20}
+.hdr .in{display:flex;align-items:center;height:76px;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:24px;margin-right:auto;letter-spacing:-.01em}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--acc);position:relative;flex:none}.dot:after{content:"";position:absolute;left:9px;top:7px;width:12px;height:16px;border-radius:6px;background:#fff}
+.nav{display:flex;gap:30px}
+.nav a{font-weight:600;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-bottom-color:var(--line)}.nav a[aria-current=page]{border-bottom-color:var(--acc);color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;font:800 18px/1 Figtree,sans-serif;background:var(--acc);color:#fff;border:2px solid var(--acc);border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
+#basketbtn{gap:0}.btn.sm{min-height:44px;padding:0 22px;font-size:16px}
+.btn.lt{background:var(--accl);border-color:var(--accl);color:var(--ink)}.btn.lt:hover{background:#D0D3FF;border-color:#D0D3FF}
+.btn.ol{background:transparent;border-color:#fff;color:#fff}.btn.ol:hover{background:#fff;color:var(--ink)}
+.btn.gh{background:#fff;color:var(--ink);border-color:var(--ink)}.btn.gh:hover{background:var(--ink);color:#fff}
+.menu{display:none;min-height:44px;padding:0 18px;font:800 16px/1 Figtree,sans-serif;background:#fff;border:2px solid var(--ink);border-radius:999px;color:var(--ink);cursor:pointer}
+.dk{background:var(--ink);color:#fff}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:600px}
+.hero .tx{padding:96px var(--pad) 80px;align-self:center}
+.hero h1{font-size:clamp(40px,4.7vw,68px);line-height:1.04}
+.hero .lede{font-size:20px;color:#DDE0F7;margin-top:28px;max-width:520px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.ph-img{min-height:360px}.hero .ph-img img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}
+/* sections */
+.sec{padding-top:72px;padding-bottom:72px}.sec.pp{background:var(--paper)}
+.h2{font-size:clamp(32px,3.4vw,46px)}
+.chips{margin:24px 0 32px;line-height:1}.chips .chip,.row .chip{margin:0 10px 10px 0}
+.chip{min-height:44px;padding:0 20px;font:600 16px/1 Figtree,sans-serif;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true],.chip[aria-checked=true]{background:var(--ink);color:#fff}
+.pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px 10px 18px;display:flex;flex-direction:column}
+.pc img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.pc .b{padding:14px 10px 0;flex:1}
+.pc .h{font-size:21px;line-height:1.2;margin-top:2px}.pc .h a{text-decoration:none}.pc .h a:hover{text-decoration:underline}
+.pc .u{color:var(--muted);font-size:16px;margin-top:4px}
+.pc .pr{font-weight:800;font-size:22px;margin:12px 10px 0}
+.pc .btn{margin:12px 10px 0}
+.pg.r4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tr{background:var(--paper);border-radius:24px;padding:28px}.tr .h{font-size:24px;line-height:1.2}.tr p{color:var(--muted);margin-top:10px}
+/* product */
+.crumb{font-size:16px;color:var(--muted);padding-top:28px}.crumb a{text-underline-offset:3px}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;padding-top:24px;padding-bottom:64px;align-items:start}
+.pd img{width:100%;height:auto;border-radius:28px;display:block;aspect-ratio:4/3;object-fit:cover}
+.pd [role=heading]{font-size:clamp(38px,4.2vw,60px)}
+.pd .price{font-weight:800;font-size:36px;color:var(--acc);margin-top:14px}
+.pd .d{font-size:20px;color:var(--muted);margin-top:18px}
+.lb{display:block;font-weight:600;font-size:16px;margin:26px 0 8px}
+.row{line-height:1}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;height:52px}
+.qty button{width:48px;height:48px;border:0;background:transparent;font:800 22px/1 Figtree;cursor:pointer;border-radius:50%;color:var(--ink)}
+.qty output{min-width:36px;text-align:center;font-weight:800;font-size:20px}
+/* forms */
+form label,.lbl{display:block;font-weight:600;font-size:16px;margin:18px 0 6px}
+input,select,textarea{display:block;width:100%;min-height:52px;padding:12px 16px;font:400 18px/1.3 Figtree,sans-serif;color:var(--ink);background:#fff;border:1px solid #6B6E96;border-radius:14px}
+[aria-invalid=true]{border:2px solid #B3261E}
+.fs{font-size:17px;margin-top:14px;min-height:26px;font-weight:600}.fs.err{color:#9F1D17}.fs.ok{color:var(--acc)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+/* account */
+.ph{background:var(--paper);padding-top:56px;padding-bottom:48px}
+.ph [role=heading]{font-size:clamp(44px,5vw,68px)}.ph p{font-size:21px;color:var(--muted);margin-top:16px;max-width:640px}
+.acg{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:72px;padding-top:56px;padding-bottom:80px;align-items:start}
+.box{background:var(--paper);border-radius:28px;padding:32px}
+.box .h{font-size:28px}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+.ord{border:1px solid var(--line);border-radius:24px;padding:26px 28px;margin-top:20px}
+.ord .t{overflow:hidden}.ord .t .h{font-size:24px;float:left}.ord .t .st{float:right;font-weight:800;color:var(--acc)}
+.ord .it{color:var(--muted);margin-top:8px;clear:both}
+.ord .btn{margin-top:16px}
+.tl{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tl li{position:relative;padding-top:38px;font-weight:600;font-size:16px}
+.tl li:before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--line)}
+.tl li:after{content:"";position:absolute;left:34px;right:-8px;top:12px;height:4px;background:var(--line)}
+.tl li:last-child:after{display:none}
+.tl li.on:before,.tl li.on:after{background:var(--acc)}
+.tl li.on:after{right:-12px}
+.tl li.cur:before{box-shadow:0 0 0 5px var(--accl)}
+.tl li.cur:after{background:var(--line)}
+/* checkout */
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px;padding-top:48px;padding-bottom:80px;align-items:start}
+.cg h2{font-size:28px;margin:44px 0 6px}.cg h2:first-child{margin-top:0}
+.calc{background:var(--paper);border-radius:24px;padding:26px 28px;margin-top:22px}
+.calc .big{font-weight:800;font-size:44px;color:var(--acc);line-height:1.1;margin-top:4px}
+.calc .bd{margin-top:8px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.cmp div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px}.cmp b{display:block;font-size:20px}
+.cmp div.on{border:2px solid var(--acc)}
+.note{font-size:16px;color:var(--muted);margin-top:14px}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.pay .chip{min-height:60px;border-radius:20px;font-size:17px}
+.sum{background:var(--paper);border-radius:28px;padding:32px;position:sticky;top:20px}
+.sum .h{font-size:28px;margin-bottom:12px}
+.ln{overflow:hidden;padding:14px 0;border-top:1px solid var(--line)}.ln b{float:right}
+.ln small{display:block;font-size:16px;color:var(--muted);clear:both;padding-top:4px}
+.ln .qty{height:48px;margin-top:8px}.ln .qty button{width:44px;height:44px}
+.ln .rm{background:none;border:0;color:var(--acc);font:600 16px Figtree;text-decoration:underline;cursor:pointer;margin-left:12px;min-height:44px}
+.tot{overflow:hidden;border-top:2px solid var(--ink);padding-top:16px;margin-top:6px;font-weight:800;font-size:26px}.tot b{float:right}
+.sum .btn{width:100%;margin-top:22px}
+.done{background:var(--paper);border-radius:28px;padding:40px;max-width:760px;margin:56px 0 80px}
+.done .h{font-size:40px}.done p{margin-top:14px;font-size:20px}.done .btns{margin-top:28px}
+/* toast + footer */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-weight:600;z-index:40;max-width:calc(100vw - 32px)}
+.ftr{background:var(--ink);color:#fff}
+.ftr .in{display:flex;align-items:center;gap:28px;padding-top:44px;padding-bottom:44px}
+.ftr .brand{color:#fff}.ftr .dot{background:var(--accl)}.ftr .dot:after{background:var(--ink)}
+.ftr .nav a{color:#DDE0F7}.ftr .nav a:hover{color:#fff;border-bottom-color:#fff}
+@media(max-width:1100px){.pg,.pg.r4{grid-template-columns:repeat(3,minmax(0,1fr))}.pd,.acg,.cg{grid-template-columns:1fr;gap:40px}.sum{position:static}}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}.hero .ph-img{order:-1;min-height:0}.hero .ph-img img{height:auto;aspect-ratio:16/9;min-height:0}.hero .tx{padding-top:40px;padding-bottom:52px}
+ .three{grid-template-columns:1fr}
+ .nav.top{display:none}.menu{display:block}
+ .nav.top.open{display:flex;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:6px var(--pad) 16px}
+ .nav.top.open a{padding:14px 0;border-bottom:1px solid var(--line)}
+ .hdr .in{height:64px;gap:10px}.brand{font-size:20px;white-space:nowrap}.hdr .btn.sm{white-space:nowrap}
+}
+@media(max-width:640px){
+ body{font-size:17px}
+ .brand{font-size:18px;gap:8px}.dot{width:26px;height:26px}.dot:after{left:7px;top:6px;width:12px;height:14px}.hdr .btn.sm{padding:0 14px;font-size:15px}.menu{padding:0 14px;font-size:15px}
+ .hero h1{font-size:40px}.hero .lede{font-size:17px;margin-top:20px}
+ .btns{flex-direction:column;margin-top:28px}.btns .btn{width:100%}
+ .pg,.pg.r4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .pc:nth-child(5):last-child{grid-column:1/-1}.pc .h{font-size:19px}.pc .pr{font-size:20px}.pc .btn{padding:0 14px}
+ .sec{padding-top:48px;padding-bottom:48px}
+ .g2{grid-template-columns:1fr}.pay{grid-template-columns:1fr}
+ .tl{grid-template-columns:1fr;gap:0}.tl li{padding:2px 0 22px 44px;font-size:17px}.tl li:before{top:0}.tl li:after{left:12px;right:auto;top:30px;width:4px;height:auto;bottom:0}.tl li.on:after{right:auto}
+ .box,.sum,.done{padding:24px 20px}.ord{padding:20px}
+ .ph{padding-top:36px;padding-bottom:32px}.ph p{font-size:19px}
+ .done .h{font-size:32px}
+ .ftr .in{flex-direction:column;align-items:flex-start;gap:16px}.ftr .nav{flex-wrap:wrap;gap:4px 24px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="in wrap">
+ <a class="brand" href="?view=shop" data-go="shop"><span class="dot"></span>Your Dairy</a>
+ <nav class="nav top" id="topnav" aria-label="Main"><a href="?view=shop" data-go="shop">Shop</a><a href="?view=account" data-go="account">Account</a><a href="?view=checkout" data-go="checkout">Checkout</a></nav>
+ <a class="btn sm" id="basketbtn" href="?view=checkout" data-go="checkout">Basket (<span class="cnt">0</span>)</a>
+ <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
+</div></header>
+<main id="main">
+
+<section data-v="shop" data-feeling="hungry">
+ <div class="dk hero">
+  <div class="tx">
+   <h1>Fresh dairy, poured straight to your door.</h1>
+   <p class="lede">Milk, yoghurt, cheese, butter and cream, packed cold and sent to you.</p>
+   <div class="btns"><a class="btn lt" href="#catalogue" data-scroll="catalogue">Shop now</a><a class="btn ol" href="?view=account" data-go="account">Create an account</a></div>
+  </div>
+  <div class="ph-img"><img src="img/hero.webp" width="1280" height="720" alt="Milk being poured into a glass beside a bowl of yoghurt with blueberries" fetchpriority="high"></div>
+ </div>
+ <div class="sec wrap" id="catalogue" data-feeling="hungry">
+  <h2 class="h2">Fresh from the dairy</h2>
+  <div class="chips" role="group" aria-label="Filter products"><button class="chip" type="button" data-cat="all" aria-pressed="true">All</button><button class="chip" type="button" data-cat="milk" aria-pressed="false">Milk and cream</button><button class="chip" type="button" data-cat="yoghurt" aria-pressed="false">Yoghurt</button><button class="chip" type="button" data-cat="cheese" aria-pressed="false">Cheese and butter</button></div>
+  <div class="pg" id="grid"></div>
+ </div>
+ <div class="sec pp wrap" data-feeling="trusting">
+  <div class="three">
+   <div class="tr"><div class="h">Order tracking</div><p>Follow each parcel from your account.</p></div>
+   <div class="tr"><div class="h">Pay your way</div><p>Card, digital wallet or cash on delivery.</p></div>
+   <div class="tr"><div class="h">Delivery cost, up front</div><p>Worked out from where you are and the parcel size.</p></div>
+  </div>
+ </div>
+</section>
+
+<section data-v="product" data-feeling="hungry" hidden>
+ <div class="wrap crumb"><a href="?view=shop" data-go="shop">Shop</a> / <span id="crumb"></span></div>
+ <div class="pd wrap">
+  <img id="pimg" src="img/milk.webp" width="960" height="720" alt="">
+  <div>
+   <div role="heading" aria-level="1" id="pname"></div>
+   <p class="price" id="pprice"></p>
+   <p class="d" id="pdesc"></p>
+   <span class="lbl" style="margin-top:26px">Size</span>
+   <div class="row" id="psizes" role="group" aria-label="Size"></div>
+   <span class="lbl">Quantity</span>
+   <div class="qty"><button type="button" id="pminus" aria-label="Fewer">&minus;</button><output id="pq" aria-live="polite">1</output><button type="button" id="pplus" aria-label="More">+</button></div>
+   <div class="btns"><button class="btn" type="button" id="padd">Add to basket</button><a class="btn gh" href="?view=checkout#shipping" data-go="checkout" data-hash="shipping">Check delivery cost</a></div>
+  </div>
+ </div>
+ <div class="sec pp wrap" data-feeling="trusting"><h2 class="h2">You may also like</h2><div class="pg r4" id="rel"></div></div>
+</section>
+
+<section data-v="account" data-feeling="trusting" hidden>
+ <div class="ph wrap"><div role="heading" aria-level="1">Your account</div><p id="acsub">Create an account to follow your orders from the dairy to your door.</p></div>
+ <div class="acg wrap">
+  <div class="box" id="authbox">
+   <div class="tabs" role="group" aria-label="Account"><button class="chip" type="button" data-tab="create" aria-pressed="true">Create account</button><button class="chip" type="button" data-tab="signin" aria-pressed="false">Sign in</button></div>
+   <form id="fcreate" novalidate>
+    <label for="a-name">Name</label><input id="a-name" name="name" autocomplete="name">
+    <label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email">
+    <label for="a-pw">Password</label><input id="a-pw" name="pw" type="password" autocomplete="new-password">
+    <button class="btn" type="submit" style="width:100%;margin-top:24px">Create account</button><p class="fs" role="status" aria-live="polite"></p>
+   </form>
+   <form id="fsignin" novalidate hidden>
+    <label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email">
+    <label for="s-pw">Password</label><input id="s-pw" name="pw" type="password" autocomplete="current-password">
+    <button class="btn" type="submit" style="width:100%;margin-top:24px">Sign in</button><p class="fs" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+  <div id="orders">
+   <h2 class="h2" style="font-size:36px">Your orders</h2>
+   <p class="note" id="ordersnote" style="font-size:18px;margin-top:10px">Create an account or sign in and your orders appear here with their tracking.</p>
+   <div id="olist" hidden></div>
+  </div>
+ </div>
+</section>
+
+<section data-v="checkout" data-feeling="assured" hidden>
+ <div class="ph wrap"><div role="heading" aria-level="1">Checkout</div><p>Check your basket, see what delivery costs, and pay the way you prefer.</p></div>
+ <div class="cg wrap" id="cogrid">
+  <form id="fco" novalidate>
+   <h2>1&nbsp;&nbsp;Delivery details</h2>
+   <div class="g2"><div><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name"></div><div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email"></div></div>
+   <label for="c-addr">Address</label><input id="c-addr" name="addr" autocomplete="street-address">
+   <h2 id="shipping">2&nbsp;&nbsp;Delivery cost</h2>
+   <label for="c-loc">Delivery location</label>
+   <select id="c-loc" name="loc"><option value="0">Same city</option><option value="1" selected>Same region</option><option value="2">Elsewhere in the country</option><option value="3">Remote area</option></select>
+   <span class="lbl">Parcel size</span>
+   <div class="row" role="radiogroup" aria-label="Parcel size" id="psz"><button class="chip" type="button" role="radio" aria-checked="false" data-sz="0">Small</button><button class="chip" type="button" role="radio" aria-checked="true" data-sz="1">Medium</button><button class="chip" type="button" role="radio" aria-checked="false" data-sz="2">Large</button></div>
+   <div class="calc" aria-live="polite"><div>Delivery to your location</div><div class="big" id="shipv">$0.00</div><p class="bd" id="shipbd"></p>
+    <div class="cmp" id="cmp"></div>
+    <p class="note">Rates are sample values the shop owner sets, and the sizes can be changed at any time.</p></div>
+   <h2>3&nbsp;&nbsp;Payment</h2>
+   <div class="pay" role="radiogroup" aria-label="Payment method" id="pm"><button class="chip" type="button" role="radio" aria-checked="true" data-pm="card">Card</button><button class="chip" type="button" role="radio" aria-checked="false" data-pm="wallet">Digital wallet</button><button class="chip" type="button" role="radio" aria-checked="false" data-pm="cod">Cash on delivery</button></div>
+   <div id="pm-card"><label for="k-no">Card number</label><input id="k-no" name="cardno" inputmode="numeric" autocomplete="cc-number"><div class="g2"><div><label for="k-ex">Expiry</label><input id="k-ex" name="exp" autocomplete="cc-exp"></div><div><label for="k-cv">Security code</label><input id="k-cv" name="cvc" inputmode="numeric" autocomplete="cc-csc"></div></div></div>
+   <div id="pm-wallet" hidden><p style="margin-top:18px">You confirm the payment in your digital wallet after you choose Pay with wallet.</p></div>
+   <div id="pm-cod" hidden><p style="margin-top:18px">Pay in cash when your parcel arrives. The total is shown on the right and nothing is charged now.</p></div>
+   <p class="fs" id="cofs" role="status" aria-live="polite"></p>
+  </form>
+  <aside class="sum" id="sum" aria-label="Your basket"></aside>
+ </div>
+ <div class="wrap" id="codone" hidden><div class="done"><div class="h" id="dtitle"></div><p id="dtext"></p><div class="btns"><a class="btn" href="?view=account&in=1" data-go="account" data-in="1">Track your order</a><a class="btn gh" href="?view=shop" data-go="shop">Keep shopping</a></div></div></div>
+</section>
+
+</main>
+<footer class="ftr"><div class="in wrap">
+ <a class="brand" href="?view=shop" data-go="shop"><span class="dot"></span>Your Dairy</a>
+ <nav class="nav" id="footnav" aria-label="Footer"><a href="?view=shop" data-go="shop">Shop</a><a href="?view=account" data-go="account">Account</a><a href="?view=checkout" data-go="checkout">Checkout</a></nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var P={
+ milk:{n:"Whole milk",img:"milk",cat:"milk",d:"Fresh whole milk in a glass bottle, packed cold for delivery.",s:[["1 L glass bottle",2.40],["2 L glass bottle",4.40]],a:"A glass bottle of milk beside a full glass"},
+ yoghurt:{n:"Natural yoghurt",img:"yoghurt",cat:"yoghurt",d:"Thick, creamy natural yoghurt. Spoon it over fruit or eat it as it is.",s:[["500 g tub",3.20],["1 kg tub",5.80]],a:"A bowl of natural yoghurt with blueberries and raspberries"},
+ cheese:{n:"Farmhouse cheese",img:"cheese",cat:"cheese",d:"A pale farmhouse cheese, cut fresh for your order.",s:[["200 g wedge",6.50],["400 g wedge",12.00]],a:"A wedge of farmhouse cheese with grapes and crackers"},
+ butter:{n:"Salted butter",img:"butter",cat:"cheese",d:"Salted butter made for toast, baking and everything between.",s:[["250 g block",4.20],["500 g block",7.80]],a:"A block of salted butter on a dish beside buttered toast"},
+ cream:{n:"Double cream",img:"cream",cat:"milk",d:"Thick double cream for berries, puddings and sauces.",s:[["300 ml jug",3.60],["600 ml jug",6.60]],a:"Double cream being poured over strawberries and raspberries"}
+};
+var ORDER=["milk","yoghurt","cheese","butter","cream"];
+var ZONES=[["Same city",4.00],["Same region",6.50],["Elsewhere in the country",9.00],["Remote area",14.00]],SIZES=[["Small",0],["Medium",2.50],["Large",5.00]];
+var money=function(n){return "$"+n.toFixed(2)};
+var basket=[{id:"milk",s:0,q:1},{id:"yoghurt",s:0,q:1}];
+var state={signed:false,name:"",pm:"card",sz:1,psize:0,pqty:1,pid:"milk",cat:"all",orderNo:1043,placed:[]};
+var T={shop:"Shop",product:"",account:"Your account",checkout:"Checkout"};
+function card(id){var p=P[id];return '<div class="pc" data-feeling="hungry"><a href="?view=product&p='+id+'" data-go="product" data-p="'+id+'"><img src="img/'+p.img+'.webp" width="960" height="720" loading="lazy" alt="'+p.a+'"></a><div class="b"><div class="h"><a href="?view=product&p='+id+'" data-go="product" data-p="'+id+'">'+p.n+'</a></div><p class="u">'+p.s[0][0]+'</p></div><p class="pr">'+money(p.s[0][1])+'</p><button class="btn sm" type="button" data-add="'+id+'" aria-label="Add '+p.n+' to basket">Add</button></div>'}
+function renderGrid(){$("#grid").innerHTML=ORDER.filter(function(i){return state.cat==="all"||P[i].cat===state.cat}).map(card).join("")}
+function count(){return basket.reduce(function(a,b){return a+b.q},0)}
+function ship(){var z=+$("#c-loc").value;return ZONES[z][1]+SIZES[state.sz][1]}
+function sub(){return basket.reduce(function(a,b){return a+P[b.id].s[b.s][1]*b.q},0)}
+function toast(m){var t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},2600)}
+function renderSum(){
+ var h='<div class="h">Your basket</div>';
+ if(!basket.length){h+='<p>Your basket is empty.</p><a class="btn" style="margin-top:20px" href="?view=shop" data-go="shop">Shop now</a>';$("#sum").innerHTML=h;$$(".cnt").forEach(function(e){e.textContent=0});return}
+ basket.forEach(function(b,i){var p=P[b.id];h+='<div class="ln"><b>'+money(p.s[b.s][1]*b.q)+'</b>'+p.n+'<small>'+p.s[b.s][0]+'</small><div class="qty" role="group" aria-label="Quantity of '+p.n+'"><button type="button" data-q="'+i+'" data-d="-1" aria-label="Fewer '+p.n+'">&minus;</button><output>'+b.q+'</output><button type="button" data-q="'+i+'" data-d="1" aria-label="More '+p.n+'">+</button></div><button class="rm" type="button" data-rm="'+i+'">Remove</button></div>'});
+ var s=sub(),sh=ship();
+ h+='<div class="ln"><b>'+money(s)+'</b>Items</div><div class="ln"><b id="sumship">'+money(sh)+'</b>Delivery</div><div class="tot"><b id="sumtot">'+money(s+sh)+'</b>Total</div><button class="btn" type="button" id="place">'+(state.pm==="wallet"?"Pay with wallet":"Place order")+'</button>';
+ $("#sum").innerHTML=h;$$(".cnt").forEach(function(e){e.textContent=count()});
+}
+function renderShip(){
+ var z=+$("#c-loc").value,v=ship();$("#shipv").textContent=money(v);
+ $("#shipbd").textContent="Location rate "+money(ZONES[z][1])+" plus parcel size "+money(SIZES[state.sz][1])+".";
+ $("#cmp").innerHTML=SIZES.map(function(s,i){return '<div class="'+(i===state.sz?"on":"")+'">'+s[0]+'<b>'+money(ZONES[z][1]+s[1])+'</b></div>'}).join("");
+ $$("#psz [data-sz]").forEach(function(b){b.setAttribute("aria-checked",+b.getAttribute("data-sz")===state.sz?"true":"false")});
+ renderSum();
+}
+function renderProduct(){
+ var p=P[state.pid],s=p.s[state.psize];
+ $("#pname").textContent=p.n;$("#crumb").textContent=p.n;$("#pprice").textContent=money(s[1]);$("#pdesc").textContent=p.d;
+ var im=$("#pimg");im.src="img/"+p.img+".webp";im.alt=p.a;$("#pq").textContent=state.pqty;
+ $("#psizes").innerHTML=p.s.map(function(x,i){return '<button class="chip" type="button" data-ps="'+i+'" aria-pressed="'+(i===state.psize)+'">'+x[0]+'</button>'}).join("");
+ $("#rel").innerHTML=ORDER.filter(function(i){return i!==state.pid}).map(card).join("");
+}
+function trackHTML(o,open){
+ var steps=["Ordered","Packed cold","On its way","Delivered"];
+ return '<div class="ord" data-feeling="trusting"><div class="t"><span class="h">Order '+o.no+'</span><span class="st">'+steps[o.step]+'</span></div><p class="it">'+o.items+'</p><button class="btn sm gh" type="button" data-track="'+o.no+'" aria-expanded="'+open+'">'+(open?"Hide tracking":"Track order")+'</button><ol class="tl" '+(open?"":"hidden")+' id="tl'+o.no+'">'+steps.map(function(s,i){return '<li class="'+(i<=o.step?"on":"")+(i===o.step?" cur":"")+'">'+s+'</li>'}).join("")+'</ol></div>';
+}
+var ORD=[{no:1042,step:2,items:"Whole milk, Natural yoghurt, Salted butter"},{no:1038,step:3,items:"Farmhouse cheese, Double cream"}];
+var openOrd={1042:true};
+function renderOrders(){
+ var list=state.placed.concat(ORD);
+ $("#olist").innerHTML=list.map(function(o){return trackHTML(o,!!openOrd[o.no])}).join("");
+ $("#olist").hidden=!state.signed;$("#ordersnote").hidden=state.signed;
+ $("#authbox").hidden=state.signed;
+ $("#acsub").textContent=state.signed?"Welcome back, "+state.name+". Here is where each parcel is.":"Create an account to follow your orders from the dairy to your door.";
+ $(".acg").style.gridTemplateColumns=state.signed?"1fr":"";
+}
+function show(v,push,hash,extra){
+ if(!T.hasOwnProperty(v))v="shop";
+ extra=extra||{};
+ if(v==="product"){if(extra.p&&P[extra.p]){state.pid=extra.p;state.psize=0;state.pqty=1}renderProduct()}
+ if(v==="account"){if(extra.in)state.signed=true;if(extra.in&&!state.name)state.name="Alex";renderOrders()}
+ if(v==="checkout"){$("#cogrid").hidden=false;$("#codone").hidden=true;renderShip()}
+ $$("[data-v]").forEach(function(s){s.hidden=s.getAttribute("data-v")!==v});
+ var nav=v==="product"?"shop":v;
+ $$(".nav a[data-go]").forEach(function(a){if(a.getAttribute("data-go")===nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=(v==="product"?P[state.pid].n:T[v])+" | Your Dairy (sample)";
+ if(push){var q="?view="+v+(v==="product"?"&p="+state.pid:"")+(v==="account"&&state.signed?"&in=1":"");try{history.replaceState(null,"",q+(hash?"#"+hash:""))}catch(e){}}
+ $("#topnav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+ if(hash){var e=document.getElementById(hash);if(e)setTimeout(function(){e.scrollIntoView()},30)}else window.scrollTo(0,0);
+}
+function add(id,s,q){var f=basket.filter(function(b){return b.id===id&&b.s===s})[0];if(f)f.q+=q;else basket.push({id:id,s:s,q:q});$$(".cnt").forEach(function(e){e.textContent=count()});toast("Added "+q+" x "+P[id].n+" to your basket.")}
+document.addEventListener("click",function(ev){
+ var t=ev.target;
+ var a=t.closest("a[data-go]");
+ if(a){ev.preventDefault();if(a.getAttribute("data-p")){state.pid=a.getAttribute("data-p");state.psize=0;state.pqty=1}if(a.getAttribute("data-in"))state.signed=true,state.name=state.name||"Alex";show(a.getAttribute("data-go"),true,a.getAttribute("data-hash"),{p:a.getAttribute("data-p")});return}
+ var sc=t.closest("[data-scroll]");if(sc){ev.preventDefault();document.getElementById(sc.getAttribute("data-scroll")).scrollIntoView();return}
+ var c=t.closest("[data-cat]");if(c){state.cat=c.getAttribute("data-cat");$$("[data-cat]").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false")});renderGrid();return}
+ var ad=t.closest("[data-add]");if(ad){add(ad.getAttribute("data-add"),0,1);return}
+ var ps=t.closest("[data-ps]");if(ps){state.psize=+ps.getAttribute("data-ps");renderProduct();return}
+ if(t.closest("#pminus")){state.pqty=Math.max(1,state.pqty-1);$("#pq").textContent=state.pqty;return}
+ if(t.closest("#pplus")){state.pqty=Math.min(9,state.pqty+1);$("#pq").textContent=state.pqty;return}
+ if(t.closest("#padd")){add(state.pid,state.psize,state.pqty);return}
+ var tb=t.closest("[data-tab]");if(tb){var cr=tb.getAttribute("data-tab")==="create";$$("[data-tab]").forEach(function(x){x.setAttribute("aria-pressed",x===tb?"true":"false")});$("#fcreate").hidden=!cr;$("#fsignin").hidden=cr;return}
+ var tk=t.closest("[data-track]");if(tk){var n=tk.getAttribute("data-track");openOrd[n]=!openOrd[n];renderOrders();var nb=$('[data-track="'+n+'"]');if(nb)nb.focus();return}
+ var sz=t.closest("[data-sz]");if(sz){state.sz=+sz.getAttribute("data-sz");renderShip();return}
+ var pm=t.closest("[data-pm]");if(pm){state.pm=pm.getAttribute("data-pm");$$("[data-pm]").forEach(function(x){x.setAttribute("aria-checked",x===pm?"true":"false")});["card","wallet","cod"].forEach(function(k){$("#pm-"+k).hidden=k!==state.pm});renderSum();return}
+ var q=t.closest("[data-q]");if(q){var i=+q.getAttribute("data-q");basket[i].q=Math.max(1,Math.min(9,basket[i].q+ +q.getAttribute("data-d")));renderShip();var nq=$('[data-q="'+i+'"][data-d="'+q.getAttribute("data-d")+'"]');if(nq)nq.focus();return}
+ var rm=t.closest("[data-rm]");if(rm){basket.splice(+rm.getAttribute("data-rm"),1);renderShip();return}
+ if(t.closest("#place")){place();return}
+});
+$("#menu").addEventListener("click",function(){var o=$("#topnav").classList.toggle("open");this.setAttribute("aria-expanded",o?"true":"false")});
+$("#c-loc").addEventListener("change",renderShip);
+function bad(f,names){f.querySelectorAll("[aria-invalid]").forEach(function(i){i.removeAttribute("aria-invalid")});var miss=[];names.forEach(function(n){var el=f.elements[n[0]];if(!n[1](el.value.trim())){el.setAttribute("aria-invalid","true");miss.push(n[2])}});return miss}
+var okMail=function(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)},some=function(v){return v.length>0},pw=function(v){return v.length>=6};
+$("#fcreate").addEventListener("submit",function(e){e.preventDefault();var f=this,st=$(".fs",f),m=bad(f,[["name",some,"your name"],["email",okMail,"a valid email"],["pw",pw,"a password of at least 6 characters"]]);
+ if(m.length){st.className="fs err";st.textContent="Please add "+m.join(", ")+".";f.querySelector("[aria-invalid]").focus();return}
+ state.signed=true;state.name=f.elements.name.value.trim();st.className="fs ok";st.textContent="Account created.";renderOrders();try{history.replaceState(null,"","?view=account&in=1")}catch(x){}});
+$("#fsignin").addEventListener("submit",function(e){e.preventDefault();var f=this,st=$(".fs",f),m=bad(f,[["email",okMail,"a valid email"],["pw",pw,"your password"]]);
+ if(m.length){st.className="fs err";st.textContent="Please add "+m.join(" and ")+".";f.querySelector("[aria-invalid]").focus();return}
+ state.signed=true;state.name=state.name||"Alex";renderOrders();try{history.replaceState(null,"","?view=account&in=1")}catch(x){}});
+function place(){
+ var f=$("#fco"),st=$("#cofs");st.className="fs";
+ var checks=[["name",some,"your name"],["email",okMail,"a valid email"],["addr",some,"your address"]];
+ if(state.pm==="card"){checks.push(["cardno",function(v){return v.replace(/\s/g,"").length>=12},"your card number"],["exp",some,"the expiry"],["cvc",function(v){return v.length>=3},"the security code"])}
+ var m=bad(f,checks);
+ if(m.length){st.className="fs err";st.textContent="Please add "+m.join(", ")+".";f.querySelector("[aria-invalid]").focus();return}
+ var total=sub()+ship(),no=state.orderNo++,how=state.pm==="card"?"by card":state.pm==="wallet"?"with your digital wallet":"in cash on delivery";
+ state.placed.unshift({no:no,step:0,items:basket.map(function(b){return P[b.id].n}).join(", ")});openOrd[no]=true;
+ $("#dtitle").textContent="Thank you, "+f.elements.name.value.trim()+".";
+ $("#dtext").textContent="Order "+no+" is placed. You pay "+money(total)+" "+how+", and we will send tracking to "+f.elements.email.value.trim()+".";
+ basket=[];$$(".cnt").forEach(function(e){e.textContent=0});$("#cogrid").hidden=true;$("#codone").hidden=false;window.scrollTo(0,0);
+}
+$("#fco").addEventListener("submit",function(e){e.preventDefault()});
+$$(".pc").length;renderGrid();$$(".cnt").forEach(function(e){e.textContent=count()});
+var q=new URLSearchParams(location.search);
+show(q.get("view")||"shop",false,location.hash?location.hash.slice(1):"",{p:q.get("p"),in:q.get("in")});
+})();
+</script>
+</body>
+</html>
