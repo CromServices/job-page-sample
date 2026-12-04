@@ -1,0 +1,1 @@
+{'transfer': 135038, 'decoded': 132638, 'res': ['onest.woff2:34060', 'hero-m.webp:17104', 'mug.webp:4994', 'carafe.webp:7412', 'favicon.svg:463', 'bottle.webp:4822', 'throw.webp:21642']}
