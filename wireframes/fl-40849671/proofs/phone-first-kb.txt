@@ -1,0 +1,3 @@
+transfer_bytes=34643
+decoded_bytes=34043
+transfer_kb=33.8
