@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mélody Mota</title>
+<link rel="stylesheet" href="motion-texture.css">
+<style>
+  :root { --ink: #FFE5D9; --surface-dark: #FFE5D9; --cloud: #6B1E4F; --on-dark: #6B1E4F; --on-surface: #6B1E4F; --mist: #6B1E4F; --accent: #FF6F61; --accent-2: #8FD9C4; --cta-bg: #6B1E4F; --btn-radius: 6px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Space Grotesk", system-ui, sans-serif; }
+  nav, header, main, section, footer { padding-left: 20px; padding-right: 20px; }
+  nav.site-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+  nav a.menu-link { color: var(--mist); text-decoration: none; }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; max-width: 18ch; color: var(--on-dark); }
+  .lede { font-size: 18px; color: var(--mist); max-width: 46ch; }
+  .cta-row { margin: 16px 0 0; }
+  .cta.primary { background: var(--cta-bg); color: #ffffff; }
+  .cta.secondary { background: rgba(0,0,0,0.28); color: var(--on-dark); border: 1px solid rgba(255,255,255,0.4); }
+
+  body { background: linear-gradient(165deg, #FFE5D9 0%, #FFB4A2 55%, #FFE5D9 100%); background-color: var(--ink); background-attachment: fixed; min-height: 100vh; color: var(--on-dark); }
+  .hero-band { padding-top: 48px; padding-bottom: 56px; position: relative; }
+  .hero-grid { display: grid; gap: 40px; align-items: center; }
+  .hero-copy h1 { color: var(--on-dark); text-shadow: 0 2px 28px rgba(0,0,0,0.45); }
+  body[data-surface="light"] .hero-copy h1, body[data-surface="light"] h1.display { text-shadow: none; }
+  h1.display { font-size: clamp(52px, 9vw, 104px); line-height: 0.98; letter-spacing: -0.03em; max-width: 14ch; }
+  .layout-editorial .editorial-grid { display: grid; gap: 48px; align-items: end; }
+  .editorial-kicker { font-size: 13px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); margin: 0 0 16px; }
+  .editorial-lede { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.5; max-width: 38ch; }
+  .cta-row-solo { margin-top: 28px; }
+  .editorial-frames { position: relative; min-height: 420px; perspective: 1200px; }
+  .editorial-frame { position: absolute; width: min(52%, 360px); }
+  .editorial-frame:first-child { left: 0; top: 0; transform: rotateY(-5deg) translateZ(20px); }
+  .editorial-frame-offset { right: 0; top: 12%; transform: rotateY(4deg) translateZ(48px); }
+  .editorial-frame:last-child:not(:first-child) { left: 18%; bottom: 0; width: min(44%, 300px); transform: rotateY(-2deg) translateZ(72px); }
+  .photo-slot { margin: 0; width: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,0.18); border: 1px solid rgba(0,0,0,0.08); }
+  .photo-slot-fill { width: 100%; height: 100%; min-height: 180px; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 22%, var(--ink)), color-mix(in srgb, var(--mist) 18%, var(--ink))); display: flex; align-items: flex-end; padding: 14px; }
+  .photo-slot-caption { font-size: 13px; font-weight: 600; color: #0f172a; background: rgba(255,255,255,0.94); padding: 8px 12px; border-radius: 6px; box-shadow: 0 2px 14px rgba(15,23,42,0.2); }
+  body[data-surface="light"] .photo-slot-caption { color: var(--on-surface); background: rgba(255,255,255,0.82); }
+  .photo-slot-fill .photo-slot-caption,
+  .band-film-frame .photo-slot-caption {
+    color: #0f172a;
+    background: rgba(255,255,255,0.94);
+    box-shadow: 0 2px 14px rgba(15,23,42,0.22);
+  }
+  .inner-screen .photo-slot { margin: 28px 0; max-width: 720px; }
+  .hero-card-stack { position: relative; min-height: 300px; perspective: 1100px; }
+  .stack-card { position: absolute; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); }
+  .stack-back { inset: 14% 10% 6% 20%; background: rgba(0,0,0,0.42); transform: rotateY(-8deg) rotateX(4deg) translateZ(-48px); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+  .stack-mid { inset: 10% 14% 10% 12%; background: rgba(255,255,255,0.07); transform: rotateY(-5deg) rotateX(2deg) translateZ(-16px); }
+  .stack-front.hero-photo { inset: 0 0 0 0; transform: rotateY(-3deg) rotateX(1deg) translateZ(32px); box-shadow: 0 32px 64px rgba(0,0,0,0.5); overflow: hidden; }
+  .hero-photo img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+  .stack-float.booking-card { right: -6%; bottom: 8%; width: min(240px, 46%); padding: 18px 20px; background: rgba(10,26,74,0.92); color: var(--on-dark); transform: rotateY(-6deg) translateZ(64px); box-shadow: 0 20px 44px rgba(0,0,0,0.45); }
+  .booking-kicker { margin: 0 0 6px; font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mist); }
+  .booking-card h3 { margin: 0 0 8px; font-size: 22px; color: var(--on-dark); }
+  .booking-copy { margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: var(--mist); }
+  .ui-card { inset: 0; padding: 28px; background: rgba(10,26,74,0.88); color: var(--on-dark); transform: translateZ(24px); box-shadow: 0 28px 60px rgba(0,0,0,0.45); }
+  .ui-card h3 { margin: 0 0 10px; font-size: 26px; }
+  .ui-card p { margin: 0 0 16px; color: var(--mist); font-size: 16px; line-height: 1.5; }
+  .spine-main { position: relative; padding-bottom: 64px; }
+  .spine-wrap { position: relative; max-width: 920px; }
+  .spine-wrap::before { content: ""; position: absolute; left: 7px; top: 24px; bottom: 24px; width: 2px; background: rgba(255,255,255,0.22); }
+  .spine-node { position: relative; padding: 48px 0 48px 200px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .spine-node::before { content: ""; position: absolute; left: 0; top: 56px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(0,0,0,0.25); }
+  .spine-label { position: absolute; left: 36px; top: 50px; font-size: 14px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mist); max-width: 140px; }
+  .spine-node h2 { font-size: clamp(28px, 3vw, 40px); color: var(--on-dark); margin: 0 0 12px; }
+  .spine-node p { color: var(--mist); max-width: 58ch; line-height: 1.55; }
+  .inner-screen { margin-top: 72px; padding-top: 48px; border-top: 1px solid rgba(255,255,255,0.12); }
+  .inner-title { font-size: clamp(32px, 4vw, 48px); margin: 16px 0; color: var(--on-dark); }
+  .inner-lede { color: var(--mist); max-width: 52ch; }
+  .crumb { font-size: 15px; color: var(--mist); }
+  .crumb a { color: var(--on-dark); }
+  .service-row { padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .service-row h3 { margin: 0 0 8px; color: var(--on-dark); font-size: 24px; }
+  .service-row p { margin: 0; color: var(--mist); max-width: 60ch; }
+  nav.site-nav { background: rgba(0,0,0,0.36); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); color: var(--on-dark); gap: 12px; flex-wrap: wrap; }
+  nav.site-nav strong { color: var(--on-dark); }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .nav-toggle { font: inherit; font-weight: 600; padding: 10px 14px; border-radius: var(--btn-radius); border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.2); color: var(--on-dark); cursor: pointer; }
+  body[data-surface="light"] .nav-toggle { border-color: rgba(0,0,0,0.12); background: rgba(255,255,255,0.72); color: var(--on-surface); }
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  .page-band { width: 100%; max-width: none; padding-top: 56px; padding-bottom: 56px; }
+  .band-film-frame { position: relative; border-radius: calc(var(--btn-radius) + 6px); overflow: hidden; }
+  .band-film-frame .photo-slot { border-radius: 0; box-shadow: none; }
+  .band-film-copy { position: absolute; inset: auto 0 0 0; padding: 28px 32px 32px; background: linear-gradient(180deg, transparent, rgba(15,23,42,0.82)); }
+  .band-film-copy h2 { color: #fff; margin: 0 0 10px; font-size: clamp(28px, 4vw, 44px); }
+  .band-film-copy p { color: rgba(255,255,255,0.9); max-width: 62ch; margin: 0 0 16px; }
+  .band-film-copy .btn.cta.secondary {
+    color: #ffffff;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset;
+  }
+  .band-head { max-width: 70ch; margin-bottom: 28px; }
+  .band-lede { color: var(--mist); max-width: 62ch; line-height: 1.55; }
+  .walk-grid { display: grid; gap: 24px; }
+  .walk-format { padding: 28px; border-radius: calc(var(--btn-radius) + 4px); background: color-mix(in srgb, var(--accent-2) 34%, var(--ink)); border: 2px solid color-mix(in srgb, var(--accent-2) 72%, var(--mist)); box-shadow: 0 8px 28px color-mix(in srgb, var(--accent-2) 22%, transparent); }
+  .walk-format h3 { margin: 0 0 10px; font-size: 26px; color: var(--on-dark); }
+  body[data-surface="light"] .walk-format h3 { color: var(--on-surface); }
+  .meta-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 15px; }
+  .meta-label { font-weight: 650; color: var(--mist); }
+  .meta-value { font-weight: 600; }
+  .band-testimonials { background: color-mix(in srgb, var(--accent-2) 24%, var(--ink)); border-radius: calc(var(--btn-radius) + 8px); padding-left: 8px; padding-right: 8px; }
+  .testimonial-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .media-grid { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .media-tile { padding: 22px; border-radius: var(--btn-radius); background: color-mix(in srgb, var(--accent-2) 26%, var(--ink)); border: 2px solid color-mix(in srgb, var(--accent-2) 58%, transparent); }
+  .media-tile h3 { margin: 0 0 8px; font-size: 20px; }
+  .band-split { display: grid; gap: 32px; align-items: center; }
+  .band-accent { background: color-mix(in srgb, var(--accent-2) 32%, var(--ink)); border-radius: calc(var(--btn-radius) + 8px); margin-left: -4px; margin-right: -4px; padding-left: 28px; padding-right: 28px; border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent); }
+  .band-accent-panel { padding: 28px; border-radius: var(--btn-radius); background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); }
+  body[data-surface="light"] .band-accent-panel { background: rgba(255,255,255,0.82); border-color: rgba(0,0,0,0.08); }
+  .newsletter-inner { display: grid; gap: 16px; padding: 36px; border-radius: calc(var(--btn-radius) + 6px); background: color-mix(in srgb, var(--accent-2) 28%, var(--ink)); border: 1px solid color-mix(in srgb, var(--accent-2) 50%, transparent); }
+  .newsletter-form, .contact-form { display: grid; gap: 14px; max-width: 520px; }
+  .newsletter-form { grid-template-columns: 1fr auto; align-items: end; }
+  .in { font: inherit; padding: 12px 14px; border-radius: var(--btn-radius); border: 1px solid rgba(0,0,0,0.14); width: 100%; }
+  textarea.in { min-height: 120px; resize: vertical; }
+  .btn.cta { display: inline-block; padding: 12px 22px; border-radius: var(--btn-radius); text-decoration: none; font-weight: 650; border: none; cursor: pointer; }
+  @media (min-width: 900px) {
+    .walk-grid { grid-template-columns: 1fr 1fr; }
+    .band-split { grid-template-columns: 1.1fr 0.9fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-toggle { display: inline-flex; margin-left: auto; }
+    .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; }
+    .nav-links.is-open { display: flex; }
+    .newsletter-form { grid-template-columns: 1fr; }
+    .media-grid { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 721px) {
+    .nav-toggle { display: none; }
+  }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.05fr 0.95fr; }
+    .layout-editorial .editorial-grid { grid-template-columns: 1.05fr 0.95fr; }
+    .layout-shop .hero-band { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  }
+
+  @media (min-width: 900px) {
+    header, nav, main, section, footer, .inner-screen { padding-left: 72px; padding-right: 72px; }
+    body { font-size: 18px; }
+  }
+</style>
+</head>
+<body data-feeling="bright" data-feeling="joyful" data-feeling="vibrant" data-feeling="warm" data-library-palette="coral-reef"  data-layout="editorial" data-surface="light">
+<nav class="site-nav">
+  <strong class="site-mark">Mélody Mota</strong>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div id="site-menu" class="nav-links"><a class="menu-link" href="#view-film">Film</a><a class="menu-link" href="#view-walks">Marches</a><a class="menu-link" href="#section-media">Médias</a><a class="menu-link" href="#section-contact">Contact</a></div>
+</nav>
+
+<header id="home" class="hero-band layout-editorial crom-reveal is-visible">
+  <div class="editorial-grid">
+    <div class="editorial-type">
+      <p class="editorial-kicker">Cinéaste · marches · documentaire</p>
+      <h1 class="display">La vie, en grand, sur écran et sur le chemin</h1>
+      <p class="lede editorial-lede">Documentaire Au cœur de la vie, marches Camino Interior et projections : une maison numérique colorée pour suivre le film, réserver une marche et prolonger la conversation.</p>
+      <p class="cta-row cta-row-solo"><a class="btn cta primary" href="#view-walks">Réserver un appel d'introduction</a></p>
+    </div>
+    <div class="editorial-frames hero-depth"><div class="editorial-frame"><figure class="photo-slot hero-depth-frame" style="aspect-ratio: 16/10"><div class="photo-slot-fill" role="img" aria-label="Photo : plateau du documentaire Au cœur de la vie"><span class="photo-slot-caption">Photo : plateau du documentaire Au cœur de la vie</span></div></figure></div><div class="editorial-frame editorial-frame-offset"><figure class="photo-slot hero-depth-frame" style="aspect-ratio: 3/4"><div class="photo-slot-fill" role="img" aria-label="Photo : marche silencieuse, Camino Interior"><span class="photo-slot-caption">Photo : marche silencieuse, Camino Interior</span></div></figure></div><div class="editorial-frame"><figure class="photo-slot hero-depth-frame" style="aspect-ratio: 4/5"><div class="photo-slot-fill" role="img" aria-label="Photo : échange après projection"><span class="photo-slot-caption">Photo : échange après projection</span></div></figure></div></div>
+  </div>
+</header>
+<main class="editorial-main">
+<section class="page-band band-film crom-reveal" id="view-film" data-wf-screen="film">
+  <div class="band-film-frame hero-depth">
+    <figure class="photo-slot hero-depth-frame" style="aspect-ratio: 21/9"><div class="photo-slot-fill" role="img" aria-label="Photo : plan large — Au cœur de la vie"><span class="photo-slot-caption">Photo : plan large — Au cœur de la vie</span></div></figure>
+    <div class="band-film-copy">
+      <h2>Au cœur de la vie</h2>
+      <p>Un documentaire qui suit des voix et des gestes du quotidien — la bande-annonce et les dates de projection rassemblées ici.</p>
+      <p class="cta-row">
+        <a class="btn cta secondary" href="#film-trailer">Regarder la bande-annonce</a>
+        <a class="btn cta primary" href="#section-projections">Organiser une projection</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-band band-walks crom-reveal" id="view-walks" data-wf-screen="walks">
+  <div class="band-head"><h2>Camino Interior</h2>
+  <p class="band-lede">Deux rythmes pour marcher ensemble : le parcours complet ou une première expérience plus courte. Chaque format précise durée, prochaine date et tarif avant la réservation.</p></div>
+  <div class="walk-grid"><article class="walk-format crom-reveal">
+      <h3>Camino Interior</h3>
+      <p>Plusieurs jours de marche, silences partagés et temps de parole le soir — pour celles et ceux qui veulent s’immerger.</p>
+      <div class="meta-row"><span class="meta-label">Durée</span><span class="meta-value">À venir</span></div>
+      <div class="meta-row"><span class="meta-label">Prochaine date</span><span class="meta-value">À venir</span></div>
+      <div class="meta-row"><span class="meta-label">Tarif</span><span class="meta-value">À venir</span></div>
+      <p class="cta-row"><a class="btn cta primary" href="#section-contact">Réserver un appel</a></p>
+    </article><article class="walk-format crom-reveal">
+      <h3>Camino Interior — L’Essentiel</h3>
+      <p>Une journée ou un week-end pour découvrir l’esprit des marches sans s’engager sur la durée complète.</p>
+      <div class="meta-row"><span class="meta-label">Durée</span><span class="meta-value">À venir</span></div>
+      <div class="meta-row"><span class="meta-label">Prochaine date</span><span class="meta-value">À venir</span></div>
+      <div class="meta-row"><span class="meta-label">Tarif</span><span class="meta-value">À venir</span></div>
+      <p class="cta-row"><a class="btn cta primary" href="#section-contact">Réserver un appel</a></p>
+    </article></div>
+</section>
+
+<section class="page-band band-testimonials crom-reveal" id="section-temoignages">
+  <h2>Témoignages</h2>
+  <div class="testimonial-grid"><figure class="photo-slot hero-depth-frame" style="aspect-ratio: 16/9"><div class="photo-slot-fill" role="img" aria-label="Témoignage vidéo — marcheuse, Camino Interior"><span class="photo-slot-caption">Témoignage vidéo — marcheuse, Camino Interior</span></div></figure><figure class="photo-slot hero-depth-frame" style="aspect-ratio: 16/9"><div class="photo-slot-fill" role="img" aria-label="Témoignage vidéo — participant, projection"><span class="photo-slot-caption">Témoignage vidéo — participant, projection</span></div></figure><figure class="photo-slot hero-depth-frame" style="aspect-ratio: 16/9"><div class="photo-slot-fill" role="img" aria-label="Témoignage vidéo — organisatrice, association"><span class="photo-slot-caption">Témoignage vidéo — organisatrice, association</span></div></figure></div>
+</section>
+
+<section class="page-band band-media crom-reveal" id="section-media">
+  <h2>Livres, YouTube et courts métrages</h2>
+  <p class="band-lede">Les œuvres qui prolongent le film et les marches : lectures, chaîne vidéo et formats courts à retrouver au même endroit.</p>
+  <div class="media-grid"><article class="media-tile crom-reveal"><h3>Livres</h3><p>Récits et essais liés au chemin intérieur et au regard porté sur le quotidien.</p></article><article class="media-tile crom-reveal"><h3>YouTube</h3><p>Entretiens, coulisses du tournage et extraits commentés.</p></article><article class="media-tile crom-reveal"><h3>Courts métrages</h3><p>Formats brefs qui complètent le documentaire et les marches.</p></article></div>
+</section>
+
+<section class="page-band band-accent crom-reveal" id="section-projections">
+  <div class="band-split">
+    <div><h2>Projections</h2><p>Salles, entreprises et associations peuvent programmer une séance suivie d’un échange avec le public.</p></div>
+    <div class="band-accent-panel">
+      <h3>Cinémas, entreprises, associations</h3>
+      <p>Demandez une date : nous répondons avec les formats possibles et les besoins techniques.</p>
+      <a class="btn cta primary" href="#section-contact">Demander une projection</a>
+    </div>
+  </div>
+</section>
+
+<section class="page-band band-newsletter crom-reveal" id="section-newsletter">
+  <div class="newsletter-inner">
+    <h2>Lettre</h2>
+    <p>Dates de marche, projections et nouveautés autour du film — une fois par mois, sans encombrer votre boîte mail.</p>
+    <form class="newsletter-form" action="#section-newsletter" method="get">
+      <label class="vh" for="news-email">E-mail</label>
+      <input class="in" id="news-email" name="email" type="email" autocomplete="email" placeholder="Votre adresse e-mail" />
+      <button class="btn cta primary" type="submit">S’inscrire</button>
+    </form>
+  </div>
+</section>
+
+<section class="page-band band-contact crom-reveal" id="section-contact">
+  <h2>Contact</h2>
+  <p class="band-lede">Pour une marche, une projection ou une collaboration média : laissez un message et nous revenons vers vous.</p>
+  <form class="contact-form" action="#section-contact" method="get">
+    <div class="f"><label for="c-name">Nom</label><input class="in" id="c-name" name="name" autocomplete="name" /></div>
+    <div class="f"><label for="c-email">E-mail</label><input class="in" id="c-email" name="email" type="email" autocomplete="email" /></div>
+    <div class="f"><label for="c-msg">Message</label><textarea class="in" id="c-msg" name="message"></textarea></div>
+    <button class="btn cta primary" type="submit">Envoyer</button>
+  </form>
+</section></main>
+
+<script>(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var nodes = document.querySelectorAll(".crom-reveal");
+  if (!nodes.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  nodes.forEach(function (n) { io.observe(n); });
+})();
+(function () {
+  var toggle = document.querySelector(".nav-toggle");
+  var menu = document.getElementById("site-menu");
+  if (!toggle || !menu) return;
+  toggle.addEventListener("click", function () {
+    var open = menu.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();</script>
+</body>
+</html>
