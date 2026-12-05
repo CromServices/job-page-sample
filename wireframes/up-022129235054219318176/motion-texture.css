@@ -1,0 +1,130 @@
+/* Crom wireframe motion + texture module (Production upgrade, 5 Dec 2026).
+ * Values inspired by MIT-licensed community skills — not vendored wholesale:
+ * - https://github.com/jakubkrehel/skills (MIT)
+ * - https://github.com/emilkowalski/skills (MIT)
+ */
+
+:root {
+  --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --crom-btn-pad: 14px 28px;
+  --crom-btn-radius: 6px;
+  --crom-btn-radius-outer: calc(var(--crom-btn-radius) + 4px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.11;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+body[data-surface="light"]::before {
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.04;
+  background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+}
+
+.btn,
+button.btn,
+a.btn,
+a.cta,
+.cta.primary,
+.cta.secondary {
+  display: inline-block;
+  padding: var(--crom-btn-pad);
+  border-radius: var(--crom-btn-radius);
+  text-decoration: none;
+  font-weight: 650;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out), opacity 150ms var(--crom-ease-out);
+}
+
+.btn:hover,
+a.cta:hover,
+.cta.primary:hover,
+.cta.secondary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.btn:active,
+a.cta:active,
+.cta.primary:active,
+.cta.secondary:active {
+  transform: scale(0.96);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.crom-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.crom-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms var(--crom-ease-out), transform 500ms var(--crom-ease-out);
+}
+
+.hero-depth {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.hero-depth .hero-media-layer {
+  transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.hero-depth .hero-media-back {
+  position: absolute;
+  inset: 8% 6% auto 6%;
+  height: 70%;
+  transform: rotateY(-2deg) translateZ(-12px);
+  opacity: 0.45;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  a.cta,
+  .cta.primary,
+  .cta.secondary,
+  .crom-reveal,
+  .crom-reveal.is-visible,
+  .hero-depth .hero-media-layer,
+  .hero-depth .hero-media-back {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  a.cta:hover,
+  a.cta:active {
+    transform: none !important;
+  }
+}
