@@ -1,0 +1,7 @@
+page 25:2
+board 25:3
+Home 25:5
+Service 25:79
+Team 25:121
+Contact 25:171
+Phone 25:214
