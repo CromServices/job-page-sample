@@ -1,0 +1,7 @@
+page 24:2
+board 24:3
+Home 24:5
+Shop 24:43
+Product 24:105
+Checkout 24:158
+Phone 24:202
