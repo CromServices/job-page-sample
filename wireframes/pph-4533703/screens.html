@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Brand | Come home to calm, glowing skin (sample)</title>
+<meta name="description" content="Shop skincare, make-up, hair care and body care. Filter by brand, skin type and price, read ingredients and how to use, then check out with the shipping you prefer.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:Jost;src:url(fonts/jost-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#16222E;--acc:#0A5FA3;--accd:#084A80;--mist:#EAF3FA;--petal:#FBEEF1;--line:#D3DFEA;--muted:#47586A;--pad:clamp(20px,4.4vw,64px);--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:80px;--s8:112px}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;font:400 18px/1.6 Jost,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.h,[role=heading]{font-family:Jost,sans-serif;font-weight:500;margin:0;line-height:1.1;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ftr :focus-visible,.dk :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:90}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.max{max-width:1280px;margin-left:auto;margin-right:auto}
+/* header: centred masthead */
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hin{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px;gap:24px}
+.nav{display:flex;gap:32px}
+.nav a{font-weight:500;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--line)}.nav a[aria-current=page]{border-bottom-color:var(--acc);color:var(--acc)}
+.brand{font:500 30px/1.2 Jost,sans-serif;letter-spacing:.02em;text-decoration:none;text-align:center}
+.hr{justify-self:end;display:flex;align-items:center;gap:16px}
+.bagl{font-weight:500;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.bagl:hover{border-bottom-color:var(--line)}.bagl[aria-current=page]{border-bottom-color:var(--acc);color:var(--acc)}
+.menu{display:none;min-height:46px;padding:0 20px;font:500 16px/1 Jost,sans-serif;background:#fff;border:2px solid var(--acc);color:var(--acc);border-radius:999px;cursor:pointer}
+/* buttons */
+.btn{display:inline-block;text-align:center;min-height:54px;padding:14px 32px;font:500 18px/1.2 Jost,sans-serif;background:var(--acc);color:#fff;border:2px solid var(--acc);border-radius:999px;text-decoration:none;cursor:pointer;letter-spacing:.01em}
+.btn:hover{background:var(--accd);border-color:var(--accd)}
+.btn.sm{min-height:46px;padding:10px 22px;font-size:16px}
+.btn.gh{background:transparent;color:var(--acc)}.btn.gh:hover{background:var(--acc);color:#fff}
+.btn.wh{background:#fff;color:var(--acc);border-color:#fff}.btn.wh:hover{background:var(--mist)}
+.btn.blk{display:block;width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:var(--s5)}
+.tl{display:inline-block;font-weight:500;color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+/* forms */
+.in{width:100%;min-height:54px;padding:10px 18px;font:400 18px/1.3 Jost,sans-serif;color:var(--ink);background:#fff;border:2px solid #6B7A8A;border-radius:14px}
+select.in{appearance:auto;padding-right:12px}
+textarea.in{min-height:132px;resize:vertical}
+.f{margin-top:var(--s3)}.f label,.lbl{display:block;font-weight:500;font-size:17px;margin-bottom:6px}
+.f .in[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-size:16px;font-weight:500;margin-top:6px}
+.hint{color:var(--muted);font-size:16px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s3)}
+/* hero */
+.hero{background:var(--mist);overflow:hidden}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s6);align-items:center;padding-top:var(--s7);padding-bottom:var(--s7)}
+.hero h1{font-size:clamp(40px,5.6vw,76px);line-height:1.04;letter-spacing:-.02em;max-width:12ch}
+.lede{font-size:22px;line-height:1.5;color:var(--muted);margin-top:var(--s4);max-width:34ch}
+.arc{display:block;position:relative;overflow:hidden;border-radius:999px 999px 24px 24px;background:var(--mist);aspect-ratio:3/4}
+.arc img{display:block;width:100%;height:100%;object-fit:cover}
+.arc.z img{transform:scale(1.9);transform-origin:50% 30%}
+.hero .arc{width:100%;max-width:460px;justify-self:end;background:#CFE0EF}
+.sec{padding-top:var(--s7);padding-bottom:var(--s7)}
+.sec.mst{background:var(--mist)}.sec.ptl{background:var(--petal)}
+.sh{font-size:clamp(30px,3.6vw,46px);margin-bottom:var(--s5)}
+.aisles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}
+.aisle{display:block;text-decoration:none;text-align:center}
+.aisle .arc{background:var(--mist)}.aisles li:nth-child(even) .arc{background:var(--petal)}
+.aisle .h{font-size:26px;margin-top:var(--s3)}
+.aisle:hover .h{color:var(--acc)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6)}
+.why .h{font-size:28px;margin-bottom:var(--s2)}.why p{color:var(--muted)}
+/* grid of products */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6) var(--s5)}
+.item{display:block;text-decoration:none}
+.item h3{font-size:24px;margin-top:var(--s3)}
+.item .meta{display:block;color:var(--muted);font-size:17px;margin-top:2px}
+.item .pr{display:block;font-weight:500;margin-top:4px}
+.item:hover h3{color:var(--acc)}
+.item:hover .arc img{transform:scale(1.04)}.arc img{transition:transform .4s}
+/* shop toolbar */
+.pg{padding-top:var(--s6);padding-bottom:var(--s7)}
+.pg h1,.pg>.h1{font-size:clamp(40px,5vw,64px);margin-bottom:var(--s4)}
+.cats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:var(--s4)}
+.opt{min-height:46px;padding:8px 22px;font:500 17px/1.2 Jost,sans-serif;background:#fff;color:var(--acc);border:2px solid var(--acc);border-radius:999px;cursor:pointer}
+.opt:hover{background:var(--mist)}
+.opt[aria-pressed=true]{background:var(--acc);color:#fff}
+.tb{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--s3);align-items:end;margin-bottom:var(--s4)}
+.tb .f{margin-top:0}
+.res{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:var(--s3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:var(--s5);font-weight:500}
+.none{padding:var(--s6) 0;text-align:center}.none .h{font-size:30px;margin-bottom:var(--s3)}
+/* product */
+.crumb{font-size:17px;color:var(--muted);margin-bottom:var(--s4)}.crumb a{color:var(--acc)}
+.pdp{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s7);align-items:start}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.gal .arc:nth-child(2){background:var(--petal)}
+.pinfo h1{font-size:clamp(38px,4.6vw,60px)}
+.rt{margin-top:var(--s3);display:flex;align-items:center;gap:10px;color:var(--muted);font-size:17px}
+.st{display:inline-block;white-space:nowrap}
+.st svg{width:22px;height:22px;margin-right:3px;fill:none;stroke:var(--acc);stroke-width:2;vertical-align:-4px}
+.st svg.on{fill:var(--acc)}
+.price{font:500 34px/1.2 Jost,sans-serif;margin-top:var(--s3)}
+.pd{margin-top:var(--s3);color:var(--muted);max-width:46ch}
+.sz{border:0;margin:var(--s4) 0 0;padding:0;min-width:0}
+.sz legend{font-weight:500;padding:0 0 8px}
+.sz label,.stars-in label{display:inline-block;margin:0 8px 8px 0;font-weight:500;border:2px solid var(--acc);color:var(--acc);border-radius:999px;padding:10px 22px;cursor:pointer;min-height:46px;background:#fff}
+.sz input,.stars-in input{position:absolute;opacity:0;width:1px;height:1px}
+.sz label:has(input:checked),.stars-in label:has(input:checked){background:var(--acc);color:#fff}
+.sz label:has(input:focus-visible),.stars-in label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.qty{margin-top:var(--s3)}.qty .in{width:120px}
+.acc{margin-top:var(--s5);border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;padding:18px 0;font:500 22px/1.3 Jost,sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:28px;color:var(--acc)}
+.acc details[open] summary::after{content:"\2013"}
+.acc .body{padding:0 0 20px;color:var(--muted)}
+.rsec{margin-top:var(--s7);display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
+.rsec .sh{margin-bottom:var(--s3)}
+.rv{border-top:1px solid var(--line);padding:var(--s3) 0}
+.rv b{font-weight:500;font-size:20px;display:block}
+.rv .meta{color:var(--muted);font-size:16px}
+.stars-in{border:0;margin:var(--s3) 0 0;padding:0;min-width:0}
+.stars-in legend{font-weight:500;font-size:17px;padding:0 0 6px}
+.surf{background:var(--mist);border-radius:24px;padding:var(--s5)}
+.surf.w{background:#fff}
+.surf .h{font-size:28px;margin-bottom:var(--s2)}
+.surf.dk{background:var(--ink);color:#fff}
+.surf.dk .hint,.surf.dk .tot{color:#D3DFEA}
+/* cart */
+.cg{display:grid;grid-template-columns:1.4fr .8fr;gap:var(--s6);align-items:start}
+.line{display:grid;grid-template-columns:96px 1fr;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.line:first-child{border-top:0}
+.line .arc{border-radius:999px 999px 12px 12px;width:96px}
+.line .h{font-size:22px}.line .meta{color:var(--muted);font-size:16px}
+.line .btn{margin:12px 8px 0 0}
+.sum{background:var(--ink);color:#fff;border-radius:24px;padding:var(--s5)}
+.sum .h{font-size:28px;margin-bottom:var(--s3)}
+.sr{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #34495D;color:#D3DFEA}
+.sr b{font-weight:500;color:#fff}
+.sum .tot{display:block;color:#D3DFEA;margin-top:var(--s3)}.sum .tot b{display:block;font:500 40px/1.2 Jost,sans-serif;color:#fff}
+.sum .in{border-color:#fff}.sum label{color:#fff}.sum .err{color:#FFB4AB}.sum .hint{color:#D3DFEA}
+.sum .btn{background:#fff;color:var(--acc);border-color:#fff}.sum .btn:hover{background:var(--mist)}
+.opts{border:0;margin:var(--s4) 0 0;padding:0;min-width:0}
+.opts legend{font:500 24px/1.2 Jost,sans-serif;padding:0 0 12px}
+.opts label{display:flex;gap:14px;align-items:center;padding:14px 18px;border:2px solid var(--line);border-radius:16px;margin-bottom:10px;cursor:pointer;min-height:56px;background:#fff}
+.opts label:has(input:checked){border-color:var(--acc)}
+.opts label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.opts input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.opts .am{margin-left:auto;font-weight:500}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:var(--s4)}.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--acc);flex:none}
+.ok{background:var(--mist);border-radius:24px;padding:var(--s6) var(--s5)}.ok .h{font-size:34px}.ok p{margin-top:var(--s3)}
+/* text pages */
+.txt{max-width:760px}.txt h2{font-size:34px;margin:var(--s6) 0 var(--s3)}.txt h3{font-size:24px;margin:var(--s4) 0 var(--s2)}.txt p{margin-top:var(--s3);color:var(--muted)}.txt ul{color:var(--muted);padding-left:22px}.txt li{margin-top:8px}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:start}
+.facts{list-style:none;margin:var(--s4) 0 0;padding:0}.facts li{padding:14px 0;border-top:1px solid var(--line)}.facts b{font-weight:500}
+/* newsletter + footer */
+.nl{background:var(--petal);padding-top:var(--s6);padding-bottom:var(--s6)}
+.nlg{display:grid;grid-template-columns:1fr 1.2fr;gap:var(--s6);align-items:center}
+.nlg .h{font-size:clamp(28px,3vw,40px)}
+.nlf{display:flex;gap:12px;align-items:flex-start}.nlf .f{flex:1;margin:0}
+.nlf .btn{margin-top:29px}
+.ftr{background:var(--ink);color:#fff;padding-top:var(--s6);padding-bottom:var(--s6)}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s6)}
+.ftr .brand{display:block;text-align:left;font-size:28px}
+.ftr p{color:#D3DFEA;margin-top:var(--s2);max-width:34ch}
+.ftr ul{list-style:none;margin:0;padding:0}.ftr li{margin-bottom:8px}
+.ftr a{color:#fff;text-underline-offset:4px}
+.ftr .h{font-size:20px;margin-bottom:var(--s3)}
+/* cookie notice */
+.ck{position:fixed;left:var(--s3);right:var(--s3);bottom:var(--s3);z-index:80;background:#fff;border:2px solid var(--acc);border-radius:20px;padding:var(--s3) var(--s4);display:flex;gap:var(--s4);align-items:center;justify-content:space-between;max-width:960px;margin:0 auto;box-shadow:0 8px 32px rgba(22,34,46,.18)}
+.ck p{font-size:16px;line-height:1.5}
+.ck .btns{margin:0;flex:none;flex-wrap:nowrap}
+@media(max-width:1000px){.hg{grid-template-columns:1fr}.hero .arc{justify-self:start;max-width:360px}.aisles,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:1fr;gap:var(--s4)}.pdp,.rsec,.cg,.split2,.nlg,.fg{grid-template-columns:1fr;gap:var(--s5)}.tb{grid-template-columns:1fr 1fr}.tb .f:first-child{grid-column:1/-1}}
+@media(max-width:900px){
+ .hin{grid-template-columns:auto 1fr auto;height:72px;gap:12px}
+ .menu{display:block}.brand{font-size:26px}
+ .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px var(--pad) 16px}
+ .hdr.open .nav{display:flex}.nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+ .hin .nav{grid-column:1/-1}
+}
+@media(max-width:640px){body{font-size:17px}.lede{font-size:19px}.hg{padding-top:var(--s5);padding-bottom:var(--s6);gap:var(--s5)}.sec{padding-top:var(--s6);padding-bottom:var(--s6)}.surf,.ok{padding:var(--s4) 20px}.aisles,.grid{gap:var(--s4) var(--s3)}.item h3{font-size:20px}.aisle .h{font-size:21px}.two{grid-template-columns:1fr}.tb{grid-template-columns:1fr}.nlf{flex-direction:column}.nlf .btn{margin-top:0;width:100%}.ck{flex-direction:column;align-items:stretch;padding:var(--s3)}.ck .btns{flex-wrap:wrap}.ck .btn{flex:1 1 auto}.btn{padding:14px 24px}.gal{gap:var(--s3)}.opt{flex:1 1 auto}.hero .arc{max-width:280px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" stroke-linejoin="round"/></symbol></svg>
+<!-- Block: Header -->
+<header class="hdr" id="hdr" data-block="header" data-feeling="trusting">
+ <div class="hin wrap max">
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="?view=shop" data-go="shop">Shop</a><a href="?view=about" data-go="about">About</a><a href="?view=contact" data-go="contact">Contact</a></nav>
+  <a class="brand" href="?view=home" data-go="home" style="grid-column:2;grid-row:1">Your Brand</a>
+  <div class="hr" style="grid-column:3;grid-row:1"><a class="bagl" href="?view=cart" data-go="cart" id="bagl">Bag <span id="bn">(0)</span></a></div>
+ </div>
+</header>
+<main id="main">
+
+<!-- Block: Home hero -->
+<div data-v="home" data-feeling="radiant">
+ <section class="hero" data-block="hero">
+  <div class="hg wrap max">
+   <div>
+    <h1 id="h-home" tabindex="-1">Come home to calm, glowing skin</h1>
+    <p class="lede">Skincare, make-up, hair care and body care, chosen slowly and delivered with care.</p>
+    <p class="btns"><a class="btn" href="?view=shop" data-go="shop">Shop the collection</a><a class="btn gh" href="?view=about" data-go="about">About us</a></p>
+   </div>
+   <span class="arc"><img src="img/hero.webp" width="864" height="1152" alt="A woman with fresh, dewy skin rests her hand against her cheek with her eyes closed and a soft smile"></span>
+  </div>
+ </section>
+ <!-- Block: Four aisles -->
+ <section class="sec wrap max" data-block="aisles" data-feeling="calm">
+  <h2 class="sh">Four aisles</h2>
+  <ul class="aisles">
+   <li><a class="aisle" href="?view=shop&c=Skincare" data-go="shop" data-c="Skincare"><span class="arc"><img src="img/p1.webp" width="800" height="800" alt="" loading="lazy"></span><span class="h" role="heading" aria-level="3">Skincare</span></a></li>
+   <li><a class="aisle" href="?view=shop&c=Make-up" data-go="shop" data-c="Make-up"><span class="arc"><img src="img/p4.webp" width="800" height="800" alt="" loading="lazy"></span><span class="h" role="heading" aria-level="3">Make-up</span></a></li>
+   <li><a class="aisle" href="?view=shop&c=Hair%20care" data-go="shop" data-c="Hair care"><span class="arc"><img src="img/p6.webp" width="800" height="800" alt="" loading="lazy"></span><span class="h" role="heading" aria-level="3">Hair care</span></a></li>
+   <li><a class="aisle" href="?view=shop&c=Body%20care" data-go="shop" data-c="Body care"><span class="arc"><img src="img/p8.webp" width="800" height="800" alt="" loading="lazy"></span><span class="h" role="heading" aria-level="3">Body care</span></a></li>
+  </ul>
+ </section>
+ <!-- Block: Reassurance -->
+ <section class="sec mst" data-block="reassurance" data-feeling="trusting">
+  <div class="wrap max">
+   <h2 class="sh">Know what you are buying</h2>
+   <div class="why">
+    <div><div class="h" role="heading" aria-level="3">Ingredients in full</div><p>Every product page lists what is inside, so you can check before you choose.</p></div>
+    <div><div class="h" role="heading" aria-level="3">How to use it</div><p>A short, clear routine on every product, from the first step to the last.</p></div>
+    <div><div class="h" role="heading" aria-level="3">Plain delivery and returns</div><p>Shipping choices, costs and the returns steps are written out in one place.</p></div>
+   </div>
+  </div>
+ </section>
+ <!-- Block: Featured -->
+ <section class="sec wrap max" data-block="featured" data-feeling="calm">
+  <h2 class="sh">Start here</h2>
+  <ul class="grid" id="feat"></ul>
+  <p class="btns"><a class="btn gh" href="?view=shop" data-go="shop">See everything</a></p>
+ </section>
+</div>
+
+<!-- Block: Shop -->
+<div data-v="shop" hidden data-feeling="calm">
+ <div class="pg wrap max">
+  <div class="h1" id="h-shop" role="heading" aria-level="1" tabindex="-1">Shop</div>
+  <div class="cats" role="group" aria-label="Category">
+   <button class="opt" type="button" data-f="cat" data-val="" aria-pressed="true">All</button><button class="opt" type="button" data-f="cat" data-val="Skincare" aria-pressed="false">Skincare</button><button class="opt" type="button" data-f="cat" data-val="Make-up" aria-pressed="false">Make-up</button><button class="opt" type="button" data-f="cat" data-val="Hair care" aria-pressed="false">Hair care</button><button class="opt" type="button" data-f="cat" data-val="Body care" aria-pressed="false">Body care</button>
+  </div>
+  <form class="tb" id="sform" role="search" novalidate>
+   <div class="f"><label for="q">Search the shop</label><input class="in" id="q" type="search" autocomplete="off"></div>
+   <div class="f"><label for="f-brand">Brand</label><select class="in" id="f-brand" data-f="brand"><option value="">All brands</option><option>Brand One</option><option>Brand Two</option><option>Brand Three</option></select></div>
+   <div class="f"><label for="f-skin">Skin type</label><select class="in" id="f-skin" data-f="skin"><option value="">All skin types</option><option>Dry</option><option>Oily</option><option>Combination</option><option>Sensitive</option></select></div>
+   <div class="f"><label for="f-price">Price</label><select class="in" id="f-price" data-f="price"><option value="">Any price</option><option>Lower</option><option>Middle</option><option>Higher</option></select></div>
+  </form>
+  <div class="res"><span id="count" role="status" aria-live="polite">8 products</span><button class="btn gh sm" id="clear" type="button">Clear filters</button></div>
+  <ul class="grid" id="grid"></ul>
+  <div class="none" id="none" hidden><div class="h" role="heading" aria-level="2">Nothing matches yet</div><p>Try a different word, or clear the filters to see everything.</p></div>
+ </div>
+</div>
+
+<!-- Block: Product -->
+<div data-v="product" hidden data-feeling="trusting">
+ <div class="pg wrap max">
+  <p class="crumb"><a href="?view=shop" data-go="shop">Shop</a> / <span id="crumb"></span></p>
+  <div class="pdp">
+   <div class="gal" id="gal"></div>
+   <div class="pinfo">
+    <div class="h1" id="h-product" role="heading" aria-level="1" tabindex="-1" style="font-size:clamp(38px,4.6vw,60px);font-weight:500;line-height:1.1"></div>
+    <p class="rt" id="prt"></p>
+    <p class="price">€0.00</p>
+    <p class="pd" id="pdesc"></p>
+    <fieldset class="sz" id="sizes"><legend>Size</legend><label><input type="radio" name="size" value="Travel size">Travel size</label><label><input type="radio" name="size" value="Standard" checked>Standard</label><label><input type="radio" name="size" value="Large">Large</label></fieldset>
+    <div class="qty f"><label for="pq">Quantity</label><input class="in" id="pq" type="number" min="1" max="99" value="1"></div>
+    <p class="btns"><button class="btn" id="padd" type="button">Add to bag</button></p>
+    <p class="hint" id="pmsg" role="status" aria-live="polite"></p>
+    <div class="acc">
+     <details open><summary>Ingredients</summary><div class="body" id="ping"></div></details>
+     <details><summary>How to use</summary><div class="body" id="puse"></div></details>
+     <details><summary>Delivery and returns</summary><div class="body"><p>Shipping choices are shown at checkout. Unopened items can be sent back; the steps are on the <a class="tl" href="?view=delivery" data-go="delivery">delivery and returns</a> page.</p></div></details>
+    </div>
+   </div>
+  </div>
+  <section class="rsec" aria-labelledby="h-rev" data-block="reviews" data-feeling="trusting">
+   <div>
+    <h2 class="sh" id="h-rev">Reviews</h2>
+    <div class="surf" style="margin-top:24px"><div id="rsum"></div><div id="rlist"></div></div>
+   </div>
+   <div class="surf w" style="border:2px solid var(--line)" id="rform-wrap">
+    <form id="rf" novalidate>
+     <div class="h" role="heading" aria-level="2">Write a review</div>
+     <fieldset class="stars-in"><legend>Your rating</legend>
+      <label><input type="radio" name="rate" value="1">1 star</label><label><input type="radio" name="rate" value="2">2 stars</label><label><input type="radio" name="rate" value="3">3 stars</label><label><input type="radio" name="rate" value="4">4 stars</label><label><input type="radio" name="rate" value="5">5 stars</label>
+      <p class="err" id="rerr" hidden></p></fieldset>
+     <div class="f"><label for="r-t">Title</label><input class="in" id="r-t" required data-msg="Add a short title for your review."><p class="err" hidden></p></div>
+     <div class="f"><label for="r-b">Your review</label><textarea class="in" id="r-b" required data-msg="Write a few words about the product."></textarea><p class="err" hidden></p></div>
+     <div class="f"><label for="r-n">Your name</label><input class="in" id="r-n" autocomplete="name" required data-msg="Enter the name to show with your review."><p class="err" hidden></p></div>
+     <p style="margin-top:24px"><button class="btn" type="submit">Send review</button></p>
+    </form>
+    <div class="ok" id="rdone" role="status" hidden style="padding:0;background:none"></div>
+   </div>
+  </section>
+ </div>
+</div>
+
+<!-- Block: Cart -->
+<div data-v="cart" hidden data-feeling="cared">
+ <div class="pg wrap max">
+  <div class="h1" id="h-cart" role="heading" aria-level="1" tabindex="-1">Your bag</div>
+  <div class="cg" style="margin-top:32px">
+   <div><div id="blines"></div>
+    <form class="surf" id="fdisc" novalidate style="margin-top:24px"><div class="h" role="heading" aria-level="2">Discount code</div><div class="nlf"><div class="f"><label for="d-code">Enter your code</label><input class="in" id="d-code" autocomplete="off" required data-msg="Enter a discount code first."><p class="err" hidden></p></div><button class="btn" type="submit">Apply</button></div><p class="hint" id="dmsg" role="status" aria-live="polite"></p></form>
+   </div>
+   <div class="sum" data-block="summary"><div class="h" role="heading" aria-level="2">Summary</div>
+    <p class="sr"><span>Items</span><b id="sitems">0</b></p><p class="sr"><span>Discount</span><b id="sdisc">None</b></p><p class="sr"><span>Shipping</span><b>Chosen at checkout</b></p>
+    <p class="tot">Total<b id="btotal">€0.00</b></p>
+    <p style="margin-top:24px"><a class="btn blk" href="?view=checkout" data-go="checkout" id="tocheckout">Go to checkout</a></p>
+    <p class="hint" id="cerr" role="alert" hidden style="color:#FFB4AB"></p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Block: Checkout -->
+<div data-v="checkout" hidden data-feeling="cared">
+ <div class="pg wrap max">
+  <div class="h1" id="h-checkout" role="heading" aria-level="1" tabindex="-1">Checkout</div>
+  <div class="cg" id="cogrid" style="margin-top:32px">
+   <form id="fco" novalidate>
+    <div class="surf w" style="border:2px solid var(--line)"><div class="h" role="heading" aria-level="2">Delivery details</div>
+     <div class="f"><label for="b-em">Email</label><input class="in" id="b-em" type="email" autocomplete="email" required data-msg="Enter an email address like name@example.com."><p class="err" hidden></p></div>
+     <div class="two"><div class="f"><label for="b-nm">Full name</label><input class="in" id="b-nm" autocomplete="name" required data-msg="Enter your full name."><p class="err" hidden></p></div>
+     <div class="f"><label for="b-ph">Phone</label><input class="in" id="b-ph" type="tel" autocomplete="tel" required data-msg="Enter a phone number for the courier."><p class="err" hidden></p></div></div>
+     <div class="f"><label for="b-ad">Street and number</label><input class="in" id="b-ad" autocomplete="street-address" required data-msg="Enter your street and house number."><p class="err" hidden></p></div>
+     <div class="two"><div class="f"><label for="b-zp">Postcode</label><input class="in" id="b-zp" autocomplete="postal-code" required data-msg="Enter your postcode."><p class="err" hidden></p></div>
+     <div class="f"><label for="b-tn">Town</label><input class="in" id="b-tn" autocomplete="address-level2" required data-msg="Enter your town."><p class="err" hidden></p></div></div>
+     <div class="f"><label for="b-co">Country</label><select class="in" id="b-co" autocomplete="country-name"><option>Germany</option><option>Austria</option><option>Switzerland</option><option>France</option><option>Netherlands</option><option>Other</option></select></div>
+    </div>
+    <fieldset class="opts" id="shipopts"><legend>Shipping</legend>
+     <label><input type="radio" name="ship" value="Standard delivery" checked>Standard delivery<span class="am">€0.00</span></label>
+     <label><input type="radio" name="ship" value="Express delivery">Express delivery<span class="am">€0.00</span></label>
+     <label><input type="radio" name="ship" value="Collection">Collect from the store<span class="am">€0.00</span></label>
+    </fieldset>
+    <fieldset class="opts" id="payopts"><legend>Payment</legend>
+     <label><input type="radio" name="pay" value="Card">Credit or debit card</label>
+     <label><input type="radio" name="pay" value="PayPal">PayPal</label>
+     <label><input type="radio" name="pay" value="Invoice">Pay by invoice</label>
+     <p class="err" id="payerr" hidden></p>
+     <p class="hint">Payment details are entered with the store's payment provider after you place the order.</p>
+    </fieldset>
+    <div class="chk"><input type="checkbox" id="b-tc" aria-describedby="tcerr"><label for="b-tc">I have read the <a class="tl" href="?view=legal" data-go="legal">terms and privacy notice</a>.</label></div>
+    <p class="err" id="tcerr" hidden></p>
+    <p class="err" id="berr" role="alert" hidden></p>
+    <p style="margin-top:32px"><button class="btn" type="submit" id="place">Place order</button></p>
+   </form>
+   <div class="sum" data-block="order-summary"><div class="h" role="heading" aria-level="2">Order summary</div>
+    <div id="clines"></div>
+    <p class="sr"><span>Discount</span><b id="cdisc">None</b></p><p class="sr"><span>Shipping</span><b id="cship">Standard delivery</b></p>
+    <p class="tot">Total<b id="ctotal">€0.00</b></p>
+    <p class="hint" style="margin-top:16px"><a class="tl" style="color:#fff" href="?view=cart" data-go="cart">Change the bag or add a code</a></p>
+   </div>
+  </div>
+  <div class="ok" id="codone" role="status" hidden style="margin-top:32px"></div>
+ </div>
+</div>
+
+<!-- Block: About -->
+<div data-v="about" hidden data-feeling="trusting">
+ <div class="pg wrap max">
+  <div class="split2">
+   <div>
+    <div class="h1" id="h-about" role="heading" aria-level="1" tabindex="-1">About Your Brand</div>
+    <div class="txt"><p>Your Brand makes care for skin, hair and body feel unhurried. Each product is made to do one job well and is described honestly: what is in it, how to use it and who it suits.</p>
+    <h2>What we care about</h2>
+    <ul class="facts"><li><b>Clear information.</b> Ingredients, sizes and use are always on the page.</li><li><b>Gentle choices.</b> Products are grouped by skin type so you can choose with confidence.</li><li><b>Looking after you.</b> Delivery, returns and privacy are explained in plain words.</li></ul>
+    <p class="btns"><a class="btn" href="?view=shop" data-go="shop">Shop the collection</a><a class="btn gh" href="?view=contact" data-go="contact">Contact us</a></p></div>
+   </div>
+   <span class="arc" style="max-width:420px;justify-self:end"><img src="img/hero.webp" width="864" height="1152" alt="A woman with fresh, dewy skin rests her hand against her cheek" loading="lazy"></span>
+  </div>
+ </div>
+</div>
+
+<!-- Block: Contact -->
+<div data-v="contact" hidden data-feeling="cared">
+ <div class="pg wrap max">
+  <div class="split2">
+   <div>
+    <div class="h1" id="h-contact" role="heading" aria-level="1" tabindex="-1">Contact</div>
+    <div class="txt"><p>Questions about a product, an order or a return? Write to us and a person will reply.</p>
+    <ul class="facts"><li><b>Email</b>: hello@yourbrand.example</li><li><b>Phone</b>: 0000 000 000</li><li><b>Address</b>: Your Street 0, 00000 Your Town</li></ul></div>
+   </div>
+   <div>
+    <form class="surf" id="fcon" novalidate>
+     <div class="h" role="heading" aria-level="2">Send a message</div>
+     <div class="f"><label for="m-nm">Your name</label><input class="in" id="m-nm" autocomplete="name" required data-msg="Enter your name."><p class="err" hidden></p></div>
+     <div class="f"><label for="m-em">Email</label><input class="in" id="m-em" type="email" autocomplete="email" required data-msg="Enter an email address like name@example.com."><p class="err" hidden></p></div>
+     <div class="f"><label for="m-tp">Topic</label><select class="in" id="m-tp"><option>A product</option><option>An order</option><option>A return</option><option>Something else</option></select></div>
+     <div class="f"><label for="m-ms">Message</label><textarea class="in" id="m-ms" required data-msg="Write a few words so we know how to help."></textarea><p class="err" hidden></p></div>
+     <p style="margin-top:24px"><button class="btn" type="submit">Send message</button></p>
+    </form>
+    <div class="ok" id="mdone" role="status" hidden></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Block: Delivery and returns -->
+<div data-v="delivery" hidden data-feeling="cared">
+ <div class="pg wrap max"><div class="txt">
+  <div class="h1" id="h-delivery" role="heading" aria-level="1" tabindex="-1">Delivery and returns</div>
+  <h2>Delivery</h2>
+  <p>Choose standard delivery, express delivery or collection from the store at checkout. The cost and expected arrival for each are shown before you pay.</p>
+  <p>You receive a confirmation email when the order is placed and another when it is sent.</p>
+  <h2>Returns</h2>
+  <ul><li>Unopened products can be returned.</li><li>Write to us from the <a class="tl" href="?view=contact" data-go="contact">contact page</a> with your order number.</li><li>We send a return label and refund you to the original payment method once the parcel arrives.</li></ul>
+  <h2>If something is wrong</h2>
+  <p>If an item arrives damaged or is not what you ordered, tell us and we will put it right.</p>
+ </div></div>
+</div>
+
+<!-- Block: Terms and privacy -->
+<div data-v="legal" hidden data-feeling="trusting">
+ <div class="pg wrap max"><div class="txt">
+  <div class="h1" id="h-legal" role="heading" aria-level="1" tabindex="-1">Terms and privacy</div>
+  <h2 id="terms">Terms of sale</h2>
+  <p>By placing an order you agree to buy the products in your bag at the prices shown at checkout. Orders are confirmed by email. Prices include the taxes that apply to your delivery country.</p>
+  <h2 id="privacy">Privacy</h2>
+  <p>We collect the details you give us (name, email, delivery address and order history) to take and send your order and to reply to you. We share them only with the providers who deliver and process payment for it.</p>
+  <p>You can ask to see, correct or delete your details at any time by writing to us. Newsletter emails are sent only if you sign up, and every one has an unsubscribe link.</p>
+  <h2 id="cookies">Cookies</h2>
+  <p>Essential cookies keep your bag and checkout working. Optional cookies for measuring visits are used only if you accept them in the cookie notice.</p>
+ </div></div>
+</div>
+
+</main>
+<!-- Block: Newsletter -->
+<section class="nl wrap" data-block="newsletter" data-feeling="cared"><div class="nlg max">
+ <div><div class="h" role="heading" aria-level="2">Stay in touch</div><p class="hint" style="font-size:18px">Gentle news and new arrivals, never more than you want.</p></div>
+ <div><form class="nlf" id="fnl" novalidate><div class="f"><label for="n-em">Email address</label><input class="in" id="n-em" type="email" autocomplete="email" required data-msg="Enter an email address like name@example.com."><p class="err" hidden></p></div><button class="btn" type="submit">Sign up</button></form>
+ <p class="hint" id="nmsg" role="status" aria-live="polite">You can unsubscribe at any time.</p></div>
+</div></section>
+<!-- Block: Footer -->
+<footer class="ftr wrap" data-block="footer"><div class="fg max">
+ <div><a class="brand" href="?view=home" data-go="home">Your Brand</a><p>Care for skin, hair and body, made simple.</p></div>
+ <div><div class="h" role="heading" aria-level="2">Shop</div><ul><li><a href="?view=shop" data-go="shop">All products</a></li><li><a href="?view=cart" data-go="cart">Your bag</a></li><li><a href="?view=checkout" data-go="checkout">Checkout</a></li></ul></div>
+ <div><div class="h" role="heading" aria-level="2">Help</div><ul><li><a href="?view=about" data-go="about">About</a></li><li><a href="?view=contact" data-go="contact">Contact</a></li><li><a href="?view=delivery" data-go="delivery">Delivery and returns</a></li><li><a href="?view=legal" data-go="legal">Terms and privacy</a></li></ul></div>
+</div></footer>
+<!-- Block: Cookie notice -->
+<div class="ck" id="ck" role="region" aria-label="Cookie notice" data-block="cookie-notice">
+ <p>We use essential cookies to run the shop. With your OK we also use optional cookies to see how it is used. <a class="tl" href="?view=legal" data-go="legal">Read about cookies</a>.</p>
+ <p class="btns"><button class="btn sm" id="ck-yes" type="button">Accept all</button><button class="btn gh sm" id="ck-no" type="button">Essential only</button></p>
+</div>
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var NAME="Your Brand";
+var USE={"Skincare":"Smooth a small amount over clean skin, morning and evening, then follow with your cream.","Make-up":"Apply to clean, moisturised skin and blend with your fingertips or a soft brush. Build the colour slowly.","Hair care":"Work through wet hair from roots to ends, leave for a minute, then rinse well.","Body care":"Smooth over the body after bathing while the skin is still slightly damp."};
+var ING={"Skincare":"Aqua, Glycerin, Squalane, Panthenol, Tocopherol, Phenoxyethanol.","Make-up":"Mica, Silica, Caprylic/Capric Triglyceride, Tocopherol, Iron Oxides.","Hair care":"Aqua, Coco-Glucoside, Glycerin, Panthenol, Citric Acid, Phenoxyethanol.","Body care":"Aqua, Shea Butter, Glycerin, Cetearyl Alcohol, Tocopherol, Phenoxyethanol."};
+var P={
+p1:{n:"Face Serum",cat:"Skincare",brand:"Brand One",skin:["Dry","Sensitive"],price:"Higher",d:"A light serum in a frosted glass dropper bottle.",alt:"A frosted white glass dropper bottle on a pale blue backdrop"},
+p2:{n:"Day Cream",cat:"Skincare",brand:"Brand One",skin:["Dry","Combination"],price:"Middle",d:"A soft day cream in a frosted glass jar.",alt:"A frosted white glass cream jar with a white lid on a pale blue backdrop"},
+p3:{n:"Gentle Cleanser",cat:"Skincare",brand:"Brand Two",skin:["Oily","Combination","Sensitive"],price:"Lower",d:"A mild cleanser in a frosted glass pump bottle.",alt:"A frosted white glass pump bottle on a pale blue backdrop"},
+p4:{n:"Lip Colour",cat:"Make-up",brand:"Brand Three",skin:["Dry","Oily","Combination","Sensitive"],price:"Lower",d:"A soft rose lip colour in a frosted case.",alt:"A frosted white lipstick case with a rose pink lip colour on a pale blue backdrop"},
+p5:{n:"Cheek Colour",cat:"Make-up",brand:"Brand Three",skin:["Dry","Oily","Combination","Sensitive"],price:"Middle",d:"A soft rose powder blush in a frosted compact.",alt:"An open frosted white compact with a rose pink blush on a pale blue backdrop"},
+p6:{n:"Shampoo",cat:"Hair care",brand:"Brand Two",skin:["Oily","Combination"],price:"Lower",d:"A gentle shampoo in a frosted bottle with a flip cap.",alt:"A frosted white shampoo bottle with a pale blue flip cap on a pale blue backdrop"},
+p7:{n:"Conditioner",cat:"Hair care",brand:"Brand Two",skin:["Dry","Sensitive"],price:"Lower",d:"A smoothing conditioner in a soft white tube.",alt:"A white squeeze tube with a pale blue cap on a pale blue backdrop"},
+p8:{n:"Body Lotion",cat:"Body care",brand:"Brand One",skin:["Dry","Sensitive"],price:"Middle",d:"A rich body lotion in a frosted glass pump bottle.",alt:"A frosted white glass lotion pump bottle on a pale blue backdrop"}};
+var IDS=Object.keys(P);
+var T={home:"Come home to calm, glowing skin",shop:"Shop",product:"",cart:"Your bag",checkout:"Checkout",about:"About",contact:"Contact",delivery:"Delivery and returns",legal:"Terms and privacy"};
+var DESC={home:"Shop skincare, make-up, hair care and body care. Filter by brand, skin type and price, read ingredients and how to use, then check out with the shipping you prefer.",shop:"Browse skincare, make-up, hair care and body care. Search, and filter by brand, skin type and price.",product:"Photos, ingredients, how to use, size options and reviews for this product.",cart:"Review the items in your bag and add a discount code before you check out.",checkout:"Enter your delivery details, choose shipping and payment, and place your order.",about:"Who is behind the shop and what we care about when we make and describe each product.",contact:"Send a message about a product, an order or a return, or find our contact details.",delivery:"How delivery works, the shipping choices at checkout and the steps to return an item.",legal:"Terms of sale, privacy notice and cookie information for the shop."};
+var state={f:{cat:"",brand:"",skin:"",price:"",q:""},pid:"p1",cart:{},rev:{},code:"",next:1,view:"home",ck:false};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function stars(n){var h='<span class="st" aria-hidden="true">';for(var i=1;i<=5;i++)h+='<svg class="'+(i<=n?"on":"")+'" viewBox="0 0 24 24"><use href="#star"/></svg>';return h+"</span>"}
+function reviews(id){return state.rev[id]||[]}
+function ratingLine(id){var r=reviews(id);return stars(0)+"<span>"+(r.length?"Your review is awaiting approval":"No reviews yet")+"</span>"}
+function match(id){var p=P[id],f=state.f,q=f.q.trim().toLowerCase();
+ if(f.cat&&p.cat!==f.cat)return false;if(f.brand&&p.brand!==f.brand)return false;if(f.skin&&p.skin.indexOf(f.skin)<0)return false;if(f.price&&p.price!==f.price)return false;
+ if(q){var hay=(p.n+" "+p.cat+" "+p.brand+" "+p.d).toLowerCase();return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1})}return true}
+function item(id,i,lazy){var p=P[id];return'<li><a class="item" href="?view=product&p='+id+'" data-go="product" data-p="'+id+'"><span class="arc"><img src="img/'+id+'.webp" width="800" height="800" alt="'+esc(p.alt)+'"'+(lazy?' loading="lazy"':'')+'></span><h3>'+p.n+'</h3><span class="meta">'+p.cat+' / '+p.brand+'</span><span class="pr">€0.00</span></a></li>'}
+function renderShop(){var ids=IDS.filter(match);
+ $("#grid").innerHTML=ids.map(function(id,i){return item(id,i,i>3)}).join("");
+ $("#none").hidden=!!ids.length;$("#grid").hidden=!ids.length;
+ $("#count").textContent=ids.length+(ids.length===1?" product":" products");
+ $$("button[data-f]").forEach(function(b){b.setAttribute("aria-pressed",String(state.f[b.getAttribute("data-f")]===b.getAttribute("data-val")))});
+ $$("select[data-f]").forEach(function(s){s.value=state.f[s.getAttribute("data-f")]});$("#q").value=state.f.q}
+function renderProduct(){var id=state.pid,p=P[id];
+ $("#h-product").textContent=p.n;$("#crumb").textContent=p.n;
+ $("#gal").innerHTML='<span class="arc"><img src="img/'+id+'.webp" width="800" height="800" alt="'+esc(p.alt)+'"></span><span class="arc z"><img src="img/'+id+'.webp" width="800" height="800" alt="A close view of the '+esc(p.n.toLowerCase())+'" loading="lazy"></span>';
+ $("#pdesc").textContent=p.d;$("#ping").innerHTML="<p>"+ING[p.cat]+"</p>";$("#puse").innerHTML="<p>"+USE[p.cat]+"</p>";
+ $("#prt").innerHTML=ratingLine(id);$("#pq").value=1;$("#pmsg").textContent="";$("input[name=size][value=Standard]").checked=true;renderReviews();
+ $("#rf").hidden=false;$("#rdone").hidden=true;$("#rf").reset();$("#rerr").hidden=true;$("input[name=size][value=Standard]").checked=true}
+function renderReviews(){var id=state.pid,r=reviews(id);
+ $("#rsum").innerHTML='<div class="rt" style="margin:0">'+stars(0)+"<span>No reviews yet</span></div>"+(r.length?"":'<p class="hint">Be the first to share how it worked for you.</p>');
+ $("#rlist").innerHTML=r.map(function(x){return'<div class="rv"><b>'+esc(x.title)+'</b><div class="rt" style="margin:4px 0">'+stars(x.rate)+'<span class="meta">'+esc(x.name)+' / Waiting for approval</span></div><p>'+esc(x.body)+"</p></div>"}).join("")}
+function keys(){return Object.keys(state.cart).filter(function(k){return state.cart[k]>0})}
+function count(){return keys().reduce(function(a,k){return a+state.cart[k]},0)}
+function upd(){$("#bn").textContent="("+count()+")"}
+function lineHtml(k,full){var a=k.split("|"),id=a[0],sz=a[1],q=state.cart[k],p=P[id];
+ if(!full)return'<p class="sr"><span>'+q+' x '+p.n+', '+sz+'</span><b>€0.00</b></p>';
+ return'<div class="line"><span class="arc"><img src="img/'+id+'.webp" width="800" height="800" alt="" loading="lazy"></span><div><div class="h" role="heading" aria-level="2">'+p.n+'</div><p class="meta">'+sz+' / '+q+' x €0.00</p><p><button class="btn gh sm" type="button" data-q="'+k+'" data-d="-1">Fewer</button><button class="btn gh sm" type="button" data-q="'+k+'" data-d="1">More</button><button class="btn gh sm" type="button" data-rm="'+k+'">Remove</button></p></div></div>'}
+function discTxt(){return state.code?"Code "+state.code:"None"}
+function renderCart(){var ks=keys();
+ $("#blines").innerHTML=ks.length?'<div class="surf w" style="border:2px solid var(--line)">'+ks.map(function(k){return lineHtml(k,true)}).join("")+"</div>":'<div class="surf"><div class="h" role="heading" aria-level="2">Your bag is empty</div><p>Choose something from the <a class="tl" href="?view=shop" data-go="shop">shop</a> to start.</p></div>';
+ $("#sitems").textContent=count();$("#sdisc").textContent=discTxt();$("#cerr").hidden=true}
+function renderCheckout(){var ks=keys();
+ $("#clines").innerHTML=ks.length?ks.map(function(k){return lineHtml(k,false)}).join(""):'<p class="hint">Your bag is empty.</p>';
+ $("#cdisc").textContent=discTxt();$("#cship").textContent=$("input[name=ship]:checked").value;$("#berr").hidden=true}
+function show(v,push,p){if(!T.hasOwnProperty(v))v="home";
+ if(v==="product"){if(p&&P[p])state.pid=p;renderProduct()}
+ if(v==="shop")renderShop();if(v==="home")$("#feat").innerHTML=IDS.slice(0,4).map(function(id,i){return item(id,i,i>1)}).join("");
+ if(v==="cart")renderCart();
+ if(v==="checkout"){$("#cogrid").hidden=false;$("#codone").hidden=true;renderCheckout()}
+ state.view=v;
+ $$("[data-v]").forEach(function(e){e.hidden=e.getAttribute("data-v")!==v});
+ $$("#nav a,#bagl").forEach(function(a){var g=a.getAttribute("data-go");if(g===v||(v==="product"&&g==="shop")||(v==="checkout"&&g==="cart"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=(v==="product"?P[state.pid].n:T[v])+" | "+NAME+" (sample)";
+ $("meta[name=description]").setAttribute("content",DESC[v]);
+ $("#hdr").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");upd();
+ if(push){try{history.replaceState(null,"","?view="+v+(v==="product"?"&p="+state.pid:""))}catch(e){}}}
+function focusH(v){window.scrollTo(0,0);var h=$("#h-"+v);if(h)h.focus({preventScroll:true})}
+function check(f){var bad=null;
+ $$("input[data-msg],textarea[data-msg]",f).forEach(function(i){var e=i.parentNode.querySelector(".err"),val=i.value.trim(),msg="";
+  if(!val)msg=i.getAttribute("data-msg");else if(i.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val))msg=i.getAttribute("data-msg");
+  if(msg){e.textContent=msg;e.hidden=false;i.setAttribute("aria-invalid","true");if(!bad)bad=i}else{e.hidden=true;i.removeAttribute("aria-invalid")}});
+ if(bad)bad.focus();return!bad}
+function addCart(id,sz,n){var k=id+"|"+sz;state.cart[k]=Math.min(99,(state.cart[k]||0)+n);upd()}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[data-go]");
+ if(a){e.preventDefault();var v=a.getAttribute("data-go"),c=a.getAttribute("data-c");
+  if(v==="shop"){state.f={cat:c||"",brand:"",skin:"",price:"",q:""}}
+  if(v==="checkout"&&!keys().length){show("cart",true);focusH("cart");var er=$("#cerr");er.textContent="Your bag is empty. Add a product before you check out.";er.hidden=false;return}
+  show(v,true,a.getAttribute("data-p"));focusH(v);return}
+ var b=e.target.closest("button");if(!b)return;
+ if(b.id==="menu"){var h=$("#hdr"),o=!h.classList.contains("open");h.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o));return}
+ if(b.hasAttribute("data-f")&&b.tagName==="BUTTON"){state.f[b.getAttribute("data-f")]=b.getAttribute("data-val");renderShop();return}
+ if(b.id==="clear"){state.f={cat:"",brand:"",skin:"",price:"",q:""};renderShop();return}
+ if(b.id==="padd"){var q=Math.max(1,Math.min(99,parseInt($("#pq").value,10)||1)),sz=$("input[name=size]:checked").value;addCart(state.pid,sz,q);$("#pmsg").textContent="Added to your bag: "+q+" x "+P[state.pid].n+", "+sz+".";return}
+ if(b.hasAttribute("data-q")){var k=b.getAttribute("data-q");state.cart[k]=Math.max(0,state.cart[k]+parseInt(b.getAttribute("data-d"),10));if(state.cart[k]>99)state.cart[k]=99;upd();renderCart();return}
+ if(b.hasAttribute("data-rm")){delete state.cart[b.getAttribute("data-rm")];upd();renderCart();return}
+ if(b.id==="ck-yes"||b.id==="ck-no"){$("#ck").hidden=true;state.ck=true;try{sessionStorage.setItem("ck",b.id)}catch(x){}}
+});
+$("#q").addEventListener("input",function(){state.f.q=this.value;renderShop()});
+$("#sform").addEventListener("submit",function(e){e.preventDefault()});
+$$("select[data-f]").forEach(function(s){s.addEventListener("change",function(){state.f[s.getAttribute("data-f")]=s.value;renderShop()})});
+$$("input[name=ship]").forEach(function(i){i.addEventListener("change",function(){$("#cship").textContent=i.value})});
+$("#fdisc").addEventListener("submit",function(e){e.preventDefault();var m=$("#dmsg");if(!check(this)){m.textContent="";return}
+ var c=$("#d-code").value.trim().toUpperCase();
+ if(c==="WELCOME"){state.code=c;m.textContent="Code WELCOME is applied. The discount is taken off at checkout.";$("#sdisc").textContent=discTxt()}else{m.textContent="That code was not recognised. Check it and try again."}});
+$("#fnl").addEventListener("submit",function(e){e.preventDefault();var m=$("#nmsg");if(!check(this)){m.textContent="You can unsubscribe at any time.";return}
+ m.textContent="Thank you. A confirmation link is on its way to "+$("#n-em").value.trim()+".";this.reset()});
+$("#fcon").addEventListener("submit",function(e){e.preventDefault();if(!check(this))return;
+ this.hidden=true;var d=$("#mdone");d.hidden=false;d.innerHTML='<div class="h" role="heading" aria-level="2">Thank you, '+esc($("#m-nm").value.trim())+'</div><p>Your message about '+esc($("#m-tp").value.toLowerCase())+' is with us. We will reply to '+esc($("#m-em").value.trim())+'.</p>'});
+$("#fco").addEventListener("submit",function(e){e.preventDefault();var ks=keys(),er=$("#berr"),ok=true;
+ if(!ks.length){er.textContent="Your bag is empty. Add a product before you place the order.";er.hidden=false;return}
+ er.hidden=true;ok=check(this);
+ var pay=$("input[name=pay]:checked"),pe=$("#payerr");if(!pay){pe.textContent="Choose how you would like to pay.";pe.hidden=false;if(ok)$("input[name=pay]").focus();ok=false}else pe.hidden=true;
+ var tc=$("#b-tc"),te=$("#tcerr");if(!tc.checked){te.textContent="Please confirm you have read the terms and privacy notice.";te.hidden=false;tc.setAttribute("aria-invalid","true");if(ok)tc.focus();ok=false}else{te.hidden=true;tc.removeAttribute("aria-invalid")}
+ if(!ok)return;
+ var no=String(state.next++);while(no.length<4)no="0"+no;var em=$("#b-em").value.trim(),ship=$("input[name=ship]:checked").value;
+ state.cart={};upd();$("#cogrid").hidden=true;var d=$("#codone");d.hidden=false;
+ d.innerHTML='<div class="h" role="heading" aria-level="2" id="codh">Thank you, your order is placed</div><p id="cop">Order '+no+' is confirmed. A confirmation email is on its way to '+esc(em)+'. Delivery: '+esc(ship)+'. Payment: '+esc(pay.value)+'.</p><p class="btns"><a class="btn" href="?view=shop" data-go="shop">Keep shopping</a></p>';window.scrollTo(0,0)});
+$("#rf").addEventListener("submit",function(e){e.preventDefault();var ok=check(this),rate=$('input[name=rate]:checked'),er=$("#rerr");
+ if(!rate){er.textContent="Choose a rating from 1 to 5 stars.";er.hidden=false;if(ok)$('input[name=rate]').focus();ok=false}else er.hidden=true;
+ if(!ok)return;
+ var id=state.pid;(state.rev[id]=state.rev[id]||[]).unshift({rate:parseInt(rate.value,10),title:$("#r-t").value.trim(),body:$("#r-b").value.trim(),name:$("#r-n").value.trim()});
+ renderReviews();$("#prt").innerHTML=ratingLine(id);this.hidden=true;var d=$("#rdone");d.hidden=false;d.innerHTML='<div class="h" role="heading" aria-level="2">Thank you for your review</div><p>It will show here once the store has approved it.</p>'});
+try{if(sessionStorage.getItem("ck")){$("#ck").hidden=true;state.ck=true}}catch(x){}
+var qs=new URLSearchParams(location.search);
+if(qs.get("view")==="shop"&&qs.get("c")&&/^(Skincare|Make-up|Hair care|Body care)$/.test(qs.get("c")))state.f.cat=qs.get("c");
+show(qs.get("view")||"home",false,qs.get("p"));
+})();
+</script>
+</body>
+</html>
