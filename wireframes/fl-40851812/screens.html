@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Company | Help you can trust, from the very first call (sample)</title>
+<meta name="description" content="Clear advice, honest answers and a team that keeps you informed. See our services, meet the team and book a call or ask for a quote.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plusjakarta-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plusjakarta-var.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--navy:#0F2742;--navy2:#17355A;--ink:#0B1B2E;--slate:#EEF2F6;--band:#DDE5EE;--line:#CBD5E1;--muted:#475569;--pad:clamp(20px,4.4vw,64px);--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:80px}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;font:400 18px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.h,[role=heading]{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;margin:0;line-height:1.12;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.hero :focus-visible,.ftr :focus-visible,.flow :focus-visible,.chatw :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:90}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}.max{max-width:1280px;margin-left:auto;margin-right:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hin{display:flex;align-items:center;height:84px;gap:32px}
+.brand{font:800 22px/1.2 "Plus Jakarta Sans",sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-weight:600;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-bottom-color:var(--line)}.nav a[aria-current=page]{border-bottom-color:var(--navy)}
+.nav a.navcta{border:2px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:10px 20px;min-height:48px;display:inline-flex;align-items:center}
+.nav a.navcta:hover{background:var(--navy2)}
+.menu{display:none;min-height:46px;padding:0 20px;font:700 16px/1 "Plus Jakarta Sans",sans-serif;background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:8px;cursor:pointer}
+.btn{display:inline-block;text-align:center;min-height:54px;padding:14px 28px;font:700 17px/1.2 "Plus Jakarta Sans",sans-serif;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:8px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--navy2);border-color:var(--navy2)}
+.btn.sm{min-height:46px;padding:10px 20px;font-size:16px}
+.btn.gh{background:transparent;color:var(--navy)}.btn.gh:hover{background:var(--navy);color:#fff}
+.btn.wh{background:#fff;color:var(--navy);border-color:#fff}.btn.wh:hover{background:var(--band);border-color:var(--band)}
+.btn.ghw{background:transparent;color:#fff;border-color:#fff}.btn.ghw:hover{background:#fff;color:var(--navy)}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:var(--s5)}
+.tl{display:inline-block;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+/* forms */
+.in{width:100%;min-height:54px;padding:10px 16px;font:400 18px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid #64748B;border-radius:8px}
+textarea.in{min-height:140px;resize:vertical}
+.f{margin-top:var(--s3)}.f label,.lbl{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+.f .in[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-size:16px;font-weight:600;margin-top:6px}
+.hint{color:var(--muted);font-size:16px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s3)}
+/* hero */
+.hero{background:var(--navy);color:#fff}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s6);align-items:center;padding-top:var(--s7);padding-bottom:var(--s7)}
+.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+.lede{font-size:21px;line-height:1.55;color:#CBD5E1;margin-top:var(--s4);max-width:36ch}
+.ph{display:block;border-radius:12px;overflow:hidden;background:var(--band);aspect-ratio:4/3}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+/* spine */
+.spine{position:relative}
+.spine::before{content:"";position:absolute;left:7px;top:70px;bottom:70px;width:2px;background:var(--line)}
+.node{position:relative;padding:56px 0 56px 200px}
+.node::before{content:"";position:absolute;left:0;top:70px;width:16px;height:16px;border-radius:50%;background:var(--navy)}
+.node .lab{position:absolute;left:36px;top:62px;font-weight:700;font-size:15px;color:var(--muted);letter-spacing:.02em;width:150px}
+.node h2,.sh{font-size:clamp(28px,3.4vw,42px);margin-bottom:var(--s5)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.svc h3{font-size:24px;margin-top:var(--s3)}.svc p{color:var(--muted);margin-top:6px}.svc a{text-decoration:none}.svc a:hover h3{color:var(--navy2);text-decoration:underline}
+.empty{background:var(--slate);border-radius:12px;padding:var(--s5)}
+.empty .h{font-size:24px}.empty p{color:var(--muted);margin-top:var(--s2);max-width:56ch}
+.rt{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:17px}
+.st{display:inline-block;white-space:nowrap}
+.st svg{width:22px;height:22px;margin-right:3px;fill:none;stroke:var(--navy);stroke-width:2;vertical-align:-4px}
+.st svg.on{fill:var(--navy)}
+.sil{display:block;aspect-ratio:1/1;border-radius:12px;background:var(--band);overflow:hidden}
+.sil svg{display:block;width:100%;height:100%}
+.tm h3{font-size:22px;margin-top:var(--s3)}.tm .role{color:var(--muted);font-size:17px}.tm p{color:var(--muted);font-size:17px;margin-top:6px}
+.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);counter-reset:s}
+.steps4 li{border-top:6px solid var(--navy);padding-top:14px;font-weight:600;counter-increment:s}
+.steps4 li::before{content:counter(s);display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+.steps4 li span{display:block;font-weight:400;color:var(--muted);font-size:17px;margin-top:6px}
+/* pages */
+.pg{padding-top:var(--s6);padding-bottom:var(--s7)}
+.pg h1,.h1{font-size:clamp(36px,4.8vw,60px);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-bottom:var(--s4)}
+.crumb{font-size:17px;color:var(--muted);margin-bottom:var(--s4)}.crumb a{color:var(--navy);font-weight:600}
+.srow{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s6);align-items:center;padding:var(--s5) 0;border-top:1px solid var(--line)}
+.srow:nth-child(even) .ph{order:2}
+.srow h2{font-size:32px}.srow p{color:var(--muted);margin-top:var(--s2)}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start}
+.incl{list-style:none;margin:var(--s3) 0 0;padding:0}.incl li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+.rsec{margin-top:var(--s7);display:grid;grid-template-columns:1fr 1fr;gap:var(--s6)}
+.rv{border-top:1px solid var(--line);padding:var(--s3) 0}.rv b{display:block;font-size:19px}.rv .meta{color:var(--muted);font-size:16px}
+.stars-in{border:0;margin:var(--s3) 0 0;padding:0;min-width:0}.stars-in legend{font-weight:600;font-size:16px;padding:0 0 6px}
+.stars-in label,.opts label.sw{display:inline-block;margin:0 8px 8px 0;font-weight:600;border:2px solid var(--navy);color:var(--navy);border-radius:8px;padding:10px 18px;cursor:pointer;min-height:46px;background:#fff}
+.stars-in input,.opts input.sw{position:absolute;opacity:0;width:1px;height:1px}
+.stars-in label:has(input:checked),.opts label.sw:has(input:checked){background:var(--navy);color:#fff}
+.stars-in label:has(input:focus-visible),.opts label.sw:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.surf{background:var(--slate);border-radius:12px;padding:var(--s5)}.surf.w{background:#fff;border:2px solid var(--line)}
+.surf .h{font-size:26px;margin-bottom:var(--s2)}
+.cg{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--s6);align-items:start}
+.opts{border:0;margin:0 0 var(--s3);padding:0;min-width:0}.opts legend{font-weight:600;font-size:16px;padding:0 0 8px}
+.flow{background:var(--navy);color:#fff;border-radius:12px;padding:var(--s5)}
+.flow .h{font-size:26px;margin-bottom:var(--s4)}
+.flow ol{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{position:relative;padding:0 0 var(--s4) 44px;counter-increment:f;color:#E2E8F0}
+.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);font-weight:800;text-align:center;line-height:30px;font-size:16px}
+.flow li b{display:block;color:#fff}
+.flow .btn{margin-top:var(--s2)}
+.ok{background:var(--slate);border-radius:12px;padding:var(--s5)}.ok .h{font-size:30px}.ok p{margin-top:var(--s3)}
+.ok ol{margin:var(--s3) 0 0;padding-left:22px}.ok li{margin-top:10px}
+.facts{list-style:none;margin:var(--s4) 0 0;padding:0}.facts li{padding:12px 0;border-top:1px solid var(--line)}
+.tline{list-style:none;margin:var(--s5) 0 0;padding:0;position:relative}
+.tline::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.tline li{position:relative;padding:0 0 var(--s5) 48px}
+.tline li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;background:var(--navy)}
+.tline h2{font-size:28px}.tline p{color:var(--muted);margin-top:6px;max-width:60ch}
+/* search settings */
+.guide{list-style:none;margin:var(--s4) 0 var(--s5);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.guide li{border-top:6px solid var(--navy);padding-top:12px;font-weight:600}.guide li span{display:block;font-weight:400;color:var(--muted);font-size:17px;margin-top:4px}
+.serp{background:#fff;border:2px solid var(--line);border-radius:12px;padding:var(--s4)}
+.serp .u{color:var(--muted);font-size:15px;word-break:break-all}
+.serp .t{font:600 22px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--navy);margin-top:4px}
+.serp .d{color:var(--muted);font-size:17px;margin-top:4px}
+.kws{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.kws li{display:flex;align-items:center;gap:6px;background:var(--band);border-radius:8px;padding:4px 4px 4px 14px;font-weight:600}
+.kws button{min-height:36px;min-width:36px;border:0;background:transparent;color:var(--navy);font:700 18px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;border-radius:6px}
+.kws button:hover{background:#fff}
+.kwrow{display:flex;gap:12px;align-items:flex-start}.kwrow .f{flex:1;margin:0}.kwrow .btn{margin-top:29px}
+/* footer */
+.ftr{background:var(--navy);color:#fff;padding-top:var(--s6);padding-bottom:var(--s6)}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s6)}
+.ftr .brand{display:block;margin:0 0 8px;font-size:24px}.ftr p{color:#CBD5E1;max-width:34ch}
+.ftr ul{list-style:none;margin:0;padding:0}.ftr li{margin-bottom:8px}.ftr a{color:#fff;text-underline-offset:4px}.ftr .h{font-size:18px;margin-bottom:var(--s3)}
+/* chat */
+.chatbtn{position:fixed;right:20px;bottom:20px;z-index:70;min-height:56px;padding:0 26px;font:700 17px/1 "Plus Jakarta Sans",sans-serif;background:var(--navy);color:#fff;border:2px solid #fff;border-radius:999px;cursor:pointer;box-shadow:0 6px 24px rgba(11,27,46,.3)}
+.chatbtn:hover{background:var(--navy2)}
+.chatw{position:fixed;right:20px;bottom:90px;z-index:75;width:380px;max-width:calc(100vw - 24px);max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border:2px solid var(--navy);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(11,27,46,.35)}
+.chatw header{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.chatw header .h{font-size:18px}
+.chatw header button{min-height:40px;padding:0 14px;background:transparent;color:#fff;border:2px solid #fff;border-radius:8px;font:700 15px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--slate)}
+.m{max-width:85%;padding:10px 14px;border-radius:12px;font-size:17px;line-height:1.45}
+.m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.me{background:var(--navy);color:#fff;align-self:flex-end}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0;background:var(--slate)}
+.cform{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+.cform .in{min-height:48px;font-size:17px}.cform .btn{min-height:48px;padding:10px 18px}
+@media(max-width:1000px){.hg{grid-template-columns:1fr}.cols3{grid-template-columns:1fr}.cols4,.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.sv,.rsec,.cg,.srow,.fg{grid-template-columns:1fr;gap:var(--s5)}.srow:nth-child(even) .ph{order:0}.guide{grid-template-columns:1fr}}
+@media(max-width:900px){
+ .hin{height:72px}.menu{display:block}
+ .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 16px}
+ .hdr.open .nav{display:flex}.nav a{padding:14px 0;border-bottom:1px solid var(--line)}.nav a.navcta{margin-top:12px;justify-content:center;border-radius:8px}
+}
+@media(max-width:700px){
+ body{font-size:17px}.lede{font-size:19px}.hg{padding-top:var(--s5);padding-bottom:var(--s6);gap:var(--s5)}
+ .spine::before{left:7px;top:34px;bottom:34px}
+ .node{padding:36px 0 36px 40px}.node::before{top:42px}.node .lab{position:static;margin-bottom:6px;width:auto}
+ .cols4{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}.steps4{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}.kwrow{flex-direction:column}.kwrow .btn{margin-top:0;width:100%}.surf,.ok,.flow,.empty{padding:var(--s4) 20px}
+ .btn{padding:14px 22px}.chatbtn{right:12px;bottom:12px}.chatw{right:12px;bottom:80px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" stroke-linejoin="round"/></symbol><symbol id="sil" viewBox="0 0 100 100"><circle cx="50" cy="38" r="16" fill="#9AA9BA"/><path d="M18 100c0-20 14-34 32-34s32 14 32 34z" fill="#9AA9BA"/></symbol></svg>
+<!-- Block: Header -->
+<header class="hdr" id="hdr" data-block="header" data-feeling="reassured">
+ <div class="hin wrap max">
+  <a class="brand" href="?view=home" data-go="home">Your Company</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="?view=services" data-go="services">Services</a><a href="?view=team" data-go="team">Team</a><a href="?view=story" data-go="story">Our story</a><a href="?view=contact" data-go="contact">Contact</a><a class="navcta" href="?view=contact&mode=call" data-go="contact" data-mode="call">Book a call</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<!-- Block: Home -->
+<div data-v="home">
+ <section class="hero" data-block="hero" data-feeling="reassured">
+  <div class="hg wrap max">
+   <div>
+    <h1 id="h-home" tabindex="-1">Help you can trust, from the very first call</h1>
+    <p class="lede">Clear advice, honest answers and a team that keeps you informed at every step.</p>
+    <p class="btns"><a class="btn wh" href="?view=contact&mode=call" data-go="contact" data-mode="call">Book a call</a><a class="btn ghw" href="?view=contact&mode=quote" data-go="contact" data-mode="quote">Ask for a quote</a></p>
+   </div>
+   <span class="ph"><img src="img/hero.webp" width="1000" height="750" alt="Two people in business jackets shake hands across a pale desk beside a bright window" fetchpriority="high"></span>
+  </div>
+ </section>
+ <div class="spine wrap max">
+  <!-- Block: Services -->
+  <section class="node" data-block="services" data-feeling="confident"><span class="lab">Services</span>
+   <h2>What we can do for you</h2>
+   <div class="cols3 svc">
+    <a href="?view=service&s=s1" data-go="service" data-s="s1"><span class="ph"><img src="img/s1.webp" width="800" height="600" alt="Two hands, one holding a pen, over a document on a pale desk" loading="lazy"></span><h3>Service One</h3><p>A short description of this service goes here.</p></a>
+    <a href="?view=service&s=s2" data-go="service" data-s="s2"><span class="ph"><img src="img/s2.webp" width="800" height="600" alt="A closed laptop and a navy notebook with a pen on a pale desk" loading="lazy"></span><h3>Service Two</h3><p>A short description of this service goes here.</p></a>
+    <a href="?view=service&s=s3" data-go="service" data-s="s3"><span class="ph"><img src="img/s3.webp" width="800" height="600" alt="Two empty chairs facing each other across a pale meeting table" loading="lazy"></span><h3>Service Three</h3><p>A short description of this service goes here.</p></a>
+   </div>
+  </section>
+  <!-- Block: Reviews -->
+  <section class="node" data-block="reviews" data-feeling="respected"><span class="lab">Reviews</span>
+   <h2>What customers say</h2>
+   <div class="empty"><p class="rt" id="hrt"></p><div class="h" role="heading" aria-level="3" style="margin-top:12px">Customer reviews will appear here</div><p>Each review is read and approved before it is shown. Share yours on any service page.</p><p class="btns" style="margin-top:20px"><a class="btn gh sm" href="?view=services" data-go="services">Choose a service to review</a></p></div>
+  </section>
+  <!-- Block: Team -->
+  <section class="node" data-block="team-preview" data-feeling="respected"><span class="lab">Your team</span>
+   <h2>Meet the Team</h2>
+   <div class="cols4 tm" id="teamprev"></div>
+   <p class="btns" style="margin-top:28px"><a class="btn gh sm" href="?view=team" data-go="team">Meet everyone</a></p>
+  </section>
+  <!-- Block: Story -->
+  <section class="node" data-block="story-preview" data-feeling="respected"><span class="lab">Our story</span>
+   <h2>Where we started</h2>
+   <p style="max-width:56ch;color:var(--muted)">Your story here. A few sentences about how the company began and what it stands for.</p>
+   <p class="btns" style="margin-top:20px"><a class="btn gh sm" href="?view=story" data-go="story">Read our story</a></p>
+  </section>
+  <!-- Block: What happens next -->
+  <section class="node" data-block="how-it-works" data-feeling="cared"><span class="lab">How we help</span>
+   <h2>What happens when you get in touch</h2>
+   <ol class="steps4" id="steps4"></ol>
+   <p class="btns"><a class="btn" href="?view=contact&mode=call" data-go="contact" data-mode="call">Book a call</a><a class="btn gh" href="?view=contact&mode=quote" data-go="contact" data-mode="quote">Ask for a quote</a></p>
+  </section>
+ </div>
+</div>
+
+<!-- Block: Services list -->
+<div data-v="services" hidden data-feeling="confident">
+ <div class="pg wrap max">
+  <div class="h1" id="h-services" role="heading" aria-level="1" tabindex="-1">Services</div>
+  <div id="srows"></div>
+ </div>
+</div>
+
+<!-- Block: Service page -->
+<div data-v="service" hidden data-feeling="confident">
+ <div class="pg wrap max">
+  <p class="crumb"><a href="?view=services" data-go="services">Services</a> / <span id="crumb"></span></p>
+  <div class="h1" id="h-service" role="heading" aria-level="1" tabindex="-1"></div>
+  <div class="sv">
+   <span class="ph" id="simg"></span>
+   <div>
+    <div class="h" role="heading" aria-level="2" style="font-size:28px">What is included</div>
+    <ul class="incl"><li>Add what is included in this service.</li><li>Add what is included in this service.</li><li>Add what is included in this service.</li></ul>
+    <p class="btns"><a class="btn" href="?view=contact&mode=call" data-go="contact" data-mode="call">Book a call</a><a class="btn gh" href="?view=contact&mode=quote" data-go="contact" data-mode="quote">Ask for a quote</a></p>
+   </div>
+  </div>
+  <section class="rsec" aria-labelledby="h-rev" data-block="service-reviews" data-feeling="respected">
+   <div><h2 class="sh" id="h-rev" style="margin-bottom:16px">Reviews</h2><div class="surf"><div id="rsum"></div><div id="rlist"></div></div></div>
+   <div class="surf w" id="rform-wrap">
+    <form id="rf" novalidate>
+     <div class="h" role="heading" aria-level="2">Write a review</div>
+     <fieldset class="stars-in"><legend>Your rating</legend>
+      <label><input type="radio" name="rate" value="1">1 star</label><label><input type="radio" name="rate" value="2">2 stars</label><label><input type="radio" name="rate" value="3">3 stars</label><label><input type="radio" name="rate" value="4">4 stars</label><label><input type="radio" name="rate" value="5">5 stars</label>
+      <p class="err" id="rerr" hidden></p></fieldset>
+     <div class="f"><label for="r-t">Title</label><input class="in" id="r-t" required data-msg="Add a short title for your review."><p class="err" hidden></p></div>
+     <div class="f"><label for="r-b">Your review</label><textarea class="in" id="r-b" required data-msg="Write a few words about your experience."></textarea><p class="err" hidden></p></div>
+     <div class="f"><label for="r-n">Your name</label><input class="in" id="r-n" autocomplete="name" required data-msg="Enter the name to show with your review."><p class="err" hidden></p></div>
+     <p style="margin-top:24px"><button class="btn" type="submit">Send review</button></p>
+    </form>
+    <div class="ok" id="rdone" role="status" hidden style="padding:0;background:none"></div>
+   </div>
+  </section>
+ </div>
+</div>
+
+<!-- Block: Meet the Team -->
+<div data-v="team" hidden data-feeling="respected">
+ <div class="pg wrap max">
+  <div class="h1" id="h-team" role="heading" aria-level="1" tabindex="-1">Meet the Team</div>
+  <p class="lede" style="color:var(--muted);max-width:50ch">The people who will look after you, with a short bio for each.</p>
+  <div class="cols4 tm" id="teamall" style="margin-top:40px"></div>
+  <p class="btns" style="margin-top:40px"><a class="btn" href="?view=contact&mode=call" data-go="contact" data-mode="call">Book a call with us</a></p>
+ </div>
+</div>
+
+<!-- Block: Our story -->
+<div data-v="story" hidden data-feeling="respected">
+ <div class="pg wrap max">
+  <div class="h1" id="h-story" role="heading" aria-level="1" tabindex="-1">Our story</div>
+  <p class="lede" style="color:var(--muted);max-width:50ch">How the company began, and the steps that brought it here.</p>
+  <ol class="tline">
+   <li><h2>The beginning</h2><p>Your story here. Add the year and a few sentences about how the company started.</p></li>
+   <li><h2>Growing the team</h2><p>Your story here. Add what changed as the team and the services grew.</p></li>
+   <li><h2>Today</h2><p>Your story here. Add what the company stands for now and who it helps.</p></li>
+  </ol>
+  <p class="btns"><a class="btn" href="?view=team" data-go="team">Meet the Team</a></p>
+ </div>
+</div>
+
+<!-- Block: Contact -->
+<div data-v="contact" hidden data-feeling="cared">
+ <div class="pg wrap max">
+  <div class="h1" id="h-contact" role="heading" aria-level="1" tabindex="-1">Get in touch</div>
+  <div class="cg">
+   <div>
+    <form class="surf w" id="fcon" novalidate>
+     <fieldset class="opts"><legend>How can we help?</legend>
+      <div role="radiogroup"><label class="sw"><input class="sw" type="radio" name="mode" value="call" checked>Book a call</label><label class="sw"><input class="sw" type="radio" name="mode" value="quote">Request a quote</label></div>
+     </fieldset>
+     <div class="two"><div class="f"><label for="c-nm">Your name</label><input class="in" id="c-nm" autocomplete="name" required data-msg="Enter your name."><p class="err" hidden></p></div>
+     <div class="f"><label for="c-em">Email</label><input class="in" id="c-em" type="email" autocomplete="email" required data-msg="Enter an email address like name@example.com."><p class="err" hidden></p></div></div>
+     <div class="two" id="callf"><div class="f"><label for="c-ph">Phone</label><input class="in" id="c-ph" type="tel" autocomplete="tel" required data-msg="Enter the number to call you on."><p class="err" hidden></p></div>
+     <div class="f"><label for="c-tm">Best time to call</label><select class="in" id="c-tm"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div></div>
+     <div class="f" id="quotef" hidden><label for="c-sv">What is the quote for?</label><select class="in" id="c-sv"><option>Service One</option><option>Service Two</option><option>Service Three</option><option>Not sure yet</option></select></div>
+     <div class="f"><label for="c-ms">What do you need?</label><textarea class="in" id="c-ms" required data-msg="Write a few words so we know how to help."></textarea><p class="err" hidden></p></div>
+     <p style="margin-top:24px"><button class="btn" type="submit">Send</button></p>
+    </form>
+    <div class="ok" id="cdone" role="status" hidden></div>
+   </div>
+   <aside class="flow" aria-label="What happens next" data-block="automation-flow" data-feeling="cared">
+    <div class="h" role="heading" aria-level="2">What happens next</div>
+    <ol id="flowl"></ol>
+    <p style="color:#CBD5E1;margin-top:8px">Prefer to talk it through now?</p>
+    <p><button class="btn wh sm" type="button" data-chat="open" style="margin-top:12px">Start a chat</button></p>
+    <ul class="facts" style="border-top:1px solid #34495D;margin-top:24px;color:#CBD5E1"><li style="border-color:#34495D">Email: hello@yourcompany.example</li><li style="border-color:#34495D">Phone: 0000 000 000</li></ul>
+   </aside>
+  </div>
+ </div>
+</div>
+
+<!-- Block: Search settings -->
+<div data-v="seo" hidden data-feeling="confident">
+ <div class="pg wrap max">
+  <div class="h1" id="h-seo" role="heading" aria-level="1" tabindex="-1">Search settings</div>
+  <p class="lede" style="color:var(--muted);max-width:56ch">Choose how each page of your site appears on Google. Your changes save to the page straight away.</p>
+  <ol class="guide"><li>Pick a page<span>Choose the page you want to change.</span></li><li>Write a title and description<span>Say in plain words what the page is about.</span></li><li>Save<span>Check the preview, then save your changes.</span></li></ol>
+  <div class="cg">
+   <form class="surf w" id="fseo" novalidate>
+    <div class="f" style="margin-top:0"><label for="s-page">Page</label><select class="in" id="s-page"><option value="home">Home</option><option value="services">Services</option><option value="team">Meet the Team</option><option value="story">Our story</option><option value="contact">Contact</option></select></div>
+    <div class="f"><label for="s-title">Page title</label><input class="in" id="s-title" autocomplete="off" required data-msg="Add a page title first."><p class="err" hidden></p><p class="hint" id="s-tc" aria-live="polite"></p></div>
+    <div class="f"><label for="s-desc">Description</label><textarea class="in" id="s-desc" style="min-height:110px"></textarea><p class="hint" id="s-dc" aria-live="polite"></p></div>
+    <div class="f"><label for="s-slug">Web address ending</label><input class="in" id="s-slug" autocomplete="off"></div>
+    <div class="kwrow"><div class="f"><label for="s-kw">Keywords people search for</label><input class="in" id="s-kw" autocomplete="off"></div><button class="btn gh" type="button" id="kwadd">Add keyword</button></div>
+    <p class="hint" id="kwmsg" role="status" aria-live="polite"></p>
+    <ul class="kws" id="kwlist"></ul>
+    <p style="margin-top:24px"><button class="btn" type="submit">Save changes</button></p>
+    <p class="hint" id="smsg" role="status" aria-live="polite" style="font-weight:600"></p>
+   </form>
+   <div><div class="h" role="heading" aria-level="2" style="font-size:24px;margin-bottom:12px">How it appears on Google</div>
+    <div class="serp" id="serp"></div></div>
+  </div>
+ </div>
+</div>
+
+</main>
+<!-- Block: Footer -->
+<footer class="ftr wrap" data-block="footer"><div class="fg max">
+ <div><a class="brand" href="?view=home" data-go="home">Your Company</a><p>Clear advice and honest answers, from the very first call.</p></div>
+ <div><div class="h" role="heading" aria-level="2">Explore</div><ul><li><a href="?view=services" data-go="services">Services</a></li><li><a href="?view=team" data-go="team">Meet the Team</a></li><li><a href="?view=story" data-go="story">Our story</a></li></ul></div>
+ <div><div class="h" role="heading" aria-level="2">Talk to us</div><ul><li><a href="?view=contact&mode=call" data-go="contact" data-mode="call">Book a call</a></li><li><a href="?view=contact&mode=quote" data-go="contact" data-mode="quote">Request a quote</a></li><li><a href="?view=seo" data-go="seo">Search settings</a></li></ul></div>
+</div></footer>
+<!-- Block: Live chat -->
+<button class="chatbtn" id="chatbtn" type="button" aria-expanded="false" aria-controls="chatw" data-chat="toggle" data-block="live-chat">Chat with us</button>
+<section class="chatw" id="chatw" role="dialog" aria-label="Chat with Your Company" hidden>
+ <header><div class="h" role="heading" aria-level="2">Chat with Your Company</div><button type="button" id="chatx" data-chat="close">Close</button></header>
+ <div class="msgs" id="msgs" role="log" aria-live="polite" tabindex="0" aria-label="Chat messages"></div>
+ <div class="qr" id="qr"></div>
+ <form class="cform" id="cform" novalidate><label class="vh" for="chat-in">Your message</label><input class="in" id="chat-in" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+</section>
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var NAME="Your Company";
+var S={s1:{n:"Service One",alt:"Two hands, one holding a pen, over a document on a pale desk"},s2:{n:"Service Two",alt:"A closed laptop and a navy notebook with a pen on a pale desk"},s3:{n:"Service Three",alt:"Two empty chairs facing each other across a pale meeting table"}};
+var T={home:"Help you can trust, from the very first call",services:"Services",service:"",team:"Meet the Team",story:"Our story",contact:"Get in touch",seo:"Search settings"};
+var DESC={home:"Clear advice, honest answers and a team that keeps you informed. See our services, meet the team and book a call or ask for a quote.",services:"See every service we offer and read what customers say about each one.",service:"What is included in this service, reviews from customers, and how to book a call or ask for a quote.",team:"Meet the people who will look after you, with a short bio for each.",story:"How the company began and the steps that brought it to where it is today.",contact:"Book a call or ask for a quote. You get a confirmation straight away.",seo:"Choose how each page of the site appears on Google: its title, description and keywords."};
+var FLOW=[["You tell us what you need","Use the form below or the chat, whichever you prefer."],["You get a confirmation straight away","A message lands in your inbox so you know we have it."],["We book your call or prepare your quote","One of the team picks it up and gets back to you."],["Our legal assistant keeps a copy","Every enquiry is passed on so nothing gets lost."]];
+var SEO={home:{title:"Your Company | Home",desc:"",slug:"/",kw:[]},services:{title:"Your Company | Services",desc:"",slug:"/services",kw:[]},team:{title:"Your Company | Meet the Team",desc:"",slug:"/team",kw:[]},story:{title:"Your Company | Our story",desc:"",slug:"/our-story",kw:[]},contact:{title:"Your Company | Contact",desc:"",slug:"/contact",kw:[]}};
+var state={sid:"s1",rev:{},mode:"call",seo:"home",view:"home",chat:{step:0,mode:"",name:""}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function stars(n){var h='<span class="st" aria-hidden="true">';for(var i=1;i<=5;i++)h+='<svg class="'+(i<=n?"on":"")+'" viewBox="0 0 24 24"><use href="#star"/></svg>';return h+"</span>"}
+function sil(){return'<span class="sil"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sil"/></svg></span>'}
+function teamHtml(n){var h="";for(var i=0;i<n;i++)h+="<div>"+sil()+'<h3>Team member</h3><p class="role">Name and role</p>'+(n>4?"":"")+"<p>A short bio goes here.</p></div>";return h}
+function renderStatic(){
+ $("#teamprev").innerHTML=teamHtml(4);$("#teamall").innerHTML=teamHtml(4);
+ $("#hrt").innerHTML=stars(0)+"<span>No reviews yet</span>";
+ $("#steps4").innerHTML=FLOW.map(function(f){return"<li>"+f[0]+"<span>"+f[1]+"</span></li>"}).join("");
+ $("#flowl").innerHTML=FLOW.slice(1).map(function(f){return"<li><b>"+f[0]+"</b>"+f[1]+"</li>"}).join("");
+ $("#srows").innerHTML=Object.keys(S).map(function(id){var s=S[id];return'<div class="srow"><span class="ph"><img src="img/'+id+'.webp" width="800" height="600" alt="'+esc(s.alt)+'"'+(id==="s1"?"":' loading="lazy"')+'></span><div><h2>'+s.n+'</h2><p>A short description of this service goes here.</p><p class="rt" style="margin-top:12px">'+stars(0)+'<span>No reviews yet</span></p><p class="btns" style="margin-top:20px"><a class="btn sm" href="?view=service&s='+id+'" data-go="service" data-s="'+id+'">See '+s.n+'</a></p></div></div>'}).join("")}
+function reviews(id){return state.rev[id]||[]}
+function renderService(){var id=state.sid,s=S[id];
+ $("#h-service").textContent=s.n;$("#crumb").textContent=s.n;
+ $("#simg").innerHTML='<img src="img/'+id+'.webp" width="800" height="600" alt="'+esc(s.alt)+'">';
+ renderReviews();$("#rf").hidden=false;$("#rdone").hidden=true;$("#rf").reset();$("#rerr").hidden=true}
+function renderReviews(){var id=state.sid,r=reviews(id);
+ $("#rsum").innerHTML='<div class="rt">'+stars(0)+"<span>No reviews yet</span></div>"+(r.length?"":'<p class="hint">Be the first to share your experience.</p>');
+ $("#rlist").innerHTML=r.map(function(x){return'<div class="rv"><b>'+esc(x.title)+'</b><div class="rt" style="margin:4px 0">'+stars(x.rate)+'<span class="meta">'+esc(x.name)+" / Waiting for approval</span></div><p>"+esc(x.body)+"</p></div>"}).join("")}
+function setMode(m){state.mode=m;$$("input[name=mode]").forEach(function(i){i.checked=i.value===m});$("#callf").hidden=m!=="call";$("#quotef").hidden=m!=="quote"}
+function renderSeo(){var k=state.seo,d=SEO[k];$("#s-page").value=k;$("#s-title").value=d.title;$("#s-desc").value=d.desc;$("#s-slug").value=d.slug;$("#smsg").textContent="";$("#kwmsg").textContent="";$("#s-kw").value="";liveSeo();renderKw()}
+function liveSeo(){var t=$("#s-title").value,ds=$("#s-desc").value,sl=$("#s-slug").value||"/";
+ $("#s-tc").textContent=t.length+" of 60 characters"+(t.length>60?". Google may cut a long title off.":"");
+ $("#s-dc").textContent=ds.length+" of 160 characters"+(ds.length>160?". Google may cut a long description off.":"");
+ $("#serp").innerHTML='<p class="u">www.yourcompany.example'+esc(sl)+'</p><p class="t">'+(t.trim()?esc(t):"Add a page title to see it here")+'</p><p class="d">'+(ds.trim()?esc(ds):"Add a short description to see it here.")+"</p>"}
+function renderKw(){var kw=SEO[state.seo].kw;$("#kwlist").innerHTML=kw.length?kw.map(function(w,i){return"<li>"+esc(w)+'<button type="button" data-kwrm="'+i+'" aria-label="Remove keyword '+esc(w)+'">&times;</button></li>'}).join(""):'<li style="background:none;padding-left:0;font-weight:400;color:var(--muted)">No keywords yet</li>'}
+function show(v,push,p){if(!T.hasOwnProperty(v))v="home";
+ if(v==="service"){if(p&&S[p])state.sid=p;renderService()}
+ if(v==="contact"){$("#fcon").hidden=false;$("#cdone").hidden=true;setMode(state.mode)}
+ if(v==="seo")renderSeo();
+ state.view=v;
+ $$("[data-v]").forEach(function(e){e.hidden=e.getAttribute("data-v")!==v});
+ $$("#nav a:not(.navcta)").forEach(function(a){var g=a.getAttribute("data-go");if(g===v||(v==="service"&&g==="services"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=(v==="service"?S[state.sid].n:T[v])+" | "+NAME+" (sample)";
+ $("meta[name=description]").setAttribute("content",DESC[v]);
+ $("#hdr").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+ if(push){try{history.replaceState(null,"","?view="+v+(v==="service"?"&s="+state.sid:"")+(v==="contact"?"&mode="+state.mode:""))}catch(e){}}}
+function focusH(v){window.scrollTo(0,0);var h=$("#h-"+v);if(h)h.focus({preventScroll:true})}
+function check(f){var bad=null;
+ $$("input[data-msg],textarea[data-msg]",f).filter(function(i){return!i.closest("[hidden]")}).forEach(function(i){var e=i.parentNode.querySelector(".err"),val=i.value.trim(),msg="";
+  if(!val)msg=i.getAttribute("data-msg");else if(i.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val))msg=i.getAttribute("data-msg");
+  if(msg){e.textContent=msg;e.hidden=false;i.setAttribute("aria-invalid","true");if(!bad)bad=i}else{e.hidden=true;i.removeAttribute("aria-invalid")}});
+ if(bad)bad.focus();return!bad}
+/* chat */
+function addMsg(t,who){var m=document.createElement("p");m.className="m "+who;m.innerHTML='<span class="vh">'+(who==="bot"?"Assistant: ":"You: ")+"</span>"+esc(t);$("#msgs").appendChild(m);$("#msgs").scrollTop=$("#msgs").scrollHeight}
+function setQr(list){$("#qr").innerHTML=list.map(function(x){return'<button class="btn gh sm" type="button" data-q="'+x[0]+'">'+x[1]+"</button>"}).join("")}
+function chatReset(){state.chat={step:0,mode:"",name:""};$("#msgs").innerHTML="";addMsg("Hello, and welcome. Would you like to book a call or ask for a quote?","bot");setQr([["call","Book a call"],["quote","Request a quote"]]);$("#chat-in").disabled=true;$("#chat-in").value=""}
+function chatOpen(o){var w=$("#chatw"),b=$("#chatbtn");w.hidden=!o;b.setAttribute("aria-expanded",String(o));if(o){if(!$("#msgs").children.length)chatReset();var f=$$("#qr button")[0]||$("#chat-in");f.focus()}else b.focus()}
+function chatSay(){var c=state.chat,inp=$("#chat-in"),v=inp.value.trim();if(!v)return;
+ if(c.step===1){addMsg(v,"me");c.name=v;c.step=2;addMsg("Thank you, "+v+". What is your email address?","bot")}
+ else if(c.step===2){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){addMsg(v,"me");addMsg("That email does not look right. Please check it and try again.","bot")}else{addMsg(v,"me");c.step=3;addMsg("Thank you, "+c.name+". We have sent a confirmation to "+v+". "+(c.mode==="call"?"We will book your call and tell you the time.":"We will prepare your quote and send it to you.")+" A copy has also been passed to our legal assistant so nothing gets lost.","bot");inp.disabled=true;setQr([["again","Start again"]])}}
+ inp.value="";if(c.step<3)inp.focus()}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[data-go]");
+ if(a){e.preventDefault();var v=a.getAttribute("data-go"),m=a.getAttribute("data-mode");if(m)state.mode=m;
+  show(v,true,a.getAttribute("data-s"));focusH(v);return}
+ var b=e.target.closest("button");if(!b)return;
+ if(b.id==="menu"){var h=$("#hdr"),o=!h.classList.contains("open");h.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o));return}
+ var ch=b.getAttribute("data-chat");if(ch){chatOpen(ch==="open"?true:ch==="close"?false:$("#chatw").hidden);return}
+ var q=b.getAttribute("data-q");if(q){if(q==="again"){chatReset();$$("#qr button")[0].focus();return}
+  state.chat.mode=q;state.chat.step=1;addMsg(q==="call"?"Book a call":"Request a quote","me");addMsg("Lovely. What is your name?","bot");$("#qr").innerHTML="";var i=$("#chat-in");i.disabled=false;i.focus();return}
+ if(b.id==="kwadd"){var inp=$("#s-kw"),w=inp.value.trim(),m=$("#kwmsg");if(!w){m.textContent="Type a keyword first.";inp.focus();return}
+  var list=SEO[state.seo].kw;if(list.some(function(x){return x.toLowerCase()===w.toLowerCase()})){m.textContent="That keyword is already in the list.";return}
+  list.push(w);inp.value="";m.textContent="Added "+w+".";renderKw();inp.focus();return}
+ if(b.hasAttribute("data-kwrm")){var l=SEO[state.seo].kw,i2=parseInt(b.getAttribute("data-kwrm"),10),nm=l[i2];l.splice(i2,1);$("#kwmsg").textContent="Removed "+nm+".";renderKw();return}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("#chatw").hidden)chatOpen(false)});
+$("#cform").addEventListener("submit",function(e){e.preventDefault();chatSay()});
+$("#s-page").addEventListener("change",function(){state.seo=this.value;renderSeo()});
+["#s-title","#s-desc","#s-slug"].forEach(function(s){$(s).addEventListener("input",liveSeo)});
+$("#s-kw").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("#kwadd").click()}});
+$("#fseo").addEventListener("submit",function(e){e.preventDefault();if(!check(this)){$("#smsg").textContent="";return}
+ var d=SEO[state.seo];d.title=$("#s-title").value.trim();d.desc=$("#s-desc").value.trim();d.slug=$("#s-slug").value.trim()||d.slug;
+ $("#smsg").textContent="Saved for "+$("#s-page").selectedOptions[0].textContent+". Your changes are live on the page.";liveSeo()});
+$$("input[name=mode]").forEach(function(i){i.addEventListener("change",function(){setMode(i.value)})});
+$("#fcon").addEventListener("submit",function(e){e.preventDefault();if(!check(this))return;
+ var m=state.mode,nm=esc($("#c-nm").value.trim()),em=esc($("#c-em").value.trim());
+ var s2=m==="call"?"We will call you on "+esc($("#c-ph").value.trim())+" in the "+$("#c-tm").value.toLowerCase()+" and confirm the time.":"We have created your quote request for "+esc($("#c-sv").value)+" and will send it to you.";
+ this.hidden=true;var d=$("#cdone");d.hidden=false;
+ d.innerHTML='<div class="h" role="heading" aria-level="2">Thank you, '+nm+'</div><p>Here is what happens next:</p><ol><li>A confirmation is on its way to '+em+'.</li><li>'+s2+'</li><li>A copy has been passed to our legal assistant so your enquiry is tracked.</li></ol>';window.scrollTo(0,0)});
+$("#rf").addEventListener("submit",function(e){e.preventDefault();var ok=check(this),rate=$('input[name=rate]:checked'),er=$("#rerr");
+ if(!rate){er.textContent="Choose a rating from 1 to 5 stars.";er.hidden=false;if(ok)$('input[name=rate]').focus();ok=false}else er.hidden=true;
+ if(!ok)return;
+ var id=state.sid;(state.rev[id]=state.rev[id]||[]).unshift({rate:parseInt(rate.value,10),title:$("#r-t").value.trim(),body:$("#r-b").value.trim(),name:$("#r-n").value.trim()});
+ renderReviews();this.hidden=true;var d=$("#rdone");d.hidden=false;d.innerHTML='<div class="h" role="heading" aria-level="2">Thank you for your review</div><p>It will show here once it has been approved.</p>'});
+renderStatic();
+var qs=new URLSearchParams(location.search);
+if(qs.get("mode")==="quote")state.mode="quote";
+show(qs.get("view")||"home",false,qs.get("s"));
+})();
+</script>
+</body>
+</html>
