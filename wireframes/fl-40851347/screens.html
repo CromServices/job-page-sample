@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Business in Your Town | Enquire or call today (sample)</title>
+<meta name="description" content="Your Business helps people in Your Town and nearby suburbs. Tell us what you need with one short form, or call. A person replies.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lexend-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmsans-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Your Business","telephone":"0000 000 000","areaServed":["Your Town","Nearby Suburb One","Nearby Suburb Two","Nearby Suburb Three"],"description":"Local services with one short enquiry form and a phone number to call."}</script>
+<style>
+@font-face{font-family:Lexend;src:url(fonts/lexend-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans-var.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--ink:#0D1117;--ink2:#161C24;--paper:#F3F5F7;--line:#D5DAE0;--muted:#4B5563;--volt:#50E70F;--voltd:#43CC0A;--pad:clamp(20px,5vw,72px);--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:72px}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;font:400 18px/1.55 "DM Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.h,[role=heading]{font-family:Lexend,"DM Sans",sans-serif;font-weight:700;margin:0;line-height:1.12;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dk :focus-visible,.hdr :focus-visible,.ftr :focus-visible,.bar :focus-visible{outline-color:var(--volt)}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:60}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+/* header */
+.hdr{background:var(--ink);color:#fff;position:relative;z-index:20}
+.hdr .hin{display:flex;align-items:center;height:88px;gap:28px}
+.brand{display:block;text-decoration:none;font:700 20px/1.2 Lexend,sans-serif;margin-right:auto;position:relative;padding-left:40px}
+.brand:before{content:"";position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--volt)}
+.nav{display:flex;gap:28px}
+.nav a{font-weight:600;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-bottom-color:#5C6773}.nav a[aria-current=page]{border-bottom-color:var(--volt)}
+.btn{display:inline-block;text-align:center;min-height:56px;padding:15px 30px;font:700 17px/1.2 "DM Sans",sans-serif;background:var(--volt);color:var(--ink);border:2px solid var(--volt);border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--voltd);border-color:var(--voltd)}
+.btn.sm{min-height:48px;padding:11px 24px;font-size:16px}
+.btn.ol{background:transparent;border-color:#fff;color:#fff}.btn.ol:hover{background:#fff;color:var(--ink)}
+.btn.gh{background:#fff;border-color:var(--ink);color:var(--ink)}.btn.gh:hover{background:var(--ink);color:#fff}
+.btn.blk{display:block;width:100%}
+.menu{display:none;min-height:44px;padding:0 20px;font:700 16px/1 "DM Sans",sans-serif;background:transparent;border:2px solid #fff;color:#fff;border-radius:999px;cursor:pointer}
+.dk{background:var(--ink);color:#fff}
+/* hero */
+.hero{padding-top:var(--s7);padding-bottom:var(--s7);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s6);align-items:center}
+.hero h1{font-size:clamp(34px,4.5vw,64px);line-height:1.06}
+.hero h1:after{content:"";display:block;width:96px;height:10px;border-radius:5px;background:var(--volt);margin-top:var(--s4)}
+.lede{font-size:21px;color:#D5DAE0;margin-top:var(--s4);max-width:560px}
+.btns{margin-top:var(--s5)}.btns .btn{margin:0 12px 12px 0}
+.fcard{background:#fff;color:var(--ink);border-radius:24px;padding:var(--s5)}
+.fcard .h{font-size:24px;margin-bottom:var(--s2)}
+.f{margin-top:var(--s3)}.f label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+.in{width:100%;min-height:54px;padding:10px 16px;font:400 18px/1.3 "DM Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid #6B7480;border-radius:12px}
+.f .in[aria-invalid=true]{border-color:#B3261E}
+select.in{appearance:auto}
+textarea.in{min-height:110px;resize:vertical}
+.err{color:#B3261E;font-size:16px;font-weight:700;margin-top:6px}
+.hint{color:var(--muted);font-size:16px;margin-top:6px}
+.fcard .btn{margin-top:var(--s4)}
+/* bands */
+.sec{padding-top:var(--s7);padding-bottom:var(--s7)}
+.pp{background:var(--paper)}
+.h2{font-size:clamp(28px,3.2vw,44px)}
+.sub{color:var(--muted);margin-top:var(--s3);max-width:640px;font-size:19px}.shd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:end}.shd .sub{margin-top:0}
+.trio{margin-top:var(--s6);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.svc{background:var(--paper);border-radius:24px;padding:var(--s5)}
+.pp .svc{background:#fff}
+.num{font:700 clamp(44px,4vw,60px)/1.05 Lexend,sans-serif;display:block}
+.svc .bar2{display:block;width:64px;height:8px;border-radius:4px;background:var(--volt);margin:var(--s4) 0}
+.svc h3{font-size:22px}.svc p{margin-top:var(--s2);color:var(--muted)}
+.svc a.more{display:inline-block;margin-top:var(--s4);font-weight:700;padding:8px 0;text-decoration:underline;text-decoration-color:var(--volt);text-decoration-thickness:4px;text-underline-offset:5px}
+.steps{background:var(--volt);color:var(--ink)}
+.stp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s6);align-items:center}.steps .sub{color:var(--ink)}.stl{list-style:none;margin:0;padding:0}.stl li{position:relative;padding:0 0 var(--s4) 120px;min-height:104px}.stl li:last-child{padding-bottom:0}.stl .num{position:absolute;left:0;top:-8px;font-size:clamp(56px,6vw,84px)}
+.steps h3{font-size:24px}.steps li p{margin-top:var(--s2);font-size:19px}
+.area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:center}.places{margin-top:0}
+.place{display:inline-block;margin:0 12px 12px 0;padding:12px 24px;border-radius:999px;background:var(--paper);font-weight:700}
+.cta{margin-top:0;padding-top:var(--s7);padding-bottom:var(--s7)}
+.ctab{background:var(--ink);color:#fff;border-radius:28px;padding:var(--s6)}
+.ctab .h{font-size:clamp(26px,3vw,40px)}.ctab p{color:#D5DAE0;margin-top:var(--s3);max-width:560px}
+.ctab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s5);align-items:center}.ctab .btns{margin-top:0;text-align:right}.ctab .btns .btn{margin:0 0 12px 12px}
+/* service */
+.crumb{font-size:16px;color:#D5DAE0;margin-bottom:var(--s3)}.crumb a{color:var(--volt);font-weight:700}
+.pg{font-size:clamp(34px,5vw,64px);line-height:1.06}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s6);align-items:start}
+.rows{list-style:none;margin:var(--s4) 0 0;padding:0}
+.rows li{background:var(--paper);border-radius:16px;padding:20px var(--s4) 20px 64px;margin-bottom:12px;font-weight:700;position:relative;font-size:19px}
+.rows li:before{content:"";position:absolute;left:24px;top:24px;width:24px;height:24px;border-radius:50%;background:var(--volt)}
+.side{background:var(--ink);color:#fff;border-radius:24px;padding:var(--s5)}
+.side .h{font-size:22px}
+.side .in{border-color:#fff}
+.side .f label{color:#fff}.side .hint{color:#D5DAE0}.side .err{color:#FFB4AB}
+.side .btn{margin-top:var(--s4)}
+.callc{background:var(--volt);color:var(--ink);border-radius:24px;padding:var(--s5)}
+.callc .h{font-size:26px}.callc .tel{display:block;font:700 clamp(28px,3vw,40px)/1.2 Lexend,sans-serif;margin:var(--s3) 0 var(--s4);text-decoration:none}
+.callc .btn{background:var(--ink);border-color:var(--ink);color:#fff}.callc .btn:hover{background:#000}
+.callc :focus-visible{outline-color:var(--ink)}
+.ok{border-radius:24px;padding:var(--s5)}
+.ok .h{font-size:24px}.ok p{margin-top:var(--s3)}
+/* footer + bar */
+.ftr{background:var(--ink2);color:#D5DAE0;padding:var(--s6) var(--pad);font-size:17px}
+.ftr b{font:700 20px/1.2 Lexend,sans-serif;color:#fff;display:block;margin-bottom:var(--s2)}
+.ftr a{color:#fff;margin-right:var(--s4);display:inline-block;padding:10px 0}
+.bar{display:none;position:sticky;bottom:0;z-index:30;background:var(--ink2);padding:12px 16px;border-top:2px solid #2A333F}
+.bar .btn{width:calc(50% - 6px);padding-left:8px;padding-right:8px}
+@media(max-width:1000px){.shd{grid-template-columns:minmax(0,1fr);gap:0}.shd .sub{margin-top:var(--s3)}.stp{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.area{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.ctab{grid-template-columns:minmax(0,1fr)}.ctab .btns{text-align:left}.ctab .btns .btn{margin:0 12px 12px 0}.hero,.two{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+.menu{display:block}.nav,.hdr .call{display:none}
+.hdr .hin{flex-wrap:wrap;height:auto;min-height:72px;padding-top:12px;padding-bottom:12px}
+.hdr.open .nav{display:block;width:100%;order:3}.hdr.open .nav a{display:block;padding:14px 0}
+.bar{display:block}
+}
+@media(max-width:640px){body{font-size:17px}.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.place{display:block;margin:0;border-radius:16px;text-align:center;padding:14px 8px}.fcard,.side,.callc,.ok{padding:var(--s4) 20px}.ctab{padding:var(--s5) 20px}.ctab .btns .btn{display:block;margin:0 0 12px}.hero{padding-top:var(--s5);padding-bottom:var(--s5)}.sec{padding-top:var(--s6);padding-bottom:var(--s6)}.lede{font-size:18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- Block: Header -->
+<header class="hdr" id="hdr" data-block="header">
+ <div class="hin wrap">
+  <a class="brand" href="?view=home" data-go="home">Your Business</a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="?view=services" data-go="services">Services</a><a href="?view=enquire" data-go="enquire">Enquire</a></nav>
+  <a class="btn sm call" href="tel:0000000000">Call 0000 000 000</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+ </div>
+</header>
+<main id="main">
+
+<!-- Block: Home hero -->
+<div data-v="home">
+<section class="dk" data-block="hero" data-feeling="welcomed">
+ <div class="hero wrap">
+  <div>
+   <h1 id="h-home" tabindex="-1">Tell us what you need and we'll take it from here</h1>
+   <p class="lede">Local help in Your Town and nearby suburbs. One short form, one number to call, and a person who replies.</p>
+   <p class="btns"><a class="btn" href="#quick" data-focus="hn-name">Get my answer</a><a class="btn ol" href="tel:0000000000">Call 0000 000 000</a></p>
+  </div>
+  <div class="fcard" id="quick">
+   <form id="fh" novalidate>
+    <div class="h" role="heading" aria-level="2">Quick enquiry</div>
+    <div class="f"><label for="hn-name">Your name</label><input class="in" id="hn-name" name="name" autocomplete="name" required data-msg="Enter your name."><p class="err" hidden></p></div>
+    <div class="f"><label for="hn-ph">Phone number</label><input class="in" id="hn-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-msg="Enter a phone number we can reach you on, like 0400 000 000."><p class="hint">We use your number only to reply.</p><p class="err" hidden></p></div>
+    <div class="f"><label for="hn-need">What do you need</label><select class="in" id="hn-need" name="need"></select></div>
+    <button class="btn blk" type="submit">Send my enquiry</button>
+   </form>
+   <div class="ok" id="hdone" role="status" hidden></div>
+  </div>
+ </div>
+</section>
+<!-- Block: Services -->
+<section class="sec wrap" data-block="services" data-feeling="clear">
+ <div class="shd"><div class="h h2" role="heading" aria-level="2">What we do</div>
+ <p class="sub">Pick the one that fits. Each page shows what is included and how to get started.</p></div>
+ <div class="trio" id="hsvc"></div>
+</section>
+<!-- Block: How it works -->
+<section class="sec steps" data-block="steps" data-feeling="reassured"><div class="wrap stp">
+ <div><div class="h h2" role="heading" aria-level="2">How it works</div><p class="sub">Three small steps, and a person on the other end of each one.</p></div>
+ <ol class="stl">
+  <li><span class="num">1</span><div class="h" role="heading" aria-level="3">Tell us</div><p>Send the short form, or call.</p></li>
+  <li><span class="num">2</span><div class="h" role="heading" aria-level="3">We reply</div><p>A person gets back to you.</p></li>
+  <li><span class="num">3</span><div class="h" role="heading" aria-level="3">It is done</div><p>The work is booked and finished.</p></li>
+ </ol>
+</div></section>
+<!-- Block: Service area -->
+<section class="sec wrap area" data-block="area">
+ <div><div class="h h2" role="heading" aria-level="2">Where we work</div>
+ <p class="sub">Serving Your Town and the suburbs around it.</p></div>
+ <div class="places"><span class="place">Your Town</span><span class="place">Nearby Suburb One</span><span class="place">Nearby Suburb Two</span><span class="place">Nearby Suburb Three</span></div>
+</section>
+</div>
+
+<!-- Block: Services index -->
+<div data-v="services" hidden>
+<section class="dk" data-feeling="clear"><div class="wrap" style="padding-top:64px;padding-bottom:64px">
+ <div class="pg" role="heading" aria-level="1" id="h-services" tabindex="-1">Our services</div>
+ <p class="lede">Three ways we can help in Your Town. Choose one, or just tell us what you need.</p>
+</div></section>
+<section class="sec wrap"><div class="trio" style="margin-top:0" id="ssvc"></div></section>
+</div>
+
+<!-- Block: Service page -->
+<div data-v="service" hidden>
+<section class="dk" data-feeling="reassured"><div class="wrap" style="padding-top:56px;padding-bottom:64px">
+ <p class="crumb"><a href="?view=services" data-go="services">Services</a> / <span id="crumb"></span></p>
+ <div class="pg" role="heading" aria-level="1" id="h-service" tabindex="-1"></div>
+ <p class="lede" id="sline"></p>
+ <p class="btns"><a class="btn" href="#sform" data-focus="sv-name">Get my answer</a><a class="btn ol" href="tel:0000000000">Call 0000 000 000</a></p>
+</div></section>
+<section class="sec wrap"><div class="two">
+ <div>
+  <div class="h h2" role="heading" aria-level="2">What is included</div>
+  <ul class="rows"><li>A clear first reply</li><li>A written quote before work starts</li><li>Work booked at a time that suits you</li></ul>
+  <div class="h" role="heading" aria-level="2" style="font-size:26px;margin-top:48px">Other services</div>
+  <div id="others" style="margin-top:16px"></div>
+ </div>
+ <div class="side" id="sform"><form id="fs" novalidate>
+  <div class="h" role="heading" aria-level="2" id="sasked">Ask about this service</div>
+  <div class="f"><label for="sv-name">Your name</label><input class="in" id="sv-name" autocomplete="name" required data-msg="Enter your name."><p class="err" hidden></p></div>
+  <div class="f"><label for="sv-ph">Phone number</label><input class="in" id="sv-ph" type="tel" autocomplete="tel" inputmode="tel" required data-msg="Enter a phone number we can reach you on, like 0400 000 000."><p class="hint">We use your number only to reply.</p><p class="err" hidden></p></div>
+  <button class="btn blk" type="submit">Send my enquiry</button>
+ </form><div class="ok" id="sdone" role="status" hidden></div></div>
+</div></section>
+</div>
+
+<!-- Block: Enquire -->
+<div data-v="enquire" hidden>
+<section class="sec wrap" style="background:var(--paper)" data-feeling="ready">
+ <div class="pg" role="heading" aria-level="1" id="h-enquire" tabindex="-1">Make an enquiry</div>
+ <p class="sub">Fill in a few things, or call. Either way a person answers.</p>
+ <div class="two" style="margin-top:40px" id="egrid">
+  <form class="fcard" id="fe" novalidate>
+   <div class="f" style="margin-top:0"><label for="e-name">Your name</label><input class="in" id="e-name" autocomplete="name" required data-msg="Enter your name."><p class="err" hidden></p></div>
+   <div class="f"><label for="e-ph">Phone number</label><input class="in" id="e-ph" type="tel" autocomplete="tel" inputmode="tel" required data-msg="Enter a phone number we can reach you on, like 0400 000 000."><p class="hint">We use your number only to reply.</p><p class="err" hidden></p></div>
+   <div class="f"><label for="e-need">What do you need</label><select class="in" id="e-need"></select></div>
+   <div class="f"><label for="e-time">Best time to call</label><select class="in" id="e-time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+   <div class="f"><label for="e-msg">Anything else we should know</label><textarea class="in" id="e-msg"></textarea></div>
+   <button class="btn" type="submit">Send my enquiry</button>
+  </form>
+  <div class="callc"><div class="h" role="heading" aria-level="2">Prefer to talk?</div><a class="tel" href="tel:0000000000">0000 000 000</a><a class="btn" href="tel:0000000000">Call now</a></div>
+ </div>
+ <div class="fcard ok" id="edone" role="status" hidden style="margin-top:40px"></div>
+</section>
+</div>
+
+<!-- Block: Closing call to action -->
+<section class="cta wrap" data-block="cta" data-feeling="ready">
+ <div class="ctab"><div><div class="h" role="heading" aria-level="2">Ready when you are.</div><p>Send an enquiry or call. It takes a minute.</p></div><p class="btns"><a class="btn" href="?view=enquire" data-go="enquire">Send an enquiry</a><a class="btn ol" href="tel:0000000000">Call 0000 000 000</a></p></div>
+</section>
+</main>
+<!-- Block: Footer -->
+<footer class="ftr" data-block="footer"><b>Your Business</b><p>Serving Your Town and nearby suburbs.</p><p><a href="?view=services" data-go="services">Services</a><a href="?view=enquire" data-go="enquire">Enquire</a><a href="tel:0000000000">Call 0000 000 000</a></p></footer>
+<div class="bar" aria-label="Quick actions"><a class="btn sm" href="tel:0000000000">Call now</a> <a class="btn sm ol" href="?view=enquire" data-go="enquire">Enquire</a></div>
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var S={"service-one":{n:"Service One",line:"Service One, explained simply, with the next step one tap away.",sum:"Everything you need from Service One, explained in plain words."},"service-two":{n:"Service Two",line:"Service Two, explained simply, with the next step one tap away.",sum:"Everything you need from Service Two, explained in plain words."},"service-three":{n:"Service Three",line:"Service Three, explained simply, with the next step one tap away.",sum:"Everything you need from Service Three, explained in plain words."}};
+var IDS=Object.keys(S),cur="service-one";
+var T={home:"Your Business in Your Town",services:"Services",service:"",enquire:"Make an enquiry"};
+function tilesHTML(){return IDS.map(function(id,i){return'<div class="svc"><span class="num">0'+(i+1)+'</span><span class="bar2"></span><h3>'+S[id].n+'</h3><p>'+S[id].sum+'</p><a class="more" href="?view=service&s='+id+'" data-go="service" data-s="'+id+'">See '+S[id].n+'</a></div>'}).join("")}
+function opts(sel,extra){sel.innerHTML=IDS.map(function(id){return'<option value="'+id+'">'+S[id].n+'</option>'}).join("")+'<option value="">Not sure yet</option>'}
+function show(v,push,s){
+ if(!T.hasOwnProperty(v))v="home";
+ if(v==="service"){if(s&&S[s])cur=s;var x=S[cur];$("#h-service").textContent=x.n;$("#crumb").textContent=x.n;$("#sline").textContent=x.line;$("#sasked").textContent="Ask about "+x.n;
+  $("#others").innerHTML=IDS.filter(function(i){return i!==cur}).map(function(i){return'<a class="btn gh sm" style="margin:0 12px 12px 0" href="?view=service&s='+i+'" data-go="service" data-s="'+i+'">'+S[i].n+'</a>'}).join("");
+  $("#fs").hidden=false;$("#sdone").hidden=true}
+ if(v==="enquire"){$("#fe").hidden=false;$("#edone").hidden=true;$("#egrid").hidden=false}
+ if(v==="home"){$("#fh").hidden=false;$("#hdone").hidden=true}
+ $$("[data-v]").forEach(function(e){e.hidden=e.getAttribute("data-v")!==v});
+ $(".cta").hidden=v==="enquire";
+ var nav=v==="service"?"services":v;
+ $$("#nav a").forEach(function(a){if(a.getAttribute("data-go")===nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=(v==="service"?S[cur].n+" in Your Town":T[v])+" | Your Business (sample)";
+ $("#hdr").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+ if(push){try{history.replaceState(null,"","?view="+v+(v==="service"?"&s="+cur:""))}catch(e){}}
+}
+function focusH(v){window.scrollTo(0,0);var h=$("#h-"+v);if(h)h.focus({preventScroll:true})}
+function check(f){var bad=null;
+ $$("input[data-msg]",f).forEach(function(i){var p=i.parentNode.querySelector(".err"),val=i.value.trim(),msg="";
+  if(!val)msg=i.getAttribute("data-msg");else if(i.type==="tel"&&val.replace(/\D/g,"").length<6)msg=i.getAttribute("data-msg");
+  if(msg){p.textContent=msg;p.hidden=false;i.setAttribute("aria-invalid","true");if(!bad)bad=i}else{p.hidden=true;i.removeAttribute("aria-invalid")}});
+ if(bad)bad.focus();return!bad}
+function name(sel){var s=$(sel);return s.value?S[s.value].n:"a service we will recommend"}
+function done(box,form,name_,phone,what){form.hidden=true;box.hidden=false;box.innerHTML='<div class="h" role="heading" aria-level="2">Thank you, '+name_.replace(/[<>&]/g,"")+'.</div><p>Your enquiry about '+what+' is in. We will ring '+phone.replace(/[<>&]/g,"")+' to talk it through.</p><p style="margin-top:24px"><a class="btn sm" href="?view=services" data-go="services">See our services</a></p>'}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[data-go]");
+ if(a){e.preventDefault();var v=a.getAttribute("data-go");show(v,true,a.getAttribute("data-s"));focusH(v);return}
+ var f=e.target.closest("a[data-focus]");
+ if(f){e.preventDefault();var el=$("#"+f.getAttribute("data-focus"));if(el){el.scrollIntoView({block:"center"});el.focus({preventScroll:true})}return}
+ if(e.target.id==="menu"){var o=$("#hdr").classList.toggle("open");e.target.setAttribute("aria-expanded",String(o))}
+});
+opts($("#hn-need"));opts($("#e-need"));
+$("#hsvc").innerHTML=tilesHTML();$("#ssvc").innerHTML=tilesHTML();
+$("#fh").addEventListener("submit",function(e){e.preventDefault();if(!check(this))return;done($("#hdone"),this,$("#hn-name").value.trim(),$("#hn-ph").value.trim(),name("#hn-need"))});
+$("#fs").addEventListener("submit",function(e){e.preventDefault();if(!check(this))return;done($("#sdone"),this,$("#sv-name").value.trim(),$("#sv-ph").value.trim(),S[cur].n)});
+$("#fe").addEventListener("submit",function(e){e.preventDefault();if(!check(this))return;var t=$("#e-time").value;done($("#edone"),this,$("#e-name").value.trim(),$("#e-ph").value.trim(),name("#e-need"));$("#egrid").hidden=true;$("#edone").insertAdjacentHTML("beforeend","");$("#edone").hidden=false;$("#edone").querySelector("p").textContent+=" Best time noted: "+t.toLowerCase()+"."});
+var qs=new URLSearchParams(location.search);
+show(qs.get("view")||"home",false,qs.get("s"));
+})();
+</script>
+</body>
+</html>
