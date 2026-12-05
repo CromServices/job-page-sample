@@ -1,0 +1,7 @@
+page 26:2
+board 26:3
+Home 26:5
+Courses 26:53
+Course 26:130
+Apply and team area 26:184
+Phone 26:235
