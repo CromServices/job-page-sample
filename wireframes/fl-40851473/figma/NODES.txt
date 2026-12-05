@@ -1,0 +1,7 @@
+page 23:2
+board 23:3
+Shop 23:5
+Product 23:74
+Account 23:121
+Bag 23:162
+Phone 23:198
