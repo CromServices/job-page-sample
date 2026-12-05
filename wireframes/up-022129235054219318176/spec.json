@@ -1,0 +1,101 @@
+{
+  "job": "upwork-022129235054219318176",
+  "job_type": "personal-brand-site",
+  "layout_variant": "editorial",
+  "surface_mode": "light",
+  "lang": "fr",
+  "library_palette": "coral-reef",
+  "accent2_palette": "sea-glass",
+  "title": "Mélody Mota",
+  "brand": "Mélody Mota",
+  "feelings": ["bright", "joyful", "vibrant", "warm", "authentic", "editorial"],
+  "kicker": "Cinéaste · marches · documentaire",
+  "headline": "La vie, en grand, sur écran et sur le chemin",
+  "lede": "Documentaire Au cœur de la vie, marches Camino Interior et projections : une maison numérique colorée pour suivre le film, réserver une marche et prolonger la conversation.",
+  "primary": "Réserver un appel d'introduction",
+  "primary_href": "#view-walks",
+  "nav": [
+    {"label": "Film", "view": "view-film"},
+    {"label": "Marches", "view": "view-walks"},
+    {"label": "Médias", "view": "section-media"},
+    {"label": "Contact", "view": "section-contact"}
+  ],
+  "photo_slots": [
+    {"caption": "Photo : plateau du documentaire Au cœur de la vie", "ratio": "16/10"},
+    {"caption": "Photo : marche silencieuse, Camino Interior", "ratio": "3/4"},
+    {"caption": "Photo : échange après projection", "ratio": "4/5"}
+  ],
+  "sections": [],
+  "page_blocks": [
+    {
+      "type": "film_band",
+      "heading": "Au cœur de la vie",
+      "body": "Un documentaire qui suit des voix et des gestes du quotidien — la bande-annonce et les dates de projection rassemblées ici.",
+      "photo_caption": "Photo : plan large — Au cœur de la vie",
+      "cta_trailer": "Regarder la bande-annonce",
+      "cta_screening": "Organiser une projection"
+    },
+    {
+      "type": "walk_cards",
+      "heading": "Camino Interior",
+      "body": "Deux rythmes pour marcher ensemble : le parcours complet ou une première expérience plus courte. Chaque format précise durée, prochaine date et tarif avant la réservation.",
+      "cards": [
+        {
+          "title": "Camino Interior",
+          "body": "Plusieurs jours de marche, silences partagés et temps de parole le soir — pour celles et ceux qui veulent s’immerger.",
+          "duree": "À venir",
+          "date": "À venir",
+          "tarif": "À venir",
+          "cta": "Réserver un appel"
+        },
+        {
+          "title": "Camino Interior — L’Essentiel",
+          "body": "Une journée ou un week-end pour découvrir l’esprit des marches sans s’engager sur la durée complète.",
+          "duree": "À venir",
+          "date": "À venir",
+          "tarif": "À venir",
+          "cta": "Réserver un appel"
+        }
+      ]
+    },
+    {
+      "type": "testimonial_strip",
+      "heading": "Témoignages",
+      "slots": [
+        {"caption": "Témoignage vidéo — marcheuse, Camino Interior", "ratio": "16/9"},
+        {"caption": "Témoignage vidéo — participant, projection", "ratio": "16/9"},
+        {"caption": "Témoignage vidéo — organisatrice, association", "ratio": "16/9"}
+      ]
+    },
+    {
+      "type": "media_grid",
+      "heading": "Livres, YouTube et courts métrages",
+      "body": "Les œuvres qui prolongent le film et les marches : lectures, chaîne vidéo et formats courts à retrouver au même endroit.",
+      "items": [
+        {"title": "Livres", "body": "Récits et essais liés au chemin intérieur et au regard porté sur le quotidien."},
+        {"title": "YouTube", "body": "Entretiens, coulisses du tournage et extraits commentés."},
+        {"title": "Courts métrages", "body": "Formats brefs qui complètent le documentaire et les marches."}
+      ]
+    },
+    {
+      "type": "screenings",
+      "heading": "Projections",
+      "body": "Salles, entreprises et associations peuvent programmer une séance suivie d’un échange avec le public.",
+      "card_title": "Cinémas, entreprises, associations",
+      "card_body": "Demandez une date : nous répondons avec les formats possibles et les besoins techniques.",
+      "cta": "Demander une projection"
+    },
+    {
+      "type": "newsletter",
+      "heading": "Lettre",
+      "body": "Dates de marche, projections et nouveautés autour du film — une fois par mois, sans encombrer votre boîte mail.",
+      "cta": "S’inscrire"
+    },
+    {
+      "type": "contact",
+      "heading": "Contact",
+      "body": "Pour une marche, une projection ou une collaboration média : laissez un message et nous revenons vers vous.",
+      "cta": "Envoyer"
+    }
+  ]
+}
