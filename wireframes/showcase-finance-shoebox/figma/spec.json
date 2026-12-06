@@ -1,0 +1,21 @@
+{
+ "job": "showcase-finance-shoebox",
+ "pageName": "showcase-finance-shoebox shoebox sorter, services and fees, book a call showcase (sample)",
+ "figmaFileKey": "8BBgV9KELLFhdOdqdnmBzc",
+ "brand": "Your Firm",
+ "headline": "Tax time, without the shoebox",
+ "lede": "Tax returns, BAS, bookkeeping and business advice for individuals, sole traders and small companies, sorted with you, not just for you.",
+ "primary": "Sort my shoebox",
+ "secondary": "Book a free call",
+ "feelings": ["relieved", "curious", "clear", "confident", "reassured"],
+ "palette": {
+  "ink": "#0B2A20", "bg": "#FFFFFF", "surface": "#F3F7F5", "emerald": "#0B3D2E", "jade": "#0F7B6C", "cerulean": "#1C9BB8", "royal": "#3E5FD9", "indigo": "#2A1E7A",
+  "muted": "#44574F", "line": "#D9E3DF", "paper": "#FDFDFB", "night": "#04150F", "nightSurface": "#0C2A22", "nightText": "#E8F4EF", "nightMuted": "#A9C2B8",
+  "accent": "#0B3D2E", "highlight": "#1C9BB8", "cloud": "#FFFFFF", "mist": "#F3F7F5"
+ },
+ "title": "Your Firm (sample)",
+ "fontName": {"family": "Funnel Display", "style": "Regular"},
+ "fontNameBold": {"family": "Funnel Display", "style": "Bold"},
+ "nav": [{"label": "Sort", "view": "home"}, {"label": "Services", "view": "home"}, {"label": "Book a call", "view": "home"}, {"label": "Questions", "view": "home"}],
+ "sections": [{"heading": "Tip out your shoebox", "body": "Tell us who you are this year and we sort the paperwork into folders."}]
+}
