@@ -118,22 +118,6 @@ header.site {
   position: relative;
   top: -6px;
 }
-.sample-flag {
-  display: inline-flex;
-  align-items: center;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  padding: 3px 8px;
-  margin-left: 8px;
-  position: relative;
-  top: -10px;
-  line-height: 1.2;
-}
-
 nav.nav {
   display: flex;
   align-items: center;
@@ -562,7 +546,6 @@ footer.site p { color: var(--muted); font-size: 14px; max-width: 42ch; }
 @media (max-width: 800px) {
   :root { --logo: 48px; --nav-pad: 10px; }
   header.site { padding: var(--nav-pad) 16px; }
-  .sample-flag { display: none; }
   .menu { display: inline-flex; }
   nav.nav {
     display: none;

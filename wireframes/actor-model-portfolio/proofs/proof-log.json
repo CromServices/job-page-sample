@@ -1,104 +1,104 @@
 [
  {
   "name": "desktop-1440",
-  "width": "1440",
-  "css_height": 5854,
-  "first_view_bytes": 134800,
+  "width": 1440,
+  "css_height": 5817,
+  "first_view_bytes": 134213,
   "sections": [
    [
     "home",
-    119,
+    82,
     789
    ],
    [
     "acting",
-    908.0625,
+    871.0625,
     2142
    ],
    [
     "modeling",
-    3050.1875,
+    3013.1875,
     1717
    ],
    [
     "book",
-    4767.203125,
+    4730.203125,
     383
    ],
    [
     "links",
-    5150.453125,
+    5113.453125,
     522
    ]
   ],
-  "file": "/workspace/crom/projects/crom-desk/02-working/production/wireframe-2026-11-21/actor-model-portfolio/proofs/desktop-1440.png"
+  "file": "/workspace/pro-74-sample-wording/job-page-sample/wireframes/actor-model-portfolio/proofs/desktop-1440.png"
  },
  {
   "name": "desktop-3440",
-  "width": "3440",
-  "css_height": 5854,
-  "first_view_bytes": 134800,
+  "width": 3440,
+  "css_height": 5817,
+  "first_view_bytes": 134213,
   "sections": [
    [
     "home",
-    119,
+    82,
     789
    ],
    [
     "acting",
-    908.0625,
+    871.0625,
     2142
    ],
    [
     "modeling",
-    3050.1875,
+    3013.1875,
     1717
    ],
    [
     "book",
-    4767.203125,
+    4730.203125,
     383
    ],
    [
     "links",
-    5150.453125,
+    5113.453125,
     522
    ]
   ],
-  "file": "/workspace/crom/projects/crom-desk/02-working/production/wireframe-2026-11-21/actor-model-portfolio/proofs/desktop-3440.png"
+  "file": "/workspace/pro-74-sample-wording/job-page-sample/wireframes/actor-model-portfolio/proofs/desktop-3440.png"
  },
  {
   "name": "phone-390",
-  "width": "390",
-  "css_height": 6387,
-  "first_view_bytes": 100682,
+  "width": 390,
+  "css_height": 6303,
+  "first_view_bytes": 100095,
   "sections": [
    [
     "home",
-    124,
+    66,
     1024
    ],
    [
     "acting",
-    1148.3125,
-    1974
+    1090.3125,
+    1947
    ],
    [
     "modeling",
-    3121.890625,
+    3037.546875,
     2134
    ],
    [
     "book",
-    5255.453125,
+    5171.109375,
     499
    ],
    [
     "links",
-    5754.59375,
+    5670.25,
     452
    ]
   ],
-  "file": "/workspace/crom/projects/crom-desk/02-working/production/wireframe-2026-11-21/actor-model-portfolio/proofs/phone-390.png"
+  "file": "/workspace/pro-74-sample-wording/job-page-sample/wireframes/actor-model-portfolio/proofs/phone-390.png"
  }
 ]

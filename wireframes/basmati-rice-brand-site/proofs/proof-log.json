@@ -1,9 +1,9 @@
 [
  {
   "name": "desktop-1440",
-  "width": "1440",
+  "width": 1440,
   "css_height": 8843,
-  "first_view_bytes": 278973,
+  "first_view_bytes": 278950,
   "sections": [
    [
     "home",
@@ -46,13 +46,13 @@
     783
    ]
   ],
-  "file": "/workspace/crom/projects/crom-desk/02-working/production/wireframe-2026-11-20/basmati-rice-brand-site/proofs/desktop-1440.png"
+  "file": "/workspace/pro-74-sample-wording/job-page-sample/wireframes/basmati-rice-brand-site/proofs/desktop-1440.png"
  },
  {
   "name": "desktop-3440",
-  "width": "3440",
+  "width": 3440,
   "css_height": 8843,
-  "first_view_bytes": 278973,
+  "first_view_bytes": 278950,
   "sections": [
    [
     "home",
@@ -95,55 +95,55 @@
     783
    ]
   ],
-  "file": "/workspace/crom/projects/crom-desk/02-working/production/wireframe-2026-11-20/basmati-rice-brand-site/proofs/desktop-3440.png"
+  "file": "/workspace/pro-74-sample-wording/job-page-sample/wireframes/basmati-rice-brand-site/proofs/desktop-3440.png"
  },
  {
   "name": "phone-390",
-  "width": "390",
-  "css_height": 10021,
-  "first_view_bytes": 278973,
+  "width": 390,
+  "css_height": 9999,
+  "first_view_bytes": 278950,
   "sections": [
    [
     "home",
-    103,
+    81.25,
     1738
    ],
    [
     "product",
-    1840.984375,
+    1819.234375,
     1419
    ],
    [
     "shop",
-    3259.90625,
+    3238.15625,
     1011
    ],
    [
     "cart",
-    4270.6875,
+    4248.9375,
     693
    ],
    [
     "checkout",
-    4963.25,
+    4941.5,
     1485
    ],
    [
     "blog",
-    6448.28125,
+    6426.53125,
     1395
    ],
    [
     "post",
-    7843.125,
+    7821.375,
     1064
    ],
    [
     "contact",
-    8907.578125,
+    8885.828125,
     1113
    ]
   ],
-  "file": "/workspace/crom/projects/crom-desk/02-working/production/wireframe-2026-11-20/basmati-rice-brand-site/proofs/phone-390.png"
+  "file": "/workspace/pro-74-sample-wording/job-page-sample/wireframes/basmati-rice-brand-site/proofs/phone-390.png"
  }
 ]

@@ -18,7 +18,6 @@ p{margin:0 0 1em}
 .btn-primary{background:var(--btn-bg);color:var(--btn-ink)}
 .btn-ghost{background:transparent;color:inherit;border-color:currentColor}
 .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
-.sample{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--sample-bg,#fff3c4);color:var(--sample-ink,#4a3800);vertical-align:middle}
 .brandmark{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brandmark .mark{height:64px;display:flex;align-items:center}
 .brandmark img{height:64px;width:auto}

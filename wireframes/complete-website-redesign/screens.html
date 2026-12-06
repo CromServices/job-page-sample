@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample Co (concept) — a complete redesign</title>
+<title>Your Company (concept) — a complete redesign</title>
 <meta name="description" content="Concept redesign of a professional business website: modern, responsive and easy to use.">
 <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -31,7 +31,6 @@ a { color: inherit; }
 .skip { position: absolute; left: 16px; top: 16px; z-index: 60; background: var(--white); padding: 8px 16px; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 .wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
-.sample { margin: 0; background: var(--ink); color: var(--cream); font-size: var(--fs-1); line-height: 1.4; padding: 8px max(24px, calc((100% - var(--wrap)) / 2)); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; border-radius: 4px; background: var(--ink); color: var(--cream); font: inherit; font-weight: 700; font-size: var(--fs-3); text-decoration: none; border: 2px solid var(--ink); line-height: 1.2; cursor: pointer; max-width: 100%; text-align: center; transition: background .22s var(--ease), color .22s var(--ease); }
 .btn:hover { background: var(--accent); color: var(--ink); }
 .btn.acc { background: var(--accent); color: var(--ink); }
@@ -216,11 +215,10 @@ footer :focus-visible { outline-color: var(--cream); }
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<p class="sample" data-wf="note">Concept: Sample Co is a stand-in brand. The client has not named theirs, so no business, sector or photographs are invented.</p>
 <header class="site"><div class="wrap head">
-  <a class="brand" href="#home" aria-label="Sample Co, home">
-    <svg viewBox="0 0 64 64" role="img" aria-label="S monogram"><rect width="64" height="64" rx="8" fill="var(--accent)"/><text x="32" y="45" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="38" fill="#141414">S</text></svg>
-    <strong>Sample Co</strong>
+  <a class="brand" href="#home" aria-label="Your Company, home">
+    <svg viewBox="0 0 64 64" role="img" aria-label="Your Company monogram"><rect width="64" height="64" rx="8" fill="var(--accent)"/><text x="32" y="45" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="38" fill="#141414">Y</text></svg>
+    <strong>Your Company</strong>
   </a>
   <nav aria-label="Main"><ul><li><a href="#home">Home</a></li><li><a href="#usability">Usability</a></li><li><a href="#brand">Brand</a></li><li><a href="#book">Book</a></li></ul></nav>
   <details class="menu"><summary>Menu</summary><ul><li><a href="#home">Home</a></li><li><a href="#usability">Usability</a></li><li><a href="#brand">Brand</a></li><li><a href="#book">Book</a></li></ul></details>
@@ -234,7 +232,7 @@ footer :focus-visible { outline-color: var(--cream); }
     <p class="lede">The same site, before and after. Drag the line, or use the slider under it, to compare.</p>
     <div class="compare" id="cmp">
       <div class="mock before b" aria-hidden="true">
-        <div class="top">Sample Co :: Welcome to our website!!</div>
+        <div class="top">Your Company :: Welcome to our website!!</div>
         <div class="nav"><a>Home</a> <a>About Us</a> <a>Our Services</a> <a>Products</a> <a>Gallery</a> <a>News</a> <a>FAQ</a> <a>Links</a> <a>Contact Us</a></div>
         <div class="cols">
           <div><b>Latest news</b><p>Site updated. Please read our newsletter. Archive of older news.</p><span class="new">NEW! Click here!</span><p>Opening hours are on the Contact Us page.</p></div>
@@ -243,7 +241,7 @@ footer :focus-visible { outline-color: var(--cream); }
         </div>
         <div class="cols" style="margin-top:8px">
           <div><b>Services</b><p>Service one. Service two. Service three. Service four. Click for the full list of services.</p></div>
-          <div><b>Links</b><p><a>Friends of Sample Co</a> <a>Partner sites</a> <a>Useful links</a> <a>More links</a></p></div>
+          <div><b>Links</b><p><a>Friends of Your Company</a> <a>Partner sites</a> <a>Useful links</a> <a>More links</a></p></div>
         </div>
         <p style="margin:8px 0 0;border-top:1px solid #555;padding-top:4px">All rights reserved. Webmaster. Sitemap. Privacy. Disclaimer.</p>
       </div>
@@ -315,7 +313,7 @@ footer :focus-visible { outline-color: var(--cream); }
 <section class="page book" id="book" data-feeling="eager">
   <div class="wrap">
     <h2>Book a call</h2>
-    <p class="sub">Pick a day and a time. It takes four taps. Times shown are a sample.</p>
+    <p class="sub">Pick a day and a time. It takes four taps. Times shown can be set to yours.</p>
     <div class="board" id="board">
       <form class="flow" id="bookform" aria-label="Book a call">
         <p class="readout" id="readout" aria-live="polite">Tue 10:30</p>
@@ -336,7 +334,7 @@ footer :focus-visible { outline-color: var(--cream); }
       <div class="done-panel" id="done" aria-live="polite">
         <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="var(--accent)" stroke="#141414" stroke-width="4"/><path d="M26 50 L42 66 L72 32" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3 tabindex="-1" id="donehead">Booked: Tue 10:30</h3>
-        <p>A confirmation goes to the email you entered (sample).</p>
+        <p>A confirmation goes to the email you entered.</p>
         <button class="btn" id="again" type="button">Change the time</button>
       </div>
     </div>
@@ -357,7 +355,7 @@ footer :focus-visible { outline-color: var(--cream); }
 </main>
 <footer>
   <div class="wrap">
-    <p>Sample Co. Concept site.</p>
+    <p>Your Company. Concept site.</p>
     <details>
       <summary>Delivery notes</summary>
       <div data-wf="note">Concept built from the post only. The brand, platform and page list are the client’s to confirm. Examples of modern, responsive work are in the bid letter, not on this page.</div>

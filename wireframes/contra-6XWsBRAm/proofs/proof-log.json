@@ -1,28 +1,18 @@
-{
- "desktop-1440": {
-  "size": [
-   2880,
-   11740
-  ],
-  "dpr": 2,
-  "first_view_bytes": 286812,
-  "first_view_files": [
-   "screens.html",
-   "new-hero-desktop.jpg"
-  ],
-  "scrollWidth": 1440
+[
+ {
+  "name": "desktop-1440",
+  "width": 1440,
+  "css_height": 5870,
+  "first_view_bytes": 908809,
+  "sections": [],
+  "file": "/workspace/pro-74-sample-wording/job-page-sample/wireframes/contra-6XWsBRAm/proofs/desktop-1440.png"
  },
- "phone-390": {
-  "size": [
-   780,
-   14820
-  ],
-  "dpr": 2,
-  "first_view_bytes": 179409,
-  "first_view_files": [
-   "screens.html",
-   "new-hero-phone.jpg"
-  ],
-  "scrollWidth": 390
+ {
+  "name": "phone-390",
+  "width": 390,
+  "css_height": 7383,
+  "first_view_bytes": 772602,
+  "sections": [],
+  "file": "/workspace/pro-74-sample-wording/job-page-sample/wireframes/contra-6XWsBRAm/proofs/phone-390.png"
  }
-}
+]

@@ -339,7 +339,7 @@ footer a{color:var(--white)}
           <button type="button" class="btn ink" id="pdp-check">Check</button>
         </div>
         <p class="msg" id="pdp-msg" role="status"></p>
-        <p class="hint">Sample rates and sample delivery area. You set both in your store settings.</p>
+        <p class="hint">Rates and delivery area. You set both in your store settings.</p>
       </div>
     </div>
   </div>
@@ -372,8 +372,8 @@ footer a{color:var(--white)}
           <label class="opt"><input type="radio" name="method" value="ship" checked><span><b>Shipping</b><small>To your address, tracked.</small></span></label>
           <div class="sub" id="sub-ship">
             <div class="stack" role="radiogroup" aria-label="Shipping speed">
-              <label class="opt"><input type="radio" name="speed" value="std" checked><span><b>Standard shipping</b><small>Sample time: 3 to 5 working days</small></span><span class="price">8.00</span></label>
-              <label class="opt"><input type="radio" name="speed" value="exp"><span><b>Express shipping</b><small>Sample time: 1 to 2 working days</small></span><span class="price">16.00</span></label>
+              <label class="opt"><input type="radio" name="speed" value="std" checked><span><b>Standard shipping</b><small>3 to 5 working days</small></span><span class="price">8.00</span></label>
+              <label class="opt"><input type="radio" name="speed" value="exp"><span><b>Express shipping</b><small>1 to 2 working days</small></span><span class="price">16.00</span></label>
             </div>
           </div>
           <label class="opt"><input type="radio" name="method" value="local"><span><b>Local delivery</b><small>Hand delivered in your area, on a time you choose.</small></span><span class="price">6.00</span></label>
@@ -396,10 +396,10 @@ footer a{color:var(--white)}
                 <label class="opt"><input type="radio" name="slot" value="4pm to 7pm"><span><b>4pm to 7pm</b></span></label>
               </div>
             </div>
-            <p class="hint">Sample delivery area and sample slots. You set the real ones.</p>
+            <p class="hint">Delivery area and slots. You set the real ones.</p>
           </div>
         </fieldset>
-        <p class="hint">Sample rates. You set them.</p>
+        <p class="hint">Rates. You set them.</p>
       </div>
       <p class="err" id="err" role="alert"></p>
       <div><button type="submit" class="btn" id="place">Place order</button></div>
@@ -530,7 +530,7 @@ footer a{color:var(--white)}
 
 <footer>
   <a class="logo" href="#shop" data-go="shop" aria-label="Your Store, home"><svg aria-hidden="true"><use href="#mk"/></svg>Your Store</a>
-  <p>Prices and delivery rates on this page are sample values. You set the real ones.</p>
+  <p>Prices and delivery rates on this page can be set in your store.</p>
 </footer>
 
 <script>
@@ -571,7 +571,7 @@ footer a{color:var(--white)}
     $("#pdp-msg").textContent="";$("#pdp-msg").className="msg";
     show("product");
   }
-  // postcode rule (sample): four digits starting with 3
+  // postcode rule: four digits starting with 3
   function inArea(v){return /^3\d{3}$/.test(v.trim())}
   function check(v,el){
     el.className="msg";
@@ -593,7 +593,7 @@ footer a{color:var(--white)}
     $("#s-ship").textContent=money(s);$("#s-tot").textContent=money(sub+s);
     var w="";
     if(m==="local"){var sl=$('input[name=slot]:checked');w=area&&sl?("Arrives "+$('input[name=day]:checked').value.toLowerCase()+", "+sl.value+"."):"Check your postcode and pick a time slot."}
-    else w=$('input[name=speed]:checked').value==="exp"?"Sample time: 1 to 2 working days.":"Sample time: 3 to 5 working days.";
+    else w=$('input[name=speed]:checked').value==="exp"?"1 to 2 working days.":"3 to 5 working days.";
     $("#s-when").textContent=w;
     count();
   }
