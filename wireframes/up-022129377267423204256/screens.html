@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your App | Your best hair day, starting now. (sample)</title>
+<meta name="description" content="Beauty and hair, made to feel like you. Download the app from the App Store or Google Play, read how your data is handled, and delete your account when you choose.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/urbanist-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Urbanist";src:url(fonts/urbanist-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#221A33;--pearl:#FBF9FF;--mist:#F4EEFB;--line:#E3D9F2;--muted:#51476A;--field:#6F6490;--pink:#FFB3DE;--lilac:#D6B8FF;--peri:#A9C8FF;--ice:#C9F2FF;--holo:linear-gradient(115deg,#FFB3DE 0%,#D6B8FF 40%,#A9C8FF 72%,#C9F2FF 100%);--pad:clamp(20px,4.4vw,64px);--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:88px;--r:10px}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;font:400 18px/1.6 "Urbanist",system-ui,sans-serif;color:var(--ink);background:var(--pearl)}
+h1,h2,h3,.h{font-family:"Urbanist",sans-serif;font-weight:800;margin:0;line-height:1.05;letter-spacing:-.03em}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible,.ftr :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:90}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}.max{max-width:1312px;margin-left:auto;margin-right:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.hdr{background:var(--pearl);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hin{display:flex;align-items:center;height:84px;gap:32px}
+.brand{font:800 26px/1.2 "Urbanist",sans-serif;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-weight:600;text-decoration:none;padding:10px 0;border-bottom:4px solid transparent}
+.nav a:hover{border-bottom-color:var(--lilac)}
+.nav a[aria-current=page]{font-weight:800;border-image:var(--holo) 1;border-bottom:4px solid var(--lilac)}
+.menu{display:none;font:700 16px "Urbanist",sans-serif;background:var(--pearl);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);padding:10px 18px;cursor:pointer;min-height:44px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 18px/1.2 "Urbanist",sans-serif;padding:16px 28px;border-radius:var(--r);border:2px solid var(--ink);background:var(--holo);color:var(--ink);text-decoration:none;cursor:pointer;min-height:56px;transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{box-shadow:0 8px 24px rgba(34,26,51,.22);transform:translateY(-2px)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.dk:hover{background:#3A2D54}
+.btn.wh{background:#fff}
+.btn.sm{padding:10px 18px;min-height:44px;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.stack{display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s5);align-items:stretch}
+/* cover */
+.cover{padding-top:var(--s5);padding-bottom:var(--s6);overflow:hidden}
+.mast{font:800 clamp(72px,19.5vw,276px)/.84 "Urbanist",sans-serif;letter-spacing:-.06em;margin:0;position:relative;z-index:0;white-space:nowrap}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr);gap:var(--s6);align-items:start;margin-top:-.2em;position:relative;z-index:1}
+.cg .photo{order:0;margin-top:calc(-1 * clamp(12px,3vw,44px))}
+h1{font-size:clamp(40px,4.2vw,56px);letter-spacing:-.035em}
+.lede{font-size:clamp(19px,1.6vw,22px);color:var(--muted);margin-top:var(--s4);max-width:22em}
+.copy{padding-top:calc(var(--s7) * .6)}
+.photo{position:relative;border-radius:6px;overflow:hidden;background:var(--lilac);perspective:900px;transform-style:preserve-3d}
+.photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .2s ease-out}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,70%) var(--my,20%),rgba(255,255,255,.55),rgba(255,179,222,.28) 22%,rgba(169,200,255,.22) 42%,rgba(255,255,255,0) 64%);mix-blend-mode:soft-light;opacity:.95}
+.inside{padding-top:calc(var(--s7) * .6)}
+.inside h2{font-size:18px;letter-spacing:0;margin-bottom:var(--s3)}
+.inside ul{list-style:none;margin:0;padding:0}
+.inside li{border-top:1px solid var(--line)}
+.inside li:last-child{border-bottom:1px solid var(--line)}
+.inside a{display:block;padding:16px 0;font:800 24px/1.2 "Urbanist",sans-serif;letter-spacing:-.02em;text-decoration:none;background:linear-gradient(var(--lilac),var(--lilac)) 0 100%/0 4px no-repeat;transition:background-size .25s ease}
+.inside a:hover{background-size:100% 4px}
+/* issue spread */
+.sec{padding-top:var(--s7);padding-bottom:var(--s7)}
+.spread{display:grid;grid-template-columns:5fr 5fr 4fr;gap:var(--s5);align-items:start}
+.spread figure{margin:0;border-radius:6px;overflow:hidden;background:var(--mist)}
+.spread figure:nth-child(2){margin-top:var(--s7)}
+.spread figure:nth-child(3){margin-top:var(--s5)}
+.spread img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .5s ease}
+.spread figure:hover img{transform:scale(1.04)}
+.pull{font-size:clamp(40px,6vw,88px);letter-spacing:-.045em;line-height:1;margin-top:var(--s6);max-width:12em}
+.pull::after{content:"";display:block;width:min(240px,50%);height:10px;border-radius:5px;background:var(--holo);margin-top:var(--s4)}
+/* phone stage */
+.stage{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:var(--s7);align-items:center}
+.phone{width:min(100%,320px);aspect-ratio:300/620;background:var(--ink);border-radius:46px;padding:12px;margin:0 auto;box-shadow:0 30px 70px rgba(34,26,51,.28)}
+.screen{width:100%;height:100%;border-radius:36px;background:var(--holo);padding:26px 18px 18px;display:flex;flex-direction:column;overflow:hidden}
+.screen b{font:800 20px/1.2 "Urbanist",sans-serif;letter-spacing:-.04em}
+.sc{flex:1;margin:16px 0 14px;border-radius:22px;overflow:hidden;background:#fff}
+.sc img{width:100%;height:100%;object-fit:cover}
+.sl{font:800 19px/1.2 "Urbanist",sans-serif;letter-spacing:-.02em}
+.sa{margin-top:12px;background:var(--ink);color:#fff;font:700 16px/1 "Urbanist",sans-serif;padding:16px;border-radius:14px;text-align:center}
+.tabs{display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s5);max-width:420px}
+.tab{font:700 18px/1.2 "Urbanist",sans-serif;text-align:left;padding:16px 20px;border:2px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);cursor:pointer;min-height:56px;transition:background .2s}
+.tab:hover{background:var(--mist)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.stage h2{font-size:clamp(34px,4vw,52px)}
+.stage p.lede{margin-top:var(--s3)}
+/* download band */
+.dl{background:var(--holo);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.dlg{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;justify-content:space-between;padding-top:var(--s6);padding-bottom:var(--s6)}
+.dl h2{font-size:clamp(34px,4.4vw,56px)}
+/* store block */
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.store{background:#fff;border:1px solid var(--line);border-radius:20px;padding:var(--s5)}
+.store h2{font-size:36px}
+.store p{color:var(--muted);margin:var(--s2) 0 var(--s4)}
+.steps{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+.steps li{border-top:4px solid var(--line);padding-top:var(--s3);font:700 24px/1.2 "Urbanist",sans-serif}
+.steps li:last-child{border-top-color:var(--pink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s7);align-items:center}
+/* page heads and docs */
+.ph1{padding-top:var(--s6);padding-bottom:var(--s5)}
+.h1{font-size:clamp(40px,6vw,84px);letter-spacing:-.045em;line-height:1.02;max-width:12em}
+.upd{color:var(--muted);margin-top:var(--s3)}
+.doc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--s7);align-items:start;padding-bottom:var(--s7)}
+.toc{position:sticky;top:112px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:var(--s4)}
+.toc h2{font-size:18px;letter-spacing:0;margin-bottom:var(--s2)}
+.toc a{display:block;padding:10px 0;font-weight:600;text-decoration:none;border-bottom:3px solid transparent;width:fit-content}
+.toc a:hover,.toc a[aria-current=true]{border-bottom-color:var(--lilac)}
+.toc a[aria-current=true]{font-weight:800}
+.read{max-width:44rem}
+.read section{padding:var(--s5) 0 var(--s6);border-top:2px solid var(--line)}
+.read h2{font-size:clamp(28px,3vw,36px)}
+.read p{margin-top:var(--s3);color:var(--muted)}
+.read p+p{margin-top:var(--s2)}
+.bg2{background:var(--mist)}
+/* delete flow */
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:var(--s6);align-items:start;padding-bottom:var(--s7)}
+.flow{list-style:none;margin:var(--s5) 0 0;padding:0;border-left:4px solid var(--line);max-width:34rem}
+.flow li{padding:0 0 var(--s4) var(--s4);position:relative;font:700 24px/1.2 "Urbanist",sans-serif}
+.flow li::before{content:"";position:absolute;left:-12px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--pearl);border:4px solid var(--ink)}
+.flow li:last-child::before{background:var(--pink)}
+.flow span{display:block;font:500 18px/1.5 "Urbanist",sans-serif;color:var(--muted);margin-top:4px}
+.form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:var(--s5)}
+.form h2{font-size:30px;margin-bottom:var(--s4)}
+.fld{margin-bottom:var(--s4)}
+.fld>label,.fld legend{display:block;font-weight:700;margin-bottom:var(--s2);padding:0}
+fieldset{border:0;margin:0 0 var(--s4);padding:0}
+input[type=email]{width:100%;font:500 18px "Urbanist",sans-serif;padding:14px 16px;border:2px solid var(--field);border-radius:var(--r);background:#fff;color:var(--ink);min-height:52px}
+input[aria-invalid=true]{border-color:#B3261E}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.opt input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.err{color:#B3261E;font-weight:700;margin-top:var(--s2);min-height:0}
+.done{background:var(--ink);color:#fff;border-radius:20px;padding:var(--s5)}
+.done h2{font-size:34px}.done p{margin-top:var(--s3);color:#EDE6FA}
+.done .btn{margin-top:var(--s4)}
+.next{background:var(--ink);color:#fff;border-radius:20px;padding:var(--s5)}
+.next h2{font-size:26px}.next p{margin-top:var(--s3);color:#EDE6FA}
+/* footer */
+.ftr{background:var(--ink);color:#fff;padding-top:var(--s6);padding-bottom:var(--s5)}
+.fg{display:flex;flex-wrap:wrap;gap:var(--s5);align-items:flex-start;justify-content:space-between}
+.ftr .brand{color:#fff;font-size:30px}
+.fl{display:flex;flex-wrap:wrap;gap:var(--s4)}
+.fl a{color:#EDE6FA;font-weight:600;padding:8px 0;border-bottom:3px solid transparent;text-decoration:none}
+.fl a:hover{border-bottom-color:var(--lilac)}
+.fr{height:4px;background:var(--holo);border-radius:2px;margin:var(--s5) 0 var(--s3)}
+.fine{color:#D9CFEE;font-size:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1000px){
+.cg{grid-template-columns:1fr;gap:var(--s5);margin-top:-.1em}.cg .photo{order:-1;max-width:560px;margin-top:0}.copy,.inside{padding-top:0}
+.stage{grid-template-columns:1fr;gap:var(--s6)}.two{grid-template-columns:1fr}.doc{grid-template-columns:1fr;gap:var(--s5)}.toc{position:static}
+.dg{grid-template-columns:1fr}.stores{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+.menu{display:inline-flex}.nav{display:none;position:absolute;left:0;right:0;top:84px;background:var(--pearl);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:var(--s3) var(--pad)}
+.nav.open{display:flex}.nav a{padding:14px 0;width:100%}
+}
+@media (max-width:700px){
+body{font-size:17px}.btn{font-size:17px}.hin{height:72px}.nav{top:72px}
+.spread{grid-template-columns:1fr 1fr}.spread figure:nth-child(3){grid-column:1/-1;margin-top:0}.spread figure:nth-child(2){margin-top:var(--s5)}
+.sec{padding-top:var(--s6);padding-bottom:var(--s6)}.store h2{font-size:30px}.dlg .btns{width:100%}.dlg .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.photo img{transform:none!important}}
+</style>
+</head>
+<body data-library-palette="cotton-candy">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="top"><div class="wrap"><div class="max hin">
+<a class="brand" href="?view=home" data-go="home">Your App</a>
+<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="?view=home" data-go="home">Home</a>
+<a href="?view=app" data-go="app">Get the app</a>
+<a href="?view=privacy" data-go="privacy">Privacy</a>
+<a href="?view=terms" data-go="terms">Terms</a>
+<a href="?view=delete" data-go="delete">Delete account</a>
+</nav></div></div></header>
+<main id="main">
+
+<section data-v="home">
+<header class="cover wrap" id="home"><div class="max">
+<p class="mast" aria-hidden="true">Your App</p>
+<div class="cg">
+<div class="copy" data-feeling="radiant">
+<h1>Your best hair day, starting now.</h1>
+<p class="lede">Beauty and hair, made to feel like you. Get the app and see.</p>
+<div class="stack">
+<a class="btn dk" href="#" data-store="App Store">Download on the App Store</a>
+<a class="btn" href="#" data-store="Google Play">Get it on Google Play</a>
+</div>
+</div>
+<div class="photo" id="cover-photo" data-feeling="radiant"><img src="img/hero.webp" srcset="img/hero-480.webp 480w, img/hero.webp 864w" sizes="(max-width:700px) 100vw, 560px" width="864" height="1152" alt="A woman laughing as her long dark hair swings in soft pink and lilac light" fetchpriority="high"></div>
+<aside class="inside" aria-label="Inside">
+<h2>Inside</h2>
+<ul>
+<li><a href="?view=app" data-go="app">Get the app</a></li>
+<li><a href="?view=privacy" data-go="privacy">Privacy</a></li>
+<li><a href="?view=terms" data-go="terms">Terms</a></li>
+<li><a href="?view=delete" data-go="delete">Delete account</a></li>
+</ul>
+</aside>
+</div></div>
+</header>
+
+<section class="sec wrap" aria-labelledby="issue-h"><div class="max">
+<h2 class="vh" id="issue-h">The look and feel of Your App</h2>
+<div class="spread" data-feeling="curious">
+<figure><img src="img/s1-480.webp" srcset="img/s1-480.webp 480w, img/s1.webp 864w" sizes="(max-width:700px) 50vw, 40vw" width="864" height="1152" loading="lazy" alt="A smiling woman with natural dark curls in pastel light"></figure>
+<figure><img src="img/s2-480.webp" srcset="img/s2-480.webp 480w, img/s2.webp 864w" sizes="(max-width:700px) 50vw, 40vw" width="864" height="1152" loading="lazy" alt="Close view of long, sleek dark hair with a band of light along its shine"></figure>
+<figure><img src="img/s3-480.webp" srcset="img/s3-480.webp 480w, img/s3.webp 864w" sizes="(max-width:700px) 100vw, 30vw" width="864" height="1152" loading="lazy" alt="A woman with a short dark bob smiling at herself in a hand mirror"></figure>
+</div>
+<p class="h pull">Hair that feels like yours.</p>
+</div></section>
+
+<section class="sec wrap bg2" aria-labelledby="stage-h"><div class="max stage" data-feeling="curious">
+<div class="phone" aria-hidden="true"><div class="screen"><b>Your App</b>
+<div class="sc"><img id="scimg" src="img/s1-480.webp" alt="" width="480" height="640" loading="lazy"></div>
+<div class="sl" id="sl">Your feature name</div><div class="sa">Your action</div></div></div>
+<div>
+<h2 id="stage-h">Your first screen</h2>
+<p class="lede" id="stage-p">One line, in your words, about what this screen does for her.</p>
+<div class="tabs" role="tablist" aria-label="App screens">
+<button class="tab" role="tab" type="button" aria-selected="true" data-t="0">Your first screen</button>
+<button class="tab" role="tab" type="button" aria-selected="false" data-t="1">Your second screen</button>
+<button class="tab" role="tab" type="button" aria-selected="false" data-t="2">Your third screen</button>
+</div></div>
+</div></section>
+
+<section class="dl wrap" aria-labelledby="dl-h"><div class="max dlg" data-feeling="ready">
+<h2 id="dl-h">Get Your App</h2>
+<div class="btns" style="margin-top:0">
+<a class="btn dk" href="#" data-store="App Store">App Store</a>
+<a class="btn dk" href="#" data-store="Google Play">Google Play</a>
+</div></div></section>
+</section>
+
+<section data-v="app" hidden>
+<div class="wrap ph1"><div class="max">
+<h1 class="h1" data-feeling="ready">Get Your App in your hand.</h1>
+</div></div>
+<div class="wrap sec" style="padding-top:var(--s4)"><div class="max two">
+<div>
+<div class="stores">
+<div class="store"><h2>App Store</h2><p>Opens your App Store page.</p><a class="btn dk" href="#" data-store="App Store">Download</a></div>
+<div class="store"><h2>Google Play</h2><p>Opens your Google Play page.</p><a class="btn" href="#" data-store="Google Play">Download</a></div>
+</div>
+<ol class="steps"><li>Open your store</li><li>Search Your App</li><li>Tap get</li></ol>
+</div>
+<div class="phone" aria-hidden="true"><div class="screen"><b>Your App</b><div class="sc"><img src="img/s3-480.webp" alt="" width="480" height="640" loading="lazy"></div><div class="sl">Your feature name</div><div class="sa">Your action</div></div></div>
+</div></div>
+</section>
+
+<section data-v="privacy" hidden>
+<div class="wrap ph1"><div class="max"><h1 class="h1" data-feeling="safe">Your privacy, in plain words.</h1><p class="upd">Last updated: 00 Month 0000</p></div></div>
+<div class="wrap"><div class="max doc">
+<nav class="toc" aria-label="In this page"><h2>In this page</h2>
+<a href="#pv1">What we collect</a><a href="#pv2">How we use it</a><a href="#pv3">Who we share it with</a><a href="#pv4">How long we keep it</a><a href="#pv5">Your choices</a><a href="#pv6">How to reach us</a></nav>
+<div class="read">
+<section id="pv1"><h2>What we collect</h2><p>Your text for this section, in plain words.</p></section>
+<section id="pv2"><h2>How we use it</h2><p>Your text for this section, in plain words.</p></section>
+<section id="pv3"><h2>Who we share it with</h2><p>Your text for this section, in plain words.</p></section>
+<section id="pv4"><h2>How long we keep it</h2><p>Your text for this section, in plain words.</p></section>
+<section id="pv5"><h2>Your choices</h2><p>Your text for this section, in plain words.</p><p><a href="?view=delete" data-go="delete">Delete your account and data</a></p></section>
+<section id="pv6"><h2>How to reach us</h2><p>Your contact address, in plain words.</p></section>
+</div></div></div>
+</section>
+
+<section data-v="terms" hidden>
+<div class="wrap ph1"><div class="max"><h1 class="h1" data-feeling="safe">The terms, kept readable.</h1><p class="upd">Last updated: 00 Month 0000</p></div></div>
+<div class="wrap"><div class="max doc">
+<nav class="toc" aria-label="In this page"><h2>In this page</h2>
+<a href="#tm1">Using Your App</a><a href="#tm2">Your account</a><a href="#tm3">Content and conduct</a><a href="#tm4">Changes and ending</a><a href="#tm5">How to reach us</a></nav>
+<div class="read">
+<section id="tm1"><h2>Using Your App</h2><p>Your text for this section, in plain words.</p></section>
+<section id="tm2"><h2>Your account</h2><p>Your text for this section, in plain words.</p></section>
+<section id="tm3"><h2>Content and conduct</h2><p>Your text for this section, in plain words.</p></section>
+<section id="tm4"><h2>Changes and ending</h2><p>Your text for this section, in plain words.</p><p><a href="?view=delete" data-go="delete">Delete your account and data</a></p></section>
+<section id="tm5"><h2>How to reach us</h2><p>Your contact address, in plain words.</p></section>
+</div></div></div>
+</section>
+
+<section data-v="delete" hidden>
+<div class="wrap ph1"><div class="max"><h1 class="h1" data-feeling="in-control">Leaving is your right. We make it easy.</h1>
+<ol class="flow"><li>Ask<span>Tell us which account and what to delete.</span></li><li>Confirm<span>We reply to the email on the account.</span></li><li>Done<span>Your timeframe: 00 days.</span></li></ol></div></div>
+<div class="wrap"><div class="max dg" data-feeling="in-control">
+<div>
+<form class="form" id="delform" novalidate>
+<h2>Delete my account</h2>
+<div class="fld"><label for="d-em">Email on your account</label><input id="d-em" type="email" autocomplete="email" inputmode="email" aria-describedby="e-em"><p class="err" id="e-em" role="alert"></p></div>
+<fieldset class="fld"><legend>What should we delete?</legend>
+<label class="opt"><input type="radio" name="d-w" value="My account and all my data"> My account and all my data</label>
+<label class="opt"><input type="radio" name="d-w" value="My data only, keep my account"> My data only, keep my account</label>
+<p class="err" id="e-w" role="alert"></p></fieldset>
+<div class="fld"><label class="opt"><input type="checkbox" id="d-ok"> I understand this cannot be undone</label><p class="err" id="e-ok" role="alert"></p></div>
+<button class="btn dk" type="submit">Send deletion request</button>
+</form>
+<div class="done" id="deldone" role="status" hidden><h2>Request received</h2><p id="deltxt"></p><button class="btn wh" type="button" id="delreset">Start again</button></div>
+</div>
+<aside class="next"><h2>What you will see next</h2><p>A clear reply on this page, then an email to confirm it is you.</p></aside>
+</div></div>
+</section>
+
+</main>
+<footer class="ftr wrap"><div class="max">
+<div class="fg"><a class="brand" href="?view=home" data-go="home">Your App</a>
+<nav class="fl" aria-label="Footer"><a href="?view=app" data-go="app">Get the app</a><a href="?view=privacy" data-go="privacy">Privacy</a><a href="?view=terms" data-go="terms">Terms</a><a href="?view=delete" data-go="delete">Delete account</a></nav></div>
+<div class="fr"></div><p class="fine">Your App, 0000. All rights reserved.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var V=['home','app','privacy','terms','delete'],T={home:'Your best hair day, starting now.',app:'Get Your App in your hand.',privacy:'Your privacy, in plain words.',terms:'The terms, kept readable.',delete:'Leaving is your right. We make it easy.'};
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function show(v,push,y){if(V.indexOf(v)<0)v='home';$$('[data-v]').forEach(function(s){s.hidden=s.getAttribute('data-v')!==v});
+$$('#nav a').forEach(function(a){if(a.getAttribute('data-go')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+document.title='Your App | '+T[v]+' (sample)';if(push)history.pushState({v:v},'','?view='+v);
+var n=$('#nav'),m=$('#menu');n.classList.remove('open');m.setAttribute('aria-expanded','false');
+window.scrollTo(0,y||0)}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a){e.preventDefault();show(a.getAttribute('data-go'),true)}
+var s=e.target.closest('[data-store]');if(s){e.preventDefault();toast('This button opens your '+s.getAttribute('data-store')+' page.')}});
+window.addEventListener('popstate',function(){show(new URLSearchParams(location.search).get('view')||'home',false)});
+$('#menu').addEventListener('click',function(){var o=$('#nav').classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false')});
+var tt;function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on')},2600)}
+/* phone tabs */
+var SC=[['img/s1-480.webp','Your feature name','One line, in your words, about what this screen does for her.','Your first screen'],['img/s2-480.webp','Your feature name','One line, in your words, about what this screen does for her.','Your second screen'],['img/s3-480.webp','Your feature name','One line, in your words, about what this screen does for her.','Your third screen']];
+$$('.tab').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-t');$$('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});$('#scimg').src=SC[i][0];$('#sl').textContent=SC[i][1];$('#stage-h').textContent=SC[i][3];$('#stage-p').textContent=SC[i][2]});
+b.addEventListener('keydown',function(e){var t=$$('.tab'),i=t.indexOf(b);if(e.key==='ArrowDown'||e.key==='ArrowRight'){t[(i+1)%t.length].focus();t[(i+1)%t.length].click();e.preventDefault()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){t[(i+t.length-1)%t.length].focus();t[(i+t.length-1)%t.length].click();e.preventDefault()}})});
+/* cover sheen */
+var ph=$('#cover-photo'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ph.style.setProperty('--mx',(x*100)+'%');ph.style.setProperty('--my',(y*100)+'%');if(!rm){$('img',ph).style.transform='scale(1.03) translate('+((x-.5)*-8)+'px,'+((y-.5)*-8)+'px)'}});
+ph.addEventListener('pointerleave',function(){ph.style.setProperty('--mx','70%');ph.style.setProperty('--my','20%');$('img',ph).style.transform=''});
+/* toc */
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=$(a.getAttribute('href'));if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$$('.toc a',a.parentNode).forEach(function(x){x.removeAttribute('aria-current')});a.setAttribute('aria-current','true')}})});
+/* delete form */
+var f=$('#delform');
+f.addEventListener('submit',function(e){e.preventDefault();var em=$('#d-em'),w=$('input[name=d-w]:checked'),ok=$('#d-ok'),bad=0;
+function set(id,inp,msg){$(id).textContent=msg;if(inp)inp.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!bad){bad=1;(inp||$('input[name=d-w]')).focus()}}
+set('#e-em',em,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())?'':'Enter the email address on your account, like name@example.com.');
+set('#e-w',null,w?'':'Choose what you want us to delete.');
+set('#e-ok',ok,ok.checked?'':'Tick the box to confirm you understand.');
+if(bad)return;$('#deltxt').textContent='We will email '+em.value.trim()+' to confirm it is you. You asked us to delete: '+w.value.toLowerCase()+'. Your timeframe: 00 days.';
+f.hidden=true;$('#deldone').hidden=false;$('#deldone').scrollIntoView({block:'center'})});
+$('#delreset').addEventListener('click',function(){f.reset();$$('.err',f).forEach(function(x){x.textContent=''});$$('[aria-invalid]',f).forEach(function(x){x.setAttribute('aria-invalid','false')});$('#deldone').hidden=true;f.hidden=false;$('#d-em').focus()});
+var q=new URLSearchParams(location.search).get('view');show(q||'home',false);
+})();
+</script>
+</body>
+</html>
