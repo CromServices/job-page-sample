@@ -1,0 +1,22 @@
+{
+ "job": "showcase-cafe-lazysusan",
+ "pageName": "showcase-cafe-lazysusan menu, order-ahead and booking showcase (sample)",
+ "figmaFileKey": "8BBgV9KELLFhdOdqdnmBzc",
+ "brand": "Your Cafe",
+ "headline": "Brunch is ready when you are",
+ "lede": "Order ahead and skip the wait, or book a table for the whole crew.",
+ "primary": "Order ahead",
+ "secondary": "Book a table",
+ "feelings": ["craving", "curious", "in-control", "welcomed", "reassured"],
+ "palette": {
+  "ink": "#24101B", "bg": "#FFFFFF", "surface": "#F4F5F6", "mango": "#FF8A3D", "saffron": "#FFC24B",
+  "berry": "#8E1F4A", "muted": "#5A4651", "line": "#E6E2E4", "night": "#170A12", "nightSurface": "#24131D",
+  "nightText": "#FFF7EE", "nightMuted": "#D9C6CF", "nightAccent": "#FFC24B",
+  "accent": "#FF8A3D", "highlight": "#FFC24B", "indigo": "#24101B", "cloud": "#FFFFFF", "mist": "#F4F5F6"
+ },
+ "title": "Your Cafe (sample)",
+ "fontName": {"family": "Gabarito", "style": "Regular"},
+ "fontNameBold": {"family": "Gabarito", "style": "Bold"},
+ "nav": [{"label": "Menu", "view": "home"}, {"label": "Book a table", "view": "home"}, {"label": "Find us", "view": "home"}],
+ "sections": [{"heading": "The menu", "body": "Order ahead."}]
+}
