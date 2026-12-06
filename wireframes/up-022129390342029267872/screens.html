@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Firm Name | A clear path, from the first conversation. (sample)</title>
+<meta name="description" content="Immigration law in Washington, DC. Start with a conversation, see the path ahead, and write to Your Firm Name when you are ready.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/librefranklin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Libre Franklin";src:url(fonts/librefranklin-var.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--ink:#2C1020;--white:#fff;--mist:#FFF4F0;--line:#F0D6CE;--muted:#6A4554;--coral:#FF6F61;--wine:#6B1E4F;--field:#6A4554;--pad:clamp(20px,4.4vw,56px);--r:4px}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;font:300 18px/1.6 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--white)}
+h1,h2,h3{font-family:"Libre Franklin",sans-serif;font-weight:700;margin:0;line-height:1.08;letter-spacing:-.03em}
+h1{font-size:clamp(40px,5.4vw,72px);max-width:14em}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font-size:24px;line-height:1.25}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ftr :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:90}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.max{max-width:1280px;margin:0 auto}
+.hdr{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hin{display:flex;align-items:center;height:80px;gap:28px}
+.brand{font:700 20px/1.2 "Libre Franklin",sans-serif;letter-spacing:-.03em;text-decoration:none;margin-right:auto;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;min-height:44px;display:inline-flex;align-items:center}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-weight:400;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent;font-size:16px}
+.nav a:hover{border-bottom-color:var(--coral)}
+.nav a[aria-current=page]{font-weight:700;border-bottom-color:var(--coral)}
+.menu{display:none;font:700 16px "Libre Franklin",sans-serif;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);padding:10px 18px;cursor:pointer;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 17px/1.2 "Libre Franklin",sans-serif;padding:16px 26px;border-radius:var(--r);border:2px solid var(--wine);background:var(--coral);color:var(--ink);text-decoration:none;cursor:pointer;min-height:56px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{box-shadow:0 8px 20px rgba(44,16,32,.18);transform:translateY(-2px)}
+.btn:active{transform:none;box-shadow:none}
+.btn.dk{background:var(--wine);color:#fff;border-color:var(--wine)}
+.btn.dk:hover{background:#4A1436}
+.btn.ln{background:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(760px,92vh);align-items:stretch}
+.hero .copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,6vw,80px) var(--pad) clamp(40px,6vw,80px);max-width:720px;margin-left:auto}
+.lede{font-size:clamp(18px,1.5vw,22px);color:var(--muted);margin-top:20px;max-width:28em}
+.photo{background:var(--wine);overflow:hidden;min-height:420px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.band{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.mist{background:var(--mist)}
+.path-h{margin-bottom:48px}
+.rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;position:relative}
+.rail::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:3px;background:var(--coral);z-index:0}
+.step{position:relative;z-index:1;padding-top:0}
+.step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--wine);color:#fff;font:700 18px/1 "Libre Franklin",sans-serif}
+.step h3{margin-top:16px;font-size:22px}
+.step p{color:var(--muted);margin-top:8px}
+.cta-band h2{margin-bottom:28px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
+.portrait{aspect-ratio:3/4;border:2px dashed var(--wine);background:var(--mist);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);font-weight:700}
+.portrait+p{margin-top:14px;font-weight:700}
+.portrait+p+p{color:var(--muted)}
+.rows{margin-top:40px}
+.row{border-top:1px solid var(--line);padding:22px 0}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row button{width:100%;background:none;border:0;padding:0;font:700 24px/1.25 "Libre Franklin",sans-serif;letter-spacing:-.02em;color:var(--ink);cursor:pointer;text-align:left;min-height:48px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.row button span.ch{font-weight:300;font-size:28px;line-height:1;color:var(--wine)}
+.row .body{color:var(--muted);padding:0 0 8px;max-width:40em}
+.post{border-top:1px solid var(--line);padding:28px 0}
+.post:last-child{border-bottom:1px solid var(--line)}
+.post time{display:block;color:var(--muted);font-size:16px;margin-bottom:8px}
+.post h2,.post h3{font-size:28px}
+.post a,.post button.link{background:none;border:0;padding:0;font:700 28px/1.2 "Libre Franklin",sans-serif;letter-spacing:-.02em;color:var(--ink);cursor:pointer;text-align:left;min-height:44px;display:inline-flex;align-items:center}
+.post p{color:var(--muted);margin-top:10px;max-width:40em}
+.article{max-width:40em}
+.article time{display:block;color:var(--muted);margin:16px 0 24px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:720px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:700;font-size:16px}
+.f input,.f textarea{font:300 18px "Libre Franklin",sans-serif;color:var(--ink);border:2px solid var(--field);border-radius:var(--r);padding:12px 14px;min-height:52px;background:#fff;width:100%}
+.f textarea{min-height:140px;resize:vertical}
+.f input[aria-invalid=true],.f textarea[aria-invalid=true]{border-color:#9B1C1C}
+.err{color:#9B1C1C;font-weight:700;font-size:16px}
+.reply{margin-top:28px;max-width:720px;background:var(--wine);color:#fff;border-radius:var(--r);padding:28px}
+.side{background:var(--mist);padding:32px;align-self:start}
+.side h2{font-size:24px;margin-bottom:16px}
+.side p{margin-top:8px}
+.side .disc{margin-top:24px;padding-top:20px;border-top:3px solid var(--coral)}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:start}
+.ftr{background:var(--wine);color:#fff;padding-top:48px;padding-bottom:40px}
+.ftr .brand{color:#fff}
+.ftr nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0}
+.ftr nav a{color:#fff;display:inline-block;padding:8px 0;min-height:44px}
+.ftr small{font-size:16px;color:#fff}
+.city{color:var(--muted);margin-top:8px}
+@media (max-width:1000px){
+ .hero{grid-template-columns:1fr}
+ .hero .copy{max-width:none;margin:0;padding-top:36px}
+ .photo{min-height:320px;order:-1}
+ .slots,.split,.form{grid-template-columns:1fr}
+ .rail{grid-template-columns:1fr 1fr;gap:32px 24px}
+ .rail::before{display:none}
+}
+@media (max-width:860px){
+ .menu{display:inline-flex;align-items:center}
+ .nav{display:none;position:absolute;left:0;right:0;top:80px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 20px}
+ .nav.open{display:flex}
+ .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px;min-height:48px}
+}
+@media (max-width:700px){
+ body{font-size:17px}
+ .hin{height:72px}.nav{top:72px}
+ .rail{grid-template-columns:1fr}
+ .btns .btn{width:100%}
+ .row button{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body data-library-palette="coral-reef">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr wrap" id="top">
+ <div class="hin max">
+  <button class="brand" type="button" data-go="home" aria-label="Your Firm Name, home">Your Firm Name</button>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="?view=home" data-go="home">Home</a>
+   <a href="?view=about" data-go="about">About</a>
+   <a href="?view=services" data-go="services">Services</a>
+   <a href="?view=blog" data-go="blog">Blog</a>
+   <a href="?view=contact" data-go="contact">Contact</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+
+<section data-v="home">
+ <div class="hero" data-feeling="reassured">
+  <div class="copy">
+   <h1>A clear path, from the first conversation.</h1>
+   <p class="lede">Immigration law for people who want to know where they stand, and what comes next.</p>
+   <p class="city">Washington, DC</p>
+   <div class="btns"><a class="btn dk" href="?view=contact" data-go="contact">Start a conversation</a><a class="btn ln" href="?view=services" data-go="services">See our services</a></div>
+  </div>
+  <div class="photo"><img src="img/hero-720.webp" srcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero.webp 1440w" sizes="(max-width:1000px) 100vw, 50vw" width="1440" height="900" alt="The west front of the United States Supreme Court in Washington, DC"></div>
+ </div>
+ <div class="band mist wrap" data-feeling="clear">
+  <div class="max">
+   <h2 class="path-h">Your path, in four steps</h2>
+   <ol class="rail">
+    <li class="step"><span class="n" aria-hidden="true">1</span><h3>Start a conversation</h3><p>Write to us. We will listen first.</p></li>
+    <li class="step"><span class="n" aria-hidden="true">2</span><h3>Share your situation</h3><p>You tell us what brought you here, in your own words.</p></li>
+    <li class="step"><span class="n" aria-hidden="true">3</span><h3>We map the path</h3><p>You leave with a clear picture of what comes next.</p></li>
+    <li class="step"><span class="n" aria-hidden="true">4</span><h3>You know the next step</h3><p>Nothing moves until you are ready.</p></li>
+   </ol>
+  </div>
+ </div>
+ <div class="band wrap" data-feeling="ready">
+  <div class="max cta-band">
+   <h2>Ready when you are.</h2>
+   <div class="btns"><a class="btn dk" href="?view=contact" data-go="contact">Write to us</a><a class="btn ln" href="?view=about" data-go="about">Meet the firm</a></div>
+  </div>
+ </div>
+</section>
+
+<section data-v="about" hidden>
+ <div class="band wrap" data-feeling="welcomed">
+  <div class="max">
+   <h1>About Your Firm Name</h1>
+   <p class="lede">Your firm's text. This is where the firm describes who it is and how it works with people.</p>
+   <p class="city" style="margin-top:20px">Washington, DC</p>
+   <div class="slots" style="margin-top:48px">
+    <div class="photo" style="min-height:0"><img src="img/s1.webp" srcset="img/s1-480.webp 480w, img/s1.webp 1000w" sizes="(max-width:1000px) 100vw, 48vw" width="1000" height="650" alt="The National Archives Building in Washington, DC" loading="lazy"></div>
+    <div>
+     <h2>Our work</h2>
+     <p class="lede" style="margin-top:16px">Your firm's text. A short account of the practice, written by the firm.</p>
+    </div>
+   </div>
+   <h2 style="margin-top:72px">The people you will meet</h2>
+   <div class="slots">
+    <figure style="margin:0"><div class="portrait">Your attorney's photograph</div><p>Your attorney's name</p><p>Your role</p></figure>
+    <figure style="margin:0"><div class="portrait">Your attorney's photograph</div><p>Your attorney's name</p><p>Your role</p></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section data-v="services" hidden>
+ <div class="band wrap" data-feeling="steady">
+  <div class="max">
+   <h1>How we can help</h1>
+   <p class="lede">Each service is described in your firm's own words. Nothing here is legal advice.</p>
+   <div class="rows" id="svc">
+    <div class="row"><button type="button" aria-expanded="false" aria-controls="sv1">Your service name <span class="ch" aria-hidden="true">+</span></button><p class="body" id="sv1" hidden>Your firm's text</p></div>
+    <div class="row"><button type="button" aria-expanded="false" aria-controls="sv2">Your service name <span class="ch" aria-hidden="true">+</span></button><p class="body" id="sv2" hidden>Your firm's text</p></div>
+    <div class="row"><button type="button" aria-expanded="false" aria-controls="sv3">Your service name <span class="ch" aria-hidden="true">+</span></button><p class="body" id="sv3" hidden>Your firm's text</p></div>
+    <div class="row"><button type="button" aria-expanded="false" aria-controls="sv4">Your service name <span class="ch" aria-hidden="true">+</span></button><p class="body" id="sv4" hidden>Your firm's text</p></div>
+   </div>
+   <div style="margin-top:56px" class="photo" ><img src="img/s2.webp" srcset="img/s2-480.webp 480w, img/s2.webp 1000w" sizes="(max-width:1000px) 100vw, 80vw" width="1000" height="1039" alt="The dome of the United States Capitol in Washington, DC" loading="lazy" style="max-height:420px;object-fit:cover;width:100%"></div>
+   <div class="btns"><a class="btn dk" href="?view=contact" data-go="contact">Start a conversation</a></div>
+  </div>
+ </div>
+</section>
+
+<section data-v="blog" hidden>
+ <div class="band wrap" data-feeling="steady" id="blog-list">
+  <div class="max">
+   <h1>From the firm</h1>
+   <p class="lede">Writing from Your Firm Name, when the firm is ready to publish it.</p>
+   <div style="margin:32px 0" class="photo" style="min-height:0;max-width:720px"><img src="img/s3.webp" srcset="img/s3-480.webp 480w, img/s3.webp 1000w" sizes="(max-width:1000px) 100vw, 720px" width="1000" height="771" alt="Union Station in Washington, DC" loading="lazy"></div>
+   <div id="posts">
+    <article class="post"><time datetime="0000-00-00">00 Month 0000</time><h2><button class="link" type="button" data-go="article" data-post="1">Your article title</button></h2><p>Your firm's text</p></article>
+    <article class="post"><time datetime="0000-00-00">00 Month 0000</time><h2><button class="link" type="button" data-go="article" data-post="2">Your article title</button></h2><p>Your firm's text</p></article>
+    <article class="post"><time datetime="0000-00-00">00 Month 0000</time><h2><button class="link" type="button" data-go="article" data-post="3">Your article title</button></h2><p>Your firm's text</p></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section data-v="article" hidden>
+ <div class="band wrap">
+  <div class="max article">
+   <p><a href="?view=blog" data-go="blog">Back to the blog</a></p>
+   <h1 id="ah">Your article title</h1>
+   <time datetime="0000-00-00">00 Month 0000</time>
+   <p>Your firm's text. The full article is written by the firm and placed here when it is ready.</p>
+   <p style="margin-top:16px">Your firm's text</p>
+  </div>
+ </div>
+</section>
+
+<section data-v="contact" hidden>
+ <div class="band wrap" data-feeling="ready">
+  <div class="max split">
+   <div>
+    <h1>Start a conversation</h1>
+    <p class="lede">Tell us a little about yourself. We will write back to the email you give.</p>
+    <form class="form" id="cf" novalidate style="margin-top:36px">
+     <div class="f"><label for="fn">Name *</label><input id="fn" name="name" autocomplete="name" required aria-describedby="e-fn"><span class="err" id="e-fn" hidden>Please enter your name.</span></div>
+     <div class="f"><label for="fe">Email *</label><input id="fe" name="email" type="email" autocomplete="email" required aria-describedby="e-fe"><span class="err" id="e-fe" hidden>Please enter an email address like name@firm.com.</span></div>
+     <div class="f full"><label for="fp">Phone</label><input id="fp" name="phone" type="tel" autocomplete="tel"></div>
+     <div class="f full"><label for="fm">Message</label><textarea id="fm" name="message"></textarea></div>
+     <div class="f full"><button class="btn dk" type="submit">Send message</button></div>
+    </form>
+    <div class="reply" id="reply" role="status" tabindex="-1" hidden><h2 style="font-size:28px;color:#fff">Thank you.</h2><p>Your message is on its way, and a reply will come to the email you gave.</p></div>
+   </div>
+   <aside class="side">
+    <h2>Your Firm Name</h2>
+    <p>Washington, DC</p>
+    <p>Your address</p>
+    <p>Your phone</p>
+    <p>Your hours</p>
+    <p class="disc"><strong>Your firm's text</strong><br>This is where the firm places its own disclaimer, bar notice or advertising language.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr wrap">
+ <div class="max">
+  <button class="brand" type="button" data-go="home" aria-label="Your Firm Name, home">Your Firm Name</button>
+  <nav aria-label="Footer">
+   <a href="?view=home" data-go="home">Home</a>
+   <a href="?view=about" data-go="about">About</a>
+   <a href="?view=services" data-go="services">Services</a>
+   <a href="?view=blog" data-go="blog">Blog</a>
+   <a href="?view=contact" data-go="contact">Contact</a>
+  </nav>
+  <small>Your firm's text</small>
+ </div>
+</footer>
+<script>
+(function(){
+ var T={
+  home:"Your Firm Name | A clear path, from the first conversation. (sample)",
+  about:"About | Your Firm Name (sample)",
+  services:"Services | Your Firm Name (sample)",
+  blog:"Blog | Your Firm Name (sample)",
+  article:"Your article title | Your Firm Name (sample)",
+  contact:"Contact | Your Firm Name (sample)"
+ };
+ var D={
+  home:"Immigration law in Washington, DC. Start with a conversation, see the path ahead, and write to Your Firm Name when you are ready.",
+  about:"Who Your Firm Name is, and the people you will meet. Washington, DC.",
+  services:"The services Your Firm Name offers, described in the firm's own words.",
+  blog:"Writing from Your Firm Name, when the firm is ready to publish it.",
+  article:"Your article title, written by Your Firm Name.",
+  contact:"Write to Your Firm Name in Washington, DC. Name, email, phone and a short message."
+ };
+ var secs=[].slice.call(document.querySelectorAll("[data-v]"));
+ var nav=document.getElementById("nav"),menu=document.getElementById("menu"),meta=document.querySelector('meta[name=description]');
+ function show(v,push){
+  if(!T[v])v="home";
+  secs.forEach(function(s){s.hidden=s.getAttribute("data-v")!==v});
+  document.title=T[v]; if(meta)meta.setAttribute("content",D[v]);
+  var links=document.querySelectorAll("#nav a[data-go]");
+  links.forEach(function(a){var g=a.getAttribute("data-go"); if(g===v||(v==="article"&&g==="blog")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current")});
+  nav.classList.remove("open");menu.setAttribute("aria-expanded","false");
+  if(push) history.pushState(null,"","?view="+v);
+  window.scrollTo(0,0);
+ }
+ document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-go]");
+  if(a){e.preventDefault();show(a.getAttribute("data-go"),true)}
+ });
+ window.addEventListener("popstate",function(){var q=new URLSearchParams(location.search);show(q.get("view")||"home",false)});
+ menu.addEventListener("click",function(){var o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o?"true":"false")});
+ document.getElementById("svc").addEventListener("click",function(e){
+  var b=e.target.closest("button[aria-controls]"); if(!b)return;
+  var r=document.getElementById(b.getAttribute("aria-controls"));
+  var o=b.getAttribute("aria-expanded")==="true";
+  b.setAttribute("aria-expanded",o?"false":"true"); r.hidden=o;
+  b.querySelector(".ch").textContent=o?"+":"\u2212";
+ });
+ var f=document.getElementById("cf"),rp=document.getElementById("reply");
+ function bad(id,eid,on){var i=document.getElementById(id);i.setAttribute("aria-invalid",on?"true":"false");document.getElementById(eid).hidden=!on;return on}
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var n=bad("fn","e-fn",!f.name.value.trim());
+  var m=bad("fe","e-fe",!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()));
+  if(n||m){(n?f.name:f.email).focus();rp.hidden=true;return}
+  f.hidden=true;rp.hidden=false;rp.focus();
+ });
+ var q=new URLSearchParams(location.search);show(q.get("view")||"home",false);
+})();
+</script>
+</body>
+</html>
