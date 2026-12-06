@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Store | The office you will be proud to walk into (sample)</title>
+<meta name="description" content="See a finished office first, then choose desks, chairs, storage and meeting tables and check out on one short page.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--a:#4A5866;--a2:#39434F;--deep:#232D3A;--ink:#232D3A;--mist:#F2F5F8;--band:#E3E9EF;--line:#C6D0DA;--muted:#4F5B68;--field:#6B7785;--pad:clamp(20px,4.4vw,64px);--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:80px}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;font:400 18px/1.6 "Familjen Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.h,[role=heading]{font-family:"Familjen Grotesk",sans-serif;font-weight:700;margin:0;line-height:1.1;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.sumb :focus-visible,.ftr :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:90}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}.max{max-width:1280px;margin-left:auto;margin-right:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hin{display:flex;align-items:center;height:84px;gap:32px}
+.brand{font:700 24px/1.2 "Familjen Grotesk",sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-weight:500;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-bottom-color:var(--line)}.nav a[aria-current=page]{border-bottom-color:var(--a)}
+.nav a.navcta{background:var(--a);color:#fff;padding:12px 22px;border-radius:6px;border:0;font-weight:700}.nav a.navcta:hover{background:var(--a2)}
+.menu{display:none;font:700 16px "Familjen Grotesk",sans-serif;background:#fff;color:var(--a);border:2px solid var(--a);border-radius:6px;padding:10px 18px;cursor:pointer}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 17px/1.2 "Familjen Grotesk",sans-serif;padding:16px 28px;border-radius:6px;border:2px solid var(--a);background:var(--a);color:#fff;text-decoration:none;cursor:pointer;min-height:52px}
+.btn:hover{background:var(--a2);border-color:var(--a2)}
+.btn.gh{background:#fff;color:var(--a2)}.btn.gh:hover{background:var(--mist)}
+.btn.sm{padding:10px 16px;min-height:44px;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}
+/* hero */
+.hh{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--s6);align-items:end;padding-top:var(--s6);padding-bottom:var(--s5)}
+h1{font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.03em}
+.lede{font-size:clamp(19px,1.6vw,21px);color:var(--muted)}
+.scene{position:relative;border-radius:8px;overflow:hidden;background:var(--band);aspect-ratio:16/9}
+.sw2{position:absolute;inset:0}.sw2>img{display:block;width:100%;height:100%;object-fit:cover}
+.dot{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;border:3px solid var(--a);background:#fff;color:var(--deep);font:700 18px/1 "Familjen Grotesk",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #fff;opacity:.9;animation:pulse 2.6s ease-out infinite;pointer-events:none}
+.dot[aria-expanded=true]{background:var(--a);color:#fff;border-color:#fff}
+.dot:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--deep)}
+@keyframes pulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dot::after{animation:none}}
+.hp{position:absolute;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:#fff;border:1px solid var(--line);border-radius:8px;padding:var(--s3);display:grid;grid-template-columns:96px 1fr;gap:var(--s3);box-shadow:0 8px 24px rgba(35,45,58,.22)}
+.hp img{width:96px;height:72px;object-fit:cover;border-radius:6px;background:var(--band)}
+.hp .h{font-size:22px}.hp .pr{color:var(--muted);font-size:16px}
+.hp .btns{grid-column:1/-1;margin:0;gap:var(--s2)}
+.hp .x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--deep)}
+.hint{color:var(--muted);font-size:16px;margin-top:var(--s3)}
+/* sections */
+.sec{padding-top:var(--s7);padding-bottom:var(--s7)}
+.sh{font-size:clamp(30px,3.6vw,44px);margin-bottom:var(--s5)}
+.rail{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s3)}
+.rail>a{flex:0 0 clamp(220px,23%,300px);scroll-snap-align:start;text-decoration:none}
+.pt{display:block;text-decoration:none}
+.pt .ph{display:block;background:var(--band);border-radius:8px;overflow:hidden;aspect-ratio:4/3}.pt .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.pt .h{display:block;font-size:22px;margin-top:var(--s3)}.pt .m{display:block;color:var(--muted);font-size:16px;margin-top:4px}
+.pt:hover .h{text-decoration:underline;text-underline-offset:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+.steps li{border-top:6px solid var(--line);padding-top:var(--s3)}.steps li:first-child{border-top-color:var(--a)}
+.steps strong{display:block;font-size:24px;line-height:1.2}.steps span{display:block;color:var(--muted);margin-top:var(--s2)}
+.band{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* shop */
+.ph1{padding-top:var(--s6);padding-bottom:var(--s4)}
+.h1{font-size:clamp(36px,4.6vw,60px);letter-spacing:-.03em}
+.crumb{color:var(--muted);margin-bottom:var(--s3);font-size:16px}.crumb a{color:var(--a2);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:var(--s4);justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s4) 0}
+.opts{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.opt{font:700 16px/1.2 "Familjen Grotesk",sans-serif;padding:11px 18px;min-height:44px;border:2px solid var(--field);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.opt:hover{background:var(--mist)}.opt[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.srch{min-width:min(100%,320px)}
+.found{margin:var(--s4) 0 var(--s3);color:var(--muted);font-weight:500}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5) var(--s4)}
+.empty{background:var(--mist);border:1px solid var(--line);border-radius:8px;padding:var(--s5)}.empty .btn{margin-top:var(--s3)}
+/* product */
+.pg{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s6);align-items:start}
+.gal{background:var(--band);border-radius:8px;overflow:hidden;aspect-ratio:4/3}.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.price{font-size:22px;color:var(--muted);margin-top:var(--s2)}
+.fld{display:block;margin-bottom:var(--s4)}
+.fld label,.lab{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;font:400 18px/1.4 "Familjen Grotesk",sans-serif;padding:13px 14px;border:2px solid var(--field);border-radius:6px;background:#fff;color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:3px solid var(--deep);outline-offset:1px}
+.fld [aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-weight:700;font-size:16px;margin-top:6px}
+.fin{border:0;margin:var(--s5) 0 var(--s4);padding:0}.fin legend{font-weight:700;font-size:16px;padding:0;margin-bottom:var(--s2)}
+.swr{display:flex;gap:var(--s3);flex-wrap:wrap}
+.sw{position:relative}.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:2px solid var(--field);border-radius:6px;font-weight:700;font-size:16px;min-height:52px}
+.sw i{display:block;width:36px;height:36px;border-radius:4px;border:1px solid var(--field)}
+.sw input:checked+span{border-color:var(--a);box-shadow:inset 0 0 0 2px var(--a)}
+.sw input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--field);border-radius:6px;background:#fff}
+.qty button{width:48px;height:48px;border:0;background:none;font:700 24px/1 "Familjen Grotesk",sans-serif;cursor:pointer;color:var(--deep)}
+.qty button:hover{background:var(--mist)}
+.qty input{width:56px;height:48px;border:0;text-align:center;font:700 18px "Familjen Grotesk",sans-serif;padding:0;-moz-appearance:textfield;background:#fff;color:var(--ink)}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.msg{margin-top:var(--s3);font-weight:700;color:var(--deep)}.msg a{color:var(--a2)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:20px;padding:var(--s3) 0;min-height:52px}
+details p{padding-bottom:var(--s3);color:var(--muted)}
+/* cart + checkout */
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--s6);align-items:start}
+.ln{display:grid;grid-template-columns:96px 1fr auto;gap:var(--s4);align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.ln:first-child{border-top:1px solid var(--line)}
+.ln img{width:96px;height:72px;object-fit:cover;border-radius:6px;background:var(--band)}
+.ln .h{font-size:22px}.ln .m{color:var(--muted);font-size:16px}
+.ln .acts{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2)}
+.rm{background:none;border:0;color:var(--a2);font:700 16px "Familjen Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 4px}
+.sumb{background:var(--deep);color:#fff;border-radius:8px;padding:var(--s5)}
+.sumb .h{font-size:26px;margin-bottom:var(--s4)}
+.sumb dl{margin:0;display:grid;gap:var(--s3)}.sumb dl div{display:flex;justify-content:space-between;gap:var(--s3)}.sumb dt{color:#D5DCE4}.sumb dd{margin:0;font-weight:700;text-align:right}
+.sumb .btn{margin-top:var(--s4);width:100%;background:#fff;color:var(--deep);border-color:#fff}.sumb .btn:hover{background:var(--band)}
+.sumb ul{list-style:none;margin:0 0 var(--s4);padding:0;display:grid;gap:var(--s3)}.sumb li{display:flex;gap:var(--s3);align-items:center}.sumb li img{width:64px;height:48px;object-fit:cover;border-radius:4px}
+.prog{list-style:none;margin:var(--s4) 0 var(--s5);padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);max-width:640px}
+.prog li{border-top:6px solid var(--a);padding-top:8px;font-weight:700;font-size:16px}
+.fs{border:0;padding:0;margin:0 0 var(--s5)}.fs legend{font-weight:700;font-size:24px;padding:0;margin-bottom:var(--s4)}
+.surf{background:var(--mist);border:1px solid var(--line);border-radius:8px;padding:var(--s5)}.surf.w{background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s4)}
+.pay{display:grid;gap:var(--s2);margin-bottom:var(--s4)}
+.pay label{display:flex;gap:12px;align-items:center;font-weight:700;padding:12px 14px;border:2px solid var(--field);border-radius:6px;min-height:52px;cursor:pointer;background:#fff}
+.pay input{width:22px;height:22px;accent-color:var(--a);margin:0}
+.pay label:has(input:checked){border-color:var(--a);box-shadow:inset 0 0 0 2px var(--a)}
+.ok{background:var(--mist);border:2px solid var(--a);border-radius:8px;padding:var(--s5)}.ok .h{font-size:30px;margin-bottom:var(--s3)}.ok ol{margin:var(--s3) 0 0;padding-left:22px}.ok li{margin-bottom:var(--s2)}
+/* footer */
+.ftr{background:var(--deep);color:#fff;padding-top:var(--s6);padding-bottom:var(--s6)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s5)}
+.ftr p{color:#D5DCE4;margin-top:var(--s2);max-width:24em}.ftr b{display:block;margin-bottom:var(--s2)}.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}.ftr a{color:#fff;text-underline-offset:4px}
+@media(max-width:1000px){
+ .menu{display:inline-block}
+ .nav{display:none;position:absolute;left:0;right:0;top:84px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:var(--s2) var(--pad) var(--s4)}
+ .hdr.open .nav{display:flex}.nav a{padding:14px 0;border-bottom:1px solid var(--line)}.nav a.navcta{margin-top:12px;justify-content:center}
+ .hh{grid-template-columns:1fr;gap:var(--s4)}.grid{grid-template-columns:repeat(2,1fr)}.pg,.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ body{font-size:17px}.sec{padding-top:var(--s6);padding-bottom:var(--s6)}.hh{padding-top:var(--s5)}
+ .hp{position:static;width:auto;margin-top:var(--s3);box-shadow:none}
+ .scene{overflow:visible;background:none;aspect-ratio:auto}.sw2{position:relative;inset:auto;border-radius:8px;overflow:hidden;aspect-ratio:16/9}
+ .frow,.frow3,.fgrid{grid-template-columns:1fr}.ln{grid-template-columns:72px 1fr}.ln img{width:72px;height:54px}.ln .acts{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+ .prog{grid-template-columns:1fr 1fr 1fr}.btn{padding:14px 22px}.surf,.ok,.sumb,.empty{padding:var(--s4) 20px}
+ .rail>a{flex-basis:70%}.grid{gap:var(--s4) var(--s3)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- Block: Header -->
+<header class="hdr" id="hdr" data-block="header" data-feeling="unhurried">
+ <div class="hin wrap max">
+  <a class="brand" href="?view=home" data-go="home">Your Store</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="?view=shop" data-go="shop">Shop</a><a class="navcta" id="cartlink" href="?view=cart" data-go="cart">Cart (0)</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<!-- Block: Home -->
+<div data-v="home">
+ <section class="hh wrap max" data-block="hero" data-feeling="proud">
+  <h1 id="h-home" tabindex="-1">The office you will be proud to walk into</h1>
+  <div>
+   <p class="lede">See the room first, then choose each piece and check out in one short page.</p>
+   <p class="btns"><a class="btn" href="?view=shop" data-go="shop">Shop all furniture</a></p>
+  </div>
+ </section>
+ <!-- Block: Shoppable room -->
+ <section class="wrap max" data-block="room-scene" data-feeling="proud" aria-label="The finished office">
+  <div class="scene" id="scene">
+   <div class="sw2"><img src="img/hero.webp" width="1280" height="720" alt="A bright, finished office: one person working at an oak desk, two colleagues talking at a round meeting table, tall steel storage behind" fetchpriority="high">
+    <button class="dot" type="button" style="left:28.5%;top:55%" data-hs="desk1" aria-expanded="false" aria-controls="hp" aria-label="1 Desk one, show details">1</button>
+    <button class="dot" type="button" style="left:9%;top:60%" data-hs="chair1" aria-expanded="false" aria-controls="hp" aria-label="2 Chair one, show details">2</button>
+    <button class="dot" type="button" style="left:36%;top:34%" data-hs="stor1" aria-expanded="false" aria-controls="hp" aria-label="3 Storage one, show details">3</button>
+    <button class="dot" type="button" style="left:74%;top:50%" data-hs="meet1" aria-expanded="false" aria-controls="hp" aria-label="4 Meeting table one, show details">4</button>
+   </div>
+   <div class="hp" id="hp" role="group" aria-label="Product from the room" hidden>
+    <img id="hp-i" src="img/desk.webp" width="96" height="72" alt="">
+    <div><div class="h" role="heading" aria-level="2" id="hp-n"></div><p class="pr">Price set by the store</p></div>
+    <div class="btns"><a class="btn sm" id="hp-v" href="?view=product" data-go="product">View product</a><button class="btn gh sm" type="button" id="hp-a">Add to cart</button></div>
+    <button class="x" type="button" id="hp-x" aria-label="Close product details">×</button>
+   </div>
+  </div>
+  <p class="hint" id="hp-m" role="status">Select a numbered dot to see what is in the room.</p>
+ </section>
+ <!-- Block: Shop by type -->
+ <section class="sec wrap max" data-block="shop-by-type" data-feeling="assured" aria-labelledby="h-types">
+  <h2 class="sh" id="h-types">Shop by type</h2>
+  <div class="rail" id="rail" role="region" aria-label="Types of furniture" tabindex="0"></div>
+ </section>
+ <!-- Block: How buying works -->
+ <section class="band" data-block="how-buying-works" data-feeling="looked-after"><div class="sec wrap max">
+  <h2 class="sh" id="h-how">How buying works</h2>
+  <ol class="steps" id="steps"></ol>
+ </div></section>
+</div>
+
+<!-- Block: Shop -->
+<div data-v="shop" hidden>
+ <section class="ph1 wrap max" data-block="shop-head" data-feeling="assured">
+  <div class="h h1" role="heading" aria-level="1" id="h-shop" tabindex="-1">Shop all furniture</div>
+ </section>
+ <section class="wrap max" style="padding-bottom:var(--s7)" data-block="collection" data-feeling="unhurried">
+  <div class="tools">
+   <div class="opts" id="cats" role="group" aria-label="Filter by type"></div>
+   <div class="fld srch" style="margin:0"><label for="q">Search furniture</label><input id="q" type="search" autocomplete="off"></div>
+  </div>
+  <p class="found" id="found" role="status"></p>
+  <ul class="grid" id="grid"></ul>
+  <div class="empty" id="noc" hidden><div class="h" role="heading" aria-level="2" style="font-size:24px">No furniture matches</div><p style="margin-top:8px">Try another type or a different word, or show everything again.</p><button class="btn" type="button" id="clr">Show all furniture</button></div>
+ </section>
+</div>
+
+<!-- Block: Product -->
+<div data-v="product" hidden>
+ <section class="wrap max" style="padding-top:var(--s5);padding-bottom:var(--s7)" data-block="product" data-feeling="assured">
+  <p class="crumb"><a href="?view=shop" data-go="shop">Shop</a> / <span id="crumb"></span></p>
+  <div class="pg">
+   <div class="gal" id="gal"></div>
+   <div>
+    <div class="h h1" role="heading" aria-level="1" id="h-product" tabindex="-1" style="font-size:clamp(34px,4vw,52px)"></div>
+    <p class="price">Price set by the store</p>
+    <fieldset class="fin"><legend>Finish</legend><div class="swr" id="fin"></div></fieldset>
+    <p class="hint" style="margin:-8px 0 var(--s4)">Size set by the store</p>
+    <div class="lab" id="ql">Quantity</div>
+    <div class="qty" role="group" aria-labelledby="ql"><button type="button" id="qm" aria-label="Decrease quantity">−</button><input id="qn" type="number" min="1" max="99" value="1" aria-label="Quantity"><button type="button" id="qp" aria-label="Increase quantity">+</button></div>
+    <p class="btns"><button class="btn" type="button" id="add">Add to cart</button><a class="btn gh" href="?view=shop" data-go="shop">Keep shopping</a></p>
+    <p class="msg" id="addm" role="status"></p>
+    <div style="margin-top:var(--s5)">
+     <details><summary>Details</summary><p>Add this product's materials, sizes and care here.</p></details>
+     <details><summary>Delivery and assembly</summary><p>Add your delivery areas, timings and assembly options here.</p></details>
+     <details><summary>Returns</summary><p>Add your returns and warranty terms here.</p></details>
+    </div>
+   </div>
+  </div>
+  <h2 class="sh" id="h-more" style="margin-top:var(--s7);font-size:32px"></h2>
+  <ul class="grid" id="more"></ul>
+ </section>
+</div>
+
+<!-- Block: Cart -->
+<div data-v="cart" hidden>
+ <section class="ph1 wrap max" data-block="cart-head" data-feeling="looked-after">
+  <div class="h h1" role="heading" aria-level="1" id="h-cart" tabindex="-1">Your cart</div>
+ </section>
+ <section class="wrap max" style="padding-bottom:var(--s7)" data-block="cart" data-feeling="unhurried">
+  <div class="empty" id="cempty" hidden><div class="h" role="heading" aria-level="2" style="font-size:24px">Your cart is empty</div><p style="margin-top:8px">Choose a desk, chair, storage or meeting table and it will appear here.</p><a class="btn" href="?view=shop" data-go="shop">Shop all furniture</a></div>
+  <div class="two" id="cfull">
+   <div id="clines"></div>
+   <aside class="sumb" aria-label="Order summary"><div class="h" role="heading" aria-level="2">Summary</div>
+    <dl><div><dt>Items</dt><dd id="s-items"></dd></div><div><dt>Delivery</dt><dd>Set by the store</dd></div><div><dt>Total</dt><dd>Set by the store</dd></div></dl>
+    <a class="btn" href="?view=checkout" data-go="checkout">Go to checkout</a></aside>
+  </div>
+ </section>
+</div>
+
+<!-- Block: Checkout -->
+<div data-v="checkout" hidden>
+ <section class="ph1 wrap max" data-block="checkout-head" data-feeling="looked-after">
+  <div class="h h1" role="heading" aria-level="1" id="h-checkout" tabindex="-1">Checkout</div>
+  <ol class="prog" aria-label="Checkout steps"><li>1 Contact</li><li>2 Delivery</li><li>3 Payment</li></ol>
+ </section>
+ <section class="wrap max" style="padding-bottom:var(--s7)" data-block="checkout" data-feeling="assured">
+  <div class="empty" id="kempty" hidden><div class="h" role="heading" aria-level="2" style="font-size:24px">Your cart is empty</div><p style="margin-top:8px">Add something to your cart first, then come back to check out.</p><a class="btn" href="?view=shop" data-go="shop">Shop all furniture</a></div>
+  <div class="ok" id="kdone" hidden tabindex="-1"></div>
+  <div class="two" id="kfull">
+   <form class="surf w" id="fk" novalidate>
+    <fieldset class="fs"><legend>Contact</legend>
+     <div class="frow">
+      <div class="fld"><label for="k-em">Email</label><input id="k-em" type="email" autocomplete="email" data-msg="Enter an email address like name@example.com."><p class="err" role="alert" hidden></p></div>
+      <div class="fld"><label for="k-ph">Phone</label><input id="k-ph" type="tel" autocomplete="tel" data-msg="Enter a phone number we can call."><p class="err" role="alert" hidden></p></div>
+     </div>
+    </fieldset>
+    <fieldset class="fs"><legend>Delivery</legend>
+     <div class="fld"><label for="k-nm">Full name</label><input id="k-nm" autocomplete="name" data-msg="Enter your full name."><p class="err" role="alert" hidden></p></div>
+     <div class="fld"><label for="k-ad">Address</label><input id="k-ad" autocomplete="street-address" data-msg="Enter your delivery address."><p class="err" role="alert" hidden></p></div>
+     <div class="frow3">
+      <div class="fld"><label for="k-ci">City</label><input id="k-ci" autocomplete="address-level2" data-msg="Enter your city."><p class="err" role="alert" hidden></p></div>
+      <div class="fld"><label for="k-pn">PIN code</label><input id="k-pn" inputmode="numeric" autocomplete="postal-code" data-pat="^\d{6}$" data-msg="Enter the 6-digit PIN code."><p class="err" role="alert" hidden></p></div>
+      <div class="fld"><label for="k-st">State</label><input id="k-st" autocomplete="address-level1" data-msg="Enter your state."><p class="err" role="alert" hidden></p></div>
+     </div>
+    </fieldset>
+    <fieldset class="fs"><legend>Payment</legend>
+     <div class="pay" role="radiogroup" aria-label="Payment method">
+      <label><input type="radio" name="pay" value="card" checked> Card</label>
+      <label><input type="radio" name="pay" value="upi"> UPI</label>
+      <label><input type="radio" name="pay" value="cod"> Cash on delivery</label>
+     </div>
+     <div id="p-card">
+      <div class="fld"><label for="k-cn">Card number</label><input id="k-cn" inputmode="numeric" autocomplete="cc-number" data-pat="^\d{12,19}$" data-strip=" " data-msg="Enter the card number, digits only."><p class="err" role="alert" hidden></p></div>
+      <div class="frow">
+       <div class="fld"><label for="k-ce">Expiry (MM / YY)</label><input id="k-ce" autocomplete="cc-exp" data-pat="^\d{2} ?/ ?\d{2}$" data-msg="Enter the expiry like 08 / 29."><p class="err" role="alert" hidden></p></div>
+       <div class="fld"><label for="k-cv">Security code</label><input id="k-cv" inputmode="numeric" autocomplete="cc-csc" data-pat="^\d{3,4}$" data-msg="Enter the 3 or 4 digit security code."><p class="err" role="alert" hidden></p></div>
+      </div>
+     </div>
+     <div id="p-upi" hidden><div class="fld"><label for="k-up">UPI ID</label><input id="k-up" data-pat="^[^@\s]+@[^@\s]+$" data-msg="Enter your UPI ID like name@bank."><p class="err" role="alert" hidden></p></div></div>
+     <p class="hint" id="p-cod" hidden>You pay when the furniture is delivered.</p>
+    </fieldset>
+    <button class="btn" type="submit">Place order</button>
+   </form>
+   <aside class="sumb" aria-label="Your order"><div class="h" role="heading" aria-level="2">Your order</div><ul id="klines"></ul>
+    <dl><div><dt>Delivery</dt><dd>Set by the store</dd></div><div><dt>Total</dt><dd>Set by the store</dd></div></dl></aside>
+  </div>
+ </section>
+</div>
+</main>
+<!-- Block: Footer -->
+<footer class="ftr wrap" data-block="footer"><div class="fgrid max">
+ <div><a class="brand" href="?view=home" data-go="home">Your Store</a><p>Desks, chairs, storage and meeting tables for the office.</p></div>
+ <nav aria-label="Shop by type"><b>Shop</b><ul id="fcats"></ul></nav>
+ <nav aria-label="Your order"><b>Your order</b><ul><li><a href="?view=cart" data-go="cart">Cart</a></li><li><a href="?view=checkout" data-go="checkout">Checkout</a></li></ul></nav>
+</div></footer>
+
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var NAME="Your Store";
+var CATS=[["desks","Desks","desk","Light oak desk with slim steel legs"],["chairs","Chairs","chair","Dark grey ergonomic office chair with a mesh back"],["storage","Storage","storage","Tall steel-grey storage cabinet with open shelves"],["meeting","Meeting tables","meeting","Round oak meeting table with four dark chairs"]];
+var P=[["desk1","Desk one","desks","50% 50%","1"],["desk2","Desk two","desks","20% 60%","1.35"],["chair1","Chair one","chairs","50% 50%","1"],["chair2","Chair two","chairs","70% 40%","1.35"],["stor1","Storage one","storage","50% 50%","1"],["stor2","Storage two","storage","30% 30%","1.35"],["meet1","Meeting table one","meeting","50% 50%","1"],["meet2","Meeting table two","meeting","50% 70%","1.35"]].map(function(a){return{id:a[0],n:a[1],c:a[2],pos:a[3],z:a[4]}});
+var FIN=[["a","Finish A","#E3E9EF","none"],["b","Finish B","#9AA6B3","saturate(.85) brightness(.9)"],["c","Finish C","#39434F","brightness(.74) contrast(1.05)"]];
+var STEPS=[["Choose each piece","Browse by type or select a dot in the room."],["Check out on one page","Contact, delivery and payment together."],["Get a confirmation by email","You hear from the store straight away."]];
+var T={home:"The office you will be proud to walk into",shop:"Shop all furniture",product:"",cart:"Your cart",checkout:"Checkout"};
+var DESC={home:"See a finished office first, then choose desks, chairs, storage and meeting tables and check out on one short page.",shop:"Filter furniture by type or search by name, then open any piece.",product:"Choose a finish and quantity and add this piece to your cart.",cart:"Review what is in your cart before you check out.",checkout:"Contact, delivery and payment on one short page."};
+var state={ordered:false,pid:"desk1",fin:"a",cat:"all",q:"",cart:[],view:"home",hs:""};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function prod(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return P[0]}
+function cat(id){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===id)return CATS[i];return CATS[0]}
+function imgOf(p){var c=cat(p.c);return'<img src="img/'+c[2]+'.webp" width="800" height="600" alt="'+esc(c[3])+'" loading="lazy" style="object-position:'+p.pos+';transform:scale('+p.z+')">'}
+function tile(p){return'<li><a class="pt" href="?view=product&p='+p.id+'" data-go="product" data-p="'+p.id+'"><span class="ph">'+imgOf(p)+'</span><span class="h">'+esc(p.n)+'</span><span class="m">Price set by the store</span></a></li>'}
+function count(){return state.cart.reduce(function(a,l){return a+l.q},0)}
+function updCart(){$("#cartlink").textContent="Cart ("+count()+")"}
+function renderStatic(){
+ $("#rail").innerHTML=CATS.map(function(c){return'<a class="pt" href="?view=shop&cat='+c[0]+'" data-go="shop" data-cat="'+c[0]+'"><span class="ph"><img src="img/'+c[2]+'.webp" width="800" height="600" alt="'+esc(c[3])+'" loading="lazy"></span><span class="h">'+c[1]+'</span><span class="m">See all '+c[1].toLowerCase()+'</span></a>'}).join("");
+ $("#steps").innerHTML=STEPS.map(function(s,i){return"<li><strong>"+(i+1)+". "+s[0]+"</strong><span>"+s[1]+"</span></li>"}).join("");
+ $("#cats").innerHTML=[["all","All"]].concat(CATS.map(function(c){return[c[0],c[1]]})).map(function(c){return'<button class="opt" type="button" data-cat="'+c[0]+'" aria-pressed="false">'+c[1]+"</button>"}).join("");
+ $("#fcats").innerHTML='<li><a href="?view=shop" data-go="shop" data-cat="all">All furniture</a></li>'+CATS.map(function(c){return'<li><a href="?view=shop&cat='+c[0]+'" data-go="shop" data-cat="'+c[0]+'">'+c[1]+"</a></li>"}).join("");
+}
+function renderShop(){
+ $$("#cats .opt").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-cat")===state.cat))});
+ var q=state.q.trim().toLowerCase(),l=P.filter(function(p){return(state.cat==="all"||p.c===state.cat)&&(!q||p.n.toLowerCase().indexOf(q)>-1||cat(p.c)[1].toLowerCase().indexOf(q)>-1)});
+ $("#grid").innerHTML=l.map(tile).join("");$("#noc").hidden=l.length>0;
+ $("#found").textContent=l.length?(l.length===1?"Showing 1 piece":"Showing "+l.length+" pieces"):"Nothing to show";
+}
+function renderProduct(){var p=prod(state.pid),c=cat(p.c);
+ $("#h-product").textContent=p.n;$("#crumb").innerHTML='<a href="?view=shop&cat='+c[0]+'" data-go="shop" data-cat="'+c[0]+'">'+c[1]+"</a> / "+esc(p.n);
+ $("#gal").innerHTML='<img src="img/'+c[2]+'.webp" id="galimg" width="800" height="600" alt="'+esc(c[3])+'" style="object-position:'+p.pos+';transform:scale('+p.z+')">';
+ $("#fin").innerHTML=FIN.map(function(f){return'<label class="sw"><input type="radio" name="fin" value="'+f[0]+'"'+(f[0]===state.fin?" checked":"")+'><span><i style="background:'+f[2]+'"></i>'+f[1]+"</span></label>"}).join("");
+ setFin(state.fin);$("#qn").value="1";$("#addm").innerHTML="";
+ $("#h-more").textContent="More "+c[1].toLowerCase();
+ $("#more").innerHTML=P.filter(function(x){return x.c===p.c&&x.id!==p.id}).concat(P.filter(function(x){return x.c!==p.c})).slice(0,4).map(tile).join("");
+}
+function setFin(f){state.fin=f;var fi=FIN.filter(function(x){return x[0]===f})[0];var im=$("#galimg");if(im)im.style.filter=fi[3]}
+function finName(f){return FIN.filter(function(x){return x[0]===f})[0][1]}
+function addToCart(id,fin,q){for(var i=0;i<state.cart.length;i++)if(state.cart[i].id===id&&state.cart[i].fin===fin){state.cart[i].q=Math.min(99,state.cart[i].q+q);updCart();return}state.cart.push({id:id,fin:fin,q:q});updCart()}
+function lineThumb(p){var c=cat(p.c);return'<img src="img/'+c[2]+'.webp" width="96" height="72" alt="" style="object-position:'+p.pos+'">'}
+function renderCart(){var e=!state.cart.length;$("#cempty").hidden=!e;$("#cfull").hidden=e;
+ $("#clines").innerHTML=state.cart.map(function(l,i){var p=prod(l.id);return'<div class="ln">'+lineThumb(p)+'<div><div class="h" role="heading" aria-level="2">'+esc(p.n)+'</div><p class="m">'+finName(l.fin)+' / Price set by the store</p></div><div class="acts"><div class="qty" role="group" aria-label="Quantity for '+esc(p.n)+'"><button type="button" data-cd="'+i+'" aria-label="Decrease quantity of '+esc(p.n)+'">−</button><input type="text" readonly value="'+l.q+'" aria-label="Quantity of '+esc(p.n)+'"><button type="button" data-ci="'+i+'" aria-label="Increase quantity of '+esc(p.n)+'">+</button></div><button class="rm" type="button" data-cr="'+i+'" aria-label="Remove '+esc(p.n)+' from cart">Remove</button></div></div>'}).join("");
+ var n=count();$("#s-items").textContent=n+(n===1?" piece":" pieces")}
+function renderCheckout(){var e=!state.cart.length,o=state.ordered;$("#kdone").hidden=!o;$("#kfull").hidden=o||e;$("#kempty").hidden=o||!e;
+ $("#klines").innerHTML=state.cart.map(function(l){var p=prod(l.id),c=cat(p.c);return'<li><img src="img/'+c[2]+'.webp" width="64" height="48" alt="" style="object-position:'+p.pos+'"><span>'+esc(p.n)+"<br>"+finName(l.fin)+", quantity "+l.q+"</span></li>"}).join("")}
+function showPay(){var v=$("input[name=pay]:checked").value;$("#p-card").hidden=v!=="card";$("#p-upi").hidden=v!=="upi";$("#p-cod").hidden=v!=="cod"}
+function hsOpen(id){var p=prod(id),c=cat(p.c);state.hs=id;
+ $$(".dot").forEach(function(d){d.setAttribute("aria-expanded",String(d.getAttribute("data-hs")===id))});
+ $("#hp-n").textContent=p.n;$("#hp-i").src="img/"+c[2]+".webp";$("#hp-i").style.objectPosition=p.pos;$("#hp-v").setAttribute("href","?view=product&p="+id);$("#hp-v").setAttribute("data-p",id);$("#hp").hidden=false;$("#hp-m").textContent=p.n+" is selected."}
+function hsClose(){state.hs="";$$(".dot").forEach(function(d){d.setAttribute("aria-expanded","false")});$("#hp").hidden=true;$("#hp-m").textContent="Select a numbered dot to see what is in the room."}
+function show(v,push,p){if(!T.hasOwnProperty(v))v="home";
+ if(v==="product"){if(p)state.pid=prod(p).id;renderProduct()}
+ if(v==="shop"){renderShop();$("#q").value=state.q}
+ if(v==="cart")renderCart();
+ if(v!=="checkout")state.ordered=false;
+ if(v==="checkout")renderCheckout();
+ state.view=v;
+ $$("[data-v]").forEach(function(e){e.hidden=e.getAttribute("data-v")!==v});
+ $$("#nav a:not(.navcta)").forEach(function(a){var g=a.getAttribute("data-go");if(g===v||(v==="product"&&g==="shop"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v==="cart")$("#cartlink").setAttribute("aria-current","page");else $("#cartlink").removeAttribute("aria-current");
+ document.title=(v==="product"?prod(state.pid).n:T[v])+" | "+NAME+" (sample)";
+ $("meta[name=description]").setAttribute("content",DESC[v]);
+ $("#hdr").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+ if(push){try{history.replaceState(null,"","?view="+v+(v==="product"?"&p="+state.pid:"")+(v==="shop"&&state.cat!=="all"?"&cat="+state.cat:""))}catch(e){}}}
+function focusH(v){window.scrollTo(0,0);var h=$("#h-"+v);if(h)h.focus({preventScroll:true})}
+function check(f){var bad=null;
+ $$("input[data-msg]",f).filter(function(i){return!i.closest("[hidden]")}).forEach(function(i){var e=i.parentNode.querySelector(".err"),val=i.value.trim(),msg="";
+  if(i.getAttribute("data-strip"))val=val.split(i.getAttribute("data-strip")).join("");
+  if(!val)msg=i.getAttribute("data-msg");else if(i.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val))msg=i.getAttribute("data-msg");
+  else if(i.getAttribute("data-pat")&&!new RegExp(i.getAttribute("data-pat")).test(val))msg=i.getAttribute("data-msg");
+  if(msg){e.textContent=msg;e.hidden=false;i.setAttribute("aria-invalid","true");if(!bad)bad=i}else{e.hidden=true;i.removeAttribute("aria-invalid")}});
+ if(bad)bad.focus();return!bad}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[data-go]");
+ if(a){e.preventDefault();var v=a.getAttribute("data-go"),ct=a.getAttribute("data-cat");
+  if(v==="shop"){state.cat=ct||"all";state.q=""}
+  show(v,true,a.getAttribute("data-p"));focusH(v);return}
+ var b=e.target.closest("button");if(!b)return;
+ if(b.id==="menu"){var h=$("#hdr"),o=!h.classList.contains("open");h.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o));return}
+ if(b.hasAttribute("data-hs")){var id=b.getAttribute("data-hs");if(state.hs===id){hsClose()}else{hsOpen(id)}return}
+ if(b.id==="hp-x"){var last=state.hs;hsClose();var d=$('.dot[data-hs="'+last+'"]');if(d)d.focus();return}
+ if(b.id==="hp-a"){addToCart(state.hs,"a",1);$("#hp-m").innerHTML=esc(prod(state.hs).n)+' is in your cart. <a href="?view=cart" data-go="cart">View cart</a>';return}
+ if(b.hasAttribute("data-cat")&&b.classList.contains("opt")){state.cat=b.getAttribute("data-cat");renderShop();return}
+ if(b.id==="clr"){state.cat="all";state.q="";$("#q").value="";renderShop();$$("#cats .opt")[0].focus();return}
+ if(b.id==="qm"){var n=$("#qn");n.value=Math.max(1,(parseInt(n.value,10)||1)-1);return}
+ if(b.id==="qp"){var n2=$("#qn");n2.value=Math.min(99,(parseInt(n2.value,10)||1)+1);return}
+ if(b.id==="add"){var q=Math.max(1,Math.min(99,parseInt($("#qn").value,10)||1));$("#qn").value=q;addToCart(state.pid,state.fin,q);$("#addm").innerHTML=esc(prod(state.pid).n)+", "+finName(state.fin)+", quantity "+q+" added. <a href=\"?view=cart\" data-go=\"cart\">View cart</a>";return}
+ if(b.hasAttribute("data-cd")){var i=+b.getAttribute("data-cd");if(state.cart[i].q>1)state.cart[i].q--;updCart();renderCart();$$("[data-cd]")[i]&&$$("[data-cd]")[i].focus();return}
+ if(b.hasAttribute("data-ci")){var j=+b.getAttribute("data-ci");if(state.cart[j].q<99)state.cart[j].q++;updCart();renderCart();$$("[data-ci]")[j]&&$$("[data-ci]")[j].focus();return}
+ if(b.hasAttribute("data-cr")){state.cart.splice(+b.getAttribute("data-cr"),1);updCart();renderCart();var h2=$("#h-cart");h2.focus();return}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("#hp").hidden&&state.view==="home"){var last=state.hs;hsClose();var d=$('.dot[data-hs="'+last+'"]');if(d)d.focus()}});
+$("#q").addEventListener("input",function(){state.q=this.value;renderShop()});
+$("#qn").addEventListener("change",function(){this.value=Math.max(1,Math.min(99,parseInt(this.value,10)||1))});
+$("#fin").addEventListener("change",function(e){if(e.target.name==="fin")setFin(e.target.value)});
+$$("input[name=pay]").forEach(function(i){i.addEventListener("change",showPay)});
+$("#fk").addEventListener("submit",function(e){e.preventDefault();if(!check(this))return;
+ var nm=esc($("#k-nm").value.trim()),em=esc($("#k-em").value.trim()),ph=esc($("#k-ph").value.trim()),pay=$("input[name=pay]:checked").value,n=count();
+ var how=pay==="cod"?"You will pay when the furniture is delivered.":"Your payment by "+(pay==="card"?"card":"UPI")+" has been received.";
+ state.cart=[];updCart();state.ordered=true;renderCheckout();var d=$("#kdone");
+ d.innerHTML='<div class="h" role="heading" aria-level="2">Thank you, '+nm+'. Your order is confirmed</div><p>Here is what happens next:</p><ol><li>A confirmation is on its way to '+em+'.</li><li>'+how+'</li><li>The store will call you on '+ph+' to arrange delivery of '+n+(n===1?" piece":" pieces")+'.</li></ol><p class="btns"><a class="btn gh" href="?view=shop" data-go="shop">Keep shopping</a></p>';
+ d.focus()});
+renderStatic();updCart();showPay();
+var qs=new URLSearchParams(location.search);
+if(qs.get("cat"))state.cat=qs.get("cat");
+show(qs.get("view")||"home",false,qs.get("p"));
+})();
+</script>
+</body>
+</html>
