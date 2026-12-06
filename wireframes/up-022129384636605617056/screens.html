@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stapleton | Sales is old. (sample)</title>
+<meta name="description" content="Is it possible our thinking about sales is even older? Start with three questions, then see how the Mindset Journey comes to your company.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/nunitosans-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunitosans-var.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--ink:#222222;--white:#fff;--mist:#F0F0F0;--line:#D9D9D9;--muted:#5F6360;--lime:#ADC743;--tint:#F1F6DC;--slate:#2B5672;--field:#6B6B6B;--pad:clamp(20px,4.4vw,64px);--g:24px;--r:10px}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;font:300 18px/1.6 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--white)}
+h1,h2,h3{font-family:"Nunito Sans",sans-serif;margin:0;line-height:1.08;letter-spacing:-.025em}
+h1{font-weight:300;font-size:clamp(64px,14.2vw,204px);line-height:.96;letter-spacing:-.045em}
+h1.pg{font-size:clamp(40px,6.2vw,88px);line-height:1.03;letter-spacing:-.035em;max-width:14em}
+h2{font-weight:800;font-size:clamp(30px,3.6vw,48px)}
+h3{font-weight:800;font-size:24px;line-height:1.2}
+p{margin:0}a{color:inherit}
+b,strong{font-weight:800}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sl :focus-visible,.ftr :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:90}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.max{max-width:1312px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.hdr{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hin{display:flex;align-items:center;height:84px;gap:32px}
+.brand{font:800 28px/1.2 "Nunito Sans",sans-serif;letter-spacing:-.05em;text-decoration:none;margin-right:auto;background:none;border:0;color:var(--ink);cursor:pointer;padding:0}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{font-weight:400;text-decoration:none;padding:10px 0;border-bottom:4px solid transparent;font-size:17px}
+.nav a:hover{border-bottom-color:var(--lime)}
+.nav a[aria-current=page]{font-weight:800;border-bottom-color:var(--lime)}
+.menu{display:none;font:800 17px "Nunito Sans",sans-serif;background:var(--white);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:10px 18px;cursor:pointer;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:800 18px/1.2 "Nunito Sans",sans-serif;padding:16px 30px;border-radius:6px;border:2px solid var(--ink);background:var(--lime);color:var(--ink);text-decoration:none;cursor:pointer;min-height:56px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{box-shadow:0 8px 22px rgba(34,34,34,.2);transform:translateY(-2px)}
+.btn:active{transform:none;box-shadow:none}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.dk:hover{background:#3b3b3b}
+.btn.ln{background:transparent}
+.btn.ln:hover{background:var(--lime)}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.rule{display:block;height:10px;width:clamp(120px,20vw,360px);background:var(--lime);margin:clamp(20px,3vw,40px) 0}
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(56px,8vw,112px)}
+.lead{font-size:clamp(24px,2.9vw,40px);line-height:1.24;letter-spacing:-.015em;max-width:21em}
+.lead2{font-size:clamp(19px,1.7vw,24px);color:var(--muted);margin-top:20px;max-width:30em}
+.fade{animation:fade .9s ease both}.fade.d2{animation-delay:.25s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.band{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+.mist{background:var(--mist)}
+.sl{background:var(--slate);color:#fff}
+.sec-h{max-width:20em}
+.qs{margin-top:48px}
+.q{grid-column:span 4;border-top:6px solid var(--lime);padding:28px 8px 8px 0;display:flex;flex-direction:column;gap:16px}
+.q .n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--lime);font:800 26px/1 "Nunito Sans",sans-serif}
+.q p.a{color:var(--muted)}
+.q button.more{margin-top:auto;align-self:flex-start;font:800 17px "Nunito Sans",sans-serif;background:none;border:0;border-bottom:3px solid var(--lime);padding:8px 0;cursor:pointer;color:var(--ink);min-height:44px}
+.q button.more:hover{background:var(--tint)}
+.q .rev{border-left:4px solid var(--lime);padding-left:16px}
+.quote{margin-top:40px;max-width:760px;border:1px solid rgba(255,255,255,.55);border-radius:var(--r);padding:32px}
+.quote p{font-size:clamp(20px,2.2vw,28px);line-height:1.4}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-weight:800}
+.sl .body{max-width:34em;margin-top:24px;font-size:20px}
+.plans{margin-top:48px;row-gap:24px}
+.plan{grid-column:span 4;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px;display:flex;flex-direction:column;gap:12px}
+.plan.hl{background:var(--tint);border:3px solid var(--lime);padding:34px}
+.plan .price{font:800 clamp(48px,4.4vw,60px)/1.05 "Nunito Sans",sans-serif;letter-spacing:-.04em;margin-top:8px}
+.plan .per{color:var(--muted)}
+.plan ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-direction:column;gap:14px}
+.plan li{display:flex;gap:14px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--lime);margin-top:5px}
+.plan .btn{margin-top:auto}
+.steps{margin-top:40px;row-gap:24px}
+.step{grid-column:span 4;padding:4px 8px 4px 28px;border-left:8px solid var(--lime)}
+.step p{color:var(--muted);margin-top:12px}
+.cmp{margin-top:32px;width:100%;border-collapse:collapse}
+.cmp th,.cmp td{text-align:left;padding:20px 12px 20px 0;border-top:1px solid var(--line);vertical-align:top}
+.cmp thead th{border-top:0;font-weight:800}
+.cmp tbody th{font-weight:800;width:34%}
+.cmp td{color:var(--muted)}
+.form{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:800;font-size:17px}
+.f input,.f textarea{font:300 18px "Nunito Sans",sans-serif;color:var(--ink);border:2px solid var(--field);border-radius:6px;padding:12px 14px;min-height:52px;background:#fff;width:100%}
+.f textarea{min-height:140px;resize:vertical}
+.f input[aria-invalid=true],.f textarea[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-weight:800;font-size:16px}
+.chip{display:inline-flex;align-items:center;gap:12px;background:var(--tint);border:2px solid var(--lime);border-radius:6px;padding:8px 8px 8px 16px;font-weight:800}
+.chip button{font:800 16px "Nunito Sans",sans-serif;border:0;background:#fff;border-radius:4px;padding:6px 12px;cursor:pointer;min-height:36px;color:var(--ink)}
+.reply{margin-top:32px;max-width:1000px;background:var(--ink);color:#fff;border-radius:var(--r);padding:32px}
+.reply h3{margin-bottom:8px}
+footer{background:var(--ink);color:#fff}
+.ftr{padding-top:56px;padding-bottom:48px}
+.ftr .brand{color:#fff;font-size:26px}
+.ftr nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin:24px 0}
+footer nav a{color:#fff;display:inline-block;padding:8px 0;min-height:44px}
+footer small{font-size:16px;color:#fff}
+@media (max-width:1000px){
+ .q,.plan,.step{grid-column:span 12}
+ .nav{gap:18px}.nav a{font-size:16px}
+}
+@media (max-width:860px){
+ .menu{display:inline-flex;align-items:center}
+ .nav{display:none;position:absolute;left:0;right:0;top:84px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 20px}
+ .nav.open{display:flex}
+ .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px;min-height:48px}
+}
+@media (max-width:700px){
+ body{font-size:17px}
+ .hin{height:76px}.nav{top:76px}
+ .form{grid-template-columns:1fr}
+ .btns .btn{width:100%}
+ .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}
+ .cmp tr{border-top:1px solid var(--line);padding:16px 0}
+ .cmp th,.cmp td{border:0;padding:4px 0;width:auto!important}
+ .cmp td::before{content:attr(data-l) ": ";font-weight:800;color:var(--ink)}
+ .plan{padding:28px}.plan.hl{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body data-brand-hex="#222222,#FFFFFF,#F0F0F0,#5F6360,#ADC743,#2B5672">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr wrap" id="top">
+ <div class="hin max">
+  <button class="brand" type="button" data-go="home" aria-label="stapleton, home">stapleton</button>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="https://www.jerrystapleton.com/atmosphere-of-trust" target="_blank" rel="noopener">What We Believe</a>
+   <a href="https://www.jerrystapleton.com/howwework" target="_blank" rel="noopener">How We Work</a>
+   <a href="https://www.jerrystapleton.com/explorethefit" target="_blank" rel="noopener">Explore the Fit</a>
+   <a href="https://www.jerrystapleton.com/about" target="_blank" rel="noopener">About</a>
+   <a href="?view=pricing" data-go="pricing" id="navp">Pricing</a>
+   <a href="?view=pricing#contact" data-go="pricing" data-jump="contact">Contact</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+<section data-v="home">
+ <div class="hero wrap" data-feeling="curious">
+  <div class="max">
+   <h1 class="fade">Sales is old.</h1>
+   <span class="rule" aria-hidden="true"></span>
+   <p class="lead fade d2">Is it possible our thinking about it is even older? We think it is.</p>
+   <p class="lead2 fade d2">Are we still asking old thinking to produce new results? We think we are.</p>
+   <div class="btns fade d2"><a class="btn dk" href="?view=pricing" data-go="pricing">See the plans</a><a class="btn ln" href="https://www.jerrystapleton.com/explorethefit" target="_blank" rel="noopener">Explore the Fit</a></div>
+  </div>
+ </div>
+ <div class="band mist wrap" data-feeling="understood">
+  <div class="max">
+   <h2 class="sec-h">It all starts, and ends, with three questions.</h2>
+   <div class="grid qs">
+    <article class="q"><span class="n" aria-hidden="true">1</span><h3>Where do sales results actually come from?</h3><p class="a">We believe all sales results flow from a single source.</p><p class="rev" id="r1" hidden>That source is the Atmosphere of Trust that we create in our customer interactions.</p><button class="more" type="button" aria-expanded="false" aria-controls="r1">Read more</button></article>
+    <article class="q"><span class="n" aria-hidden="true">2</span><h3>What's really happening in our customer interactions?</h3><p class="a">Customers are not processing our interactions the way we think they are.</p><p class="rev" id="r2" hidden>The Atmosphere of Trust is shaped by the Signals we send, and by the way customers process those Signals.</p><button class="more" type="button" aria-expanded="false" aria-controls="r2">Read more</button></article>
+    <article class="q"><span class="n" aria-hidden="true">3</span><h3>How does the way we approach customers affect what happens?</h3><p class="a">We all come prewired to engage with customers in a way that quietly works against us.</p><p class="rev" id="r3" hidden>Our legacy beliefs and behaviours had been causing us to send Signals that were slowing us down.</p><button class="more" type="button" aria-expanded="false" aria-controls="r3">Read more</button></article>
+   </div>
+  </div>
+ </div>
+ <div class="band sl wrap" data-feeling="trusted">
+  <div class="max">
+   <h2 class="sec-h">From the battlefield, not from books.</h2>
+   <p class="body">Most of what still guides sales today is governed by the unexamined dogma we've all inherited.</p>
+   <figure class="quote" style="margin-left:0;margin-right:0"><p>Your leader's quote, in their own words.</p><cite>Name, title, company</cite></figure>
+  </div>
+ </div>
+ <div class="band wrap" data-feeling="ready">
+  <div class="max">
+   <h2 class="sec-h">Ready to connect? We'd love to hear from you.</h2>
+   <div class="btns"><a class="btn dk" href="?view=pricing" data-go="pricing">See the plans</a><a class="btn" href="?view=pricing#contact" data-go="pricing" data-jump="contact">Contact us</a></div>
+  </div>
+ </div>
+</section>
+
+<section data-v="pricing" hidden>
+ <div class="hero wrap" data-feeling="clear">
+  <div class="max">
+   <h1 class="pg fade">Bring the Mindset Journey to your company.</h1>
+   <span class="rule" aria-hidden="true"></span>
+   <p class="lead fade d2">Human, scalable, and enduring. Leaders travel the Journey first, then mentor the people who follow.</p>
+   <div class="grid plans" id="plans">
+    <article class="plan"><h2 style="font-size:26px">Your plan name</h2><p class="price">$0.00</p><p class="per">Your billing period</p><ul><li>Your plan feature one</li><li>Your plan feature two</li><li>Your plan feature three</li><li>Your plan feature four</li></ul><button class="btn ln pick" type="button" data-plan="Your plan name (first)">Choose this plan</button></article>
+    <article class="plan hl"><h2 style="font-size:26px">Your plan name</h2><p class="price">$0.00</p><p class="per">Your billing period</p><ul><li>Your plan feature one</li><li>Your plan feature two</li><li>Your plan feature three</li><li>Your plan feature four</li></ul><button class="btn dk pick" type="button" data-plan="Your plan name (second)">Choose this plan</button></article>
+    <article class="plan"><h2 style="font-size:26px">Your plan name</h2><p class="price">$0.00</p><p class="per">Your billing period</p><ul><li>Your plan feature one</li><li>Your plan feature two</li><li>Your plan feature three</li><li>Your plan feature four</li></ul><button class="btn ln pick" type="button" data-plan="Your plan name (third)">Choose this plan</button></article>
+   </div>
+  </div>
+ </div>
+ <div class="band mist wrap" data-feeling="understood">
+  <div class="max">
+   <h2 class="sec-h">How the Journey runs</h2>
+   <div class="grid steps">
+    <article class="step"><h3>Leaders go first</h3><p>Leaders travel the Journey first so they can become mentors, not trainers or teachers.</p></article>
+    <article class="step"><h3>Mentoring grows</h3><p>With each wave, the company's internal mentoring capacity continues to grow.</p></article>
+    <article class="step"><h3>We step away</h3><p>We stay involved only as long as needed to be sure the company can sustain the Journey on its own. Then we step away.</p></article>
+   </div>
+  </div>
+ </div>
+ <div class="band wrap" data-feeling="trusted">
+  <div class="max">
+   <h2 class="sec-h">What each plan includes</h2>
+   <table class="cmp">
+    <thead><tr><th scope="col">Part of the Journey</th><th scope="col">Your plan name</th><th scope="col">Your plan name</th><th scope="col">Your plan name</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">The content</th><td data-l="First plan">Your value</td><td data-l="Second plan">Your value</td><td data-l="Third plan">Your value</td></tr>
+     <tr><th scope="row">Mentoring</th><td data-l="First plan">Your value</td><td data-l="Second plan">Your value</td><td data-l="Third plan">Your value</td></tr>
+     <tr><th scope="row">The Signals Lab</th><td data-l="First plan">Your value</td><td data-l="Second plan">Your value</td><td data-l="Third plan">Your value</td></tr>
+     <tr><th scope="row">Your feature name</th><td data-l="First plan">Your value</td><td data-l="Second plan">Your value</td><td data-l="Third plan">Your value</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+ <div class="band mist wrap" id="contact" data-feeling="ready">
+  <div class="max">
+   <h2 class="sec-h">Ready to connect? We'd love to hear from you.</h2>
+   <form class="form" id="cf" novalidate>
+    <div class="f"><label for="fn">Name *</label><input id="fn" name="name" autocomplete="name" required aria-describedby="e-fn"><span class="err" id="e-fn" hidden>Please enter your name.</span></div>
+    <div class="f"><label for="fe">Email *</label><input id="fe" name="email" type="email" autocomplete="email" required aria-describedby="e-fe"><span class="err" id="e-fe" hidden>Please enter an email address like name@company.com.</span></div>
+    <div class="f"><label for="fc">Company</label><input id="fc" name="company" autocomplete="organization"></div>
+    <div class="f" id="planbox" hidden><span class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden">Plan chosen</span><span class="chip" id="chip"><span id="chipt"></span><button type="button" id="chipx" aria-label="Remove the chosen plan">Clear</button></span></div>
+    <div class="f full"><label for="fm">Message</label><textarea id="fm" name="message"></textarea></div>
+    <div class="f full"><button class="btn dk" type="submit" style="align-self:flex-start">Submit</button></div>
+   </form>
+   <div class="reply" id="reply" role="status" tabindex="-1" hidden><h3>Thank you.</h3><p>Your message is on its way, and a reply will come to the email you gave.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr wrap">
+ <div class="max">
+  <button class="brand" type="button" data-go="home" aria-label="stapleton, home">stapleton</button>
+  <nav aria-label="Footer">
+   <a href="https://www.jerrystapleton.com/atmosphere-of-trust" target="_blank" rel="noopener">What We Believe</a>
+   <a href="https://www.jerrystapleton.com/howwework" target="_blank" rel="noopener">How We Work</a>
+   <a href="https://www.jerrystapleton.com/explorethefit" target="_blank" rel="noopener">Explore the Fit</a>
+   <a href="https://www.jerrystapleton.com/about" target="_blank" rel="noopener">About</a>
+   <a href="?view=pricing" data-go="pricing">Pricing</a>
+   <a href="?view=pricing#contact" data-go="pricing" data-jump="contact">Contact</a>
+  </nav>
+  <small>&copy;2026 Your name. All rights reserved.</small>
+ </div>
+</footer>
+<script>
+(function(){
+ var T={home:"stapleton | Sales is old. (sample)",pricing:"stapleton | Bring the Mindset Journey to your company (sample)"};
+ var secs=[].slice.call(document.querySelectorAll("[data-v]"));
+ var nav=document.getElementById("nav"),menu=document.getElementById("menu"),navp=document.getElementById("navp");
+ function show(v,jump,push){
+  if(!T[v])v="home";
+  secs.forEach(function(s){s.hidden=s.getAttribute("data-v")!==v});
+  document.title=T[v];
+  if(v==="pricing")navp.setAttribute("aria-current","page");else navp.removeAttribute("aria-current");
+  nav.classList.remove("open");menu.setAttribute("aria-expanded","false");
+  if(push){history.pushState(null,"","?view="+v+(jump?"#"+jump:""))}
+  if(jump){var el=document.getElementById(jump);if(el){el.scrollIntoView();}}else window.scrollTo(0,0);
+ }
+ document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-go]");
+  if(a){e.preventDefault();show(a.getAttribute("data-go"),a.getAttribute("data-jump"),true)}
+ });
+ window.addEventListener("popstate",function(){var q=new URLSearchParams(location.search);show(q.get("view")||"home",location.hash.slice(1),false)});
+ menu.addEventListener("click",function(){var o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o?"true":"false")});
+ [].forEach.call(document.querySelectorAll("button.more"),function(b){b.addEventListener("click",function(){var r=document.getElementById(b.getAttribute("aria-controls"));var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");r.hidden=o;b.textContent=o?"Read more":"Show less"})});
+ var pb=document.getElementById("planbox"),ct=document.getElementById("chipt");
+ [].forEach.call(document.querySelectorAll(".pick"),function(b){b.addEventListener("click",function(){ct.textContent="Plan chosen: "+b.getAttribute("data-plan");pb.hidden=false;document.getElementById("contact").scrollIntoView();document.getElementById("fn").focus({preventScroll:true})})});
+ document.getElementById("chipx").addEventListener("click",function(){pb.hidden=true;ct.textContent=""});
+ var f=document.getElementById("cf"),rp=document.getElementById("reply");
+ function bad(id,eid,on){var i=document.getElementById(id);i.setAttribute("aria-invalid",on?"true":"false");document.getElementById(eid).hidden=!on;return on}
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var n=bad("fn","e-fn",!f.name.value.trim());
+  var m=bad("fe","e-fe",!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()));
+  if(n||m){(n?f.name:f.email).focus();rp.hidden=true;return}
+  f.hidden=true;rp.hidden=false;rp.focus();
+ });
+ var q=new URLSearchParams(location.search);show(q.get("view")||"home",location.hash.slice(1),false);
+})();
+</script>
+</body>
+</html>
