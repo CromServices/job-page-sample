@@ -1,0 +1,6 @@
+Figma file 8BBgV9KELLFhdOdqdnmBzc
+page 34:2
+board 34:3
+frames 34:5 (Menu 1440 light), 34:114 (Booking 1440 dark), 34:174 (Menu 390 light)
+font Gabarito
+calls: create_session, use_figma, download_assets (3 of 5)
