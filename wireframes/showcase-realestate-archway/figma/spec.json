@@ -1,0 +1,70 @@
+{
+ "job": "showcase-realestate-archway",
+ "pageName": "showcase-realestate-archway property search showcase (sample)",
+ "figmaFileKey": "8BBgV9KELLFhdOdqdnmBzc",
+ "brand": "Your Agency",
+ "headline": "Picture your first morning in a home that fits",
+ "lede": "Search homes for sale by area, price, bedrooms and type. Save the ones you love and book an inspection in a few taps.",
+ "primary": "Search homes",
+ "feelings": [
+  "hopeful",
+  "curious",
+  "confident",
+  "excited",
+  "reassured"
+ ],
+ "palette": {
+  "ink": "#160E2B",
+  "bg": "#FAF8FF",
+  "surface": "#FFFFFF",
+  "bloom": "#E05297",
+  "bloomText": "#A61E64",
+  "violet": "#7B2CBF",
+  "muted": "#4E4766",
+  "line": "#E3DDF2",
+  "night": "#0A0A1F",
+  "nightSurface": "#15132E",
+  "nightText": "#F4F0FF",
+  "nightMuted": "#BDB5DA",
+  "nightBloom": "#FF8CC3",
+  "accent": "#E05297",
+  "highlight": "#7B2CBF",
+  "indigo": "#160E2B",
+  "cloud": "#FFFFFF",
+  "mist": "#FAF8FF"
+ },
+ "title": "Your Agency (sample)",
+ "secondary": "Open the map",
+ "fontName": {
+  "family": "Mona Sans",
+  "style": "Regular"
+ },
+ "fontNameBold": {
+  "family": "Mona Sans",
+  "style": "Bold"
+ },
+ "nav": [
+  {
+   "label": "Buy",
+   "view": "home"
+  },
+  {
+   "label": "Map",
+   "view": "home"
+  },
+  {
+   "label": "Saved",
+   "view": "home"
+  },
+  {
+   "label": "Contact",
+   "view": "home"
+  }
+ ],
+ "sections": [
+  {
+   "heading": "Homes for sale",
+   "body": "Search."
+  }
+ ]
+}
