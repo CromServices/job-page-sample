@@ -1,0 +1,6 @@
+Figma file 8BBgV9KELLFhdOdqdnmBzc
+page 33:2
+board 33:3
+frames 33:5 (Search 1440 light), 33:62 (Listing 1440 dark), 33:90 (Search 390 light)
+font Mona Sans
+calls: create_session, use_figma, download_assets (3 of 5)
