@@ -1,0 +1,22 @@
+{
+ "job": "showcase-education-flashdeck",
+ "pageName": "showcase-education-flashdeck course browser, level quiz and enrolment showcase (sample)",
+ "figmaFileKey": "8BBgV9KELLFhdOdqdnmBzc",
+ "brand": "Your Academy",
+ "headline": "This is the term you finally start",
+ "lede": "Short courses in coding, design, languages, creative arts and business, taught in small groups online and in person.",
+ "primary": "Browse courses",
+ "secondary": "Find my level",
+ "feelings": ["hopeful", "curious", "in-control", "confident", "reassured"],
+ "palette": {
+  "ink": "#0A1A4A", "bg": "#FFFFFF", "surface": "#F2F8FD", "cobalt": "#1446A0", "sky": "#7FD4F5", "pale": "#E0F7FF",
+  "marker": "#F4FF61", "muted": "#41507A", "line": "#D8E4F0", "night": "#06112C", "nightSurface": "#0E1E47",
+  "nightText": "#EAF6FF", "nightMuted": "#AFC3E6", "nightAccent": "#7FD4F5",
+  "accent": "#1446A0", "highlight": "#F4FF61", "indigo": "#0A1A4A", "cloud": "#FFFFFF", "mist": "#F2F8FD"
+ },
+ "title": "Your Academy (sample)",
+ "fontName": {"family": "Atkinson Hyperlegible Next", "style": "Regular"},
+ "fontNameBold": {"family": "Atkinson Hyperlegible Next", "style": "Bold"},
+ "nav": [{"label": "Courses", "view": "home"}, {"label": "Find my level", "view": "home"}, {"label": "Contact", "view": "home"}],
+ "sections": [{"heading": "Courses", "body": "Filter by level, subject, format and schedule."}]
+}
