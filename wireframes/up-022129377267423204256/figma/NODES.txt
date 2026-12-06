@@ -1,0 +1,9 @@
+page 28:2
+board 28:3
+Home 28:5
+Get the app 28:62
+Privacy 28:101
+Terms 28:140
+Delete account 28:179
+Phone 28:217
+Figma calls: create_session, use_figma, download_assets (3 of 5)
