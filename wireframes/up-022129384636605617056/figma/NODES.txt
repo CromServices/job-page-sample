@@ -1,0 +1,7 @@
+page 29:2
+board 29:3
+Home 1440 29:5
+Pricing 1440 29:52
+Home 390 29:160
+Pricing 390 29:202
+Figma calls: create_session, use_figma, download_assets (3 of 5)
