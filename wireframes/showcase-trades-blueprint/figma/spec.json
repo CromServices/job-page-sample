@@ -1,0 +1,17 @@
+{
+ "job": "showcase-trades-blueprint",
+ "pageName": "showcase-trades-blueprint trades booking showcase (sample)",
+ "figmaFileKey": "8BBgV9KELLFhdOdqdnmBzc",
+ "title": "Your Business Name (sample)",
+ "brand": "Your Business Name",
+ "headline": "Everything working again, booked in a few taps",
+ "lede": "Plumbing, electrical, bathrooms, roofing and gutters from one local team. Tap the room with the problem, pick a time, and you are booked.",
+ "primary": "Book a job",
+ "secondary": "Tap the room",
+ "feelings": ["relieved", "curious", "confident", "in-control", "reassured"],
+ "palette": {"ink":"#0B1033","cloud":"#FFFFFF","mist":"#F3F6FC","accent":"#4FF0B4","highlight":"#2E8BC0","indigo":"#0B1033","muted":"#44506E","line":"#D5DEEE","night":"#0B1033","nightSurface":"#141A45","nightText":"#EEF3FF"},
+ "fontName": {"family":"Encode Sans","style":"Regular"},
+ "fontNameBold": {"family":"Encode Sans","style":"ExtraBold"},
+ "nav": [{"label":"Services","view":"home"},{"label":"How it works","view":"home"},{"label":"Book","view":"home"},{"label":"Contact","view":"home"}],
+ "sections": [{"heading":"Book","body":"Five steps."}]
+}
