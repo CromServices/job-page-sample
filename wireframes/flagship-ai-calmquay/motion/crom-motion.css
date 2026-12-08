@@ -1,7 +1,0 @@
-/* crom-motion.css: shared motion states. Starting states apply only under html.motion-on. */
-html.motion-on .rv{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,0,0,1),transform .6s cubic-bezier(.2,0,0,1)}
-html.motion-on .rv.in{opacity:1;transform:none}
-html.motion-pre [data-ghost]{visibility:hidden}
-.fc-measure [data-ghost],.fc-measure .ghost{transform:none!important;translate:none!important;filter:none!important;animation:none!important;transition:none!important}
-[data-ghost].flying{will-change:transform;z-index:3}
-@media (prefers-reduced-motion:reduce){html.motion-on .rv{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
