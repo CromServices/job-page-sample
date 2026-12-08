@@ -61,7 +61,7 @@ export const drawPath = { name: "draw-path", init(el, o, ctx) {
   const loop = () => { raf = 0; if (!loaded) return; const t = clamp(target(), 0, L); cur += (t - cur) * 0.16; if (Math.abs(t - cur) < 0.4) cur = t; paint(cur); if (cur !== t && seen) raf = requestAnimationFrame(loop); };
   const kick = () => { if (loaded && !raf) raf = requestAnimationFrame(loop); };
   const t0 = performance.now() + (o.delay || 0), ms = o.loadMs || 1400, goal = first();
-  const intro = (now) => { const k = clamp((now - t0) / ms, 0, 1); cur = goal * easeOut(k); paint(cur); if (k < 1) requestAnimationFrame(intro); else { loaded = true; el.classList.add("drawn"); kick(); } };
+  const intro = (now) => { const k = clamp((now - t0) / ms, 0, 1); cur = goal * k; paint(cur); if (k < 1) requestAnimationFrame(intro); else { loaded = true; el.classList.add("drawn"); kick(); } };
   requestAnimationFrame(intro);
   const io = observe(el, (on) => { seen = on; kick(); });
   const onScroll = () => kick();
