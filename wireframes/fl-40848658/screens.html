@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
+<script>document.documentElement.classList.remove("no-js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suntrace by True Form (sample)</title>
@@ -9,8 +10,7 @@
 <meta name="theme-color" content="#1C1916">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/hero-m.jpg" media="(max-width:760px)">
-<link rel="preload" as="image" href="assets/hero-d.jpg" media="(min-width:761px)">
+<script>(function(){var v=new URLSearchParams(location.search).get("view");if(v&&v!=="home")return;var l=document.createElement("link");l.rel="preload";l.as="image";l.href=matchMedia("(max-width:760px)").matches?"assets/hero-m.jpg":"assets/hero-d.jpg";document.head.appendChild(l)})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Suntrace by True Form","description":"A simple daily wellness range with every ingredient named."}</script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
@@ -36,7 +36,6 @@ h1,h2,h3,[role=heading]{font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .h1{font-size:56px;line-height:1.04;letter-spacing:-.035em}
 h2{font-size:44px}
 h3{font-size:24px;letter-spacing:-.02em;line-height:1.2}
-.eyebrow{font-size:18px;font-weight:600;color:var(--muted);letter-spacing:.01em;margin-bottom:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 32px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn.o{background:#fff;color:var(--ink)}
@@ -333,7 +332,7 @@ nav.main a{white-space:nowrap}
 .two.stand{grid-template-columns:480px 1fr}
 @media(max-width:900px){.two.stand{grid-template-columns:1fr}}
 @media(max-width:760px){.foot .wrap{display:block}.foot ul{display:block;margin-top:16px}.foot li a{display:flex;width:100%;border-top:1px solid #3A3632}.foot .brand{display:inline-flex}}
-@media(max-width:760px){.tbtn .n{position:absolute;top:0;right:-2px;min-width:20px;height:20px;border-radius:10px;font-size:18px;padding:0 4px}.tools{gap:0}}
+@media(max-width:760px){.tbtn .n{position:absolute;top:0;right:0;min-width:20px;height:20px;border-radius:10px;font-size:18px;padding:0 4px}.tools{gap:0}}
 
 /* polish: grain texture, hover and press (crom motion-texture) */
 :root{--grain:.05}
@@ -355,6 +354,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 .ing{list-style:none;counter-reset:ing}
 .ing li{counter-increment:ing;justify-content:flex-start;gap:16px}
 .ing li>span:last-child{margin-left:auto}
+.ing li .nm{color:var(--ink)}
 .ing li::before{content:counter(ing);display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink);font-size:18px;font-weight:700}
 @supports (animation-timeline: view()) {
  @media (prefers-reduced-motion: no-preference) {
@@ -379,13 +379,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 .more-list .nm{font-size:24px;font-weight:700;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .more-list .kd{color:var(--muted)}
 .more-list a:hover .nm{text-decoration-thickness:3px}
+html.no-js img[data-lz],html.no-js img[data-hero]{display:none}
+/* load motion: the opening photo eases in over 3s on load; off under reduced motion */
+.hero,.hero picture,.wide,.gal .main{overflow:hidden}
+@media (prefers-reduced-motion: no-preference){
+ @keyframes load-settle{from{transform:scale(1.16)}to{transform:scale(1)}}
+ .hero img,.wide img,.gal .main img{animation:load-settle 3s cubic-bezier(.25,.1,.25,1) both}
+}
 </style>
 </head>
 <body data-view="home" data-library-palette="steel-sky">
 <a class="skip" href="#main">Skip to content</a>
 <div class="announce">Free shipping on orders over $75</div>
 <header class="top"><div class="wrap">
- <a class="brand" href="?view=home" data-go="home" aria-label="Suntrace by True Form, home"><span class="disc" aria-hidden="true"></span><b>Suntrace</b><small>by True Form</small></a>
+ <a class="brand" href="?view=home" data-go="home"><span class="disc" aria-hidden="true"></span><b>Suntrace</b><small>by True Form</small></a>
  <nav class="main" aria-label="Main">
   <a href="?view=home#shop-h" data-go="home" data-scroll="shop-h" data-nav="shop">Shop</a>
   <a href="?view=about" data-go="about" data-nav="about">Our story</a>
@@ -401,7 +408,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 <!-- HOME -->
 <div data-view-pane="home">
  <section class="hero" data-feeling="calm" aria-label="Suntrace">
-  <picture><source media="(max-width:760px)" srcset="assets/hero-m.jpg"><img src="assets/hero-d.jpg" width="1280" height="640" alt="A white Suntrace pouch beside a glass of water in morning sunlight"></picture>
+  <picture><source media="(max-width:760px)" data-srcset="assets/hero-m.jpg"><img data-src="assets/hero-d.jpg" width="1280" height="640" data-hero alt="A white Suntrace pouch beside a glass of water in morning sunlight"></picture><noscript><picture><source media="(max-width:760px)" srcset="assets/hero-m.jpg"><img src="assets/hero-d.jpg" width="1280" height="640" alt="A white Suntrace pouch beside a glass of water in morning sunlight"></picture></noscript>
+  <script>(function(){var v=new URLSearchParams(location.search).get("view");if(v&&v!=="home")return;var im=document.querySelector("img[data-hero]"),pic=im.parentNode;pic.querySelectorAll("source[data-srcset]").forEach(function(s){s.srcset=s.dataset.srcset});im.src=im.dataset.src})();</script>
   <div class="hero-copy">
    <h1 class="h1">Daily care, made clear.</h1>
    <p class="lede">A simple daily blend with every ingredient named and every batch tested.</p>
@@ -410,7 +418,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
  </section>
  <section class="trust" aria-label="Our promises"><div class="wrap"><ul id="trust-h"></ul></div></section>
  <section class="sec" data-feeling="informed"><div class="wrap two">
-  <div class="photo"><img src="assets/ingredients-card.jpg" width="640" height="800" alt="Lemon halves, leaves, blueberries and cucumber slices on a pale stone surface" loading="lazy"></div>
+  <div class="photo"><img data-src="assets/ingredients-card.jpg" width="640" height="800" alt="Lemon halves, leaves, blueberries and cucumber slices on a pale stone surface" data-lz><noscript><img src="assets/ingredients-card.jpg" width="640" height="800" alt="Lemon halves, leaves, blueberries and cucumber slices on a pale stone surface"></noscript></div>
   <div><h2 id="ing-h">A short list, each one named.</h2><p class="lede">Four ingredients you can read in a breath. No fillers, no secret blends.</p><ol class="ing" id="ing-list" role="list"><li><span class="nm">Spinach leaf</span><span>Leaf</span></li><li><span class="nm">Lemon peel</span><span>Citrus</span></li><li><span class="nm">Blueberry</span><span>Fruit</span></li><li><span class="nm">Cucumber</span><span>Vegetable</span></li></ol></div>
  </div></section>
  <section class="sec alt" aria-labelledby="shop-h"><div class="wrap">
@@ -419,11 +427,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
  </div></section>
  <section class="sec"><div class="wrap two rev">
   <div><h2>Made for ordinary mornings.</h2><p class="lede">Suntrace started with a short question: what if the label told you everything? One simple blend, tested, named and made to fit the start of your day.</p><p style="margin-top:24px"><a class="btn o s" href="?view=about" data-go="about">Read our story</a></p></div>
-  <div class="photo"><img src="assets/story.jpg" width="800" height="600" alt="A hand stirring a glass of water beside an open pouch in a bright kitchen" loading="lazy"></div>
+  <div class="photo"><img data-src="assets/story.jpg" width="800" height="600" alt="A hand stirring a glass of water beside an open pouch in a bright kitchen" data-lz><noscript><img src="assets/story.jpg" width="800" height="600" alt="A hand stirring a glass of water beside an open pouch in a bright kitchen"></noscript></div>
  </div></section>
  <section class="sec alt" data-feeling="trusting" aria-labelledby="say-h"><div class="wrap">
-  <h2 id="say-h" style="font-size:32px">What customers say</h2>
-  <div class="avgline" id="say-avg"></div>
+  <h2 id="say-h" style="font-size:32px">What we promise</h2>
   <div class="quotes" id="say-list"></div>
  </div></section>
 </div>
@@ -431,7 +438,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 <!-- ABOUT -->
 <div data-view-pane="about" hidden>
  <div class="wrap ahero"><div role="heading" aria-level="1" class="h1" id="about-h" tabindex="-1">Made with care, shown in full.</div><p class="lede">Suntrace is a daily wellness brand from True Form. We keep the list short and the label honest.</p></div>
- <div class="wrap"><div class="wide"><picture><source media="(max-width:760px)" srcset="assets/lab-m.jpg"><img src="assets/lab-d.jpg" width="1200" height="520" loading="lazy" alt="Clear glass bottles and beakers with green leaves on a sunlit white bench"></picture></div></div>
+ <div class="wrap"><div class="wide"><picture><source media="(max-width:760px)" data-srcset="assets/lab-m.jpg"><img data-src="assets/lab-d.jpg" width="1200" height="520" data-lz alt="Clear glass bottles and beakers with green leaves on a sunlit white bench"></picture><noscript><picture><source media="(max-width:760px)" srcset="assets/lab-m.jpg"><img src="assets/lab-d.jpg" width="1200" height="520" alt="Clear glass bottles and beakers with green leaves on a sunlit white bench"></picture></noscript></div></div>
  <section class="sec"><div class="wrap story2">
   <h2>Where Suntrace comes from</h2>
   <div><p>True Form began with a plain idea: make a daily product that is easy to understand. Suntrace is our first range, a daily blend, an evening blend and daily capsules.</p><p>We choose each ingredient on purpose, test each batch before it ships, and print the full list where you can see it. We launch small and add new products one at a time.</p></div>
@@ -443,7 +450,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
    <div class="step"><div class="no"><i></i>03</div><h3>Pack and ship</h3><p>Packed in recyclable pouches and sent to your door.</p></div>
   </div></div></section>
  <section class="sec alt"><div class="wrap two stand">
-  <div class="photo" style="aspect-ratio:4/3"><img src="assets/ingredients-card.jpg" width="640" height="800" alt="Lemon, leaves, blueberries and cucumber on a pale surface" loading="lazy"></div>
+  <div class="photo" style="aspect-ratio:4/3"><img data-src="assets/ingredients-card.jpg" width="640" height="800" alt="Lemon, leaves, blueberries and cucumber on a pale surface" data-lz><noscript><img src="assets/ingredients-card.jpg" width="640" height="800" alt="Lemon, leaves, blueberries and cucumber on a pale surface"></noscript></div>
   <div><h2 style="font-size:32px">What we stand for</h2><ul class="vals">
    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#1C1916" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Clear labels</b><span>Every ingredient is named, in plain words.</span></div></li>
    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#1C1916" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Tested ingredients</b><span>We test before we pack, every time.</span></div></li>
@@ -469,7 +476,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
     <p class="cmsg" id="p-cmsg" role="status"></p>
     <div class="buy" data-feeling="assured">
      <div class="acts"><button class="btn block" id="p-buy" type="button">Buy now</button><button class="btn o block" id="p-add" type="button">Add to cart</button></div>
-     <a class="sum" href="#revs-h" data-scroll="revs-h" id="p-sum" aria-label="See reviews"></a>
+     <a class="sum" href="#revs-h" data-scroll="revs-h" id="p-sum"></a>
      <div class="tr" id="p-trust"></div>
     </div>
     <div class="dls" id="p-dls"></div>
@@ -578,9 +585,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 "use strict";
 var BUN=[{m:1,off:0},{m:3,off:10},{m:6,off:20}];
 var P=[
-{id:"daily",name:"Daily Blend",kind:"Powder",serv:30,base:60,how:"Stir one scoop into a glass of water once a day.",pack:"One pouch, 30 servings.",desc:"A simple daily powder you stir into a glass of water. Every ingredient is named on the pouch and on this page.",ing:["Spinach leaf","Lemon peel","Blueberry","Cucumber"],rv:[[5,"Maya","Mixes in seconds and the taste is mild."],[5,"Jordan","Easy to keep up with every morning."],[4,"Priya","Lovely packaging. I would like a larger pouch."],[5,"Tom","The ingredient list is short and I can read all of it."],[5,"Lena","Dissolves well in cold water."],[4,"Sam","Good flavour, a little thick if I use less water."]]},
-{id:"evening",name:"Evening Blend",kind:"Powder",serv:30,base:58,how:"Stir one scoop into warm or cold water in the evening.",pack:"One pouch, 30 servings.",desc:"A gentle evening powder with a soft flavour. Stir one scoop into warm or cold water.",ing:["Lemon peel","Cucumber","Blueberry","Mint leaf"],rv:[[5,"Ines","Smooth taste and easy to fit into the evening."],[4,"Noor","The pouch reseals well."],[5,"Ravi","Simple ingredient list."],[4,"Hana","A sample size would be nice."]]},
-{id:"capsules",name:"Daily Capsules",kind:"Capsules",serv:30,base:48,how:"Take two capsules a day with water.",pack:"One jar, 30 servings (60 capsules).",desc:"The daily blend in a capsule, two a day with water. A frosted jar that looks good on a shelf.",ing:["Spinach leaf","Lemon peel","Blueberry","Plant capsule"],rv:[[5,"Omar","Easy to swallow and easy to remember."],[4,"Grace","The jar looks good on the shelf."],[5,"Leo","Straightforward, nothing extra."],[3,"Beth","I prefer the powder, but the jar is nice."]]}
+{id:"daily",name:"Daily Blend",kind:"Powder",serv:30,base:60,how:"Stir one scoop into a glass of water once a day.",pack:"One pouch, 30 servings.",desc:"A simple daily powder you stir into a glass of water. Every ingredient is named on the pouch and on this page.",ing:["Spinach leaf","Lemon peel","Blueberry","Cucumber"]},
+{id:"evening",name:"Evening Blend",kind:"Powder",serv:30,base:58,how:"Stir one scoop into warm or cold water in the evening.",pack:"One pouch, 30 servings.",desc:"A gentle evening powder with a soft flavour. Stir one scoop into warm or cold water.",ing:["Lemon peel","Cucumber","Blueberry","Mint leaf"]},
+{id:"capsules",name:"Daily Capsules",kind:"Capsules",serv:30,base:48,how:"Take two capsules a day with water.",pack:"One jar, 30 servings (60 capsules).",desc:"The daily blend in a capsule, two a day with water. A frosted jar that looks good on a shelf.",ing:["Spinach leaf","Lemon peel","Blueberry","Plant capsule"]}
 ];
 var byId={};P.forEach(function(p){byId[p.id]=p});
 var RATE={AU:8,NZ:12,US:18,GB:18},FREE=75,CODE="WELCOME10",CODEPCT=10;
@@ -594,11 +601,9 @@ function tot(p,b){return r2(p.base*b.m*(100-b.off)/100)}
 function per(p,b){return tot(p,b)/(p.serv*b.m)}
 function bun(m){return BUN.filter(function(b){return b.m===m})[0]||BUN[1]}
 function mlabel(m){return m+(m===1?" month":" months")}
-function avg(p){return p.rv.reduce(function(a,r){return a+r[0]},0)/p.rv.length}
-var ALL=[].concat.apply([],P.map(function(p){return p.rv}));
-var ALLAVG=ALL.reduce(function(a,r){return a+r[0]},0)/ALL.length;
+var PROMISES=[["Every ingredient named","Each ingredient is named in plain words, on the pouch and on every product page."],["Every batch tested","We test each batch before it is packed."],["Price per serving shown","One, three or six months, with the price per serving shown on every option."]];
 var STAR="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z";
-function stars(a,s){var n=Math.round(a),h="";for(var i=0;i<5;i++)h+='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+STAR+'" fill="'+(i<n?"#1C1916":"none")+'" stroke="#1C1916" stroke-width="1.6" stroke-linejoin="round"/></svg>';return '<span class="stars" role="img" aria-label="'+a.toFixed(1)+' out of 5 stars" style="margin:0;gap:4px">'+h+'</span>'}
+function stars(a,s){var n=Math.round(a),h="";for(var i=0;i<5;i++)h+='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+STAR+'" fill="'+(i<n?"#1C1916":"none")+'" stroke="#1C1916" stroke-width="1.6" stroke-linejoin="round"/></svg>';return '<span class="stars" role="img" aria-label="'+(a?a.toFixed(1)+' out of 5 stars':'No reviews yet')+'" style="margin:0;gap:4px">'+h+'</span>'}
 var IC={
  flask:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3" stroke="#1C1916" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  truck:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3.5 3.5V16H14z" stroke="#1C1916" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="#1C1916"/><circle cx="17" cy="18" r="2" fill="#1C1916"/></svg>',
@@ -614,26 +619,23 @@ function totals(cart,code,country){
  return{sub:sub,disc:disc,after:after,ship:ship,total:r2(after+ship),rate:rate,count:cart.reduce(function(a,l){return a+l.q},0)}}
 function T(){return totals(S.cart,S.code,$("c-country")?$("c-country").value:"AU")}
 /* ---- home ---- */
-function cardHTML(p,i){var a=avg(p);return '<article class="pc"><div class="im"><img src="assets/p-'+p.id+'-card.jpg" width="480" height="600" alt="" loading="lazy"></div><div class="tx"><h3><a href="?view=product&p='+p.id+'" data-go="product">'+esc(p.name)+'</a></h3><p class="kind">'+p.kind+' · '+p.serv+' servings</p><p class="ps">From '+mny(per(p,BUN[2]))+' per serving</p><p class="stars">'+stars(a,16)+'<span>'+a.toFixed(1)+' ('+p.rv.length+')</span></p></div></article>'}
+function cardHTML(p,i){return '<article class="pc"><div class="im"><img data-src="assets/p-'+p.id+'-card.jpg" width="480" height="600" alt="" data-lz></div><div class="tx"><h3><a href="?view=product&p='+p.id+'" data-go="product">'+esc(p.name)+'</a></h3><p class="kind">'+p.kind+' · '+p.serv+' servings</p><p class="ps">From '+mny(per(p,BUN[2]))+' per serving</p><p class="stars">'+stars(0,16)+'<span>No reviews yet</span></p></div></article>'}
 function renderHome(){
  $("trust-h").innerHTML=trustLi();
  $("pgrid").innerHTML=P.map(cardHTML).join("");
- var q=[byId.daily.rv[0],byId.evening.rv[0],byId.capsules.rv[0]];
- $("say-avg").innerHTML=stars(ALLAVG,22)+'<span class="muted">'+ALLAVG.toFixed(1)+' average from '+ALL.length+' reviews</span>';
- $("say-list").innerHTML=q.map(function(r){return '<figure class="q">'+stars(r[0],18)+'<p>'+esc(r[2])+'</p><b>'+esc(r[1])+'</b></figure>'}).join("")}
+ $("say-list").innerHTML=PROMISES.map(function(r){return '<div class="q"><b>'+r[0]+'</b><p>'+r[1]+'</p></div>'}).join("")}
 /* ---- product ---- */
 function curP(){return byId[S.pid]}
 function renderProduct(){
- var p=curP(),a=avg(p);
+ var p=curP();
  $("p-crumb").textContent=p.name;$("p-name").textContent=p.name;
- $("p-stars").innerHTML=stars(a,20);$("p-rl").textContent=a.toFixed(1)+" · "+p.rv.length+" reviews";
+ $("p-stars").innerHTML=stars(0,20);$("p-rl").textContent="No reviews yet";
  $("p-desc").textContent=p.desc;
  var th=[["p-"+p.id+"-big.jpg","Pack shot"],["ingredients-big.jpg","Ingredients"],["story-big.jpg","In use"]];
  $("p-thumbs").innerHTML=th.map(function(t,i){return '<button type="button" data-thumb="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Photo '+(i+1)+': '+t[1]+'"><img src="assets/'+t[0]+'" width="200" height="200" alt=""></button>'}).join("");
  setMain(0);
  $("p-bundles").innerHTML=BUN.map(function(b){var save=r2(tot(p,BUN[0])*b.m-tot(p,b));return '<label class="bc'+(b.m===S.m?" on":"")+'"><input type="radio" name="bundle" value="'+b.m+'"'+(b.m===S.m?" checked":"")+'><span class="rad" aria-hidden="true"></span>'+(b.off?'<span class="tag">Save '+b.off+'%</span>':'')+'<span class="nm">'+mlabel(b.m)+'</span><span class="sv">'+p.serv*b.m+' servings</span><span class="pr"><span class="pp">'+mny(per(p,b))+'</span><span class="pl">per serving</span></span><span class="bar" aria-hidden="true"><i style="width:'+Math.round(per(p,b)/per(p,BUN[0])*100)+'%"></i></span><span class="tt">'+mny(tot(p,b))+' total'+(save?' · save '+mny(save):'')+'</span></label>'}).join("");
- $("p-sum").innerHTML='<span class="big">'+a.toFixed(1)+'</span>'+'<span class="stars">'+stars(a,18)+'</span><span class="muted" style="font-size:18px">'+p.rv.length+' reviews</span><span class="mb" aria-hidden="true"><i style="width:'+Math.round(a/5*100)+'%"></i></span><span class="see">See all reviews</span>';
- $("p-sum").setAttribute("aria-label","Rated "+a.toFixed(1)+" out of 5 from "+p.rv.length+" reviews. See reviews");
+ $("p-sum").innerHTML='<span class="stars">'+stars(0,18)+'</span><span class="none">No reviews yet</span><span class="see">Write a review</span>';
  $("p-trust").innerHTML=trustDiv();
  $("p-dls").innerHTML='<details class="d" open><summary>Ingredients</summary><ul>'+p.ing.map(function(n){return '<li>'+n+'</li>'}).join("")+'</ul></details><details class="d"><summary>How to take it</summary><p>'+p.how+'</p></details><details class="d"><summary>What is in the pack</summary><p>'+p.pack+'</p></details>';
  var oth=P.filter(function(x){return x.id!==p.id});
@@ -648,11 +650,9 @@ function updateLine(){
  $("p-line").innerHTML=h;$("sticky-buy").textContent="Buy now · "+mny(S.code?r2(t-r2(t*CODEPCT/100)):t);
  document.querySelectorAll(".bc").forEach(function(l){var on=l.querySelector("input").checked;l.classList.toggle("on",on)})}
 function renderReviews(){
- var p=curP(),a=avg(p),n=p.rv.length,rows="";
- for(var s=5;s>=1;s--){var c=p.rv.filter(function(r){return r[0]===s}).length;rows+='<button class="rbar" type="button" data-rstar="'+s+'" aria-pressed="'+(S.rstar===s)+'" aria-label="'+s+' star, '+c+' review'+(c===1?"":"s")+'. Show only these"><span>'+s+' star</span><span class="tr2" aria-hidden="true"><i style="width:'+Math.round(c/n*100)+'%"></i></span><b>'+c+'</b></button>'}
- $("r-sum").innerHTML='<div class="big">'+a.toFixed(1)+'</div><div style="margin-top:8px">'+stars(a,22)+'</div><p class="muted" style="font-size:18px;margin-top:8px">'+n+' reviews</p><div class="rbars">'+rows+'</div>';
- var list=p.rv.filter(function(r){return !S.rstar||r[0]===S.rstar});
- $("r-list").innerHTML=(list.length?list.map(function(r){return '<article><div class="who">'+stars(r[0],18)+'<span>'+esc(r[1])+'</span></div><p>'+esc(r[2])+'</p></article>'}).join(""):'<p class="rnone">No '+S.rstar+' star reviews yet.</p>')+(S.rstar?'<p style="padding-top:16px"><button class="link" id="r-all" type="button">Show all reviews</button></p>':'');
+ var p=curP();
+ $("r-sum").innerHTML='<div>'+stars(0,22)+'</div><p class="none" style="font-size:18px;margin-top:8px">No reviews yet</p>';
+ $("r-list").innerHTML='<p class="rnone">Be the first to review '+esc(p.name)+'.</p>';
  var pk="";for(var i=1;i<=5;i++)pk+='<button type="button" data-pick="'+i+'" aria-pressed="'+(S.pick>=i)+'" aria-label="'+i+' star'+(i>1?"s":"")+'"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="'+STAR+'" fill="none" stroke="#1C1916" stroke-width="1.8" stroke-linejoin="round"/></svg></button>';
  $("r-pick").innerHTML=pk}
 /* ---- cart ---- */
@@ -697,6 +697,13 @@ function renderDone(){var o=S.last;if(!o){navigate("?view=home",false);return}va
 function renderAccount(){
  var u=S.user;$("acct-out").hidden=!!u;$("acct-in").hidden=!u;$("acct-btn").setAttribute("aria-label",u?"Account for "+u.name:"Account");
  if(u){$("acct-hi").textContent="Hello, "+u.name+". Here is everything you have ordered.";$("ord-list").innerHTML=S.orders.slice().reverse().map(trackHTML).join("")}}
+/* below-fold images: load only when they reach the screen */
+var LZIO=null;
+function lzLoad(im){var pic=im.closest("picture");if(pic)pic.querySelectorAll("source[data-srcset]").forEach(function(s){s.srcset=s.dataset.srcset;s.removeAttribute("data-srcset")});if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src")}im.removeAttribute("data-lz")}
+function heroLoad(){var im=document.querySelector("img[data-hero]");if(!im||im.getAttribute("src")||S.view!=="home")return;var pic=im.parentNode;pic.querySelectorAll("source[data-srcset]").forEach(function(s){s.srcset=s.dataset.srcset;s.removeAttribute("data-srcset")});im.src=im.dataset.src}
+function lzScan(){heroLoad();var l=[].slice.call(document.querySelectorAll("img[data-lz]"));if(!("IntersectionObserver" in window)){l.forEach(lzLoad);return}
+ if(!LZIO)LZIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){LZIO.unobserve(e.target);lzLoad(e.target)}})},{rootMargin:"0px"});
+ l.forEach(function(im){LZIO.observe(im)})}
 /* ---- routing ---- */
 var TITLE="Suntrace by True Form (sample)";
 function route(search,push){
@@ -711,7 +718,7 @@ function route(search,push){
  $("sticky").hidden=v!=="product";
  document.title=v==="product"?curP().name+" | "+TITLE:v==="about"?"Our story | "+TITLE:v==="checkout"?"Checkout | "+TITLE:v==="account"?"Account | "+TITLE:TITLE;
  if(push)history.pushState(null,"",search);
- window.scrollTo(0,0);
+ window.scrollTo(0,0);lzScan();
  if(!S.started){S.started=true;return}
  var h=v==="home"?null:$({about:"about-h",product:"p-name",checkout:"co-h",done:"done-h",account:"acct-h"}[v]);if(h)h.focus({preventScroll:true});else $("main").focus({preventScroll:true})}
 function navigate(href,push){var u=new URL(href,location.href);route(u.search,push!==false)}
@@ -757,7 +764,7 @@ $("signup").addEventListener("submit",function(e){e.preventDefault();var a=bad("
  S.user={name:$("su-name").value.trim(),email:$("su-email").value.trim()};$("signup").reset();renderAccount();$("acct-h").focus();live("Account created.")});
 $("trackf").addEventListener("submit",function(e){e.preventDefault();var no=$("tk-no").value.trim().toUpperCase();var o=S.orders.filter(function(x){return x.id===no})[0];var a=bad("tk-no","te-no",!o),b=bad("tk-email","te-email",!EM.test($("tk-email").value.trim()));if(a||b){$("tk-out").innerHTML="";firstErr(["tk-no","tk-email"]);return}
  $("tk-out").innerHTML=trackHTML(o);live("Order "+o.id+" found.")});
-route(location.search,false);refresh();
+route(location.search,false);refresh();lzScan();
 })();
 </script>
 </body>
