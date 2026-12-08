@@ -1,0 +1,21 @@
+/* crom-motion shared states. Hidden or offset states apply only under html.motion-on. */
+.spine{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
+.spine-track{fill:none;stroke:var(--accent);stroke-opacity:.18;stroke-width:1}
+.spine-ink{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0}
+.spine-tip{fill:var(--accent);stroke:rgba(179,43,83,.2);stroke-width:10;opacity:0}
+.motion-on .spine-ink{stroke-dashoffset:1}
+.motion-on .spine-tip{opacity:1;transition:opacity .4s var(--ease)}
+.motion-on .arrived .spine-tip{opacity:0}
+.motion-on [data-step] .step-card{opacity:.45;transform:translateY(8px);transition:opacity 320ms var(--ease),transform 320ms var(--ease)}
+.motion-on [data-step].lit .step-card{opacity:1;transform:none}
+.motion-on [data-step] .node{transform:scale(.6);background:var(--surface);transition:transform 220ms var(--ease),background-color 220ms var(--ease)}
+.motion-on [data-step].lit .node{transform:scale(1);background:var(--accent)}
+.tick path{stroke-dasharray:1 1;stroke-dashoffset:0}
+.motion-on .tick path{stroke-dashoffset:1;transition:stroke-dashoffset 260ms var(--ease)}
+.motion-on .arrived .tick path{stroke-dashoffset:0}
+.motion-on [data-motion~="reveal"]{opacity:.2;transform:translateY(24px)}
+.motion-on [data-motion~="reveal"].is-in{opacity:1;transform:none;transition:opacity 900ms var(--ease),transform 900ms var(--ease)}
+@media (prefers-reduced-motion: reduce){
+  .motion-on .spine-ink,.spine-ink{stroke-dashoffset:0!important}
+  [data-step] .step-card,[data-motion~="reveal"]{opacity:1!important;transform:none!important;transition:none!important}
+}
