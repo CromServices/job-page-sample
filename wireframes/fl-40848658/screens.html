@@ -715,7 +715,7 @@ function route(search,push){
  var nv=v==="about"?"about":v==="account"?"account":(v==="home"||v==="product")?"shop":"";
  if(nv&&nv!=="shop"){var a=document.querySelector('nav.main a[data-nav="'+nv+'"]');if(a)a.setAttribute("aria-current","page")}
  if(v==="home")renderHome();if(v==="product")renderProduct();if(v==="checkout")renderCheckout();if(v==="done")renderDone();if(v==="account")renderAccount();
- $("sticky").hidden=v!=="product";
+ $("sticky").hidden=v!=="product";if(typeof stickySync==="function")stickySync();
  document.title=v==="product"?curP().name+" | "+TITLE:v==="about"?"Our story | "+TITLE:v==="checkout"?"Checkout | "+TITLE:v==="account"?"Account | "+TITLE:TITLE;
  if(push)history.pushState(null,"",search);
  window.scrollTo(0,0);lzScan();
@@ -764,6 +764,11 @@ $("signup").addEventListener("submit",function(e){e.preventDefault();var a=bad("
  S.user={name:$("su-name").value.trim(),email:$("su-email").value.trim()};$("signup").reset();renderAccount();$("acct-h").focus();live("Account created.")});
 $("trackf").addEventListener("submit",function(e){e.preventDefault();var no=$("tk-no").value.trim().toUpperCase();var o=S.orders.filter(function(x){return x.id===no})[0];var a=bad("tk-no","te-no",!o),b=bad("tk-email","te-email",!EM.test($("tk-email").value.trim()));if(a||b){$("tk-out").innerHTML="";firstErr(["tk-no","tk-email"]);return}
  $("tk-out").innerHTML=trackHTML(o);live("Order "+o.id+" found.")});
+/* phone sticky Buy now bar: hidden while the review form is on screen, so it never covers Post review */
+var RFIN=false;
+function stickySync(){var s=$("sticky");s.hidden=(S.view!=="product")||(RFIN&&matchMedia("(max-width:760px)").matches)}
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){RFIN=e.isIntersecting});stickySync()},{threshold:0}).observe($("rform"))}
+matchMedia("(max-width:760px)").addEventListener("change",stickySync);
 route(location.search,false);refresh();lzScan();
 })();
 </script>
