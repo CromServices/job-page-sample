@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Business Name | Plumbing, electrical, bathrooms and roofing, booked in a few taps (sample)</title>
-<meta name="description" content="Tap the room that needs fixing, pick a day and a time, and book plumbing, electrical, bathroom or roofing work with Your Business Name.">
+<title>Halsey &amp; Sons Building | Plumbing, electrical, bathrooms and roofing, booked in a few taps (sample)</title>
+<meta name="description" content="Tap the room that needs fixing, pick a day and a time, and book plumbing, electrical, bathroom or roofing work with Halsey &amp; Sons Building.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/encodesans-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -113,7 +113,7 @@ section{position:relative}
 .room:hover .tile svg,.room.hot .tile svg,.room[aria-pressed=true] .tile svg{color:var(--mid)}
 .room:hover .tile,.room[aria-pressed=true] .tile{border-color:var(--mid)}
 .room:focus-visible{outline:4px solid var(--acc);outline-offset:4px}
-.iso .roof{position:absolute;inset:-6%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;pointer-events:none}.iso .roof .lid{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:translate3d(calc(var(--lift)*-6%),calc(var(--lift)*-74%),calc(var(--h) + var(--lift)*var(--s)*.34)) scale(calc(1 - var(--lift)*.32));transition:transform .35s var(--ease);background:repeating-linear-gradient(90deg,var(--blue) 0 9%,#2a7fb0 9% 10%);opacity:calc(.96 - var(--lift)*.12);box-shadow:0 0 0 2px var(--mid) inset;pointer-events:none}
+.iso .roof{position:absolute;inset:-6%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;pointer-events:none}.iso .roof .lid{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:translate3d(calc(max(var(--lift),var(--open,0))*15%),calc(max(var(--lift),var(--open,0))*-64%),calc(var(--h) + max(var(--lift),var(--open,0))*var(--s)*.34)) scale(calc(1 - max(var(--lift),var(--open,0))*.32));transition:transform .35s var(--ease);background:repeating-linear-gradient(90deg,var(--blue) 0 9%,#2a7fb0 9% 10%);opacity:calc(.96 - var(--lift)*.12);box-shadow:0 0 0 2px var(--mid) inset;pointer-events:none}
 .iso.live .roof .lid{transition:none}
 .roof.roof-hit,.roof-hit{position:absolute;z-index:5;pointer-events:none}.roof-hit button{display:block;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:transparent;pointer-events:auto;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .iso .roof .lid::before,.iso .roof .lid::after{content:"";position:absolute;background:#1d6a96}
@@ -272,7 +272,7 @@ section{position:relative}
  .cta .btn{flex:1 1 100%}
  .stage{height:400px}
  .iso{--s:min(42vw,168px);left:52%;top:62%}
- .hint{left:16px;bottom:72px;font-size:14px;max-width:12em}
+ .hint{left:auto;right:14px;bottom:auto;top:34px;font-size:14px;max-width:11em;text-align:right}
  .dim{left:12px;right:12px;top:14px}.dimv{left:8px}
  .svc{grid-template-columns:1fr}
  .how{grid-template-columns:1fr}
@@ -293,6 +293,8 @@ section{position:relative}
  .mbar{transition:transform .3s var(--ease)}.mbar.away{transform:translateY(110%);visibility:hidden}
  .ftr{padding-bottom:110px}
 }
+.room-hits{position:absolute;inset:0;z-index:6;pointer-events:none}.room-hit{position:absolute;margin:0;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}.room-hit:focus{outline:none}
+@media (max-width:430px){.hin{gap:6px}.brand{font-size:16px;gap:6px}.brand svg{width:22px;height:22px}.toggle{padding:0 8px 0 4px}.menu{padding:0 10px}}
 </style>
 </head>
 <body data-library-palette="aurora-night">
@@ -309,7 +311,7 @@ section{position:relative}
 
 <header class="hdr">
  <div class="wrap"><div class="max hin">
-  <a class="brand" href="#top" aria-label="Your Business Name, back to top"><svg aria-hidden="true"><use href="#i-house"/></svg>Your Business Name</a>
+  <a class="brand" href="#top" aria-label="Halsey &amp; Sons Building, back to top"><svg aria-hidden="true"><use href="#i-house"/></svg>Halsey &amp; Sons Building</a>
   <nav class="nav" id="nav" aria-label="Main">
    <a href="#plan">Find the problem</a>
    <a href="#services">Services</a>
@@ -336,7 +338,7 @@ section{position:relative}
    <a class="btn" href="#book" data-book="">Book a job</a>
    <a class="btn ghost" href="#plan">Find the problem on the house</a>
   </div>
-  <ul class="facts" aria-label="About Your Business Name">
+  <ul class="facts" aria-label="About Halsey &amp; Sons Building">
    <li>Licence 0000</li>
    <li>Insurer: your insurer's name</li>
    <li>Call-out fee $0.00</li>
@@ -349,7 +351,7 @@ section{position:relative}
  <div class="max plan">
   <div class="rv">
    <h2 id="h-plan">Tap the room that needs fixing</h2>
-   <p class="intro">The roof lifts away as you scroll. Point at a room to see it, then tap it and the booking opens with that job already chosen.</p>
+   <p class="intro">The roof lifts away as you scroll, and lifts fully when you tap it. Point at a room to see it, then tap it and the booking opens with that job already chosen.</p>
    <ul class="legend" id="legend">
     <li><button type="button" data-room="plumbing" aria-pressed="false"><svg aria-hidden="true"><use href="#i-drop"/></svg><span>Kitchen and plumbing<small>Leaks, blocked drains, hot water</small></span></button></li>
     <li><button type="button" data-room="bathrooms" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bath"/></svg><span>Bathrooms<small>Repairs, regrouting, full refits</small></span></button></li>
@@ -365,12 +367,13 @@ section{position:relative}
     <div class="slab" aria-hidden="true"></div>
     <button class="room" type="button" data-room="plumbing" aria-pressed="false" aria-label="Kitchen: book plumbing"><span class="w wb"></span><span class="w wl"></span><span class="fx bench"></span><span class="tile"><svg aria-hidden="true"><use href="#i-drop"/></svg></span></button>
     <button class="room" type="button" data-room="bathrooms" aria-pressed="false" aria-label="Bathroom: book bathroom work"><span class="w wb"></span><span class="w wl"></span><span class="fx tub"></span><span class="tile"><svg aria-hidden="true"><use href="#i-bath"/></svg></span></button>
-    <button class="room" type="button" data-room="electrical" aria-pressed="false" aria-label="Laundry and switchboard: book an electrician"><span class="w wb"></span><span class="w wl"></span><span class="fx board"></span><span class="tile"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span></button>
+    <button class="room" type="button" data-room="electrical" aria-pressed="false" aria-label="Switchboard: book an electrician"><span class="w wb"></span><span class="w wl"></span><span class="fx board"></span><span class="tile"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span></button>
     <div class="living" aria-hidden="true"><span class="w wb"></span><span class="w wl"></span><span class="sofa"></span></div>
     <div class="roof"><span class="gutter" aria-hidden="true"></span><span class="lid" aria-hidden="true"><svg aria-hidden="true"><use href="#i-roof"/></svg></span></div>
    </div>
+   <div class="room-hits" aria-hidden="true"><button type="button" class="room-hit" data-room="plumbing" tabindex="-1"></button><button type="button" class="room-hit" data-room="bathrooms" tabindex="-1"></button><button type="button" class="room-hit" data-room="electrical" tabindex="-1"></button></div>
    <div class="roof roof-hit"><button type="button" data-room="roofing" aria-pressed="false" aria-label="Roof and gutters: book roofing"></button></div>
-   <div class="sheet" aria-hidden="true"><span>Drawn for</span><span><b>Your home</b></span><span>By</span><span><b>Your Business Name</b></span></div>
+   <div class="sheet" aria-hidden="true"><span>Drawn for</span><span><b>Your home</b></span><span>By</span><span><b>Halsey &amp; Sons Building</b></span></div>
   </div>
  </div>
 </section>
@@ -428,12 +431,12 @@ section{position:relative}
 <footer class="ftr wrap" id="contact" data-feeling="reassured">
  <div class="max">
   <div class="fgrid">
-   <div><h2>Your Business Name</h2><p>Plumbing, electrical, bathrooms, roofing and gutters for homes in your service area.</p></div>
+   <div><h2>Halsey &amp; Sons Building</h2><p>Plumbing, electrical, bathrooms, roofing and gutters for homes in your service area.</p></div>
    <div><h3>Call or write</h3><ul><li><a href="tel:0000000000">0000 000 000</a></li><li><a href="mailto:hello@yourbusiness.com.au">hello@yourbusiness.com.au</a></li></ul></div>
    <div><h3>Hours</h3><ul><li>Your opening hours</li><li>Your emergency hours</li></ul></div>
    <div><h3>On this page</h3><ul><li><a href="#plan">Find the problem</a></li><li><a href="#services">Services</a></li><li><a href="#book">Book a job</a></li></ul></div>
   </div>
-  <div class="base"><span>Licence 0000</span><span>ABN 00 000 000 000</span><span>No reviews yet</span><span>&copy; 0000 Your Business Name</span></div>
+  <div class="base"><span>Licence 0000</span><span>ABN 00 000 000 000</span><span>No reviews yet</span><span>&copy; 0000 Halsey &amp; Sons Building</span></div>
  </div>
 </footer>
 <div class="mbar"><a class="btn" href="#book" data-book="">Book a job</a><a class="btn ghost" href="tel:0000000000">Call</a></div>
@@ -516,7 +519,7 @@ function pane3(){var n=Object.keys(S.errs).length,h='<div class="pane"><h3 id="p
  return h+navBtns(true,"Next: check and confirm")+'</div>'}
 function pane4(){var r=[["Job",(S.service?SERVICES[S.service].name+": ":"")+jobName(),0],["Urgency",URG.filter(function(u){return u[0]===S.urg})[0][1],1],["When",whenName(),2],["Name",S.f.name,3],["Mobile",S.f.phone,3],["Address",S.f.street+", "+S.f.suburb+" "+S.f.postcode,3]];if(S.f.notes)r.push(["Notes",S.f.notes,3]);
  var h='<div class="pane"><h3 id="ph">Check and confirm</h3><p class="sub">Change anything you like before you confirm.</p><ul class="sumlist">';r.forEach(function(x){h+='<li><span>'+x[0]+'</span><b>'+esc(x[1])+'</b><button class="link" type="button" data-goto="'+x[2]+'" aria-label="Change '+x[0].toLowerCase()+'">Change</button></li>'});h+='</ul>';
- h+='<p class="note">Call-out fee $0.00. The final price is agreed with you before any work starts.</p><div style="margin-top:16px"><label class="check"><input type="checkbox" id="agree" '+(S.agree?"checked":"")+(S.errs.agree?' aria-invalid="true" aria-describedby="e-agree"':"")+'> I understand the time is held for me and Your Business Name will call to confirm it</label>'+(S.errs.agree?'<span class="ferr" id="e-agree">'+esc(S.errs.agree)+'</span>':"")+'</div>';
+ h+='<p class="note">Call-out fee $0.00. The final price is agreed with you before any work starts.</p><div style="margin-top:16px"><label class="check"><input type="checkbox" id="agree" '+(S.agree?"checked":"")+(S.errs.agree?' aria-invalid="true" aria-describedby="e-agree"':"")+'> I understand the time is held for me and Halsey & Sons Building will call to confirm it</label>'+(S.errs.agree?'<span class="ferr" id="e-agree">'+esc(S.errs.agree)+'</span>':"")+'</div>';
  return h+navBtns(true,"Confirm booking")+'</div>'}
 function paneDone(){var ref="BK-"+String(S.urg==="emergency"?DAYS[0].date.getDate():DAYS[S.day].date.getDate()).padStart(2,"0")+(S.slot+1)+(Object.keys(SERVICES).indexOf(S.service)+1)+(S.job+1);
  return'<div class="pane ok"><div class="seal" id="seal"><svg aria-hidden="true"><use href="#i-done"/></svg></div><h3 id="ph">You are booked in</h3><p class="sub" style="font-size:19px;color:var(--ink);margin-top:12px">'+esc(jobName())+', '+esc(whenName())+'.</p><p class="sub">We will call '+esc(S.f.phone)+' to confirm'+(S.f.call?", and again when the tradie is on the way":"")+'.</p><p class="ref" id="ref">'+ref+'</p><div class="nav2"><button class="btn" type="button" data-act="ics">Add to my calendar</button><button class="btn ghost sm" type="button" data-act="change">Change this booking</button><button class="btn ghost sm" type="button" data-act="again">Book another job</button></div><p class="sub" id="icsmsg" role="status" style="margin-top:12px"></p></div>'}
@@ -553,7 +556,7 @@ panes.addEventListener("click",function(e){var b=e.target.closest("button");if(!
  if(a==="change"){S.done=false;S.step=4;render(true);return}
  if(a==="again"){var keep=S.f;S={step:0,max:0,service:null,job:null,q:"",urg:null,day:null,slot:null,f:{name:"",phone:"",email:"",street:"",suburb:"",postcode:"",notes:"",home:false,call:true},agree:false,done:false,errs:{}};pickRoom(null);render(true);return}
  if(a==="ics"){var d=S.urg==="emergency"?DAYS[0].date:DAYS[S.day].date,hr=S.urg==="emergency"?[13,15,18][S.slot]:[7,9,11,13,15][S.slot];function p2(n){return String(n).padStart(2,"0")}var ds=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
-  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Your Business Name//Booking//EN","BEGIN:VEVENT","UID:"+$("#ref").textContent+"@yourbusiness","DTSTAMP:"+ds+"T000000","DTSTART:"+ds+"T"+p2(hr)+"0000","DTEND:"+ds+"T"+p2(hr+2)+"0000","SUMMARY:"+jobName()+" with Your Business Name","LOCATION:"+S.f.street+", "+S.f.suburb+" "+S.f.postcode,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Halsey & Sons Building//Booking//EN","BEGIN:VEVENT","UID:"+$("#ref").textContent+"@yourbusiness","DTSTAMP:"+ds+"T000000","DTSTART:"+ds+"T"+p2(hr)+"0000","DTEND:"+ds+"T"+p2(hr+2)+"0000","SUMMARY:"+jobName()+" with Halsey & Sons Building","LOCATION:"+S.f.street+", "+S.f.suburb+" "+S.f.postcode,"END:VEVENT","END:VCALENDAR"].join("\r\n");
   var u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})),l=document.createElement("a");l.href=u;l.download="booking-"+$("#ref").textContent+".ics";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);$("#icsmsg").textContent="Calendar file saved to your device.";return}
 });
 panes.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;S.errs={};render("q")}else if(e.target.id==="f-notes"){$("#count").textContent=e.target.value.length+" of 400"}});
@@ -563,8 +566,9 @@ var st=$("#sumtoggle"),asd=$("#aside");st.addEventListener("click",function(){va
 /* house + legend */
 var iso=$("#iso");
 function pickRoom(k){$$("[data-room]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.room===k))});var vis=$(".iso .roof");if(vis)vis.classList.toggle("pressed",k==="roofing")}
-function chooseService(k){S.service=k;S.job=null;S.q="";S.done=false;S.step=0;S.errs={};pickRoom(k);render(false);var bb=$("#book");bb.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});setTimeout(function(){var o=$(".opt",panes);if(o)o.focus({preventScroll:true})},RM.matches?0:500)}
-$$("[data-room]").forEach(function(b){b.addEventListener("click",function(){chooseService(b.dataset.room)});
+function openRoof(){iso.style.setProperty("--open","1");iso.classList.add("roof-open");placeRoofHitSoon()}
+function chooseService(k,fromPlan){S.service=k;S.job=null;S.q="";S.done=false;S.step=0;S.errs={};pickRoom(k);if(k==="roofing")openRoof();render(false);var bb=$("#book");var go=function(){bb.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"})};if(fromPlan){setTimeout(go,2200)}else{go()}setTimeout(function(){var o=$(".opt",panes);if(o)o.focus({preventScroll:true})},RM.matches?0:500)}
+$$("[data-room]").forEach(function(b){b.addEventListener("click",function(){chooseService(b.dataset.room,!!b.closest("#stage"))});
  b.addEventListener("mouseenter",function(){$$('[data-room="'+b.dataset.room+'"]').forEach(function(x){x.classList.add("hot")});if(b.dataset.room==="roofing"){var v=$(".iso .roof");if(v)v.classList.add("hot")}});
  b.addEventListener("mouseleave",function(){$$(".hot").forEach(function(x){x.classList.remove("hot")})});
  b.addEventListener("focus",function(){$$('[data-room="'+b.dataset.room+'"]').forEach(function(x){if(x!==b)x.classList.add("hot")})});
@@ -576,7 +580,7 @@ $$("[data-book]").forEach(function(a){a.addEventListener("click",function(){setT
 function startMotion(){if(RM.matches)return;root.classList.add("motion");
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});$$(".rv").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add("in");else io.observe(el)});
  var hero=$("#heroImg"),stage=$("#stage"),tick=false;
- function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var y=scrollY;if(y<innerHeight*1.2)hero.style.setProperty("--py",(y*.28).toFixed(1)+"px");var r=stage.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight*.75);p=Math.max(0,Math.min(1,p));iso.style.setProperty("--lift",p.toFixed(3));placeRoofHit()})}
+ function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var y=scrollY;if(y<innerHeight*1.2)hero.style.setProperty("--py",(y*.28).toFixed(1)+"px");var r=stage.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight*.75);p=Math.max(0,Math.min(1,p))*.45;iso.style.setProperty("--lift",p.toFixed(3));placeRoofHit()})}
  addEventListener("scroll",onScroll,{passive:true});onScroll();
  stage.addEventListener("pointermove",function(e){var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;iso.classList.add("live");iso.style.setProperty("--rz",(x*22).toFixed(2)+"deg");iso.style.setProperty("--rx",(-y*10).toFixed(2)+"deg");placeRoofHit()});
  stage.addEventListener("pointerleave",function(){iso.classList.remove("live");iso.style.setProperty("--rz","0deg");iso.style.setProperty("--rx","0deg");placeRoofHit()});
@@ -586,7 +590,9 @@ var mbar=$(".mbar");if("IntersectionObserver" in window){new IntersectionObserve
 function lidQuad(lid){var spots=[[0,0],[100,0],[100,100],[0,100]];var marks=spots.map(function(s){var m=document.createElement("i");m.setAttribute("aria-hidden","true");m.style.cssText="position:absolute;left:"+s[0]+"%;top:"+s[1]+"%;width:0;height:0;pointer-events:none;margin:0;padding:0;border:0";lid.appendChild(m);return m});var pts=marks.map(function(m){var r=m.getBoundingClientRect();return {x:r.left,y:r.top}});marks.forEach(function(m){m.remove()});return pts}
 function placeRoofHit(){var lid=$(".iso .roof .lid"),hit=$(".roof-hit"),stage=$("#stage");if(!lid||!hit||!stage)return;var L=lid.getBoundingClientRect(),S=stage.getBoundingClientRect();hit.style.left=(L.left-S.left)+"px";hit.style.top=(L.top-S.top)+"px";hit.style.width=L.width+"px";hit.style.height=L.height+"px";var poly=lidQuad(lid).map(function(p){return ((p.x-L.left)/L.width*100)+"% "+((p.y-L.top)/L.height*100)+"%"}).join(",");hit.style.clipPath=hit.style.webkitClipPath="polygon("+poly+")";var btn=$(".roof-hit button");if(btn)btn.style.clipPath=btn.style.webkitClipPath="polygon("+poly+")"}
 if(RM.matches)iso.style.setProperty("--lift",".62");
-function placeRoofHitSoon(){placeRoofHit();requestAnimationFrame(placeRoofHit);setTimeout(placeRoofHit,400)}placeRoofHitSoon();addEventListener("scroll",placeRoofHitSoon,{passive:true});addEventListener("resize",placeRoofHitSoon);
+function quadOf(el){var w=el.offsetWidth,h=el.offsetHeight;var spots=[[0,0],[w,0],[w,h],[0,h]];var marks=spots.map(function(s){var m=document.createElement("i");m.style.cssText="position:absolute;left:"+s[0]+"px;top:"+s[1]+"px;width:0;height:0;pointer-events:none;margin:0;padding:0;border:0";el.appendChild(m);return m});var pts=marks.map(function(m){var r=m.getBoundingClientRect();return {x:r.left,y:r.top}});marks.forEach(function(m){m.remove()});return pts}
+function placeRoomHits(){var stage=$("#stage");if(!stage)return;var S=stage.getBoundingClientRect();$$(".room-hit").forEach(function(hit){var room=$(".iso .room[data-room="+hit.dataset.room+"]");if(!room)return;var q=quadOf(room);var xs=q.map(function(p){return p.x}),ys=q.map(function(p){return p.y});var L=Math.min.apply(null,xs),T=Math.min.apply(null,ys),W=Math.max.apply(null,xs)-L,H=Math.max.apply(null,ys)-T;if(W<1||H<1)return;hit.style.left=(L-S.left)+"px";hit.style.top=(T-S.top)+"px";hit.style.width=W+"px";hit.style.height=H+"px";var poly=q.map(function(p){return ((p.x-L)/W*100)+"% "+((p.y-T)/H*100)+"%"}).join(",");hit.style.clipPath=hit.style.webkitClipPath="polygon("+poly+")"})}
+function placeRoofHitSoon(){placeRoomHits();placeRoofHit();requestAnimationFrame(placeRoofHit);setTimeout(placeRoofHit,400)}placeRoofHitSoon();addEventListener("scroll",placeRoofHitSoon,{passive:true});addEventListener("resize",placeRoofHitSoon);
 
 render(false);
 (window.requestIdleCallback||function(f){setTimeout(f,200)})(startMotion);
