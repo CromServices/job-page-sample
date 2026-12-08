@@ -1,0 +1,24 @@
+{
+ "slug": "flagship-shop-wrenfield",
+ "kind": "catalogue-flagship",
+ "stem_in_brief": "catalogue-hollin-ceramics",
+ "rebuild_of": "fl-40851473",
+ "business_name": "Wrenfield Ceramics (made up; Hollin collided with a real shop)",
+ "library_palette": "sea-glass",
+ "palette_adjustment": "Brief asked for desert-sand; replaced with sea-glass because earth palettes are out (Nate, 24 Nov 2026). Ink #173A3E and accent #2F5D62 are sea-glass-5 and a darker step of it for AA text.",
+ "surface": "light",
+ "layout": "shop-first",
+ "font": "Epilogue",
+ "motion_modules": [
+  "turntable"
+ ],
+ "figma": {
+  "file": "8BBgV9KELLFhdOdqdnmBzc",
+  "page": "41:2",
+  "boards": [
+   "41:3",
+   "41:160"
+  ],
+  "calls_used": 2
+ }
+}
