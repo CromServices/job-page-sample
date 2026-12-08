@@ -88,8 +88,8 @@ p{margin:0}
 .qsteps li{width:44px;height:8px;border-radius:4px;background:var(--line)}
 .qsteps li.on{background:var(--fill)}
 .qsteps li.done{background:var(--mark);outline:1px solid var(--line2)}
-.deck{position:relative;perspective:1400px;min-height:470px}
-.fc{position:absolute;inset:0 0 auto 0;height:440px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .45s}
+.deck{position:relative;perspective:1400px;-webkit-perspective:1400px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;min-height:470px;overflow:visible}
+.fc{position:absolute;inset:0 0 auto 0;height:440px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .45s}
 .fc .face{position:absolute;inset:0;border-radius:16px;background:#FFFFFF;color:#0A1A4A;border:1px solid #C9D6E8;box-shadow:0 30px 60px -30px var(--shadow);padding:30px 32px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .fc .face::before{content:"";position:absolute;left:0;right:0;top:64px;height:2px;background:#7FD4F5}
 .fc .face.front{background:repeating-linear-gradient(#FFFFFF 0 39px,#E3EDF7 39px 40px);background-position:0 26px}
