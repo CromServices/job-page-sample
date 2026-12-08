@@ -1,5 +1,5 @@
 ---
-slug: flagship-ai-calmquay
+slug: flagship-ai-marlow
 kind: flagship
 industry: apps-saas-ai
 platform_look: nextjs
@@ -9,9 +9,9 @@ font: Space Grotesk
 layout_family: triptych
 status: built, published as a live preview for review (not in the catalogue or bids until Nate says yes)
 ---
-# PROMPT.md: Calmquay, a help desk page where the question pile sorts itself (flagship-ai-calmquay)
+# PROMPT.md: Marlow, a help desk page where the question pile sorts itself (flagship-ai-marlow)
 
-Bespoke emotive prompt for the apps, SaaS and AI catalogue flagship. Calmquay is a made-up business name; the collision check is in NOTES.md.
+Bespoke emotive prompt for the apps, SaaS and AI catalogue flagship. Marlow is a made-up business name; the collision check is in NOTES.md.
 
 ## The build
 
@@ -43,7 +43,7 @@ Client wants customers to feel: relieved, curious, confident, reassured, calm.
 
 Feeling tags: relieved, curious, confident, reassured, calm.
 
-It is late and a shop owner opens the support inbox expecting the same pile as yesterday. The first screen exhales: deep midnight blue, a big plain line, "Your inbox, sorted before you open it.", and beside it a loose pile of real customer questions tilted at different depths like paper slips in dark water. They settle, and three of them lift out, glide down through a thin blue slot and lay themselves flat as answered rows, each with a reply. Scroll on and the whole pile sorts: seven questions arc across into Answered with the page each answer came from, and the two that need a person drift to a separate lane with a soft violet edge. Nothing flashes, nothing blinks, no robot imagery. Mint appears only where you act.
+It is late and a shop owner opens the support inbox expecting the same pile as yesterday. The first screen exhales: deep midnight blue, a big plain line, "Your inbox, sorted before you open it.", and beside it a short, readable pile of five real customer questions, tilted a little and settling into place like paper slips laid down. Nothing overlaps and nothing is cut off. Scroll on and the one sort happens: nine questions leave the Inbox column one at a time and travel straight along the gap into Answered, each arriving with its reply and the page it came from; the last two, the ones that need a person, travel under the answered list and into a violet "Passed to you" panel that fades in as the first of them arrives. Nothing flashes, nothing blinks, no robot imagery. Mint appears only where you act.
 
 **Your inbox, sorted before you open it.**
 
@@ -51,11 +51,11 @@ It is late and a shop owner opens the support inbox expecting the same pile as y
 
 #### First view — relieved
 Inner voice: Oh. The pile is already getting smaller.
-Levers: dark night-shift calm, a 72px headline, the tilted 3D pile beside it settling in, three cards sorting into Answered on load, one mint button "Book a walkthrough".
+Levers: dark night-shift calm, a 72px headline, a five-card readable pile settling in beside it (no sort here), one mint button "Book a walkthrough".
 
 #### The sort — curious
 Inner voice: Wait, which ones did it keep for me, and why?
-Levers: the pinned triptych (Inbox, slot, Answered, Passed to you), cards arcing through the slot with tilt and blur easing out, faint ghosts left behind, the "From:" chip on each answer, the Raw inbox / Sorted switch.
+Levers: the pinned triptych (Inbox, slot, Answered, Passed to you), cards travelling along the gap and never over landed cards, faint ghosts left behind, the "From:" chip on each answer (tap or hover), the Raw inbox / Sorted switch, a Passed to you panel that appears with its first card.
 
 #### How it answers — confident
 Inner voice: Every reply points at a page I wrote. That's mine to control.
@@ -81,7 +81,7 @@ Space Grotesk at 400, 500 and 700 (self-hosted variable file). Five sizes at 144
 
 ## Motion
 
-Added in code after the Figma layout, self-hosted in motion/ (no CDN, no Spline): kernel plus reveal, scroll-story and flow-cards, 1.8 KB gzipped JS and 0.3 KB CSS. The sorted state is the default markup; the script moves each card back onto its pile pose (3D translateZ, rotateX 8deg, rotation and blur) and plays it forward: on load the pile settles (900 ms, 60 ms stagger) and three hero cards sort over 1800 ms from 600 ms; the sort section pins for 200% of a viewport on desktop (when the window is at least 860 px tall) and scroll progress drives the nine cards (card i starts at i/9 x 0.7, takes 0.3, easeInOutCubic, arc through the slot, reply fades in on arrival, ghost fades to 12%). Phone: six cards, no pinning, scroll-driven. Reduced motion or ?motion=off: the sorted state, no pinning, no settle, no auto-sort; the 3D pile still renders statically.
+Added in code after the Figma layout, self-hosted in motion/ (no CDN, no Spline): kernel plus reveal, scroll-story and flow-cards, about 2.4 KB gzipped JS and 0.3 KB CSS. The sorted state is the default markup. The hero only settles (900 ms, 90 ms stagger, CSS). The one sort lives in the sort section: the script puts each answered card back on its inbox pose (3D translateZ, rotateX 6deg, small rotation) and plays it forward as scroll progress. Each card follows its own path, chosen so it never crosses a card that has already landed: along the row and through the gap into Answered, or, for the two passed cards, under the answered list and up into the Passed to you panel, which fades and grows in when its first card is arriving. Desktop pins the sort for 200% of a viewport when the window is at least 900 px tall; otherwise, and on phone, it runs on plain scroll. Phone: six cards (four answered, two passed, matching the heading), landing bottom-up so they never cross each other. Reduced motion or ?motion=off: the sorted state with the 3D styling kept static, no pinning, no settle.
 
 ## Source
 
