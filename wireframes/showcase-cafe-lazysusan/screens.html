@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Cafe | Brunch, coffee and order-ahead pickup, with table bookings (sample)</title>
+<title>The Corner Tin | Brunch, coffee and order-ahead pickup, with table bookings (sample)</title>
 <meta name="description" content="Order brunch and coffee ahead for pickup, filter the menu by vegan, vegetarian, gluten-free and dairy-free, or book a table.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/gabarito-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -287,6 +287,7 @@ p{margin:0}
  .dmid{padding:0 20px}
  .dfoot{padding:14px 20px 20px}
 }
+@media (max-width:430px){.hin{gap:6px}.brand{font-size:16px;gap:6px;font-stretch:100%}.brand svg{width:22px;height:22px}.toggle{padding:0 8px 0 4px}.menu{padding:0 10px}}
 </style>
 </head>
 <body data-library-palette="mango-tango">
@@ -305,7 +306,7 @@ p{margin:0}
 <a class="skip" href="#main">Skip to the menu and booking</a>
 <header class="hdr">
  <div class="wrap"><div class="max hin">
-  <a class="brand" href="#top" aria-label="Your Cafe, back to top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Your Cafe</a>
+  <a class="brand" href="#top" aria-label="The Corner Tin, back to top"><svg aria-hidden="true"><use href="#i-logo"/></svg>The Corner Tin</a>
   <nav class="nav" id="nav" aria-label="Main">
    <a href="#menu-sec">Menu</a>
    <a href="#book">Book a table</a>
@@ -376,7 +377,7 @@ p{margin:0}
    <aside class="tcol" id="tcol" aria-labelledby="h-order">
     <div class="ticket" id="ticket" data-feeling="reassured" tabindex="-1">
      <div class="thead"><h2 id="h-order">Your order</h2><button class="dx tclose" type="button" id="tclose" aria-label="Close your order"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-     <p class="tsub">For pickup from Your Cafe</p>
+     <p class="tsub">For pickup from The Corner Tin</p>
      <div id="tbody"></div>
     </div>
    </aside>
@@ -388,7 +389,7 @@ p{margin:0}
  <div class="max">
   <div class="shead rv"><h2 id="h-book">Book a table</h2><p>Tell us how many, pick a day and a free time. We hold tables for 15 minutes.</p></div>
   <div class="blay">
-   <figure class="bphoto" style="margin:0"><img src="img/table-640.webp" srcset="img/table-640.webp 640w, img/table-1024.webp 1024w" sizes="(max-width:980px) 92vw, 45vw" width="1024" height="742" loading="lazy" decoding="async" alt="A round terrazzo table for four by a tall window, white bentwood chairs, a carafe of water and a small vase of flowers"><figcaption>Window tables seat up to four. Larger groups sit at the long table.</figcaption></figure>
+   <figure class="bphoto" style="margin:0"><img src="img/table-640.webp" srcset="img/table-640.webp 640w, img/table-1024.webp 1024w" sizes="(max-width:980px) 92vw, 45vw" width="1024" height="742" loading="lazy" decoding="async" alt="A round terrazzo table for four by a tall window, white bentwood chairs, a carafe of water and a small vase of flowers"></figure>
    <div class="bform" id="bform"></div>
   </div>
  </div>
@@ -403,7 +404,7 @@ p{margin:0}
    <div><h3>Get in touch</h3><ul class="fl2"><li><a href="tel:0000000000">0000 000 000</a></li><li>Your email address</li></ul></div>
    <div><h3>On this page</h3><ul class="fl2"><li><a href="#menu-sec">Order ahead</a></li><li><a href="#book">Book a table</a></li><li><a href="#spin">Spin the table</a></li></ul></div>
   </div>
-  <div class="fbase"><span>&copy; Your Cafe</span><span>ABN 00 000 000 000</span><span>No reviews yet</span></div>
+  <div class="fbase"><span>&copy; The Corner Tin</span><span>ABN 00 000 000 000</span><span>No reviews yet</span></div>
  </div>
 </footer>
 
@@ -493,7 +494,7 @@ function renderTicket(){var el=$("#tbody"),P=pickup();
  h+='<div class="form">'+fld("t-name","Name for the order",T.name,"text",false,'autocomplete="name"',T.errs.name)+fld("t-phone","Mobile",T.phone,"tel",false,'autocomplete="tel" inputmode="tel"',T.errs.phone)+'<div><label for="t-note">Note for the kitchen <span>(optional)</span></label><textarea id="t-note" maxlength="140">'+esc(T.note)+'</textarea></div><button class="btn" type="button" data-place>Place order \u00b7 '+money(total())+"</button></div>";
  el.innerHTML=h;printKey=null}
 function readT(){var a=$("#t-name"),b=$("#t-phone"),c=$("#t-note");if(a)T.name=a.value;if(b)T.phone=b.value;if(c)T.note=c.value}
-function icsFile(name,title,where,d,h,m,dur){var s=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate()),e=new Date(d);e.setHours(h,m+dur,0,0);var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Your Cafe//Showcase//EN","BEGIN:VEVENT","UID:"+name+"-"+s+p2(h)+p2(m)+"@yourcafe","DTSTAMP:"+s+"T000000","DTSTART:"+s+"T"+p2(h)+p2(m)+"00","DTEND:"+e.getFullYear()+p2(e.getMonth()+1)+p2(e.getDate())+"T"+p2(e.getHours())+p2(e.getMinutes())+"00","SUMMARY:"+title,"LOCATION:"+where,"END:VEVENT","END:VCALENDAR"].join("\r\n");var u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download=name+".ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+function icsFile(name,title,where,d,h,m,dur){var s=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate()),e=new Date(d);e.setHours(h,m+dur,0,0);var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//The Corner Tin//Showcase//EN","BEGIN:VEVENT","UID:"+name+"-"+s+p2(h)+p2(m)+"@yourcafe","DTSTAMP:"+s+"T000000","DTSTART:"+s+"T"+p2(h)+p2(m)+"00","DTEND:"+e.getFullYear()+p2(e.getMonth()+1)+p2(e.getDate())+"T"+p2(e.getHours())+p2(e.getMinutes())+"00","SUMMARY:"+title,"LOCATION:"+where,"END:VEVENT","END:VCALENDAR"].join("\r\n");var u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download=name+".ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
 var PH=/^\d{8,12}$/;
 $("#tbody").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;readT();
  if(b.dataset.inc||b.dataset.dec){var k=b.dataset.inc||b.dataset.dec,l=cart.filter(function(x){return x.key===k})[0];if(!l)return;var name=byId(l.id).name;if(b.dataset.inc)l.qty=Math.min(20,l.qty+1);else{l.qty--;if(!l.qty){cart=cart.filter(function(x){return x!==l});toast("Removed "+name)}}persist();renderTicket();syncCount();var f=$('[data-'+(b.dataset.inc?"inc":"dec")+'="'+k.replace(/"/g,'\\"')+'"]');(f||$("#ticket")).focus();return}
@@ -502,7 +503,7 @@ $("#tbody").addEventListener("click",function(e){var b=e.target.closest("button"
   if(Object.keys(T.errs).length){renderTicket();var f2=$("#tbody [aria-invalid=true]")||$("#tbody .err");if(f2){if(!f2.matches("input"))f2.setAttribute("tabindex","-1");f2.focus()}return}
   var when,d=P.day,hh,mm;if(T.pick==="asap"){var n=new Date(Date.now()+15*60000);hh=n.getHours();mm=n.getMinutes();when="in about 15 minutes, around "+hm(hh,mm);d=new Date(n.toDateString())}else{var s=P.slots.filter(function(x){return x.k===T.pick})[0];hh=s.h;mm=s.m;when="at "+hm(hh,mm)+" "+(P.label==="today"?"today":P.label==="tomorrow"?"tomorrow":"on "+P.label)}
   T.done={ref:"Order "+(100+Math.floor(Math.random()*900)),when:when,name:T.name.trim(),phone:T.phone.trim(),d:d,h:hh,m:mm,lines:cart.length};cart=[];persist();syncCount();renderTicket();$("#orderDone").focus();return}
- if(b.hasAttribute("data-oics")){var D=T.done;icsFile("pickup-your-cafe","Pickup, Your Cafe","Your Cafe",D.d,D.h,D.m,15);$("#oicsmsg").textContent="Calendar file saved to your device.";return}
+ if(b.hasAttribute("data-oics")){var D=T.done;icsFile("pickup-your-cafe","Pickup, The Corner Tin","The Corner Tin",D.d,D.h,D.m,15);$("#oicsmsg").textContent="Calendar file saved to your device.";return}
  if(b.hasAttribute("data-onew")){T={pick:null,name:T.done.name,phone:T.done.phone,note:"",errs:{},done:null};renderTicket();$("#ticket").focus();return}
 });
 /* phone order sheet */
@@ -583,7 +584,7 @@ $("#bform").addEventListener("click",function(e){var b=e.target.closest("button"
  if(b.hasAttribute("data-bconfirm")){B.errs={};if(B.day===null)B.errs.day="Choose a day.";else if(B.time===null)B.errs.time="Choose a time.";if(!B.name.trim())B.errs.name="Enter a name for the booking.";var ph=B.phone.replace(/[\s()+-]/g,"");if(!ph)B.errs.phone="Enter your mobile so we can confirm.";else if(!PH.test(ph))B.errs.phone="Use 8 to 12 digits for the mobile number.";if(B.email.trim()&&!EM.test(B.email.trim()))B.errs.email="That email is missing part of the address, for example name@example.com.";
   if(Object.keys(B.errs).length){renderBook();var f2=$("#bform [aria-invalid=true]")||$("#bform .err");if(f2){if(!f2.matches("input"))f2.setAttribute("tabindex","-1");f2.focus()}return}
   var day=DAYS[B.day];B.done={size:B.size,when:dayLabel(day,true)+" at "+hm(Math.floor(B.time/60),B.time%60),phone:B.phone.trim(),d:day.d,h:Math.floor(B.time/60),m:B.time%60};renderBook();$("#bookDone").focus();return}
- if(b.hasAttribute("data-bics")){var D=B.done;icsFile("table-your-cafe","Table for "+D.size+", Your Cafe","Your Cafe",D.d,D.h,D.m,90);$("#bicsmsg").textContent="Calendar file saved to your device.";return}
+ if(b.hasAttribute("data-bics")){var D=B.done;icsFile("table-your-cafe","Table for "+D.size+", The Corner Tin","The Corner Tin",D.d,D.h,D.m,90);$("#bicsmsg").textContent="Calendar file saved to your device.";return}
  if(b.hasAttribute("data-bchange")){B.done=null;renderBook();var t=$('[data-time="'+B.time+'"]');(t||$("#b-name")).focus();return}
  if(b.hasAttribute("data-bcancel")){B.done=null;B.cancelled=true;renderBook();$("#bookCancelled").focus();return}
  if(b.hasAttribute("data-bagain")){B.cancelled=false;B.day=null;B.time=null;renderBook();$('[data-size="'+B.size+'"]').focus();return}
