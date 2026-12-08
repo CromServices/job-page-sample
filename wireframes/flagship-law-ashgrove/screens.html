@@ -193,10 +193,17 @@ html.foot-in-view .chat-bubble,html.foot-in-view .chat.is-float{visibility:hidde
   .chat-slot{height:640px}
   .chat-bubble{width:56px;height:56px;min-height:56px;padding:0;justify-content:center;right:12px;bottom:12px}
   #path,#questions{padding-right:48px}
-  .who,#book,footer{padding-right:72px}
+  .who,#book{padding-right:72px}
+  footer nav{gap:12px}
   .chat-bubble span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 }
 /* advisor open items 8 Dec (b): 320-wide header. Cause: the one-line brand, the language switch and the 48px menu button plus 24px side padding and 12px gaps need about 349px, so the row pushed past the viewport and squeezed the menu button to 34px. Below 351px the header uses 10px side padding, 6px gaps, a 15px brand and no shrinking, so the menu button keeps its 48px. */
+/* fix6 8 Dec: 1024 EN header. "How it works" and the header booking button wrapped; keep them on one line with nowrap and slightly tighter header gaps between 1006 and 1099px. */
+@media (min-width:1006px) and (max-width:1099px){
+  .top .nav a,.top .btn{white-space:nowrap}
+  .top .nav{gap:20px}
+  .top .wrap{gap:20px}
+}
 @media (max-width:389px){
   .top .wrap{padding:0 10px;gap:6px}
   .top .wrap>*{flex-shrink:0}
