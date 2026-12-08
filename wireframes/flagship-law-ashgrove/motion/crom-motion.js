@@ -54,7 +54,7 @@ export const drawPath = { name: "draw-path", init(el, o, ctx) {
     if (len >= L - 1 && !el.classList.contains("arrived")) { el.classList.add("arrived"); emit(el, "done"); }
   }
   layout();
-  if (ctx.reduced) { el.classList.add("arrived"); steps.forEach((s) => s.classList.add("lit")); ink.style.strokeDashoffset = 0; return {}; }
+  if (ctx.reduced) { el.classList.add("arrived"); steps.forEach((s) => s.classList.add("lit")); ink.style.strokeDashoffset = 0; const again = () => { layout(); ink.style.strokeDashoffset = 0; }; addEventListener("resize", again, { passive: true }); if (document.fonts) document.fonts.ready.then(again); return { destroy() { removeEventListener("resize", again); } }; }
   let cur = 0, loaded = false, raf = 0, seen = true;
   const first = () => (nodeY[0] || L) - Y0;
   const target = () => Math.max(loaded ? first() : 0, storyProgress(el, o.line || 0.62).y - Y0);
