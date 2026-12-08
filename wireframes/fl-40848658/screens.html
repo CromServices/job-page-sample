@@ -386,6 +386,8 @@ html.no-js img[data-lz],html.no-js img[data-hero]{display:none}
  @keyframes load-settle{from{transform:scale(1.16)}to{transform:scale(1)}}
  .hero img,.wide img,.gal .main img{animation:load-settle 3s cubic-bezier(.25,.1,.25,1) both}
 }
+/* narrow phones (<=380px): tighten header spacing so the account and cart icons stay on screen */
+@media (max-width:380px){header.top .wrap{width:calc(100% - 16px);gap:4px}.brand{gap:4px}nav.main a{padding:0 2px}.tools .tbtn{padding:0 6px}}
 </style>
 </head>
 <body data-view="home" data-library-palette="steel-sky">
