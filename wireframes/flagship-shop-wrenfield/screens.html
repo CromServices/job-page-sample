@@ -56,7 +56,7 @@ button, input { font: inherit; color: inherit; }
 .stage-col { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 16px; }
 .tt { width: 100%; aspect-ratio: 1 / 1; background: var(--stage); border-radius: 8px; }
 .tt > img, .tt > .tt-canvas { border-radius: 8px; }
-.stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
+.stage-foot { align-items: center; justify-content: flex-start; gap: 16px; }
 .tt-hint { font-size: var(--fs-s); font-weight: 500; color: var(--ink-2); }
 .tt-angles { gap: 8px; flex-wrap: wrap; }
 .chip { min-height: 48px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--field); background: #FFFFFF; color: var(--ink); font-size: var(--fs-s); font-weight: 500; cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
@@ -165,6 +165,14 @@ input[type="search"], input[type="text"], input[type="email"], input[type="passw
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .btn:hover, .btn:active, .chip:active { transform: none; }
 }
+
+/* Touch-only usage hint: shown only on coarse touch screens, only while motion runs. */
+.swipe-hint { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  html:not(.motion-reduced) .swipe-hint { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: var(--fs-s); font-weight: 500; color: var(--ink-2); }
+  html:not(.motion-reduced) .stage-foot { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { .swipe-hint { display: none !important; } }
 </style>
 </head>
 <body data-library-palette="sea-glass" data-surface="light" data-layout="shop-first">
@@ -191,6 +199,7 @@ input[type="search"], input[type="text"], input[type="email"], input[type="passw
         </picture>
       </div>
       <div class="stage-foot">
+        <p class="tt-hint swipe-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/><path d="M4 12a8 8 0 0 0 2.6 5.9"/></svg><span>Swipe to turn</span></p>
         <div class="tt-angles" id="angles" role="group" aria-label="Choose a view">
           <button class="chip" type="button" data-deg="0" aria-pressed="false">Front</button>
           <button class="chip" type="button" data-deg="90" aria-pressed="false">Side</button>
@@ -233,38 +242,38 @@ input[type="search"], input[type="text"], input[type="email"], input[type="passw
     </div>
     <ul class="grid" id="grid">
       <li class="card" data-type="Mugs" data-colour="Sea glass" data-name="sea glass mug">
-        <a class="card-link" href="#piece" data-piece="mug" aria-label="Sea glass mug View">
-          <span class="card-photo"><img class="a" src="img/mug-a-400.webp" srcset="img/mug-a-400.webp 400w, img/mug-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Sea glass mug, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/mug-b-400.webp" srcset="img/mug-b-400.webp 400w, img/mug-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+        <a class="card-link" href="#piece" data-piece="mug">
+          <span class="card-photo"><img class="a" src="img/mug-a-400.webp" srcset="img/mug-a-400.webp 400w, img/mug-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="b" src="img/mug-b-400.webp" srcset="img/mug-b-400.webp 400w, img/mug-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
           <span class="card-meta"><span class="card-name">Sea glass mug</span><span class="card-go">View</span></span>
         </a>
       </li>
       <li class="card" data-type="Bowls" data-colour="Cream" data-name="cream bowl">
-        <a class="card-link" href="#piece" data-piece="bowl" aria-label="Cream bowl View">
-          <span class="card-photo"><img class="a" src="img/bowl-a-400.webp" srcset="img/bowl-a-400.webp 400w, img/bowl-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Cream bowl, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/bowl-b-400.webp" srcset="img/bowl-b-400.webp 400w, img/bowl-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+        <a class="card-link" href="#piece" data-piece="bowl">
+          <span class="card-photo"><img class="a" src="img/bowl-a-400.webp" srcset="img/bowl-a-400.webp 400w, img/bowl-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="b" src="img/bowl-b-400.webp" srcset="img/bowl-b-400.webp 400w, img/bowl-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
           <span class="card-meta"><span class="card-name">Cream bowl</span><span class="card-go">View</span></span>
         </a>
       </li>
       <li class="card" data-type="Plates" data-colour="Charcoal" data-name="charcoal side plate">
-        <a class="card-link" href="#piece" data-piece="plate" aria-label="Charcoal side plate View">
-          <span class="card-photo"><img class="a" src="img/plate-a-400.webp" srcset="img/plate-a-400.webp 400w, img/plate-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Charcoal side plate, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/plate-b-400.webp" srcset="img/plate-b-400.webp 400w, img/plate-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+        <a class="card-link" href="#piece" data-piece="plate">
+          <span class="card-photo"><img class="a" src="img/plate-a-400.webp" srcset="img/plate-a-400.webp 400w, img/plate-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="b" src="img/plate-b-400.webp" srcset="img/plate-b-400.webp 400w, img/plate-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
           <span class="card-meta"><span class="card-name">Charcoal side plate</span><span class="card-go">View</span></span>
         </a>
       </li>
       <li class="card" data-type="Vases" data-colour="Sea glass" data-name="sea glass vase">
-        <a class="card-link" href="#piece" data-piece="vase" aria-label="Sea glass vase View">
-          <span class="card-photo"><img class="a" src="img/vase-a-400.webp" srcset="img/vase-a-400.webp 400w, img/vase-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Sea glass vase, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/vase-b-400.webp" srcset="img/vase-b-400.webp 400w, img/vase-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+        <a class="card-link" href="#piece" data-piece="vase">
+          <span class="card-photo"><img class="a" src="img/vase-a-400.webp" srcset="img/vase-a-400.webp 400w, img/vase-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="b" src="img/vase-b-400.webp" srcset="img/vase-b-400.webp 400w, img/vase-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
           <span class="card-meta"><span class="card-name">Sea glass vase</span><span class="card-go">View</span></span>
         </a>
       </li>
       <li class="card" data-type="Jugs" data-colour="Cream" data-name="cream jug">
-        <a class="card-link" href="#piece" data-piece="jug" aria-label="Cream jug View">
-          <span class="card-photo"><img class="a" src="img/jug-a-400.webp" srcset="img/jug-a-400.webp 400w, img/jug-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Cream jug, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/jug-b-400.webp" srcset="img/jug-b-400.webp 400w, img/jug-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+        <a class="card-link" href="#piece" data-piece="jug">
+          <span class="card-photo"><img class="a" src="img/jug-a-400.webp" srcset="img/jug-a-400.webp 400w, img/jug-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="b" src="img/jug-b-400.webp" srcset="img/jug-b-400.webp 400w, img/jug-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
           <span class="card-meta"><span class="card-name">Cream jug</span><span class="card-go">View</span></span>
         </a>
       </li>
       <li class="card" data-type="Planters" data-colour="Charcoal" data-name="charcoal planter">
-        <a class="card-link" href="#piece" data-piece="planter" aria-label="Charcoal planter View">
-          <span class="card-photo"><img class="a" src="img/planter-a-400.webp" srcset="img/planter-a-400.webp 400w, img/planter-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Charcoal planter, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/planter-b-400.webp" srcset="img/planter-b-400.webp 400w, img/planter-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+        <a class="card-link" href="#piece" data-piece="planter">
+          <span class="card-photo"><img class="a" src="img/planter-a-400.webp" srcset="img/planter-a-400.webp 400w, img/planter-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="b" src="img/planter-b-400.webp" srcset="img/planter-b-400.webp 400w, img/planter-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
           <span class="card-meta"><span class="card-name">Charcoal planter</span><span class="card-go">View</span></span>
         </a>
       </li>
