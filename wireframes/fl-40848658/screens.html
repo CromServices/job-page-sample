@@ -388,11 +388,16 @@ html.no-js img[data-lz],html.no-js img[data-hero]{display:none}
 }
 /* narrow phones (<=380px): tighten header spacing so the account and cart icons stay on screen */
 @media (max-width:380px){header.top .wrap{width:calc(100% - 16px);gap:4px}.brand{gap:4px}nav.main a{padding:0 2px}.tools .tbtn{padding:0 6px}}
+/* narrow phones: keep You may also like product names on one line */
+@media (max-width:380px){.more-list .nm{white-space:nowrap}}
+/* phone product: extra scroll room so Post review clears the sticky header at the page bottom */
+.ptail{display:none}
+@media (max-width:760px){body[data-view=product] .ptail{display:block;height:0;margin-bottom:-48px}}
 </style>
 </head>
 <body data-view="home" data-library-palette="steel-sky">
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce">Free shipping on orders over $75</div>
+<div class="announce" role="region" aria-label="Shipping offer">Free shipping on orders over $75</div>
 <header class="top"><div class="wrap">
  <a class="brand" href="?view=home" data-go="home"><span class="disc" aria-hidden="true"></span><b>Suntrace</b><small>by True Form</small></a>
  <nav class="main" aria-label="Main">
@@ -503,6 +508,7 @@ html.no-js img[data-lz],html.no-js img[data-hero]{display:none}
   </div>
  </div></section>
  <section class="sec"><div class="wrap more"><h2>You may also like</h2><ul class="more-list" id="more-grid"></ul></div></section>
+<div class="ptail" aria-hidden="true"></div>
 </div>
 
 <!-- CHECKOUT -->
@@ -766,10 +772,10 @@ $("signup").addEventListener("submit",function(e){e.preventDefault();var a=bad("
  S.user={name:$("su-name").value.trim(),email:$("su-email").value.trim()};$("signup").reset();renderAccount();$("acct-h").focus();live("Account created.")});
 $("trackf").addEventListener("submit",function(e){e.preventDefault();var no=$("tk-no").value.trim().toUpperCase();var o=S.orders.filter(function(x){return x.id===no})[0];var a=bad("tk-no","te-no",!o),b=bad("tk-email","te-email",!EM.test($("tk-email").value.trim()));if(a||b){$("tk-out").innerHTML="";firstErr(["tk-no","tk-email"]);return}
  $("tk-out").innerHTML=trackHTML(o);live("Order "+o.id+" found.")});
-/* phone sticky Buy now bar: hidden while the review form is on screen, so it never covers Post review */
-var RFIN=false;
-function stickySync(){var s=$("sticky");s.hidden=(S.view!=="product")||(RFIN&&matchMedia("(max-width:760px)").matches)}
-if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){RFIN=e.isIntersecting});stickySync()},{threshold:0}).observe($("rform"))}
+/* phone sticky Buy now bar: hidden only while the Post review button is on screen, unless You may also like is on screen */
+var BTNON=false,MOREON=false;
+function stickySync(){var s=$("sticky");s.hidden=(S.view!=="product")||(BTNON&&!MOREON&&matchMedia("(max-width:760px)").matches)}
+if("IntersectionObserver" in window){var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.id==="r-post")BTNON=e.isIntersecting;else MOREON=e.isIntersecting});stickySync()},{threshold:0});sio.observe($("r-post"));var msec=document.querySelector(".more").closest("section");if(msec)sio.observe(msec)}
 matchMedia("(max-width:760px)").addEventListener("change",stickySync);
 route(location.search,false);refresh();lzScan();
 })();
