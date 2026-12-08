@@ -76,16 +76,16 @@ p{margin:0}
 .motion .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .motion .rv.in{opacity:1;transform:none}
 /* lazy susan */
-.spin{background:var(--surface);overflow:hidden}
+.spin{background:var(--surface);overflow:visible}
 .susan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.stage{position:relative;height:clamp(380px,40vw,560px);perspective:1100px;perspective-origin:50% 0%;touch-action:pan-y;cursor:grab;border-radius:20px;outline-offset:6px}
+.stage{position:relative;height:clamp(380px,40vw,560px);perspective:1100px;-webkit-perspective:1100px;perspective-origin:50% 0%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;touch-action:pan-y;cursor:grab;border-radius:20px;outline-offset:6px;overflow:visible}
 .stage:active{cursor:grabbing}
-.disk{position:absolute;left:50%;top:50%;width:var(--d,620px);height:var(--d,620px);margin:calc(var(--d,620px)/-2) 0 0 calc(var(--d,620px)/-2);border-radius:50%;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(var(--a,0deg));background:#E9EBEC url(img/terrazzo-480.webp) center/38% repeat;box-shadow:0 0 0 14px rgba(255,255,255,.65),0 60px 80px -30px var(--shadow);transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+.disk{position:absolute;left:50%;top:50%;width:var(--d,620px);height:var(--d,620px);margin:calc(var(--d,620px)/-2) 0 0 calc(var(--d,620px)/-2);border-radius:50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(var(--a,0deg));background:#E9EBEC url(img/terrazzo-480.webp) center/38% repeat;box-shadow:0 0 0 14px rgba(255,255,255,.65),0 60px 80px -30px var(--shadow);transition:transform .7s cubic-bezier(.2,.75,.2,1)}
 .disk.drag{transition:none}
-.plate{position:absolute;left:50%;top:50%;width:var(--p,170px);height:var(--p,170px);margin:calc(var(--p,170px)/-2) 0 0 calc(var(--p,170px)/-2);border-radius:50%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.75,.2,1),filter .4s}
+.plate{position:absolute;left:50%;top:50%;width:var(--p,170px);height:var(--p,170px);margin:calc(var(--p,170px)/-2) 0 0 calc(var(--p,170px)/-2);border-radius:50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.75,.2,1)}
 .plate img{width:100%;height:100%;border-radius:50%;box-shadow:0 18px 22px -10px rgba(36,16,27,.35);pointer-events:none}
 .plate.front{filter:none}
-.plate:not(.front){filter:saturate(.85) brightness(.97)}
+.plate:not(.front){filter:none}
 .sinfo{min-height:300px}
 .sinfo .kick{font-size:15px;font-weight:700;color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
 .sinfo h3{font-size:clamp(30px,3vw,44px);margin-top:8px}
@@ -535,7 +535,7 @@ dlg.addEventListener("keydown",function(e){if(!O)return;if(e.key==="Escape"){e.p
 var SP=["avo","shak","pan","gran","bene","quin","fw","mat"],N=SP.length,STEP=360/N,disk=$("#disk"),stage=$("#stage"),A=90,S=0,front=0;
 disk.innerHTML=SP.map(function(id,i){var m=byId(id);return'<div class="plate" data-plate="'+i+'"><img data-src="img/'+m.img+'-480.webp" data-srcset="img/'+m.img+'-240.webp 240w, img/'+m.img+'-480.webp 480w" sizes="170px" width="480" height="480" loading="lazy" decoding="async" alt=""></div>'}).join("");
 function loadPlates(){$$("img[data-src]",disk).forEach(function(im){im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute("data-src");im.removeAttribute("data-srcset")})}
-if("IntersectionObserver" in window){var pio=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){loadPlates();pio.disconnect()}},{rootMargin:"60px 0px"});pio.observe(stage)}else loadPlates();
+loadPlates();
 function layout(){var d=disk.offsetWidth,p=$(".plate",disk).offsetWidth,R=d/2-p/2-10;$$(".plate",disk).forEach(function(el,i){var th=i*STEP*Math.PI/180;el.dataset.x=(Math.cos(th)*R).toFixed(1);el.dataset.y=(Math.sin(th)*R).toFixed(1)});place()}
 function norm(a){return((a%360)+360)%360}
 function place(){var tot=A+S;front=((Math.round((90-tot)/STEP)%N)+N)%N;disk.style.setProperty("--a",tot+"deg");$$(".plate",disk).forEach(function(el,i){var on=i===front;el.classList.toggle("front",on);el.style.transform="translate("+el.dataset.x+"px,"+el.dataset.y+"px) translateZ("+(on?34:0)+"px) scale("+(on?1.14:1)+")"});info()}
