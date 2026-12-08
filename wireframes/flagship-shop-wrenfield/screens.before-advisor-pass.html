@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrenfield Ceramics | Turn it over. Then take it home. (sample)</title>
+<meta name="description" content="Everyday ceramics you can turn over and look at from every side before you buy.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/epilogue-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/turn/d-04.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/turn/m-03.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="motion/crom-motion.css">
+<style>
+@font-face { font-family: 'Epilogue'; src: url('fonts/epilogue-var.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+:root {
+  --surface: #F2FFF9; --surface-2: #C7F2E3; --stage: #E0E3E2;
+  --ink: #173A3E; --ink-2: #3D5C5A; --accent: #2F5D62; --cta-bg: #2F5D62; --on-dark: #FFFFFF;
+  --line: #A9D3C7; --field: #5E8984;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fs-s: 14px; --fs-b: 18px; --fs-m: 22px; --fs-l: 30px; --fs-xl: clamp(40px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: 'Epilogue', system-ui, sans-serif; font-size: var(--fs-b); line-height: 1.5; font-weight: 400; }
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-l); }
+h3 { font-size: var(--fs-m); letter-spacing: -0.01em; }
+.note h2 { font-size: var(--fs-m); letter-spacing: -0.01em; }
+p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 16px; top: -64px; background: var(--ink); color: var(--on-dark); padding: 8px 16px; border-radius: 6px; z-index: 10; }
+.skip:focus { top: 16px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 120px; }
+/* header */
+.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap; }
+.brand { font-size: var(--fs-m); font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }
+.nav a, .bag { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 6px; color: var(--ink); text-decoration: none; font-weight: 500; background: none; border: 0; cursor: pointer; }
+.nav a:hover, .bag:hover { background: var(--surface-2); }
+.bag-n { display: inline-block; }
+.bag-n.tick { animation: tick 160ms var(--ease); }
+@keyframes tick { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 6px; border: 2px solid var(--cta-bg); background: var(--cta-bg); color: var(--on-dark); font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 150ms var(--ease), box-shadow 150ms var(--ease); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 16px rgba(23, 58, 62, 0.16); }
+.btn:active { transform: scale(0.96); box-shadow: none; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.quiet { font-weight: 500; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 48px; }
+/* showroom (hero): sticky stage, scroll turns the piece */
+.showroom .wrap { display: grid; grid-template-columns: 640px 1fr; gap: 64px; align-items: start; }
+.stage-col { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 16px; }
+.tt { width: 100%; aspect-ratio: 1 / 1; background: var(--stage); border-radius: 8px; }
+.tt > img, .tt > .tt-canvas { border-radius: 8px; }
+.stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
+.tt-hint { font-size: var(--fs-s); font-weight: 500; color: var(--ink-2); }
+.tt-angles { gap: 8px; flex-wrap: wrap; }
+.chip { min-height: 48px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--field); background: #FFFFFF; color: var(--ink); font-size: var(--fs-s); font-weight: 500; cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.chip:hover { border-color: var(--accent); }
+.chip:active { transform: scale(0.96); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-dark); }
+.copy-col { display: flex; flex-direction: column; }
+.hero-copy { min-height: min(calc(100vh - 80px), 820px); display: flex; flex-direction: column; justify-content: center; gap: 32px; padding: 32px 0 64px; }
+.lede { font-size: var(--fs-m); color: var(--ink-2); max-width: 24ch; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.notes { list-style: none; margin: 0; padding: 0 0 96px; }
+.note { min-height: min(40vh, 360px); display: flex; flex-direction: column; justify-content: center; gap: 16px; border-top: 1px solid var(--line); padding: 48px 0; }
+.note p { color: var(--ink-2); max-width: 36ch; }
+/* sections */
+.section { padding: 96px 0; }
+.band { background: var(--surface-2); }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+.head p { color: var(--ink-2); }
+/* shop */
+.tools { display: grid; gap: 24px; margin-bottom: 48px; }
+.search { display: flex; flex-direction: column; gap: 8px; max-width: 560px; }
+.search label, .group-label, .field label { font-size: var(--fs-s); font-weight: 500; color: var(--ink-2); }
+input[type="search"], input[type="text"], input[type="email"], input[type="password"] { width: 100%; min-height: 56px; padding: 0 16px; border: 1px solid var(--field); border-radius: 6px; background: #FFFFFF; }
+.filters { display: flex; flex-wrap: wrap; gap: 32px; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.count { font-size: var(--fs-s); font-weight: 500; color: var(--ink-2); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid.reflow { animation: reflow 160ms var(--ease); }
+@keyframes reflow { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card[hidden] { display: none; }
+.card-link { display: flex; flex-direction: column; gap: 16px; color: var(--ink); text-decoration: none; }
+.card-photo { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 8px; background: var(--stage); transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); }
+.card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 8px; }
+.card-photo .b { opacity: 0; transition: opacity 220ms var(--ease); }
+@media (hover: hover) {
+  .card-link:hover .card-photo { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(23, 58, 62, 0.16); }
+  .card-link:hover .card-photo .b { opacity: 1; }
+}
+.card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.card-name { font-size: var(--fs-m); font-weight: 500; }
+.card-go { font-weight: 700; color: var(--accent); }
+.empty { display: none; flex-direction: column; align-items: flex-start; gap: 16px; padding: 48px 0; }
+.empty.on { display: flex; }
+/* product sheet + reviews */
+.sheet .wrap { display: grid; grid-template-columns: 560px 1fr; gap: 64px; align-items: center; }
+.sheet-stage { position: relative; }
+.sheet-photo { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; background: var(--stage); display: block; }
+.sheet-photo[hidden], .sheet .tt[hidden] { display: none; }
+.sheet-info { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.price { color: var(--ink-2); }
+.stars { display: inline-flex; gap: 8px; align-items: center; color: var(--ink-2); font-size: var(--fs-s); font-weight: 500; }
+.stars svg { width: 24px; height: 24px; }
+.views { display: flex; gap: 8px; flex-wrap: wrap; }
+.views[hidden] { display: none; }
+.reviews .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.reviews .box { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; }
+/* delivery */
+.track { list-style: none; margin: 0 0 64px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.track li { border-top: 4px solid var(--line); padding-top: 16px; color: var(--ink-2); font-weight: 500; }
+.lookup { display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px; align-items: end; border: 0; margin: 0; padding: 0; }
+.lookup legend { font-size: var(--fs-m); font-weight: 700; margin-bottom: 24px; padding: 0; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.msg { margin-top: 24px; color: var(--ink); font-weight: 500; min-height: 24px; }
+/* account */
+.accounts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.acc { background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 48px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.acc p { color: var(--ink-2); }
+.acc form { display: none; width: 100%; flex-direction: column; gap: 16px; }
+.acc.open form { display: flex; }
+/* footer */
+.foot { background: var(--ink); color: var(--on-dark); padding: 48px 0; }
+.foot .wrap { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: center; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.foot a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; font-weight: 500; }
+.foot p { color: var(--on-dark); }
+/* phone */
+@media (max-width: 1180px) {
+  .wrap { padding: 0 48px; }
+  .showroom .wrap { grid-template-columns: 1fr 1fr; }
+  .sheet .wrap { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .wrap { padding: 0 24px; }
+  .top .wrap { min-height: 64px; gap: 0; padding-top: 8px; padding-bottom: 8px; }
+  .nav { width: 100%; justify-content: space-between; gap: 0; }
+  .nav a, .bag { padding: 0 8px; }
+  .showroom .wrap, .sheet .wrap, .reviews .wrap, .accounts { grid-template-columns: 1fr; gap: 32px; }
+  .stage-col { position: static; }
+  .hero-copy { min-height: 0; padding: 0 0 32px; gap: 24px; }
+  .lede { font-size: 17px; }
+  h2 { font-size: 26px; }
+  .notes { padding-bottom: 64px; }
+  .note { min-height: 0; padding: 32px 0; gap: 8px; }
+  .section { padding: 64px 0; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card-name { font-size: 17px; }
+  .track { grid-template-columns: 1fr 1fr; }
+  .lookup { grid-template-columns: 1fr; }
+  .acc { padding: 32px 24px; }
+  .btn { width: 100%; }
+  .actions .btn { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .btn:hover, .btn:active, .chip:active { transform: none; }
+}
+</style>
+</head>
+<body data-library-palette="sea-glass" data-surface="light" data-layout="shop-first">
+<a class="skip" href="#main">Skip to the shop</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">Wrenfield Ceramics</a>
+    <ul class="nav" aria-label="Main">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#delivery">Delivery</a></li>
+      <li><a href="#account">Account</a></li>
+      <li><button class="bag" type="button" aria-live="polite">Bag (<span class="bag-n">0</span>)</button></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<section class="showroom" aria-labelledby="h1" data-feeling="curious">
+  <div class="wrap">
+    <div class="stage-col">
+      <div class="tt" id="stage" tabindex="0" role="img" aria-label="Product turntable. Use the left and right arrow keys." data-motion="turntable" data-motion-options='{"frames":36,"framesM":24,"src":"img/turn/d-{n}.webp","srcM":"img/turn/m-{n}.webp","rest":4,"restM":3,"top":"img/turn/d-top.webp","topM":"img/turn/m-top.webp","auto":{"turns":1,"ms":2400},"scroll":".showroom","angles":"#angles"}'>
+        <picture>
+          <source media="(max-width: 760px)" srcset="img/turn/m-03.webp" width="720" height="720">
+          <img src="img/turn/d-04.webp" width="1200" height="1200" alt="Sea glass mug, three-quarter view" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="stage-foot">
+        <div class="tt-angles" id="angles" role="group" aria-label="Choose a view">
+          <button class="chip" type="button" data-deg="0" aria-pressed="false">Front</button>
+          <button class="chip" type="button" data-deg="90" aria-pressed="false">Side</button>
+          <button class="chip" type="button" data-deg="180" aria-pressed="false">Back</button>
+          <button class="chip" type="button" data-deg="top" aria-pressed="false">Top</button>
+        </div>
+      </div>
+    </div>
+    <div class="copy-col">
+      <div class="hero-copy">
+        <h1 id="h1">Turn it over. Then take it home.</h1>
+        <p class="lede">Every piece from every side, before it leaves the shelf.</p>
+        <div class="actions">
+          <a class="btn" href="#shop">Shop the ceramics</a>
+          <a class="quiet" href="#delivery">How delivery works</a>
+        </div>
+      </div>
+      <ol class="notes" data-feeling="assured">
+        <li class="note"><h2>The handle</h2><p>Turn it until the handle faces you. That is the view your hand gets every morning.</p></li>
+        <li class="note"><h2>The rim</h2><p>Look along the lip, where the glaze stops at the edge you drink from.</p></li>
+        <li class="note"><h2>The far side</h2><p>Keep turning. Nothing is hidden on the side a single photo skips.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop" aria-labelledby="shop-h" data-feeling="in-control">
+  <div class="wrap">
+    <div class="head"><h2 id="shop-h">The shelf</h2><p class="count" id="count" aria-live="polite">6 pieces</p></div>
+    <div class="tools">
+      <div class="search"><label for="q">Search the shelf</label><input id="q" type="search" autocomplete="off"></div>
+      <div class="filters">
+        <div class="group"><span class="group-label" id="type-l">Type</span><div class="chips" role="group" aria-labelledby="type-l" data-filter="type">
+          <button class="chip" type="button" data-v="All" aria-pressed="true">All</button><button class="chip" type="button" data-v="Mugs" aria-pressed="false">Mugs</button><button class="chip" type="button" data-v="Bowls" aria-pressed="false">Bowls</button><button class="chip" type="button" data-v="Plates" aria-pressed="false">Plates</button><button class="chip" type="button" data-v="Vases" aria-pressed="false">Vases</button><button class="chip" type="button" data-v="Jugs" aria-pressed="false">Jugs</button><button class="chip" type="button" data-v="Planters" aria-pressed="false">Planters</button>
+        </div></div>
+        <div class="group"><span class="group-label" id="col-l">Colour</span><div class="chips" role="group" aria-labelledby="col-l" data-filter="colour">
+          <button class="chip" type="button" data-v="All" aria-pressed="true">All</button><button class="chip" type="button" data-v="Cream" aria-pressed="false">Cream</button><button class="chip" type="button" data-v="Sea glass" aria-pressed="false">Sea glass</button><button class="chip" type="button" data-v="Charcoal" aria-pressed="false">Charcoal</button>
+        </div></div>
+      </div>
+    </div>
+    <ul class="grid" id="grid">
+      <li class="card" data-type="Mugs" data-colour="Sea glass" data-name="sea glass mug">
+        <a class="card-link" href="#piece" data-piece="mug" aria-label="Sea glass mug View">
+          <span class="card-photo"><img class="a" src="img/mug-a-400.webp" srcset="img/mug-a-400.webp 400w, img/mug-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Sea glass mug, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/mug-b-400.webp" srcset="img/mug-b-400.webp 400w, img/mug-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-meta"><span class="card-name">Sea glass mug</span><span class="card-go">View</span></span>
+        </a>
+      </li>
+      <li class="card" data-type="Bowls" data-colour="Cream" data-name="cream bowl">
+        <a class="card-link" href="#piece" data-piece="bowl" aria-label="Cream bowl View">
+          <span class="card-photo"><img class="a" src="img/bowl-a-400.webp" srcset="img/bowl-a-400.webp 400w, img/bowl-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Cream bowl, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/bowl-b-400.webp" srcset="img/bowl-b-400.webp 400w, img/bowl-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-meta"><span class="card-name">Cream bowl</span><span class="card-go">View</span></span>
+        </a>
+      </li>
+      <li class="card" data-type="Plates" data-colour="Charcoal" data-name="charcoal side plate">
+        <a class="card-link" href="#piece" data-piece="plate" aria-label="Charcoal side plate View">
+          <span class="card-photo"><img class="a" src="img/plate-a-400.webp" srcset="img/plate-a-400.webp 400w, img/plate-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Charcoal side plate, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/plate-b-400.webp" srcset="img/plate-b-400.webp 400w, img/plate-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-meta"><span class="card-name">Charcoal side plate</span><span class="card-go">View</span></span>
+        </a>
+      </li>
+      <li class="card" data-type="Vases" data-colour="Sea glass" data-name="sea glass vase">
+        <a class="card-link" href="#piece" data-piece="vase" aria-label="Sea glass vase View">
+          <span class="card-photo"><img class="a" src="img/vase-a-400.webp" srcset="img/vase-a-400.webp 400w, img/vase-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Sea glass vase, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/vase-b-400.webp" srcset="img/vase-b-400.webp 400w, img/vase-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-meta"><span class="card-name">Sea glass vase</span><span class="card-go">View</span></span>
+        </a>
+      </li>
+      <li class="card" data-type="Jugs" data-colour="Cream" data-name="cream jug">
+        <a class="card-link" href="#piece" data-piece="jug" aria-label="Cream jug View">
+          <span class="card-photo"><img class="a" src="img/jug-a-400.webp" srcset="img/jug-a-400.webp 400w, img/jug-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Cream jug, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/jug-b-400.webp" srcset="img/jug-b-400.webp 400w, img/jug-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-meta"><span class="card-name">Cream jug</span><span class="card-go">View</span></span>
+        </a>
+      </li>
+      <li class="card" data-type="Planters" data-colour="Charcoal" data-name="charcoal planter">
+        <a class="card-link" href="#piece" data-piece="planter" aria-label="Charcoal planter View">
+          <span class="card-photo"><img class="a" src="img/planter-a-400.webp" srcset="img/planter-a-400.webp 400w, img/planter-a-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="Charcoal planter, three-quarter view" loading="lazy" decoding="async"><img class="b" src="img/planter-b-400.webp" srcset="img/planter-b-400.webp 400w, img/planter-b-800.webp 800w" sizes="(max-width: 760px) 92vw, 384px" width="400" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-meta"><span class="card-name">Charcoal planter</span><span class="card-go">View</span></span>
+        </a>
+      </li>
+    </ul>
+    <div class="empty" id="empty"><h3>Nothing matches that</h3><p>Try another type or colour.</p><button class="btn ghost" type="button" id="clear">Clear filters</button></div>
+  </div>
+</section>
+
+<section class="section band sheet" id="piece" aria-labelledby="piece-h">
+  <div class="wrap">
+    <div class="sheet-stage">
+      <div class="tt" id="sheet-tt" tabindex="0" role="img" aria-label="Product turntable. Use the left and right arrow keys." data-motion="turntable" data-motion-options='{"frames":36,"framesM":24,"src":"img/turn/d-{n}.webp","srcM":"img/turn/m-{n}.webp","rest":4,"restM":3,"top":"img/turn/d-top.webp","topM":"img/turn/m-top.webp"}'>
+        <picture>
+          <source media="(max-width: 760px)" srcset="img/turn/m-03.webp" width="720" height="720">
+          <img src="img/turn/d-04.webp" width="1200" height="1200" alt="Sea glass mug, three-quarter view" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <img class="sheet-photo" id="sheet-photo" hidden src="img/bowl-a-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="sheet-info">
+      <h2 id="piece-h">Sea glass mug</h2>
+      <p class="price">Price shown at checkout</p>
+      <div class="views" id="views" hidden role="group" aria-label="Choose a view">
+        <button class="chip" type="button" data-view="a" aria-pressed="true">Three-quarter</button>
+        <button class="chip" type="button" data-view="b" aria-pressed="false">From above</button>
+      </div>
+      <button class="btn" type="button" id="add">Add to bag</button>
+      <p class="stars"><svg viewBox="0 0 120 24" style="width:120px" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path transform="translate(0 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/><path transform="translate(24 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/><path transform="translate(48 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/><path transform="translate(72 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/><path transform="translate(96 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></g></svg><span>No reviews yet</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews" aria-labelledby="rev-h">
+  <div class="wrap">
+    <h2 id="rev-h">Reviews</h2>
+    <div class="box"><p class="stars"><svg viewBox="0 0 120 24" style="width:120px" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path transform="translate(0 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/><path transform="translate(24 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/><path transform="translate(48 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/><path transform="translate(72 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/><path transform="translate(96 0)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></g></svg><span>No reviews yet</span></p><p>No reviews yet. Be the first once your order arrives.</p></div>
+  </div>
+</section>
+
+<section class="section band" id="delivery" aria-labelledby="del-h" data-feeling="cared-for">
+  <div class="wrap">
+    <div class="head"><h2 id="del-h">Where is my order?</h2><p>Every order moves through four steps.</p></div>
+    <ol class="track" aria-label="Order steps"><li>Packed</li><li>Posted</li><li>On its way</li><li>Delivered</li></ol>
+    <form id="lookup" novalidate>
+      <fieldset class="lookup">
+        <legend>Look up an order as a guest</legend>
+        <div class="field"><label for="ord">Order number</label><input id="ord" type="text" inputmode="numeric" autocomplete="off" required></div>
+        <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
+        <button class="btn" type="submit">Find my order</button>
+      </fieldset>
+      <p class="msg" id="lookup-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="account" aria-labelledby="acc-h" data-feeling="cared-for">
+  <div class="wrap">
+    <div class="head"><h2 id="acc-h">Your account</h2><p>Keep your orders and delivery details in one place.</p></div>
+    <div class="accounts">
+      <div class="acc"><h3>Sign in</h3><p>See your orders and where they are.</p><button class="btn ghost" type="button" data-open>Sign in to your account</button>
+        <form><div class="field"><label for="si-e">Email</label><input id="si-e" type="email" autocomplete="email"></div><div class="field"><label for="si-p">Password</label><input id="si-p" type="password" autocomplete="current-password"></div><button class="btn" type="submit">Sign in</button></form></div>
+      <div class="acc"><h3>Create an account</h3><p>Save your details for next time.</p><button class="btn ghost" type="button" data-open>Create an account</button>
+        <form><div class="field"><label for="ca-e">Email</label><input id="ca-e" type="email" autocomplete="email"></div><div class="field"><label for="ca-p">Password</label><input id="ca-p" type="password" autocomplete="new-password"></div><button class="btn" type="submit">Create my account</button></form></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <ul aria-label="Footer"><li><a href="#shop">Shop</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#account">Account</a></li><li><a href="#contact-note">Contact</a></li></ul>
+    <p id="contact-note">Questions about a piece or an order? Ask from your account page.</p>
+  </div>
+</footer>
+<script type="module" src="motion/crom-motion.js"></script>
+<script>
+(function () {
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || /motion=off/.test(location.search);
+  var grid = document.getElementById('grid'), cards = [].slice.call(grid.children), q = document.getElementById('q');
+  var count = document.getElementById('count'), empty = document.getElementById('empty');
+  var f = { type: 'All', colour: 'All' };
+  function apply() {
+    var term = q.value.trim().toLowerCase(), n = 0;
+    cards.forEach(function (c) {
+      var ok = (f.type === 'All' || c.dataset.type === f.type) && (f.colour === 'All' || c.dataset.colour === f.colour) && (!term || c.dataset.name.indexOf(term) > -1);
+      c.hidden = !ok; if (ok) n++;
+    });
+    count.textContent = n === 1 ? '1 piece' : n + ' pieces';
+    empty.classList.toggle('on', n === 0);
+    if (!reduced) { grid.classList.remove('reflow'); void grid.offsetWidth; grid.classList.add('reflow'); }
+  }
+  document.querySelectorAll('[data-filter]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      f[g.dataset.filter] = b.dataset.v; apply();
+    });
+  });
+  q.addEventListener('input', apply);
+  document.getElementById('clear').addEventListener('click', function () {
+    q.value = ''; f.type = f.colour = 'All';
+    document.querySelectorAll('[data-filter] button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === 'All')); });
+    apply();
+  });
+  // product sheet: the mug turns; other pieces show two matched angles
+  var names = { mug: 'Sea glass mug', bowl: 'Cream bowl', plate: 'Charcoal side plate', vase: 'Sea glass vase', jug: 'Cream jug', planter: 'Charcoal planter' };
+  var tt = document.getElementById('sheet-tt'), photo = document.getElementById('sheet-photo'), views = document.getElementById('views'), current = 'mug';
+  function show(id, view) {
+    current = id; document.getElementById('piece-h').textContent = names[id];
+    var isMug = id === 'mug'; tt.hidden = !isMug; photo.hidden = isMug; views.hidden = isMug;
+    if (!isMug) {
+      photo.src = 'img/' + id + '-' + (view || 'a') + '-800.webp';
+      photo.alt = names[id] + (view === 'b' ? ', seen from above' : ', three-quarter view');
+      views.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.view === (view || 'a'))); });
+    }
+  }
+  grid.addEventListener('click', function (e) { var a = e.target.closest('[data-piece]'); if (a) show(a.dataset.piece); });
+  views.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(current, b.dataset.view); });
+  var bagN = document.querySelector('.bag-n'), inBag = 0;
+  document.getElementById('add').addEventListener('click', function () {
+    inBag++; bagN.textContent = inBag;
+    if (!reduced) { bagN.classList.remove('tick'); void bagN.offsetWidth; bagN.classList.add('tick'); }
+  });
+  document.getElementById('lookup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var o = document.getElementById('ord').value.trim(), m = document.getElementById('em').value.trim();
+    document.getElementById('lookup-msg').textContent = (!o || !m) ? 'Enter your order number and the email you ordered with.' : 'We could not find an order with those details. Check the number in your confirmation email.';
+  });
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () { var card = b.closest('.acc'); card.classList.add('open'); b.hidden = true; card.querySelector('input').focus(); });
+  });
+  document.querySelectorAll('.acc form').forEach(function (fm) {
+    fm.addEventListener('submit', function (e) { e.preventDefault(); });
+  });
+})();
+</script>
+</body>
+</html>
