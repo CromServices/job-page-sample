@@ -33,7 +33,7 @@ reveal(el){if(ctx.reduced)return;el.classList.add('rv');const o=io(el,v=>{if(v){
   const set=v=>{p=v;const n=it.length;let lm=0;
     it.forEach((i,k)=>{const l=cl((v-k/n*.7)/.3),e=ease(l),c=1-e,s=e*i.L,d=Math.min(28,s,i.L-s),a0=at(i.pts,i.cum,s-d),a1=at(i.pts,i.cum,s),a2=at(i.pts,i.cum,s+d),
         x=(a0.x+a1.x+a2.x)/3-i.F.x,y=(a0.y+a1.y+a2.y)/3-i.F.y,a=cl((l-.85)/.15);
-      i.m.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+(i.z*c).toFixed(1)+'px) rotateX('+(6*c).toFixed(2)+'deg) rotate('+(i.r*c).toFixed(2)+'deg)';
+      i.m.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+(i.ln&&innerWidth>860&&l>0&&l<1?12:i.z*c).toFixed(1)+'px) rotateX('+(6*c).toFixed(2)+'deg) rotate('+(i.r*c).toFixed(2)+'deg)';
       i.m.style.filter=i.b*c>.05?'blur('+(i.b*c).toFixed(2)+'px)':'';
       i.m.classList.toggle('flying',l>0&&l<1);
       if(i.re){i.re.style.opacity=l>=.88?1:0;i.me.style.opacity=l<.88?1:0}if(i.tk)i.tk.style.opacity=cl((l-.9)/.06);
@@ -41,14 +41,16 @@ reveal(el){if(ctx.reduced)return;el.classList.add('rv');const o=io(el,v=>{if(v){
       if(innerWidth<=860&&i.m.classList.contains('flying'))go=0;
       i.g.style.opacity=go.toFixed(3);
       if(i.ln)lm=Math.max(lm,l)});
-    if(lane){const k=cl((lm-.5)/.4);lane.style.setProperty('--lk',k.toFixed(3))}
+    if(lane){let k=cl((lm-.5)/.4);
+      if(innerWidth>860){const L=lane.getBoundingClientRect();k=0;
+        it.forEach(i=>{if(!i.ln)return;const r=i.m.getBoundingClientRect();const il=Math.max(r.left,L.left),ir=Math.min(r.right,L.right),itp=Math.max(r.top,L.top),ib=Math.min(r.bottom,L.bottom);
+          const fr=(ir>il&&ib>itp)?(ir-il)*(ib-itp)/(r.width*r.height):0;k=Math.max(k,cl((fr-.45)/.35))})}
+      lane.style.setProperty('--lk',k.toFixed(3))}
     if(lane){const L=lane.getBoundingClientRect();const pb=L.bottom;const vis=parseFloat(lane.style.getPropertyValue('--lk'))||0;
       it.forEach(i=>{if(!i.ln)return;let o='';
         if(i.m.classList.contains('flying')){const r=i.m.getBoundingClientRect();const il=Math.max(r.left,L.left),itp=Math.max(r.top,L.top),ir=Math.min(r.right,L.right),ib=Math.min(r.bottom,pb);
           const frac=(ir>il&&ib>itp)?((ir-il)*(ib-itp))/(r.width*r.height):0;
-          if(frac<.995){if(innerWidth>860){const ans=[lane.previousElementSibling.getBoundingClientRect()];
-            const al=Math.min(...ans.map(q=>q.left)),ar=Math.max(...ans.map(q=>q.right));
-            if(r.right>al+8)o='0'}else if(vis>.02)o='0'}}
+          if(frac<.995&&innerWidth<=860&&vis>.02)o='0'}
         i.m.style.opacity=o})}
     if(innerWidth<=860)it.forEach(i=>{if(!(parseFloat(i.g.style.opacity)>0))return;const gr=rc(i.g);
       if(it.some(j=>{if(j.m.style.opacity==='0')return;const q=rc(j.m);return q.l+2<gr.r&&q.r-2>gr.l&&q.t+2<gr.b&&q.b-2>gr.t}))i.g.style.opacity='0'});
