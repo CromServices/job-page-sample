@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Agency | Homes for sale: search by area, price, bedrooms and type (sample)</title>
-<meta name="description" content="Search homes for sale with Your Agency by area, price, bedrooms, bathrooms and type. Save the homes you love, see them on the map and book an inspection.">
+<title>Mitchell Ward Property | Homes for sale: search by area, price, bedrooms and type (sample)</title>
+<meta name="description" content="Search homes for sale with Mitchell Ward Property by area, price, bedrooms, bathrooms and type. Save the homes you love, see them on the map and book an inspection.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/monasans-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -270,6 +270,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  .tools{width:100%}
  .tools .sel{flex:1}
 }
+@media (max-width:430px){.hin{gap:6px}.brand{font-size:16px;gap:6px;font-stretch:100%}.brand svg{width:22px;height:22px}.toggle{padding:0 8px 0 4px}.menu{padding:0 10px}}
 </style>
 </head>
 <body data-library-palette="midnight-bloom">
@@ -291,7 +292,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <header class="hdr">
  <div class="wrap"><div class="max hin">
-  <a class="brand" href="#top" aria-label="Your Agency, back to top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Your Agency</a>
+  <a class="brand" href="#top" aria-label="Mitchell Ward Property, back to top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Mitchell Ward Property</a>
   <nav class="nav" id="nav" aria-label="Main">
    <a href="#search" data-nav="list">Buy</a>
    <a href="#search" data-nav="map">Map</a>
@@ -321,7 +322,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <button class="btn" type="submit">Search homes</button>
    </form>
    <div class="qerr" id="qsErr" role="alert"></div>
-   <ul class="facts" aria-label="About Your Agency"><li>Licence 0000</li><li>Your office address</li><li>No reviews yet</li></ul>
+   <ul class="facts" aria-label="About Mitchell Ward Property"><li>Licence 0000</li><li>Your office address</li><li>No reviews yet</li></ul>
   </div>
   <div class="slot" id="slot"><div class="hwin" id="hwin">
    <picture><source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w" sizes="(max-width:900px) 92vw, 50vw"><img src="img/hero-1024.webp" width="1024" height="576" alt="A sunlit living room seen through wide open doors, pale floor, grey sofa and a green garden beyond the glass" fetchpriority="high" decoding="async"></picture>
@@ -399,12 +400,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 <footer class="ftr wrap" id="contact" data-feeling="reassured">
  <div class="max">
   <div class="fgrid">
-   <div><h2>Your Agency</h2><p>Homes for sale across your service areas. Call, write or drop in, and we will help you find a place that fits.</p></div>
+   <div><h2>Mitchell Ward Property</h2><p>Homes for sale across your service areas. Call, write or drop in, and we will help you find a place that fits.</p></div>
    <div><h3>Call or visit the office</h3><ul><li><a href="tel:0000000000">0000 000 000</a></li><li>Your office email</li><li>Your office address</li></ul></div>
    <div><h3>Office hours</h3><ul><li>Your opening hours</li><li>Inspections by appointment</li></ul></div>
    <div><h3>On this page</h3><ul><li><a href="#search">Homes for sale</a></li><li><button class="fl" type="button" data-foot="map">See the map</button></li><li><button class="fl" type="button" data-foot="saved">Saved homes</button></li></ul></div>
   </div>
-  <div class="base"><span>Licence 0000</span><span>ABN 00 000 000 000</span><span>No reviews yet</span><span>&copy; 0000 Your Agency</span></div>
+  <div class="base"><span>Licence 0000</span><span>ABN 00 000 000 000</span><span>No reviews yet</span><span>&copy; 0000 Mitchell Ward Property</span></div>
  </div>
 </footer>
 
@@ -546,7 +547,7 @@ function galHtml(h){return h.gal.map(function(g,i){return'<div class="slide" dat
 function openHome(id,from){var h=L.filter(function(x){return x.id===id})[0];if(!h)return;cur=h;gi=0;opener=from||document.activeElement;D={tab:"insp",time:null,done:null,ask:null,errs:{},f:{name:"",email:"",phone:""},q:{topics:[],msg:"",name:"",email:""}};
  dbox.innerHTML='<div class="dtop"><span class="status" id="dstatus" role="status"></span><button class="btn ghost sm" type="button" data-share="">'+ico("i-share")+'Copy link</button><button class="heart" type="button" data-heart="'+h.id+'" aria-pressed="'+isSaved(h.id)+'" aria-label="Save '+esc(h.addr)+'">'+ico("i-heart","")+'</button><button class="btn ghost sm" type="button" data-close="" aria-label="Close">'+ico("i-x")+'Close</button></div>'+
  '<div class="gal"><div class="stage3d" id="stage3d" tabindex="0" role="group" aria-roledescription="gallery" aria-label="Photos of '+esc(h.addr)+'. Use the left and right arrow keys to move.">'+galHtml(h)+'</div>'+(h.gal.length>1?'<div class="gnav"><button class="btn ghost sm" type="button" data-g="-1" aria-label="Previous photo">'+ico("i-l")+'</button><span class="gcount" id="gcount" aria-live="polite">1 of '+h.gal.length+'</span><button class="btn ghost sm" type="button" data-g="1" aria-label="Next photo">'+ico("i-r")+'</button></div><ul class="thumbs">'+h.gal.map(function(g,i){return'<li><button type="button" data-thumb="'+i+'" aria-label="Photo '+(i+1)+'" aria-current="'+(i===0)+'"><img src="img/'+g+'-400.webp" width="400" height="300" alt=""></button></li>'}).join("")+'</ul>':"")+'</div>'+
- '<div class="dbody"><div><h2 id="d-price">'+money(h.price)+'</h2><p class="addr">'+esc(h.addr+", "+h.area)+' &middot; '+h.type+'</p><ul class="specs">'+specs(h)+'</ul><p class="desc">'+esc(h.desc)+'</p><ul class="feats">'+h.feats.map(function(f){return"<li>"+esc(f)+"</li>"}).join("")+'</ul><p class="agent"><b>Your agent&rsquo;s name</b>, Your Agency &middot; <a href="tel:0000000000">0000 000 000</a></p></div><div id="dside" data-feeling="reassured"></div></div>';
+ '<div class="dbody"><div><h2 id="d-price">'+money(h.price)+'</h2><p class="addr">'+esc(h.addr+", "+h.area)+' &middot; '+h.type+'</p><ul class="specs">'+specs(h)+'</ul><p class="desc">'+esc(h.desc)+'</p><ul class="feats">'+h.feats.map(function(f){return"<li>"+esc(f)+"</li>"}).join("")+'</ul><p class="agent"><b>Your agent&rsquo;s name</b>, Mitchell Ward Property &middot; <a href="tel:0000000000">0000 000 000</a></p></div><div id="dside" data-feeling="reassured"></div></div>';
  dlg.hidden=false;dlg.classList.toggle("in",!RM.matches);document.body.dataset.sy=String(scrollY);document.body.style.top="-"+scrollY+"px";document.body.classList.add("lock");side();gal(0);dbox.scrollTop=0;dbox.focus();
  try{history.replaceState(null,"","#home-"+id)}catch(e){}}
 function closeHome(){dlg.hidden=true;var sy=+document.body.dataset.sy||0;document.body.classList.remove("lock");document.body.style.top="";cur=null;scrollTo(0,sy);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(opener&&document.contains(opener))opener.focus();else $("#h-search").focus()}
@@ -555,12 +556,12 @@ function gal(n){var h=cur,N=h.gal.length;gi=(n+N)%N;$$(".slide",dbox).forEach(fu
  var gc=$("#gcount",dbox);if(gc)gc.textContent=(gi+1)+" of "+N;$$("[data-thumb]",dbox).forEach(function(b,i){b.setAttribute("aria-current",String(i===gi))})}
 function fld(scope,id,label,type,opt,extra){var e=D.errs[scope+id],v=scope==="i"?D.f[id]:D.q[id];return'<div><label for="'+scope+'-'+id+'">'+label+(opt?' <span>(optional)</span>':"")+'</label><input id="'+scope+'-'+id+'" type="'+type+'" value="'+esc(v)+'" '+(extra||"")+(e?' aria-invalid="true" aria-describedby="e-'+scope+id+'"':"")+'>'+(e?'<span class="ferr" id="e-'+scope+id+'">'+esc(e)+'</span>':"")+'</div>'}
 function side(){var h=cur,T=times(h),el=$("#dside",dbox),html='<div class="tabs" role="tablist" aria-label="Next step"><button type="button" role="tab" id="t-insp" aria-controls="p-tab" aria-selected="'+(D.tab==="insp")+'" data-tab="insp" tabindex="'+(D.tab==="insp"?0:-1)+'">Book an inspection</button><button type="button" role="tab" id="t-ask" aria-controls="p-tab" aria-selected="'+(D.tab==="ask")+'" data-tab="ask" tabindex="'+(D.tab==="ask"?0:-1)+'">Ask a question</button></div><div class="tpanel" id="p-tab" role="tabpanel" aria-labelledby="t-'+D.tab+'">';
- if(D.tab==="insp"){if(D.done){html+='<div class="done" id="inspDone"><h3>You are on the list</h3><p>'+esc(D.done.label)+' at '+esc(h.addr+", "+h.area)+'.</p><p>Your Agency will '+(D.f.phone?'text ':'email ')+esc(D.f.phone||D.f.email)+' if the time changes.</p><div class="row"><button class="btn" type="button" data-ics="">Add to my calendar</button><button class="btn ghost sm" type="button" data-change="">Change time</button></div><p id="icsmsg" role="status" style="margin-top:10px"></p></div>'}
-  else if(!T.length){html+='<div class="empty" id="noTimes"><h3>No open inspections for this one</h3><p>Ask a question and Your Agency will arrange a time for you to walk the block.</p><div class="sugg"><button class="btn sm" type="button" data-tab="ask">Ask a question</button></div></div>'}
+ if(D.tab==="insp"){if(D.done){html+='<div class="done" id="inspDone"><h3>You are on the list</h3><p>'+esc(D.done.label)+' at '+esc(h.addr+", "+h.area)+'.</p><p>Mitchell Ward Property will '+(D.f.phone?'text ':'email ')+esc(D.f.phone||D.f.email)+' if the time changes.</p><div class="row"><button class="btn" type="button" data-ics="">Add to my calendar</button><button class="btn ghost sm" type="button" data-change="">Change time</button></div><p id="icsmsg" role="status" style="margin-top:10px"></p></div>'}
+  else if(!T.length){html+='<div class="empty" id="noTimes"><h3>No open inspections for this one</h3><p>Ask a question and Mitchell Ward Property will arrange a time for you to walk the block.</p><div class="sugg"><button class="btn sm" type="button" data-tab="ask">Ask a question</button></div></div>'}
   else{html+='<p style="color:var(--muted);margin-bottom:12px">Choose a time, then leave your details.</p><ul class="times" aria-label="Inspection times">'+T.map(function(t){return'<li><button class="time" type="button" data-time="'+t.k+'" aria-pressed="'+(D.time===t.k)+'">'+esc(t.label)+'<small>Open</small></button></li>'}).join("")+'</ul>';
    if(D.errs.time)html+='<p class="err" role="alert" style="margin-top:12px">'+esc(D.errs.time)+'</p>';
    html+='<div class="form">'+fld("i","name","Your name","text",false,'autocomplete="name"')+fld("i","email","Email","email",false,'autocomplete="email"')+fld("i","phone","Mobile","tel",true,'autocomplete="tel" inputmode="tel"')+'<button class="btn" type="button" data-register="">Register for this time</button></div>'}}
- else{if(D.ask){html+='<div class="done" id="askDone"><h3>Your question is with Your Agency</h3><p>We will reply to '+esc(D.q.email)+' about '+esc(h.addr)+'.</p><div class="row"><button class="btn ghost sm" type="button" data-askagain="">Ask something else</button></div></div>'}
+ else{if(D.ask){html+='<div class="done" id="askDone"><h3>Your question is with Mitchell Ward Property</h3><p>We will reply to '+esc(D.q.email)+' about '+esc(h.addr)+'.</p><div class="row"><button class="btn ghost sm" type="button" data-askagain="">Ask something else</button></div></div>'}
   else{html+='<div class="form"><fieldset class="checks"'+(D.errs.qtopic?' aria-describedby="e-qtopic"':"")+'><legend>What would you like to know?</legend>'+["Price guide","Contract of sale","Rates and fees","Arrange a private viewing"].map(function(t){return'<label class="check"><input type="checkbox" data-topic="'+t+'" '+(D.q.topics.indexOf(t)>-1?"checked":"")+'> '+t+'</label>'}).join("")+'</fieldset>'+(D.errs.qtopic?'<span class="ferr" id="e-qtopic">'+esc(D.errs.qtopic)+'</span>':"")+
    '<div><label for="q-msg">Message <span>(optional)</span></label><textarea id="q-msg" maxlength="500">'+esc(D.q.msg)+'</textarea></div>'+fld("q","name","Your name","text",false,'autocomplete="name"')+fld("q","email","Email","email",false,'autocomplete="email"')+'<button class="btn" type="button" data-ask="">Send question</button></div>'}}
  el.innerHTML=html+'</div>'}
@@ -579,7 +580,7 @@ dlg.addEventListener("click",function(e){if(e.target===dlg){closeHome();return}v
   if(Object.keys(D.errs).length){side();focusErr();return}D.done=times(cur).filter(function(t){return t.k===D.time})[0];side();var d=$("#inspDone",dbox);d.setAttribute("tabindex","-1");d.focus();return}
  if(b.hasAttribute("data-change")){D.done=null;side();var t=$('[data-time="'+D.time+'"]',dbox);if(t)t.focus();return}
  if(b.hasAttribute("data-ics")){var t2=D.done,p2=function(n){return String(n).padStart(2,"0")},ds=t2.date.getFullYear()+p2(t2.date.getMonth()+1)+p2(t2.date.getDate()),st2=p2(t2.h)+p2(t2.m)+"00",en=t2.m===30?p2(t2.h+1)+"0000":p2(t2.h)+"3000";
-  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Your Agency//Inspection//EN","BEGIN:VEVENT","UID:home-"+cur.id+"-"+t2.k+"@youragency","DTSTAMP:"+ds+"T000000","DTSTART:"+ds+"T"+st2,"DTEND:"+ds+"T"+en,"SUMMARY:Inspection, "+cur.addr+", "+cur.area,"LOCATION:"+cur.addr+", "+cur.area,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mitchell Ward Property//Inspection//EN","BEGIN:VEVENT","UID:home-"+cur.id+"-"+t2.k+"@youragency","DTSTAMP:"+ds+"T000000","DTSTART:"+ds+"T"+st2,"DTEND:"+ds+"T"+en,"SUMMARY:Inspection, "+cur.addr+", "+cur.area,"LOCATION:"+cur.addr+", "+cur.area,"END:VEVENT","END:VCALENDAR"].join("\r\n");
   var u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download="inspection-"+cur.addr.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);$("#icsmsg",dbox).textContent="Calendar file saved to your device.";return}
  if(b.hasAttribute("data-ask")){D.errs={};if(!D.q.topics.length&&!D.q.msg.trim())D.errs.qtopic="Tick at least one topic or write a message.";if(!D.q.name.trim())D.errs.qname="Enter your name.";if(!D.q.email.trim())D.errs.qemail="Enter your email so we can reply.";else if(!EM.test(D.q.email))D.errs.qemail="That email is missing part of the address, for example name@example.com.";
   if(Object.keys(D.errs).length){side();focusErr();return}D.ask=true;side();var ad=$("#askDone",dbox);ad.setAttribute("tabindex","-1");ad.focus();return}
