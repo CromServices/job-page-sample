@@ -196,6 +196,18 @@ html.foot-in-view .chat-bubble,html.foot-in-view .chat.is-float{visibility:hidde
   .who,#book,footer{padding-right:72px}
   .chat-bubble span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 }
+/* advisor open items 8 Dec (b): 320-wide header. Cause: the one-line brand, the language switch and the 48px menu button plus 24px side padding and 12px gaps need about 349px, so the row pushed past the viewport and squeezed the menu button to 34px. Below 351px the header uses 10px side padding, 6px gaps, a 15px brand and no shrinking, so the menu button keeps its 48px. */
+@media (max-width:350px){
+  .top .wrap{padding:0 10px;gap:6px}
+  .top .wrap>*{flex-shrink:0}
+  .brand{font-size:15px}
+}
+/* advisor open items 8 Dec (a): desktop bubble over the FAQ. While the FAQ section sits behind the bubble, the bubble drops its text and becomes the same 56px icon as on phone; the FAQ section also gets 48px right padding so the icon clears the chevrons and card text at 1440 and 1280. */
+@media (min-width:861px){
+  #questions{padding-right:48px}
+  html.faq-near .chat-bubble{width:56px;height:56px;min-height:56px;padding:0;justify-content:center}
+  html.faq-near .chat-bubble span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
 </style>
 </head>
 <body data-library-palette="coral-reef" data-surface="light" data-layout="spine">
@@ -440,6 +452,17 @@ html.foot-in-view .chat-bubble,html.foot-in-view .chat.is-float{visibility:hidde
   if("IntersectionObserver" in window){new IntersectionObserver(function(es){var e=es[es.length-1];inView=e.intersectionRatio>=0.1;if(inView)floatOpen=false;sync()},{threshold:[0,0.1,0.25],rootMargin:"-88px 0px 0px 0px"}).observe(slot)}
   var foot=document.querySelector("footer");
   if("IntersectionObserver" in window&&foot){new IntersectionObserver(function(es){var e=es[es.length-1];document.documentElement.classList.toggle("foot-in-view",e.isIntersecting)},{threshold:0}).observe(foot)}
+  var faqSec=document.getElementById("questions");
+  if("IntersectionObserver" in window&&faqSec){
+    var faqObs=null;
+    function watchFaq(){
+      if(faqObs)faqObs.disconnect();
+      var band=Math.max(0,window.innerHeight-96);
+      faqObs=new IntersectionObserver(function(es){var e=es[es.length-1];document.documentElement.classList.toggle("faq-near",e.isIntersecting)},{rootMargin:"-"+band+"px 0px 0px 0px",threshold:0});
+      faqObs.observe(faqSec);
+    }
+    watchFaq();window.addEventListener("resize",watchFaq);
+  }
 
   /* language: inline dictionary, no outside scripts */
   var btns=[].slice.call(document.querySelectorAll(".lang button"));
