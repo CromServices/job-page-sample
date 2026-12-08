@@ -7,8 +7,7 @@
 <meta name="description" content="A plain map of how an immigration case moves, step by step, and a person to walk it with.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/librefranklin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/reception-morning-720.webp" imagesrcset="img/reception-morning-720.webp 720w, img/reception-morning-1008.webp 1008w" imagesizes="(max-width: 860px) calc(100vw - 64px), 504px" fetchpriority="high">
-<script>(function(){var r=matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]motion=off\b/.test(location.search);if(!r){var h=document.documentElement;h.classList.add("motion-on");setTimeout(function(){if(!window.__cromMotion)h.classList.remove("motion-on")},3000)}})();</script>
+<script>(function(){var d=document.documentElement,q=location.search.match(/[?&]lang=(en|hi)\b/),l=q?q[1]:null;try{if(!l)l=localStorage.getItem("ash-lang")}catch(e){}if(l==="hi")d.lang="hi";var r=matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]motion=off\b/.test(location.search);if(!r){d.classList.add("motion-on");setTimeout(function(){if(!window.__cromMotion)d.classList.remove("motion-on")},3000)}})();</script>
 <link rel="stylesheet" href="motion/crom-motion.css">
 <style>
 @font-face{font-family:"Libre Franklin";src:url("fonts/librefranklin-var.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -45,7 +44,6 @@ p{margin:0}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:48px}
 .photo{margin:0}
 .photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;box-shadow:0 24px 48px rgba(107,30,79,.14)}
-.photo figcaption{font-size:14px;color:var(--ink-2);margin-top:16px}
 .path{padding:0 0 96px}
 .path h2{margin-bottom:16px}
 .path .intro{color:var(--ink-2);max-width:52ch;margin-bottom:48px}
@@ -135,21 +133,74 @@ footer p{font-size:14px;color:var(--ink-2)}
   .btn:hover,.btn:active,.btn:hover .arr{transform:none}
   .node.pulse{animation:none}
 }
+
+@font-face{font-family:"Mukta Hi";src:url("fonts/mukta-hi-regular.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Mukta Hi";src:url("fonts/mukta-hi-semibold.woff2") format("woff2");font-weight:600 800;font-display:swap}
+/* language switch */
+.lang{display:flex;gap:0;border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden;flex:none}
+.lang button{min-width:48px;min-height:48px;padding:0 12px;border:0;background:transparent;color:var(--ink);font:600 14px/1 "Libre Franklin",system-ui,sans-serif;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#FFFFFF}
+.lang button+button{border-left:1px solid var(--line)}
+html[lang="hi"] body,html[lang="hi"] input,html[lang="hi"] textarea,html[lang="hi"] .btn,html[lang="hi"] .lang button{font-family:"Mukta Hi","Libre Franklin",system-ui,sans-serif}
+html[lang="hi"] .lang button[data-lang="en"]{font-family:"Libre Franklin",system-ui,sans-serif}
+html[lang="hi"] body{line-height:1.7}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] .brand,html[lang="hi"] .step-no{letter-spacing:0;text-transform:none}
+html[lang="hi"] .hero h1{line-height:1.28;max-width:none}
+html[lang="hi"] h2{line-height:1.4}
+html[lang="hi"] .step h3{line-height:1.45}
+html[lang="hi"] .lede{line-height:1.6}
+html[lang="hi"] .brand,html[lang="hi"] .brand *{font-family:"Libre Franklin",system-ui,sans-serif}
+/* hero helper chat */
+.chat-slot{aspect-ratio:3/4;min-width:0}
+.chat{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 24px 48px rgba(107,30,79,.14);overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);min-height:64px}
+.chat-title{font-weight:600;color:var(--ink)}
+.chat-min{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-8px -16px -8px 0;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;font-size:22px;line-height:1}
+.chat-min[hidden],.chat-bubble[hidden]{display:none}
+.chat-scroll{position:relative;flex:1;min-height:0;overflow-y:auto;padding:16px 24px;overscroll-behavior:contain}
+.msgs{display:grid;gap:16px}
+.msg{max-width:92%;padding:12px 16px;border-radius:8px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink)}
+.msg.me{justify-self:end;background:var(--surface);border-color:#E3A99B}
+.msg .btn{margin-top:16px;min-height:48px;padding:12px 16px;font-size:1em}
+.replies{display:grid;gap:8px;margin-top:16px}
+.reply{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:8px 16px;border:2px solid var(--accent);border-radius:6px;background:#FFFFFF;color:var(--ink);font-weight:500;font-size:1em;line-height:1.35;font-family:inherit;text-align:left;cursor:pointer;transition:transform 150ms var(--ease),background-color 150ms var(--ease)}
+.reply:hover{background:var(--surface);transform:translateY(-1px)}
+.reply:active{transform:scale(.98)}
+.reply::after{content:"\2192";color:var(--accent);flex:none}
+.chat-note{padding:8px 24px 16px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line);margin:0;padding-top:12px}
+.chat-bubble{position:fixed;right:16px;bottom:16px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 24px 0 16px;border:0;border-radius:6px;background:var(--cta-bg);color:var(--on-dark);font-weight:600;font-size:1em;line-height:1;font-family:inherit;cursor:pointer;box-shadow:0 2px 4px rgba(107,30,79,.2),0 12px 32px rgba(179,43,83,.28);transition:transform 150ms var(--ease)}
+.chat-bubble:hover{transform:translateY(-1px)}
+.chat-bubble:active{transform:scale(.96)}
+.chat-bubble svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.chat.is-float{position:fixed;right:24px;bottom:24px;z-index:31;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 48px));height:min(600px,calc(100dvh - 48px));box-shadow:0 8px 16px rgba(107,30,79,.2),0 32px 64px rgba(107,30,79,.28)}
+.chat.is-docked{display:none}
+@media (max-width:860px){
+  .top .wrap{gap:12px}
+  .chat-slot{aspect-ratio:auto;height:480px}
+  .lang button{min-width:44px;padding:0 8px;min-height:44px}
+  .chat-head{padding:8px 16px;min-height:56px}
+  .chat-scroll{padding:16px}
+  .chat-note{padding:12px 16px}
+  .chat.is-float{right:16px;bottom:16px}
+}
+@media (max-width:980px){.lang{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.reply,.chat-bubble{transition:none!important}.reply:hover,.reply:active,.chat-bubble:hover,.chat-bubble:active{transform:none}}
 </style>
 </head>
 <body data-library-palette="coral-reef" data-surface="light" data-layout="spine">
-<a class="skip" href="#main">Skip to the steps</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to the steps</a>
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#main">Ashgrove Immigration</a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#path">How it works</a>
-      <a href="#questions">Questions</a>
-      <a href="#book">Contact</a>
+    <nav class="nav" id="nav" aria-label="Main" data-i18n-aria="nav_aria">
+      <a href="#path" data-i18n="nav_how">How it works</a>
+      <a href="#questions" data-i18n="nav_q">Questions</a>
+      <a href="#book" data-i18n="nav_c">Contact</a>
       <span class="nav-bar" aria-hidden="true"></span>
     </nav>
-    <a class="btn" href="#book">Book a first conversation <span class="arr" aria-hidden="true">&rarr;</span></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open the menu"><span></span></button>
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang_aria"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></div>
+    <a class="btn" href="#book"><span data-i18n="book">Book a first conversation</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open the menu" data-i18n-aria="menu_open"><span></span></button>
   </div>
 </header>
 <main id="main">
@@ -158,33 +209,39 @@ footer p{font-size:14px;color:var(--ink-2)}
       <svg class="spine" aria-hidden="true" focusable="false"><path class="spine-track" d="M0 0"/><path class="spine-ink" pathLength="1" d="M0 0"/><circle class="spine-tip" cx="0" cy="0" r="5"/></svg>
       <section class="hero" aria-labelledby="h1" data-feeling="reassured">
         <div>
-          <h1 id="h1">Know your next step, and the one after.</h1>
-          <p class="lede">A plain map of how a case moves, and a person to walk it with.</p>
+          <h1 id="h1" data-i18n="h1">Know your next step, and the one after.</h1>
+          <p class="lede" data-i18n="lede">A plain map of how a case moves, and a person to walk it with.</p>
           <div class="acts">
-            <a class="btn" href="#book">Book a first conversation <span class="arr" aria-hidden="true">&rarr;</span></a>
-            <a class="quiet" href="#path">See how a case moves</a>
+            <a class="btn" href="#book"><span data-i18n="book">Book a first conversation</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="quiet" href="#path" data-i18n="see">See how a case moves</a>
           </div>
         </div>
-        <figure class="photo" data-motion="reveal" data-motion-options='{"delay":200}'>
-          <img src="img/reception-morning-720.webp" srcset="img/reception-morning-720.webp 720w, img/reception-morning-1008.webp 1008w" sizes="(max-width: 860px) calc(100vw - 64px), 504px" width="720" height="960" alt="An empty reception room in morning light, with a tall window, a plain wooden table and one chair" fetchpriority="high">
-          <figcaption>Morning light in a reception room</figcaption>
-        </figure>
+        <div class="chat-slot" id="chat-slot" data-motion="reveal" data-motion-options='{"delay":200}'>
+          <section class="chat" id="chat" role="region" aria-labelledby="chat-title">
+            <div class="chat-head"><p class="chat-title" id="chat-title" data-i18n="chat_title">Quick questions</p><button class="chat-min" id="chat-min" type="button" hidden aria-label="Minimise the questions panel" data-i18n-aria="chat_min"><span aria-hidden="true">&times;</span></button></div>
+            <div class="chat-scroll" id="chat-scroll">
+              <div class="msgs" id="msgs" role="log" aria-live="polite"><p class="msg" data-i18n="greet">Hello, and welcome. Tap a question and we'll show you a plain answer.</p></div>
+              <div class="replies" id="replies"><button class="reply" type="button" data-q="q1" data-i18n="q1">What happens first?</button><button class="reply" type="button" data-q="q2" data-i18n="q2">What should I bring?</button><button class="reply" type="button" data-q="q3" data-i18n="q3">How long does it take?</button><button class="reply" type="button" data-q="q4" data-i18n="q4">What does it cost?</button><button class="reply" type="button" data-q="q5" data-i18n="q5">Book a chat</button></div>
+            </div>
+            <p class="chat-note" data-i18n="chat_note">General information only, not legal advice.</p>
+          </section>
+        </div>
       </section>
       <section class="path" id="path" aria-labelledby="path-h" data-feeling="calm">
-        <h2 id="path-h">How a case moves</h2>
-        <p class="intro">Four steps, in the order they happen. Open any step to see what we will ask of you there.</p>
+        <h2 id="path-h" data-i18n="path_h">How a case moves</h2>
+        <p class="intro" data-i18n="path_i">Four steps, in the order they happen. Open any step to see what we will ask of you there.</p>
         <ol class="steps">
       <li class="step" data-step id="step-1">
         <span class="node" aria-hidden="true"></span>
         <div class="step-card">
           <div class="step-main">
-            <p class="step-no">Step 1</p>
-            <h3>First conversation</h3>
-            <p>You tell us where you are and what you hope for.<br>We listen first, then say back what we heard.</p>
+            <p class="step-no"><span data-i18n="step">Step</span> 1</p>
+            <h3 data-i18n="s1t">First conversation</h3>
+            <p data-i18n="s1p">You tell us where you are and what you hope for.<br>We listen first, then say back what we heard.</p>
           </div>
           <details class="ask">
-            <summary>What we'll ask of you</summary>
-            <ul><li>Your name and the best way to reach you</li><li>A few lines about where things stand today</li><li>Any letters or decisions you have already received</li></ul>
+            <summary data-i18n="ask">What we'll ask of you</summary>
+            <ul><li data-i18n="s1a">Your name and the best way to reach you</li><li data-i18n="s1b">A few lines about where things stand today</li><li data-i18n="s1c">Any letters or decisions you have already received</li></ul>
           </details>
         </div>
       </li>
@@ -192,13 +249,13 @@ footer p{font-size:14px;color:var(--ink-2)}
         <span class="node" aria-hidden="true"></span>
         <div class="step-card">
           <div class="step-main">
-            <p class="step-no">Step 2</p>
-            <h3>Your options</h3>
-            <p>We set out the paths open to you in plain words.<br>Each one comes with what it would need from you.</p>
+            <p class="step-no"><span data-i18n="step">Step</span> 2</p>
+            <h3 data-i18n="s2t">Your options</h3>
+            <p data-i18n="s2p">We set out the paths open to you in plain words.<br>Each one comes with what it would need from you.</p>
           </div>
           <details class="ask">
-            <summary>What we'll ask of you</summary>
-            <ul><li>Your questions, and what matters most to you</li><li>Copies of the papers we point to</li><li>Time to think before you choose</li></ul>
+            <summary data-i18n="ask">What we'll ask of you</summary>
+            <ul><li data-i18n="s2a">Your questions, and what matters most to you</li><li data-i18n="s2b">Copies of the papers we point to</li><li data-i18n="s2c">Time to think before you choose</li></ul>
           </details>
         </div>
       </li>
@@ -206,13 +263,13 @@ footer p{font-size:14px;color:var(--ink-2)}
         <span class="node" aria-hidden="true"></span>
         <div class="step-card">
           <div class="step-main">
-            <p class="step-no">Step 3</p>
-            <h3>The application</h3>
-            <p>We prepare it together and check every page with you.<br>Nothing is lodged until you say it is ready.</p>
+            <p class="step-no"><span data-i18n="step">Step</span> 3</p>
+            <h3 data-i18n="s3t">The application</h3>
+            <p data-i18n="s3p">We prepare it together and check every page with you.<br>Nothing is lodged until you say it is ready.</p>
           </div>
           <details class="ask">
-            <summary>What we'll ask of you</summary>
-            <ul><li>The documents on the list we agree</li><li>A careful read of each page before it goes</li><li>Your go-ahead to lodge it</li></ul>
+            <summary data-i18n="ask">What we'll ask of you</summary>
+            <ul><li data-i18n="s3a">The documents on the list we agree</li><li data-i18n="s3b">A careful read of each page before it goes</li><li data-i18n="s3c">Your go-ahead to lodge it</li></ul>
           </details>
         </div>
       </li>
@@ -220,13 +277,13 @@ footer p{font-size:14px;color:var(--ink-2)}
         <span class="node" aria-hidden="true"></span>
         <div class="step-card">
           <div class="step-main">
-            <p class="step-no">Step 4</p>
-            <h3>The decision</h3>
-            <p>When a decision arrives, we read it with you.<br>Then we talk through what it means and what comes next.</p>
+            <p class="step-no"><span data-i18n="step">Step</span> 4</p>
+            <h3 data-i18n="s4t">The decision</h3>
+            <p data-i18n="s4p">When a decision arrives, we read it with you.<br>Then we talk through what it means and what comes next.</p>
           </div>
           <details class="ask">
-            <summary>What we'll ask of you</summary>
-            <ul><li>A copy of the letter when it arrives</li><li>A time to talk it through</li><li>Your thoughts on what you would like to do next</li></ul>
+            <summary data-i18n="ask">What we'll ask of you</summary>
+            <ul><li data-i18n="s4a">A copy of the letter when it arrives</li><li data-i18n="s4b">A time to talk it through</li><li data-i18n="s4c">Your thoughts on what you would like to do next</li></ul>
           </details>
         </div>
         <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -236,52 +293,51 @@ footer p{font-size:14px;color:var(--ink-2)}
     </div>
     <section class="qs" id="questions" aria-labelledby="qs-h" data-feeling="trusted">
       <div>
-        <h2 id="qs-h">Questions people ask before ringing</h2>
-        <p class="intro">General answers that hold for most cases. Your own situation is what the first conversation is for.</p>
+        <h2 id="qs-h" data-i18n="qs_h">Questions people ask before ringing</h2>
+        <p class="intro" data-i18n="qs_i">General answers that hold for most cases. Your own situation is what the first conversation is for.</p>
       </div>
       <div>
-        <details class="faq"><summary>Do I need my documents ready before I ring?</summary><p>No. Come as you are. In the first conversation we will tell you which papers matter for your situation, and you can gather them afterwards.</p></details>
-        <details class="faq"><summary>Can you tell me straight away whether I qualify?</summary><p>We will tell you what we can see and what we would still need to check. A clear answer usually needs a closer look at your papers, and we will say so plainly.</p></details>
-        <details class="faq"><summary>What if my situation changes partway through?</summary><p>Tell us as soon as it does. Some changes matter more than others, and we will explain what it means for the step you are on.</p></details>
-        <details class="faq"><summary>Can I bring someone with me?</summary><p>Yes. A family member or a friend is welcome in any conversation, in person or on a call.</p></details>
+        <details class="faq"><summary data-i18n="f1q">Do I need my documents ready before I ring?</summary><p data-i18n="f1a">No. Come as you are. In the first conversation we will tell you which papers matter for your situation, and you can gather them afterwards.</p></details>
+        <details class="faq"><summary data-i18n="f2q">Can you tell me straight away whether I qualify?</summary><p data-i18n="f2a">We will tell you what we can see and what we would still need to check. A clear answer usually needs a closer look at your papers, and we will say so plainly.</p></details>
+        <details class="faq"><summary data-i18n="f3q">What if my situation changes partway through?</summary><p data-i18n="f3a">Tell us as soon as it does. Some changes matter more than others, and we will explain what it means for the step you are on.</p></details>
+        <details class="faq"><summary data-i18n="f4q">Can I bring someone with me?</summary><p data-i18n="f4a">Yes. A family member or a friend is welcome in any conversation, in person or on a call.</p></details>
       </div>
     </section>
   </div>
   <div class="band">
     <section class="wrap who" aria-labelledby="who-h" data-feeling="respected">
       <div>
-        <h2 id="who-h">Who you'll speak to</h2>
-        <p class="big">One person, from your first conversation to the decision.</p>
+        <h2 id="who-h" data-i18n="who_h">Who you'll speak to</h2>
+        <p class="big" data-i18n="who_big">One person, from your first conversation to the decision.</p>
         <ul>
-          <li>Plain language, with no jargon</li>
-          <li>A straight answer when you ask what happens next</li>
-          <li>An honest &ldquo;let me check&rdquo; when something needs a closer look</li>
+          <li data-i18n="who1">Plain language, with no jargon</li>
+          <li data-i18n="who2">A straight answer when you ask what happens next</li>
+          <li data-i18n="who3">An honest “let me check” when something needs a closer look</li>
         </ul>
       </div>
-      <figure class="photo">
-        <img src="img/desk-morning-640.webp" srcset="img/desk-morning-640.webp 640w, img/desk-morning-1024.webp 1024w" sizes="(max-width: 860px) calc(100vw - 48px), 460px" width="640" height="480" loading="lazy" decoding="async" alt="A tidy desk with a few blank papers, a pen and a glass of water in soft light">
-        <figcaption>A clear desk, ready for your papers</figcaption>
-      </figure>
+      <div class="photo">
+        <img src="img/desk-morning-640.webp" srcset="img/desk-morning-640.webp 640w, img/desk-morning-1024.webp 1024w" sizes="(max-width: 860px) calc(100vw - 48px), 460px" width="640" height="480" loading="lazy" decoding="async" alt="A tidy desk with blank papers and a pen" data-i18n-alt="desk_alt">
+      </div>
     </section>
   </div>
   <div class="wrap">
     <section class="book" id="book" aria-labelledby="book-h">
       <div>
-        <h2 id="book-h">Book a first conversation</h2>
+        <h2 id="book-h" data-i18n="book_h">Book a first conversation</h2>
         <form id="bookform" novalidate>
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field full"><label for="f-where">A few lines about where you are</label><textarea id="f-where" name="where" required></textarea></div>
-          <button class="btn" type="submit">Book a first conversation <span class="arr" aria-hidden="true">&rarr;</span></button>
+          <div class="field"><label for="f-name" data-i18n="l_name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-email" data-i18n="l_email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field full"><label for="f-where" data-i18n="l_where">A few lines about where you are</label><textarea id="f-where" name="where" required></textarea></div>
+          <button class="btn" type="submit"><span data-i18n="book">Book a first conversation</span> <span class="arr" aria-hidden="true">&rarr;</span></button>
           <p class="status" id="status" role="status" aria-live="polite"></p>
         </form>
       </div>
       <aside class="after" aria-labelledby="after-h">
-        <h3 id="after-h">After you book</h3>
+        <h3 id="after-h" data-i18n="after_h">After you book</h3>
         <ol>
-          <li>We email you to find a time that suits.</li>
-          <li>The first conversation is for listening.</li>
-          <li>You don't need any papers ready yet.</li>
+          <li data-i18n="af1">We email you to find a time that suits.</li>
+          <li data-i18n="af2">The first conversation is for listening.</li>
+          <li data-i18n="af3">You don't need any papers ready yet.</li>
         </ol>
       </aside>
     </section>
@@ -289,20 +345,26 @@ footer p{font-size:14px;color:var(--ink-2)}
 </main>
 <footer>
   <div class="wrap">
-    <nav aria-label="Footer"><a href="#path">How it works</a><a href="#questions">Questions</a><a href="#book">Contact</a></nav>
-    <p>Ashgrove Immigration. General information only. Not legal advice.</p>
+    <nav aria-label="Footer" data-i18n-aria="foot_aria"><a href="#path" data-i18n="nav_how">How it works</a><a href="#questions" data-i18n="nav_q">Questions</a><a href="#book" data-i18n="nav_c">Contact</a></nav>
+    <p data-i18n="foot_p">Ashgrove Immigration. General information only. Not legal advice.</p>
   </div>
 </footer>
+<button class="chat-bubble" id="chat-bubble" type="button" hidden aria-controls="chat" aria-expanded="false" aria-label="Open the questions panel" data-i18n-aria="bub_aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="bub">Questions?</span></button>
+<script type="application/json" id="i18n">{"en":{"skip":"Skip to the steps","nav_how":"How it works","nav_q":"Questions","nav_c":"Contact","nav_aria":"Main","foot_aria":"Footer","lang_aria":"Language","menu_open":"Open the menu","menu_close":"Close the menu","book":"Book a first conversation","h1":"Know your next step, and the one after.","lede":"A plain map of how a case moves, and a person to walk it with.","see":"See how a case moves","path_h":"How a case moves","path_i":"Four steps, in the order they happen. Open any step to see what we will ask of you there.","ask":"What we'll ask of you","s1t":"First conversation","s1p":"You tell us where you are and what you hope for.\u003cbr>We listen first, then say back what we heard.","s1a":"Your name and the best way to reach you","s1b":"A few lines about where things stand today","s1c":"Any letters or decisions you have already received","s2t":"Your options","s2p":"We set out the paths open to you in plain words.\u003cbr>Each one comes with what it would need from you.","s2a":"Your questions, and what matters most to you","s2b":"Copies of the papers we point to","s2c":"Time to think before you choose","s3t":"The application","s3p":"We prepare it together and check every page with you.\u003cbr>Nothing is lodged until you say it is ready.","s3a":"The documents on the list we agree","s3b":"A careful read of each page before it goes","s3c":"Your go-ahead to lodge it","s4t":"The decision","s4p":"When a decision arrives, we read it with you.\u003cbr>Then we talk through what it means and what comes next.","s4a":"A copy of the letter when it arrives","s4b":"A time to talk it through","s4c":"Your thoughts on what you would like to do next","step":"Step","qs_h":"Questions people ask before ringing","qs_i":"General answers that hold for most cases. Your own situation is what the first conversation is for.","f1q":"Do I need my documents ready before I ring?","f1a":"No. Come as you are. In the first conversation we will tell you which papers matter for your situation, and you can gather them afterwards.","f2q":"Can you tell me straight away whether I qualify?","f2a":"We will tell you what we can see and what we would still need to check. A clear answer usually needs a closer look at your papers, and we will say so plainly.","f3q":"What if my situation changes partway through?","f3a":"Tell us as soon as it does. Some changes matter more than others, and we will explain what it means for the step you are on.","f4q":"Can I bring someone with me?","f4a":"Yes. A family member or a friend is welcome in any conversation, in person or on a call.","who_h":"Who you'll speak to","who_big":"One person, from your first conversation to the decision.","who1":"Plain language, with no jargon","who2":"A straight answer when you ask what happens next","who3":"An honest “let me check” when something needs a closer look","desk_alt":"A tidy desk with blank papers and a pen","book_h":"Book a first conversation","l_name":"Your name","l_email":"Email","l_where":"A few lines about where you are","err_pre":"Please add ","err_post":".","ok_pre":"Thank you, ","ok_post":". We'll email you to find a time for your first conversation.","after_h":"After you book","af1":"We email you to find a time that suits.","af2":"The first conversation is for listening.","af3":"You don't need any papers ready yet.","foot_p":"Ashgrove Immigration. General information only. Not legal advice.","chat_title":"Quick questions","chat_min":"Minimise the questions panel","chat_note":"General information only, not legal advice.","bub":"Questions?","bub_aria":"Open the questions panel","greet":"Hello, and welcome. Tap a question and we'll show you a plain answer.","q1":"What happens first?","q2":"What should I bring?","q3":"How long does it take?","q4":"What does it cost?","q5":"Book a chat","a1":"We start with a first conversation. You tell us where you are and what you hope for, and we listen. Then we set out your options in plain words.","a2":"Nothing is needed to start. If you already have letters or decisions, bring them, but you don't have to. After we talk, we'll tell you which papers matter, and you can gather them afterwards.","a3":"It depends on your situation, so we can't give a fair figure here. In the first conversation we'll tell you what we can see, and how the steps would fit your case.","a4":"We confirm after a first chat.","a5":"Good. The first conversation is for listening. Leave your name and email and we'll find a time that suits you."},"hi":{"title":"Ashgrove Immigration | अपना अगला कदम जानिए, और उसके बाद का भी। (नमूना)","skip":"सीधे चरणों पर जाएँ","nav_how":"कैसे काम होता है","nav_q":"सवाल","nav_c":"संपर्क","nav_aria":"मुख्य मेनू","foot_aria":"नीचे के लिंक","lang_aria":"भाषा","menu_open":"मेनू खोलें","menu_close":"मेनू बंद करें","book":"पहली बातचीत बुक करें","h1":"अपना अगला कदम जानिए, और उसके बाद का भी।","lede":"केस कैसे आगे बढ़ता है, इसका सीधा-सादा नक्शा, और हर कदम पर आपके साथ चलने वाला एक इंसान।","see":"देखिए केस कैसे आगे बढ़ता है","path_h":"केस कैसे आगे बढ़ता है","path_i":"चार चरण, उसी क्रम में जैसे वे होते हैं। किसी भी चरण को खोलकर देखिए कि वहाँ हमें आपसे क्या चाहिए होगा।","ask":"हमें आपसे क्या चाहिए होगा","s1t":"पहली बातचीत","s1p":"आप हमें बताते हैं कि आप अभी कहाँ हैं और क्या चाहते हैं।\u003cbr>हम पहले सुनते हैं, फिर जो समझा वह आपको दोहराकर बताते हैं।","s1a":"आपका नाम और आप तक पहुँचने का सबसे आसान तरीका","s1b":"आज आपका मामला कहाँ है, इस बारे में कुछ पंक्तियाँ","s1c":"अगर आपको कोई पत्र या फ़ैसला पहले मिल चुका है, तो उसकी जानकारी","s2t":"आपके विकल्प","s2p":"आपके सामने जो रास्ते खुले हैं, उन्हें हम आसान शब्दों में समझाते हैं।\u003cbr>हर रास्ते के साथ बताते हैं कि उसमें आपसे क्या चाहिए होगा।","s2a":"आपके सवाल, और आपके लिए सबसे ज़रूरी बातें","s2b":"जिन कागज़ों की ओर हम इशारा करें, उनकी कॉपियाँ","s2c":"चुनने से पहले सोचने का पूरा समय","s3t":"आवेदन","s3p":"हम इसे आपके साथ मिलकर तैयार करते हैं और हर पन्ना आपके साथ जाँचते हैं।\u003cbr>जब तक आप हाँ न कहें, कुछ भी जमा नहीं किया जाता।","s3a":"वे दस्तावेज़ जिनकी सूची हम साथ मिलकर तय करें","s3b":"भेजने से पहले हर पन्ने को ध्यान से पढ़ना","s3c":"इसे जमा करने के लिए आपकी मंज़ूरी","s4t":"फ़ैसला","s4p":"जब फ़ैसला आता है, तो हम उसे आपके साथ बैठकर पढ़ते हैं।\u003cbr>फिर बात करते हैं कि उसका मतलब क्या है और आगे क्या होगा।","s4a":"पत्र आने पर उसकी एक कॉपी","s4b":"बैठकर बात करने का एक समय","s4c":"आगे आप क्या करना चाहेंगे, इस पर आपकी राय","step":"चरण","qs_h":"फ़ोन करने से पहले लोग जो सवाल पूछते हैं","qs_i":"आम जवाब, जो ज़्यादातर मामलों में सही बैठते हैं। आपकी अपनी स्थिति के लिए ही पहली बातचीत होती है।","f1q":"क्या फ़ोन करने से पहले मेरे कागज़ तैयार होने चाहिए?","f1a":"नहीं। जैसे हैं वैसे ही आइए। पहली बातचीत में हम बताएँगे कि आपकी स्थिति में कौन से कागज़ ज़रूरी हैं, और उन्हें आप बाद में इकट्ठा कर सकते हैं।","f2q":"क्या आप मुझे तुरंत बता सकते हैं कि मैं योग्य हूँ या नहीं?","f2a":"जो हमें दिख रहा है और जो हमें अभी जाँचना बाकी है, वह हम बता देंगे। साफ़ जवाब के लिए आम तौर पर आपके कागज़ों को ध्यान से देखना पड़ता है, और यह बात हम साफ़-साफ़ कह देंगे।","f3q":"अगर बीच में मेरी स्थिति बदल जाए तो?","f3a":"बदलते ही हमें बता दीजिए। कुछ बदलाव दूसरों से ज़्यादा मायने रखते हैं, और आप जिस चरण पर हैं उसके लिए इसका क्या मतलब है, यह हम समझा देंगे।","f4q":"क्या कोई मेरे साथ आ सकता है?","f4a":"हाँ। परिवार का कोई सदस्य या दोस्त हर बातचीत में आ सकता है, आमने-सामने हो या फ़ोन पर।","who_h":"आप किससे बात करेंगे","who_big":"पहली बातचीत से लेकर फ़ैसले तक, एक ही इंसान।","who1":"सीधी-सादी भाषा, बिना भारी-भरकम शब्दों के","who2":"जब आप पूछें कि आगे क्या होगा, तो सीधा जवाब","who3":"जब कोई बात ध्यान से देखनी हो, तो ईमानदारी से कहना: “ज़रा देखकर बताते हैं”","desk_alt":"खाली कागज़ों और एक पेन वाली साफ़ मेज़","book_h":"पहली बातचीत बुक करें","l_name":"आपका नाम","l_email":"ईमेल","l_where":"आप अभी कहाँ हैं, इस बारे में कुछ पंक्तियाँ","err_pre":"कृपया ये भरें: ","err_post":"।","ok_pre":"शुक्रिया, ","ok_post":"। हम आपको ईमेल करके पहली बातचीत के लिए समय तय करेंगे।","after_h":"बुक करने के बाद","af1":"हम आपको ईमेल करेंगे, ताकि आपकी सुविधा का समय तय हो सके।","af2":"पहली बातचीत सिर्फ़ सुनने के लिए होती है।","af3":"अभी कोई कागज़ तैयार रखने की ज़रूरत नहीं है।","foot_p":"Ashgrove Immigration। सिर्फ़ आम जानकारी, कानूनी सलाह नहीं।","chat_title":"जल्दी से कुछ सवाल","chat_min":"सवालों का पैनल छोटा करें","chat_note":"सिर्फ़ आम जानकारी, कानूनी सलाह नहीं।","bub":"सवाल?","bub_aria":"सवालों का पैनल खोलें","greet":"नमस्ते, स्वागत है। नीचे कोई सवाल चुनिए, हम आपको सीधा-सादा जवाब दिखा देंगे।","q1":"सबसे पहले क्या होता है?","q2":"मुझे क्या लाना होगा?","q3":"इसमें कितना समय लगता है?","q4":"इसका खर्च कितना आता है?","q5":"बातचीत बुक करें","a1":"सबसे पहले एक बातचीत होती है। आप बताते हैं कि आप कहाँ हैं और क्या चाहते हैं, और हम सुनते हैं। फिर हम आपके विकल्प आसान शब्दों में सामने रखते हैं।","a2":"शुरू करने के लिए कुछ भी ज़रूरी नहीं है। अगर आपके पास पहले से कोई पत्र या फ़ैसला है तो ले आइए, पर ज़रूरी नहीं। बात होने के बाद हम बताएँगे कि कौन से कागज़ मायने रखते हैं, और उन्हें आप बाद में इकट्ठा कर सकते हैं।","a3":"यह आपकी स्थिति पर निर्भर करता है, इसलिए यहाँ कोई सही अंदाज़ा देना ठीक नहीं होगा। पहली बातचीत में हम बताएँगे कि हमें क्या दिख रहा है, और ये चरण आपके मामले में कैसे बैठेंगे।","a4":"खर्च कितना होगा, यह हम पहली बातचीत के बाद पक्का बता देते हैं।","a5":"बढ़िया। पहली बातचीत सिर्फ़ सुनने के लिए होती है। अपना नाम और ईमेल छोड़िए, हम आपकी सुविधा का समय ढूँढ लेंगे।"}}</script>
 <script type="module" src="motion/crom-motion.js"></script>
 <script>
 (function(){
+  var enTitle=document.title,D=JSON.parse(document.getElementById("i18n").textContent),root=document.documentElement,lang=root.lang==="hi"?"hi":"en";
+  function t(k){return (D[lang]&&D[lang][k])||D.en[k]||k}
   var top=document.getElementById("top"),menu=top.querySelector(".menu");
-  menu.addEventListener("click",function(){var o=top.classList.toggle("open");menu.setAttribute("aria-expanded",o);menu.setAttribute("aria-label",o?"Close the menu":"Open the menu")});
-  top.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",function(){top.classList.remove("open");menu.setAttribute("aria-expanded","false")})});
+  function menuLabel(){var o=top.classList.contains("open");menu.setAttribute("aria-label",t(o?"menu_close":"menu_open"))}
+  menu.addEventListener("click",function(){var o=top.classList.toggle("open");menu.setAttribute("aria-expanded",o);menuLabel()});
+  top.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",function(){top.classList.remove("open");menu.setAttribute("aria-expanded","false");menuLabel()})});
   var nav=document.getElementById("nav"),bar=nav.querySelector(".nav-bar"),links=[].slice.call(nav.querySelectorAll("a")),cur=null;
   function put(a){if(!a){bar.style.width="0";return}bar.style.width=a.offsetWidth+"px";bar.style.transform="translateX("+a.offsetLeft+"px)"}
   links.forEach(function(a){a.addEventListener("mouseenter",function(){put(a)});a.addEventListener("focus",function(){put(a)})});
   nav.addEventListener("mouseleave",function(){put(cur)});
+  document.addEventListener("crom:lang",function(){put(cur)});
   var map={path:0,questions:1,book:2};
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cur=links[map[e.target.id]];put(cur);links.forEach(function(l){l.removeAttribute("aria-current")});cur.setAttribute("aria-current","true")}})},{rootMargin:"-45% 0px -50% 0px"});
   ["path","questions","book"].forEach(function(id){io.observe(document.getElementById(id))});
@@ -310,8 +372,41 @@ footer p{font-size:14px;color:var(--ink-2)}
   var f=document.getElementById("bookform"),st=document.getElementById("status");
   f.addEventListener("submit",function(e){e.preventDefault();var req=[].slice.call(f.querySelectorAll("[required]")),bad=req.filter(function(i){return !i.checkValidity()});
     req.forEach(function(i){i.setAttribute("aria-invalid",!i.checkValidity())});
-    if(bad.length){st.textContent="Please add "+bad.map(function(i){return f.querySelector('label[for="'+i.id+'"]').textContent.toLowerCase()}).join(", ")+".";bad[0].focus();return}
-    st.textContent="Thank you, "+f.elements.name.value.trim()+". We'll email you to find a time for your first conversation.";f.reset()});
+    if(bad.length){st.textContent=t("err_pre")+bad.map(function(i){return f.querySelector('label[for="'+i.id+'"]').textContent.toLowerCase()}).join(", ")+t("err_post");bad[0].focus();return}
+    st.textContent=t("ok_pre")+f.elements.name.value.trim()+t("ok_post");f.reset()});
+
+  /* helper chat: scripted, no network */
+  var chat=document.getElementById("chat"),slot=document.getElementById("chat-slot"),scroller=document.getElementById("chat-scroll"),msgs=document.getElementById("msgs"),replies=document.getElementById("replies"),bubble=document.getElementById("chat-bubble"),minBtn=document.getElementById("chat-min");
+  var asked=[],floatOpen=false,inView=true,Q=["q1","q2","q3","q4","q5"];
+  function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+  function cta(){var a=el("a","btn");a.href="#book";var s=el("span","",t("book"));s.setAttribute("data-i18n","book");a.appendChild(s);a.appendChild(document.createTextNode(" "));var ar=el("span","arr","\u2192");ar.setAttribute("aria-hidden","true");a.appendChild(ar);return a}
+  function pair(q){var me=el("p","msg me",t(q));me.setAttribute("data-i18n",q);var an=el("div","msg");var p=el("p","",t("a"+q.slice(1)));p.setAttribute("data-i18n","a"+q.slice(1));an.appendChild(p);an.appendChild(cta());return [me,an]}
+  function drawAll(){msgs.setAttribute("aria-live","off");msgs.textContent="";var g=el("p","msg",t("greet"));g.setAttribute("data-i18n","greet");msgs.appendChild(g);asked.forEach(function(q){pair(q).forEach(function(n){msgs.appendChild(n)})});setTimeout(function(){msgs.setAttribute("aria-live","polite")},50)}
+  replies.addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(!b)return;var q=b.getAttribute("data-q");asked.push(q);var ns=pair(q);ns.forEach(function(n){msgs.appendChild(n)});scroller.scrollTop=ns[0].offsetTop-8});
+  msgs.addEventListener("click",function(e){if(e.target.closest(".btn")&&floatOpen){floatOpen=false;sync()}});
+  function sync(){var fl=!inView&&floatOpen,bub=!inView&&!floatOpen;chat.classList.toggle("is-float",fl);chat.classList.toggle("is-docked",bub);bubble.hidden=!bub;minBtn.hidden=!fl;bubble.setAttribute("aria-expanded",fl?"true":"false");chat.setAttribute("role",fl?"dialog":"region")}
+  bubble.addEventListener("click",function(){floatOpen=true;sync();var b=replies.querySelector("button");if(b)b.focus()});
+  function closeFloat(){floatOpen=false;sync();bubble.focus()}
+  minBtn.addEventListener("click",closeFloat);
+  chat.addEventListener("keydown",function(e){if(e.key==="Escape"&&floatOpen)closeFloat()});
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){var e=es[es.length-1];inView=e.intersectionRatio>=0.1;if(inView)floatOpen=false;sync()},{threshold:[0,0.1,0.25],rootMargin:"-88px 0px 0px 0px"}).observe(slot)}
+
+  /* language: inline dictionary, no outside scripts */
+  var btns=[].slice.call(document.querySelectorAll(".lang button"));
+  function apply(){
+    root.lang=lang==="hi"?"hi":"en-AU";
+    document.querySelectorAll("[data-i18n]").forEach(function(n){n.innerHTML=t(n.getAttribute("data-i18n"))});
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(n){n.setAttribute("aria-label",t(n.getAttribute("data-i18n-aria")))});
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(n){n.setAttribute("alt",t(n.getAttribute("data-i18n-alt")))});
+    document.title=lang==="en"?enTitle:t("title");btns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false")});
+    drawAll();menuLabel();st.textContent="";
+    document.dispatchEvent(new Event("crom:lang"));window.dispatchEvent(new Event("resize"));
+  }
+  function setLang(l,save){lang=l;if(save){try{localStorage.setItem("ash-lang",l)}catch(e){}}
+    if(l==="hi"&&document.fonts&&document.fonts.load){Promise.all([document.fonts.load('400 18px "Mukta Hi"'),document.fonts.load('600 18px "Mukta Hi"')]).then(function(){window.dispatchEvent(new Event("resize"))},function(){})}
+    apply()}
+  btns.forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"),true)})});
+  if(lang==="hi")setLang("hi",false);
 })();
 </script>
 </body>
