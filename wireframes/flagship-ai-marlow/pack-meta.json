@@ -1,7 +1,7 @@
 {
  "slug": "flagship-ai-marlow",
- "brief_stem": "catalogue-tidewell-helpdesk",
- "business": "Marlow (made up; renamed from Tidewell via Calmquay)",
+ "brief_stem": "catalogue-marlow-helpdesk",
+ "business": "Marlow (made up)",
  "library_palette": "aurora-night",
  "surface": "dark",
  "layout": "triptych",
@@ -29,6 +29,6 @@
    "39:76"
   ],
   "calls": 2,
-  "note": "reused page 39:2 from the Calmquay build; no new Figma calls"
+  "note": "reused page 39:2 from the earlier build; no new Figma calls"
  }
 }
