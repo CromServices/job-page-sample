@@ -1,0 +1,34 @@
+{
+ "slug": "flagship-ai-marlow",
+ "brief_stem": "catalogue-tidewell-helpdesk",
+ "business": "Marlow (made up; renamed from Tidewell via Calmquay)",
+ "library_palette": "aurora-night",
+ "surface": "dark",
+ "layout": "triptych",
+ "accent": "#4FF0B4",
+ "accent_2": "#3B1E8A",
+ "font": "Space Grotesk",
+ "type_scale_1440": [
+  14,
+  18,
+  22,
+  30,
+  72
+ ],
+ "motion_modules": [
+  "reveal",
+  "scroll-story",
+  "flow-cards"
+ ],
+ "motion_js_gz_bytes": 2410,
+ "figma": {
+  "file": "8BBgV9KELLFhdOdqdnmBzc",
+  "page": "39:2",
+  "frames": [
+   "39:3",
+   "39:76"
+  ],
+  "calls": 2,
+  "note": "reused page 39:2 from the Calmquay build; no new Figma calls"
+ }
+}
