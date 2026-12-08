@@ -11,3 +11,5 @@
 @media (prefers-reduced-motion: reduce) {
   .tt-hint { transition: none; }
 }
+.stage-foot { display: none; }
+.motion-reduced .stage-foot { display: flex; min-height: 48px; margin-top: 12px; }
