@@ -1,0 +1,11 @@
+{
+ "slug": "fl-40848658",
+ "pack": "fl-40848658",
+ "business_name": "Suntrace by True Form (made up)",
+ "industries": ["supplements/nootropics", "health"],
+ "platform": "Shopify",
+ "library_palette": "steel-sky",
+ "palette_note": "Closest cool grey-blue library palette to the page's own cool mist #EEF2F5 and sky #DCE8F0 surfaces; the page keeps its own warm ink and sunlit amber accent.",
+ "font": "Instrument Sans",
+ "motion": "ingredient sequence reveal (CSS scroll-driven animation, static with reduced motion and without JS)"
+}
