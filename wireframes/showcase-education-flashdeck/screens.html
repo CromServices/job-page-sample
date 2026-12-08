@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Academy | Short courses in coding, design, languages, creative arts and business (sample)</title>
+<title>Kellerman Tutoring | Short courses in coding, design, languages, creative arts and business (sample)</title>
 <meta name="description" content="Find your level in four cards, browse short courses by level, subject, format and schedule, and enrol in an intake.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson-next-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -333,6 +333,7 @@ p{margin:0}
  .steps li{font-size:14px}
  .fgrid{grid-template-columns:1fr}
 }
+@media (max-width:430px){.hin{gap:6px}.brand{font-size:16px;gap:6px;font-stretch:100%}.brand svg{width:22px;height:22px}.toggle{padding:0 8px 0 4px}.menu{padding:0 10px}}
 </style>
 </head>
 <body data-library-palette="deep-ocean">
@@ -350,7 +351,7 @@ p{margin:0}
 <a class="skip" href="#main">Skip to the courses</a>
 <header class="hdr">
  <div class="wrap"><div class="max hin">
-  <a class="brand" href="#top" aria-label="Your Academy, back to top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Your Academy</a>
+  <a class="brand" href="#top" aria-label="Kellerman Tutoring, back to top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Kellerman Tutoring</a>
   <nav class="nav" id="nav" aria-label="Main">
    <a href="#courses">Courses</a>
    <a href="#level">Find my level</a>
@@ -422,7 +423,7 @@ p{margin:0}
    <div><h3>Get in touch</h3><ul><li><a href="tel:0000000000">0000 000 000</a></li><li>Your email address</li></ul></div>
    <div><h3>On this page</h3><ul><li><a href="#courses">Courses</a></li><li><a href="#level">Find my level</a></li><li><a href="#top">Back to top</a></li></ul></div>
   </div>
-  <div class="fbase"><span>&copy; Your Academy</span><span>ABN 00 000 000 000</span><span>No reviews yet</span></div>
+  <div class="fbase"><span>&copy; Kellerman Tutoring</span><span>ABN 00 000 000 000</span><span>No reviews yet</span></div>
  </div>
 </footer>
 <div class="scrim" id="scrim" hidden></div>
@@ -604,13 +605,13 @@ function renderD(){var c=D.c,h='<button class="dx" type="button" data-dclose ari
  else if(D.view==="review"){var x=c.intakes[D.intake];
   h+='<div class="enrol">'+stepBar(3)+'<h2 id="d-title">Check and confirm</h2><p class="sub">Nothing is sent until you confirm.</p><dl class="review"><dt>Course</dt><dd>'+esc(c.t)+'</dd><dd class="e"></dd><dt>Intake</dt><dd>'+esc(intakeLabel(c,x))+'</dd><dd class="e"><button class="link" type="button" data-toview="detail" aria-label="Change intake">Change</button></dd><dt>Name</dt><dd>'+esc(D.v.name)+'</dd><dd class="e"><button class="link" type="button" data-toview="details" aria-label="Change your details">Change</button></dd><dt>Email</dt><dd>'+esc(D.v.email)+'</dd><dd class="e"></dd><dt>Mobile</dt><dd>'+esc(D.v.phone||"Not given")+'</dd><dd class="e"></dd>'+(D.v.exp?'<dt>Studied before</dt><dd>'+esc(D.v.exp)+'</dd><dd class="e"></dd>':"")+(D.v.needs.trim()?'<dt>To help you learn</dt><dd>'+esc(D.v.needs.trim())+'</dd><dd class="e"></dd>':"")+'<dt>Fee</dt><dd>'+(c.free?"$0.00, free taster":"Fee set by the academy, emailed before the first class")+'</dd><dd class="e"></dd></dl><div class="erow"><button class="btn ghost" type="button" data-toview="details">'+ico("i-left")+'Back</button><button class="btn" type="button" data-confirm>Confirm enrolment</button></div></div>'}
  else if(D.view==="done"){var y=D.done;
-  h+='<div class="enrol"><div class="done" id="enrolDone" tabindex="-1">'+stepBar(4)+'<div class="seal">'+ico("i-check")+'</div><h2 id="d-title">You are enrolled</h2><p class="big">'+esc(c.t)+'</p><p>'+esc((c.w==="Self-paced"?"Your course opens on ":"First class: ")+dlong(y.d)+(c.w==="Self-paced"?"":" at "+hm(c.h,c.m)))+'. Reference '+esc(y.ref)+'.</p><p>'+(c.free?"Your Academy will email "+esc(y.email)+" with how to join. Nothing to pay.":"Your Academy will email "+esc(y.email)+" with the fee and how to pay before the first class.")+'</p><div class="erow"><button class="btn" type="button" data-ics>'+ico("i-cal")+(c.w==="Self-paced"?"Add the start date to my calendar":"Add the first class to my calendar")+'</button><button class="btn ghost" type="button" data-dclose>Back to courses</button></div><p class="sub" id="icsmsg" role="status" style="margin-top:12px"></p></div></div>'}
+  h+='<div class="enrol"><div class="done" id="enrolDone" tabindex="-1">'+stepBar(4)+'<div class="seal">'+ico("i-check")+'</div><h2 id="d-title">You are enrolled</h2><p class="big">'+esc(c.t)+'</p><p>'+esc((c.w==="Self-paced"?"Your course opens on ":"First class: ")+dlong(y.d)+(c.w==="Self-paced"?"":" at "+hm(c.h,c.m)))+'. Reference '+esc(y.ref)+'.</p><p>'+(c.free?"Kellerman Tutoring will email "+esc(y.email)+" with how to join. Nothing to pay.":"Kellerman Tutoring will email "+esc(y.email)+" with the fee and how to pay before the first class.")+'</p><div class="erow"><button class="btn" type="button" data-ics>'+ico("i-cal")+(c.w==="Self-paced"?"Add the start date to my calendar":"Add the first class to my calendar")+'</button><button class="btn ghost" type="button" data-dclose>Back to courses</button></div><p class="sub" id="icsmsg" role="status" style="margin-top:12px"></p></div></div>'}
  dbox.innerHTML=h}
 function readD(){if(!D)return;var a=$("#e-name"),b=$("#e-email"),p=$("#e-phone"),x=$("#e-exp"),n=$("#e-needs"),k=$("#e-ok");if(a)D.v.name=a.value;if(b)D.v.email=b.value;if(p)D.v.phone=p.value;if(x)D.v.exp=x.value;if(n)D.v.needs=n.value;if(k)D.v.ok=k.checked}
 var EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/,PH=/^\d{8,12}$/;
 function focusErr(){var f=$("[aria-invalid=true]",dbox)||$(".err",dbox);if(f){if(!/INPUT|SELECT|TEXTAREA/.test(f.tagName))f.setAttribute("tabindex","-1");f.focus()}}
 function go(view){D.view=view;D.errs={};renderD();dbox.scrollTop=0;var t=$("#d-title",dbox);if(view==="detail"){var p=D.intake!==null&&$('[data-intake="'+D.intake+'"]',dbox);(p||dbox).focus()}else if(view==="details"){$("#e-name").focus()}else{t.setAttribute("tabindex","-1");t.focus()}}
-function icsFile(c,x){var d=x.d,h=c.w==="Self-paced"?9:c.h,m=c.w==="Self-paced"?0:c.m,s=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate()),e=new Date(d);e.setHours(h,m+(c.wk?120:150),0,0);var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Your Academy//Showcase//EN","BEGIN:VEVENT","UID:"+c.id+"-"+s+"@youracademy","DTSTAMP:"+s+"T000000","DTSTART:"+s+"T"+p2(h)+p2(m)+"00","DTEND:"+e.getFullYear()+p2(e.getMonth()+1)+p2(e.getDate())+"T"+p2(e.getHours())+p2(e.getMinutes())+"00","SUMMARY:"+c.t+", Your Academy","LOCATION:"+(c.f==="Online"?"Online":"Your Academy"),"END:VEVENT","END:VCALENDAR"].join("\r\n");var u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download="first-class-your-academy.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+function icsFile(c,x){var d=x.d,h=c.w==="Self-paced"?9:c.h,m=c.w==="Self-paced"?0:c.m,s=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate()),e=new Date(d);e.setHours(h,m+(c.wk?120:150),0,0);var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kellerman Tutoring//Showcase//EN","BEGIN:VEVENT","UID:"+c.id+"-"+s+"@youracademy","DTSTAMP:"+s+"T000000","DTSTART:"+s+"T"+p2(h)+p2(m)+"00","DTEND:"+e.getFullYear()+p2(e.getMonth()+1)+p2(e.getDate())+"T"+p2(e.getHours())+p2(e.getMinutes())+"00","SUMMARY:"+c.t+", Kellerman Tutoring","LOCATION:"+(c.f==="Online"?"Online":"Kellerman Tutoring"),"END:VEVENT","END:VCALENDAR"].join("\r\n");var u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download="first-class-your-academy.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
 dbox.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!D)return;readD();var c=D.c;
  if(b.hasAttribute("data-dclose")){closeD();return}
  if(b.dataset.wk!==undefined){var i=+b.dataset.wk;if(D.open[i])delete D.open[i];else D.open[i]=true;var o=!!D.open[i];b.setAttribute("aria-expanded",String(o));var p=$("#wp-"+i,dbox);if(o){p.hidden=false;requestAnimationFrame(function(){p.classList.add("open")})}else{p.classList.remove("open");if(RM.matches)p.hidden=true;else setTimeout(function(){if(!p.classList.contains("open"))p.hidden=true},320)}$("[data-sylall]",dbox).textContent=Object.keys(D.open).length===c.syl.length?"Close all":"Open all";return}
