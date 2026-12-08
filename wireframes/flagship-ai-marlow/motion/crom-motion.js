@@ -25,7 +25,8 @@ reveal(el){if(ctx.reduced)return;el.classList.add('rv');const o=io(el,v=>{if(v){
     if(it.every(i=>i.S.y<i.F.y-20))it.sort((a,b)=>b.F.y-a.F.y);
     it.forEach((i,k)=>{const{S,F}=i,done=it.slice(0,k).map(j=>j.F),pt=(x,y)=>({x,y}),w=F.w,h=F.h;
       const A=[S,pt(S.x,F.y),F],B=[S,pt(F.x,S.y),F],cy=Math.max(S.y,F.y,...done.map(q=>q.b+h/2+12)),C=[S,pt(S.x,cy),pt(F.x,cy),F];
-      const pts=[A,B].find(c=>!hits(c,w,h,done))||C;
+      let pts=[A,B].find(c=>!hits(c,w,h,done))||C;
+      if(i.ln&&innerWidth>860)pts=A;
       i.pts=pts;i.cum=[0];for(let j=1;j<pts.length;j++)i.cum.push(i.cum[j-1]+Math.hypot(pts[j].x-pts[j-1].x,pts[j].y-pts[j-1].y));
       i.L=i.cum[i.cum.length-1];i.m.style.transformOrigin='50% 50%'});
     set(p)};
@@ -35,10 +36,22 @@ reveal(el){if(ctx.reduced)return;el.classList.add('rv');const o=io(el,v=>{if(v){
       i.m.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+(i.z*c).toFixed(1)+'px) rotateX('+(6*c).toFixed(2)+'deg) rotate('+(i.r*c).toFixed(2)+'deg)';
       i.m.style.filter=i.b*c>.05?'blur('+(i.b*c).toFixed(2)+'px)':'';
       i.m.classList.toggle('flying',l>0&&l<1);
-      if(i.re){i.re.style.opacity=a;i.me.style.opacity=1-a}if(i.tk)i.tk.style.opacity=a;
-      i.g.style.opacity=((o.ghost!=null?o.ghost:.12)*cl(l*4)).toFixed(3);
+      if(i.re){i.re.style.opacity=l>=.88?1:0;i.me.style.opacity=l<.88?1:0}if(i.tk)i.tk.style.opacity=cl((l-.9)/.06);
+      let go=(o.ghost!=null?o.ghost:.12)*cl(l*4);
+      if(innerWidth<=860&&i.m.classList.contains('flying'))go=0;
+      i.g.style.opacity=go.toFixed(3);
       if(i.ln)lm=Math.max(lm,l)});
-    if(lane){const k=cl((lm-.5)/.4);lane.style.opacity=k.toFixed(3);lane.style.transformOrigin='0 0';lane.style.transform='scale(1,'+(.8+.2*k).toFixed(3)+')'}
+    if(lane){const k=cl((lm-.5)/.4);lane.style.setProperty('--lk',k.toFixed(3))}
+    if(lane){const L=lane.getBoundingClientRect();const pb=L.bottom;const vis=parseFloat(lane.style.getPropertyValue('--lk'))||0;
+      it.forEach(i=>{if(!i.ln)return;let o='';
+        if(i.m.classList.contains('flying')){const r=i.m.getBoundingClientRect();const il=Math.max(r.left,L.left),itp=Math.max(r.top,L.top),ir=Math.min(r.right,L.right),ib=Math.min(r.bottom,pb);
+          const frac=(ir>il&&ib>itp)?((ir-il)*(ib-itp))/(r.width*r.height):0;
+          if(frac<.995){if(innerWidth>860){const ans=[lane.previousElementSibling.getBoundingClientRect()];
+            const al=Math.min(...ans.map(q=>q.left)),ar=Math.max(...ans.map(q=>q.right));
+            if(r.right>al+8)o='0'}else if(vis>.02)o='0'}}
+        i.m.style.opacity=o})}
+    if(innerWidth<=860)it.forEach(i=>{if(!(parseFloat(i.g.style.opacity)>0))return;const gr=rc(i.g);
+      if(it.some(j=>{if(j.m.style.opacity==='0')return;const q=rc(j.m);return q.l+2<gr.r&&q.r-2>gr.l&&q.t+2<gr.b&&q.b-2>gr.t}))i.g.style.opacity='0'});
     if(sw)sw.setAttribute('aria-checked',v>.5)};
   const tween=(to,ms)=>{const f=p,t0=performance.now();cancelAnimationFrame(raf);
     const step=t=>{const k=cl((t-t0)/ms);set(f+(to-f)*k);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
