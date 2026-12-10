@@ -1,0 +1,79 @@
+<!--
+  Structure only: fill from a fresh scope, never copy an earlier design.
+  Copy this folder into a run as screens.html + skeleton.css (rename/link as needed).
+  Layout preset: set data-layout on <body> to split-hero | stacked-hero | text-page.
+  Multi-page packs: link nav with ?view=<panel> matching data-view-panel below.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-slot="doc-title"></title>
+  <link rel="stylesheet" href="skeleton.css">
+</head>
+<body data-layout="split-hero" data-active-view="home">
+  <header class="site-nav" role="navigation">
+    <div data-slot="brand"></div>
+    <nav data-slot="links" aria-label="Sections">
+      <a href="?view=home" data-view-link="home"></a>
+      <a href="?view=services" data-view-link="services"></a>
+      <a href="?view=contact" data-view-link="contact"></a>
+    </nav>
+  </header>
+
+  <main class="canvas">
+    <article class="view-panel" data-view-panel="home">
+      <section class="hero">
+        <div class="hero-media" data-slot="hero-media"></div>
+        <div class="hero-copy">
+          <h1 data-slot="headline"></h1>
+          <p data-slot="lede"></p>
+          <div class="cta-row">
+            <span data-slot="primary"></span>
+            <span data-slot="secondary"></span>
+          </div>
+        </div>
+      </section>
+      <section class="section-block split-columns" data-columns="2">
+        <div data-slot="column-a"></div>
+        <div data-slot="column-b"></div>
+      </section>
+    </article>
+
+    <article class="view-panel" data-view-panel="services">
+      <section class="hero">
+        <div class="hero-media" data-slot="services-media"></div>
+        <div class="hero-copy">
+          <h1 data-slot="services-headline"></h1>
+          <p data-slot="services-lede"></p>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 data-slot="services-title"></h2>
+        <div data-slot="services-body"></div>
+      </section>
+    </article>
+
+    <article class="view-panel" data-view-panel="contact">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1 data-slot="contact-headline"></h1>
+          <p data-slot="contact-lede"></p>
+        </div>
+      </section>
+      <section class="section-block">
+        <div data-slot="contact-body"></div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var view = params.get("view") || "home";
+      document.body.setAttribute("data-active-view", view);
+    })();
+  </script>
+</body>
+</html>
