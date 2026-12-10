@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-slot="doc-title">Larkmead Dairy (sample)</title>
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("larkmead-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {
+        /* Storage unavailable; prefers-color-scheme applies by default. */
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="skeleton.css">
+</head>
+<body data-layout="split-hero" data-active-view="home">
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <div data-slot="brand">
+        <a href="?view=home" class="brand-link">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 3h6v2.6l2.2 3.3A4 4 0 0 1 18 11.1V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7.9a4 4 0 0 1 .8-2.2L9 5.6V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M6.5 13.5c2.2 1.2 4.3-.8 6.5.2 1.7.8 3.2.5 4.5-.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Larkmead Dairy</span>
+        </a>
+      </div>
+      <div class="nav-controls">
+        <nav data-slot="links" aria-label="Primary">
+          <a href="?view=home" data-view-link="home">Home</a>
+          <a href="?view=services" data-view-link="services">Ordering</a>
+          <a href="?view=contact" data-view-link="contact">Contact</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch colour theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <article class="view-panel" data-view-panel="home">
+      <section class="hero">
+        <div class="hero-media" data-slot="hero-media">
+          <img src="images/hero.jpg" alt="Chilled glass bottle of fresh milk beaded with cold condensation beside a poured glass on a wooden kitchen table by a sunlit window" width="1200" height="900">
+        </div>
+        <div class="hero-copy">
+          <h1 data-slot="headline">Open the door to milk that still tastes like morning.</h1>
+          <p data-slot="lede" class="lede">Whole milk, cultured butter, thick yogurt, and pouring cream packed cold at the dairy and brought straight to your doorstep in insulated boxes, ready for the first glass of the day.</p>
+          <div class="cta-row">
+            <span data-slot="primary"><a class="btn btn-primary" href="?view=services#estimator">Check delivery for your area</a></span>
+            <span data-slot="secondary"><a class="btn btn-secondary" href="?view=services#account">Track orders in an account</a></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block split-columns home-columns" data-columns="2">
+        <div data-slot="column-a" class="panel-card">
+          <h2>Fresh from the cold room to your table</h2>
+          <p>Every order is gathered straight from chilled storage and sealed with cold packs inside an insulated liner so milk, cream, and butter arrive cool, sweet, and ready to pour.</p>
+          <ul class="produce-list">
+            <li>
+              <strong>Whole milk in glass bottles</strong>
+              <span>Cream-top milk chilled right after bottling for a clean, crisp first pour.</span>
+            </li>
+            <li>
+              <strong>Cultured salted and unsalted butter</strong>
+              <span>Slow-ripened and wrapped in parchment so it spreads soft and rich on warm toast.</span>
+            </li>
+            <li>
+              <strong>Thick natural yogurt</strong>
+              <span>Spoon-standing and gently tangy, packed in sturdy glass jars for the breakfast table.</span>
+            </li>
+            <li>
+              <strong>Pouring cream</strong>
+              <span>Silky fresh cream suited to porridge, berries, and weekend baking.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div data-slot="column-b" class="panel-card delivery-card">
+          <figure class="card-media">
+            <img src="images/doorstep.jpg" alt="Wooden crate on a stone doorstep by a green door holding glass bottles of milk, jars of yogurt, and a parchment-wrapped block of butter" width="1200" height="900">
+          </figure>
+          <div class="card-copy">
+            <h2>Cold-packed for the journey to your step</h2>
+            <p>Whether you order a small chilled box for the week or a full family crate, we size the insulation and ice packs to match both your basket and the distance to your door.</p>
+            <p><a class="inline-link" href="?view=services#estimator">See how delivery cost is calculated</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block accent-band" aria-labelledby="home-ordering-heading">
+        <div class="band-header">
+          <h2 id="home-ordering-heading">Built around calm, reliable dairy ordering</h2>
+          <p class="band-intro">Everything you need to plan a chilled delivery, pay the way you prefer, and know when your box reaches the doorstep.</p>
+        </div>
+        <div class="three-up">
+          <div class="band-card">
+            <h3>Create an account to track orders</h3>
+            <p>Follow each chilled box from packing to doorstep drop-off, keep your shaded delivery spot on file, and view past orders in one tidy place.</p>
+            <a class="inline-link" href="?view=services#account">Open account and tracking</a>
+          </div>
+          <div class="band-card">
+            <h3>Pay online or on delivery</h3>
+            <p>Settle at checkout by debit or credit card, tap through with a digital wallet, or pay in cash on delivery when the crate reaches your door.</p>
+            <a class="inline-link" href="?view=services#payment">View payment choices</a>
+          </div>
+          <div class="band-card">
+            <h3>Shipping worked out by location and box</h3>
+            <p>Delivery cost reflects your postcode zone and the insulated box size needed for your order, shown plainly before you confirm payment.</p>
+            <a class="inline-link" href="?view=services#estimator">Open delivery estimator</a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <article class="view-panel" data-view-panel="services">
+      <section class="hero">
+        <div class="hero-media" data-slot="services-media">
+          <img src="images/doorstep.jpg" alt="Wooden crate filled with chilled milk bottles, thick yogurt jars, and wrapped butter waiting on a stone doorstep" width="1200" height="900">
+        </div>
+        <div class="hero-copy">
+          <h1 data-slot="services-headline">Know how your cold box travels before you order.</h1>
+          <p data-slot="services-lede" class="lede">Check how shipping is worked out for your area and package size, pick your preferred way to pay, and create an account so you can follow every delivery to your step.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#estimator">Delivery estimator</a>
+            <a class="btn btn-secondary" href="#account">Account and tracking</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 data-slot="services-title">Delivery, payment, and account tracking</h2>
+        <div data-slot="services-body" class="services-stack">
+          <section class="feature-section" id="estimator" aria-labelledby="estimator-heading">
+            <div class="section-heading">
+              <h3 id="estimator-heading">Delivery cost estimator</h3>
+              <p>Shipping for chilled dairy depends on where your box is heading and how much insulated space it needs. Enter your location and pick a package size to see how your delivery cost is calculated at checkout.</p>
+            </div>
+
+            <div class="estimator-layout">
+              <form class="surface-card estimator-form" id="estimator-form" novalidate>
+                <div class="field">
+                  <label for="delivery-location">Town or postcode</label>
+                  <input id="delivery-location" name="location" type="text" autocomplete="postal-code" placeholder="Enter town or postcode">
+                  <p class="field-hint">Used to match your doorstep to the right chilled courier zone.</p>
+                </div>
+
+                <fieldset class="field chip-fieldset">
+                  <legend>Package size</legend>
+                  <div class="chip-group" role="radiogroup" aria-label="Package size">
+                    <label class="chip">
+                      <input type="radio" name="boxSize" value="small" checked>
+                      <span class="chip-face">
+                        <span class="chip-title">Small chilled box</span>
+                        <span class="chip-note">Milk bottles and butter</span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="boxSize" value="family">
+                      <span class="chip-face">
+                        <span class="chip-title">Family crate</span>
+                        <span class="chip-note">Milk, cream, yogurt, and butter</span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="boxSize" value="larder">
+                      <span class="chip-face">
+                        <span class="chip-title">Large larder box</span>
+                        <span class="chip-note">Bulk chilled order for shared kitchens</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Update shipping breakdown</button>
+                </div>
+              </form>
+
+              <div class="accent-card estimator-result" id="estimator-result" aria-live="polite">
+                <h4>How your shipping cost is worked out</h4>
+                <p id="estimator-summary">For a small chilled box, shipping combines the chilled courier zone for your town or postcode with our compact insulated liner and standard ice-pack allowance. The exact delivery cost is calculated and shown in checkout before you choose how to pay.</p>
+                <dl class="breakdown-list">
+                  <div>
+                    <dt>Location zone</dt>
+                    <dd id="estimator-zone">Enter your town or postcode to match your chilled delivery route from the cold room.</dd>
+                  </div>
+                  <div>
+                    <dt>Box and cold packing</dt>
+                    <dd id="estimator-pack">Compact insulated liner packed for milk bottles and butter so everything stays cool in transit.</dd>
+                  </div>
+                  <div>
+                    <dt>Checkout confirmation</dt>
+                    <dd>The final shipping amount appears alongside your dairy basket before you confirm payment.</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <section class="feature-section" id="payment" aria-labelledby="payment-heading">
+            <div class="section-heading">
+              <h3 id="payment-heading">Ways to pay</h3>
+              <p>Choose whichever payment method suits you best when you place an order. All three choices are available across every chilled box size.</p>
+            </div>
+
+            <div class="three-up payment-grid">
+              <div class="surface-card payment-card">
+                <div class="payment-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="2.5" y="5.5" width="19" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M2.5 10h19M6.5 14.5h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h4>Card payment</h4>
+                <p>Pay online at checkout with a debit or credit card through an encrypted payment gateway. Your confirmation and receipt appear straight away in your account.</p>
+              </div>
+
+              <div class="surface-card payment-card">
+                <div class="payment-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="6" y="2.8" width="12" height="18.4" rx="2.4" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M10 17.8h4M9.5 9.8h5M9.5 12.6h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h4>Digital wallet</h4>
+                <p>Check out from your phone or browser with a saved digital wallet, avoiding manual card entry when you restock milk and butter each week.</p>
+              </div>
+
+              <div class="surface-card payment-card">
+                <div class="payment-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="6.5" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M6.5 12h.01M17.5 12h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h4>Cash on delivery</h4>
+                <p>Reserve your chilled box online and pay in cash when the driver hands it over at your door. Leave a doorstep note if you prefer a knock or bell.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="feature-section" id="account" aria-labelledby="account-heading">
+            <div class="section-heading">
+              <h3 id="account-heading">Customer account and order tracking</h3>
+              <p>Create an account once to follow each box from the cold room to your doorstep, save shaded drop-off instructions, and check past receipts whenever you need them.</p>
+            </div>
+
+            <div class="account-layout">
+              <div class="surface-card account-panel">
+                <div class="mode-switch" role="tablist" aria-label="Account mode">
+                  <button type="button" class="mode-tab is-active" id="tab-register" role="tab" aria-selected="true" aria-controls="panel-register">Create account</button>
+                  <button type="button" class="mode-tab" id="tab-signin" role="tab" aria-selected="false" aria-controls="panel-signin">Sign in</button>
+                </div>
+
+                <form id="panel-register" class="account-form" role="tabpanel" aria-labelledby="tab-register" novalidate>
+                  <div class="field">
+                    <label for="reg-name">Full name</label>
+                    <input id="reg-name" name="name" type="text" autocomplete="name" required placeholder="Full name">
+                  </div>
+                  <div class="field">
+                    <label for="reg-email">Email address</label>
+                    <input id="reg-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                  <div class="field">
+                    <label for="reg-password">Password</label>
+                    <input id="reg-password" name="password" type="password" autocomplete="new-password" required placeholder="Choose a password">
+                  </div>
+                  <div class="field">
+                    <label for="reg-note">Doorstep drop-off note</label>
+                    <input id="reg-note" name="note" type="text" placeholder="Shaded porch or side gate">
+                  </div>
+                  <button type="submit" class="btn btn-primary">Create account</button>
+                  <p class="form-status" id="register-status" aria-live="polite"></p>
+                </form>
+
+                <form id="panel-signin" class="account-form" role="tabpanel" aria-labelledby="tab-signin" hidden novalidate>
+                  <div class="field">
+                    <label for="signin-email">Email address</label>
+                    <input id="signin-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                  <div class="field">
+                    <label for="signin-password">Password</label>
+                    <input id="signin-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+                  </div>
+                  <button type="submit" class="btn btn-primary">Sign in to track orders</button>
+                  <p class="form-status" id="signin-status" aria-live="polite"></p>
+                </form>
+              </div>
+
+              <div class="accent-card tracking-panel">
+                <h4>What you see inside order tracking</h4>
+                <p>Once an order is placed, your account updates at each cold-chain step so you never have to guess when milk and butter will reach the door.</p>
+                <ol class="tracking-steps" aria-label="Order tracking stages">
+                  <li class="tracking-step is-complete">
+                    <span class="step-marker" aria-hidden="true"></span>
+                    <div>
+                      <strong>Order confirmed</strong>
+                      <p>Your dairy selection, chosen payment method, and doorstep note are saved in your account.</p>
+                    </div>
+                  </li>
+                  <li class="tracking-step is-complete">
+                    <span class="step-marker" aria-hidden="true"></span>
+                    <div>
+                      <strong>Packed chilled at the dairy</strong>
+                      <p>Milk, cream, yogurt, and butter are sealed with cold packs inside your insulated box.</p>
+                    </div>
+                  </li>
+                  <li class="tracking-step is-current">
+                    <span class="step-marker" aria-hidden="true"></span>
+                    <div>
+                      <strong>Out in chilled transit</strong>
+                      <p>Your crate is travelling on the refrigerated leg toward your town or postcode.</p>
+                    </div>
+                  </li>
+                  <li class="tracking-step">
+                    <span class="step-marker" aria-hidden="true"></span>
+                    <div>
+                      <strong>Placed at your doorstep</strong>
+                      <p>Delivered to your saved spot, with payment settled online or collected in cash at the door.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </article>
+
+    <article class="view-panel" data-view-panel="contact">
+      <section class="hero hero-compact">
+        <div class="hero-copy">
+          <h1 data-slot="contact-headline">Ask before you order, or leave a note for the dairy.</h1>
+          <p data-slot="contact-lede" class="lede">Get in touch about delivery coverage for your postcode, chilled packaging, paying in cash at the door, or managing your account.</p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div data-slot="contact-body" class="contact-layout">
+          <form class="surface-card contact-form" id="contact-form" novalidate>
+            <h2>Send a message</h2>
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="Full name">
+            </div>
+
+            <div class="field">
+              <label for="contact-email">Email address</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <fieldset class="field chip-fieldset">
+              <legend>What is your question about?</legend>
+              <div class="chip-group chip-group-inline" role="radiogroup" aria-label="Question topic">
+                <label class="chip chip-compact">
+                  <input type="radio" name="topic" value="delivery" checked>
+                  <span class="chip-face"><span class="chip-title">Delivery area</span></span>
+                </label>
+                <label class="chip chip-compact">
+                  <input type="radio" name="topic" value="tracking">
+                  <span class="chip-face"><span class="chip-title">Account and tracking</span></span>
+                </label>
+                <label class="chip chip-compact">
+                  <input type="radio" name="topic" value="payment">
+                  <span class="chip-face"><span class="chip-title">Payment options</span></span>
+                </label>
+                <label class="chip chip-compact">
+                  <input type="radio" name="topic" value="dairy">
+                  <span class="chip-face"><span class="chip-title">Dairy range</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="5" required placeholder="Tell us about your postcode, box needs, or delivery question"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send message</button>
+            </div>
+            <p class="form-status" id="contact-status" aria-live="polite"></p>
+          </form>
+
+          <aside class="accent-card contact-notes" aria-label="Helpful delivery notes">
+            <h2>Quick answers while you write</h2>
+            <dl class="notes-list">
+              <div>
+                <dt>Checking shipping for your area</dt>
+                <dd>Use the <a class="inline-link" href="?view=services#estimator">delivery cost estimator</a> to see how your postcode zone and insulated box size work together at checkout.</dd>
+              </div>
+              <div>
+                <dt>Paying at the doorstep</dt>
+                <dd>Cash on delivery is available alongside card and digital wallet payments. Let us know if you would like the driver to knock on arrival.</dd>
+              </div>
+              <div>
+                <dt>Keeping milk cold if you step out</dt>
+                <dd>Add a shaded spot inside your <a class="inline-link" href="?view=services#account">customer account</a> so the courier leaves your insulated box out of direct sunlight.</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Larkmead Dairy — Cold-packed milk, cream, butter, and yogurt delivered to your door.</p>
+      <nav aria-label="Footer">
+        <a href="?view=home">Home</a>
+        <a href="?view=services">Ordering</a>
+        <a href="?view=contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var validViews = { home: true, services: true, contact: true };
+      var params = new URLSearchParams(window.location.search);
+      var requested = params.get("view") || "home";
+      var view = validViews[requested] ? requested : "home";
+      document.body.setAttribute("data-active-view", view);
+
+      var navLinks = document.querySelectorAll("[data-view-link]");
+      for (var i = 0; i < navLinks.length; i++) {
+        if (navLinks[i].getAttribute("data-view-link") === view) {
+          navLinks[i].setAttribute("aria-current", "page");
+        } else {
+          navLinks[i].removeAttribute("aria-current");
+        }
+      }
+
+      /* Theme toggle: follows prefers-color-scheme by default; click toggles and stores preference. */
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function currentTheme() {
+        var explicit = root.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") {
+          return explicit;
+        }
+        return darkQuery && darkQuery.matches ? "dark" : "light";
+      }
+
+      function syncToggleLabel() {
+        if (!toggle) return;
+        var active = currentTheme();
+        var nextLabel = active === "dark" ? "Switch to light theme" : "Switch to dark theme";
+        toggle.setAttribute("aria-label", nextLabel);
+        toggle.setAttribute("title", nextLabel);
+        toggle.setAttribute("aria-pressed", active === "dark" ? "true" : "false");
+      }
+
+      if (toggle) {
+        syncToggleLabel();
+        toggle.addEventListener("click", function () {
+          var next = currentTheme() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try {
+            window.localStorage.setItem("larkmead-theme", next);
+          } catch (e) {
+            /* Ignore storage restrictions. */
+          }
+          syncToggleLabel();
+        });
+      }
+
+      if (darkQuery && darkQuery.addEventListener) {
+        darkQuery.addEventListener("change", syncToggleLabel);
+      }
+
+      /* Delivery cost estimator: plain-words calculation, never an invented price. */
+      var estimatorForm = document.getElementById("estimator-form");
+      var locationInput = document.getElementById("delivery-location");
+      var summaryEl = document.getElementById("estimator-summary");
+      var zoneEl = document.getElementById("estimator-zone");
+      var packEl = document.getElementById("estimator-pack");
+
+      var boxCopy = {
+        small: {
+          label: "small chilled box",
+          pack: "Compact insulated liner packed for milk bottles and butter so everything stays cool in transit."
+        },
+        family: {
+          label: "family crate",
+          pack: "Medium insulated crate with extra cold packs sized for bottles of milk, cream, yogurt jars, and butter."
+        },
+        larder: {
+          label: "large larder box",
+          pack: "Deep insulated carton with reinforced cold-pack layering built to hold larger household or shared kitchen orders cold."
+        }
+      };
+
+      function updateEstimator() {
+        if (!estimatorForm || !summaryEl || !zoneEl || !packEl) return;
+        var checked = estimatorForm.querySelector('input[name="boxSize"]:checked');
+        var sizeKey = checked ? checked.value : "small";
+        var info = boxCopy[sizeKey] || boxCopy.small;
+        var rawLocation = locationInput ? locationInput.value.trim() : "";
+
+        if (rawLocation) {
+          summaryEl.textContent = "For a " + info.label + " heading to " + rawLocation + ", shipping combines the chilled courier zone for that destination with the insulated liner and cold-pack allowance for this box size. The exact delivery cost is confirmed in checkout before you choose card, digital wallet, or cash on delivery.";
+          zoneEl.textContent = "Matched to the refrigerated courier route serving " + rawLocation + " from our cold room.";
+        } else {
+          summaryEl.textContent = "For a " + info.label + ", shipping combines the chilled courier zone for your town or postcode with the insulated liner and cold-pack allowance for this box size. The exact delivery cost is calculated and shown in checkout before you choose how to pay.";
+          zoneEl.textContent = "Enter your town or postcode to match your chilled delivery route from the cold room.";
+        }
+        packEl.textContent = info.pack;
+      }
+
+      if (estimatorForm) {
+        estimatorForm.addEventListener("change", updateEstimator);
+        estimatorForm.addEventListener("input", updateEstimator);
+        estimatorForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          updateEstimator();
+        });
+        updateEstimator();
+      }
+
+      /* Account mode tabs (Create account / Sign in). */
+      var tabRegister = document.getElementById("tab-register");
+      var tabSignin = document.getElementById("tab-signin");
+      var panelRegister = document.getElementById("panel-register");
+      var panelSignin = document.getElementById("panel-signin");
+
+      function setAccountTab(mode) {
+        if (!tabRegister || !tabSignin || !panelRegister || !panelSignin) return;
+        var isRegister = mode === "register";
+        tabRegister.classList.toggle("is-active", isRegister);
+        tabSignin.classList.toggle("is-active", !isRegister);
+        tabRegister.setAttribute("aria-selected", isRegister ? "true" : "false");
+        tabSignin.setAttribute("aria-selected", !isRegister ? "true" : "false");
+        panelRegister.hidden = !isRegister;
+        panelSignin.hidden = isRegister;
+      }
+
+      if (tabRegister && tabSignin) {
+        tabRegister.addEventListener("click", function () { setAccountTab("register"); });
+        tabSignin.addEventListener("click", function () { setAccountTab("signin"); });
+      }
+
+      /* Simple accessible inline feedback for forms. */
+      function bindFormFeedback(formId, statusId, buildMessage) {
+        var form = document.getElementById(formId);
+        var status = document.getElementById(statusId);
+        if (!form || !status) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.checkValidity()) {
+            status.textContent = "Please fill in the required fields before continuing.";
+            var firstInvalid = form.querySelector(":invalid");
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+          status.textContent = buildMessage(form);
+          form.reset();
+        });
+      }
+
+      bindFormFeedback("panel-register", "register-status", function (form) {
+        var nameField = form.querySelector("#reg-name");
+        var name = nameField ? nameField.value.trim() : "";
+        return (name ? "Welcome, " + name + ". " : "") + "Your Larkmead account details are ready for order tracking and saved doorstep notes.";
+      });
+
+      bindFormFeedback("panel-signin", "signin-status", function () {
+        return "Signed in. Active chilled deliveries and order history appear alongside your saved doorstep note.";
+      });
+
+      bindFormFeedback("contact-form", "contact-status", function (form) {
+        var topicInput = form.querySelector('input[name="topic"]:checked');
+        var topicLabel = topicInput ? topicInput.parentElement.textContent.trim().toLowerCase() : "your order";
+        return "Thank you. Your note about " + topicLabel + " has been passed to the Larkmead Dairy team.";
+      });
+    })();
+  </script>
+</body>
+</html>
