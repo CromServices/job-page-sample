@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wick &amp; Marlow Hair Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface-tint: rgba(255, 244, 236, 0.72);
+      --surface-solid: #FFF4EC;
+      --ribbon: #F8D7C9;
+      --hover-wash: #E8A598;
+      --hairline: #C27C7E;
+      --accent: #7A4A57;
+      --accent-ink: #FFFFFF;
+      --ink: #0A0A1F;
+      --muted: #4A3A44;
+      --focus: #0A0A1F;
+      --card-bg: #FFFFFF;
+      --mirror-bg: rgba(255, 244, 236, 0.58);
+
+      --font-display: 'Darker Grotesque', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+
+      --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0A0A1F;
+      --surface-tint: rgba(42, 22, 80, 0.84);
+      --surface-solid: #2A1650;
+      --ribbon: #7B2CBF;
+      --hover-wash: #E05297;
+      --hairline: #C27C7E;
+      --accent: #E05297;
+      --accent-ink: #0A0A1F;
+      --ink: #FFF4EC;
+      --muted: #FFC2E0;
+      --focus: #FFC2E0;
+      --card-bg: #151034;
+      --mirror-bg: #2A1650;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 500ms var(--ease-calm), color 500ms var(--ease-calm);
+    }
+
+    @media (max-width: 640px) {
+      html, body {
+        font-size: 17px;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    .strand-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--hairline);
+      transform-origin: left center;
+      transform: scaleX(0.35);
+      opacity: 0.7;
+      transition: transform 700ms var(--ease-calm), opacity 700ms var(--ease-calm);
+    }
+
+    .strand-divider.is-drawn {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      min-height: 76px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .brand {
+      color: var(--muted);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      padding: 8px 4px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 400ms var(--ease-calm), color 400ms var(--ease-calm);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 840px) {
+      .brand {
+        font-size: 22px;
+      }
+      .nav-controls {
+        display: contents;
+      }
+      .theme-toggle {
+        order: 2;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 18px;
+        padding-top: 4px;
+        border-top: 1px solid rgba(194, 124, 126, 0.25);
+        font-size: 15px;
+      }
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-solid);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 400ms var(--ease-calm), color 400ms var(--ease-calm), transform 400ms var(--ease-calm);
+    }
+
+    html[data-theme="dark"] .theme-toggle {
+      color: var(--muted);
+    }
+
+    .theme-toggle:hover {
+      background: var(--hover-wash);
+      color: #0A0A1F;
+    }
+
+    html[data-theme="dark"] .theme-toggle:hover {
+      color: #0A0A1F;
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.96);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        padding: 28px 0 40px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .arch-frame {
+      padding: 10px;
+      border: 1.5px solid var(--hairline);
+      border-radius: 260px 260px 16px 16px;
+      background: var(--bg);
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .arch-frame img {
+      display: block;
+      width: 100%;
+      height: 540px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 250px 250px 10px 10px;
+    }
+
+    @media (max-width: 640px) {
+      .arch-frame {
+        max-width: 100%;
+      }
+      .arch-frame img {
+        height: 360px;
+      }
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(36px, 4.4vw, 56px);
+      line-height: 1.04;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .hero-copy h1 {
+      color: var(--muted);
+    }
+
+    .hero-copy p.lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+      transition: background-color 450ms var(--ease-calm), border-color 450ms var(--ease-calm), color 450ms var(--ease-calm), transform 450ms var(--ease-calm);
+    }
+
+    .chip:hover {
+      background: var(--hover-wash);
+      color: #0A0A1F;
+    }
+
+    .chip:active {
+      transform: translateY(1px);
+    }
+
+    .chip.is-selected {
+      background: var(--ribbon);
+      border-color: var(--accent);
+      border-width: 1.5px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    html[data-theme="dark"] .chip:hover,
+    html[data-theme="dark"] .chip.is-selected {
+      background: var(--accent);
+      color: #0A0A1F;
+      border-color: var(--muted);
+    }
+
+    .btn, .cta {
+      min-height: 46px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 450ms var(--ease-calm), color 450ms var(--ease-calm), transform 450ms var(--ease-calm);
+    }
+
+    .btn:hover, .cta:hover {
+      background: var(--hover-wash);
+      border-color: var(--accent);
+      color: #0A0A1F;
+    }
+
+    .btn:active, .cta:active {
+      transform: translateY(1px);
+    }
+
+    .btn-ghost {
+      background: var(--card-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    html[data-theme="dark"] .btn-ghost {
+      color: var(--muted);
+      border-color: var(--muted);
+    }
+
+    html[data-theme="dark"] .btn-ghost:hover {
+      color: #0A0A1F;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .meta-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 40px 0;
+      }
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(30px, 3.4vw, 42px);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .section h2 {
+      color: var(--muted);
+    }
+
+    .section-intro {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    /* Stylist Swatch Cards (uniform text-only swatch cards) */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .swatch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .swatch-card {
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 24px;
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 500ms var(--ease-calm), border-color 500ms var(--ease-calm);
+    }
+
+    .swatch-card.is-highlighted {
+      border-color: var(--accent);
+      border-width: 1.5px;
+      transform: translateY(-2px);
+    }
+
+    .swatch-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ribbon);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    html[data-theme="dark"] .swatch-ribbon {
+      color: #FFF4EC;
+    }
+
+    .swatch-hole {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .swatch-card h3 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .swatch-card p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .swatch-days {
+      margin-top: auto;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Service Menu */
+    .menu-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .menu-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .menu-table {
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card-bg);
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 28px;
+      border-bottom: 1px solid rgba(194, 124, 126, 0.35);
+    }
+
+    .menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .menu-row:nth-child(even) {
+      background: var(--surface-tint);
+    }
+
+    @media (max-width: 640px) {
+      .menu-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 16px 20px;
+      }
+    }
+
+    .menu-title {
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    .menu-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .menu-meta {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      white-space: nowrap;
+    }
+
+    .menu-duration {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .menu-price {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .colour-aside {
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 20px;
+      background: var(--surface-tint);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .colour-aside img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      display: block;
+    }
+
+    /* Booking Mirror */
+    .mirror-panel {
+      border: 1.5px solid var(--hairline);
+      border-radius: 24px;
+      padding: 36px;
+      background: var(--mirror-bg);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    @media (max-width: 640px) {
+      .mirror-panel {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+
+    .stylist-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .stylist-radio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .radio-card {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--card-bg);
+      text-align: left;
+      cursor: pointer;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--ink);
+      transition: background-color 450ms var(--ease-calm), border-color 450ms var(--ease-calm), color 450ms var(--ease-calm);
+    }
+
+    .radio-card:hover {
+      background: var(--hover-wash);
+      color: #0A0A1F;
+    }
+
+    .radio-card:hover .meta-note {
+      color: #0A0A1F;
+    }
+
+    .radio-card.is-selected {
+      background: var(--ribbon);
+      border-color: var(--accent);
+      border-width: 1.5px;
+    }
+
+    html[data-theme="dark"] .radio-card:hover,
+    html[data-theme="dark"] .radio-card:hover .meta-note,
+    html[data-theme="dark"] .radio-card.is-selected,
+    html[data-theme="dark"] .radio-card.is-selected .meta-note {
+      background: var(--accent);
+      color: #0A0A1F;
+    }
+
+    .time-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .time-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .time-grid .chip {
+        width: 100%;
+        padding: 10px 6px;
+        justify-content: center;
+      }
+    }
+
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .confirm-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .msg-card {
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--card-bg);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 600ms var(--ease-calm), transform 600ms var(--ease-calm);
+    }
+
+    .msg-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .msg-card:nth-child(2) {
+      transition-delay: 160ms;
+    }
+
+    .msg-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .msg-title {
+      font-weight: 600;
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+
+    .msg-body {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .receipt-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--hairline);
+      font-size: 14px;
+    }
+
+    /* Nail Corner */
+    .nail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .nail-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .nail-photo {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      display: block;
+    }
+
+    .shade-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .shade-chip {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: transform 400ms var(--ease-calm);
+    }
+
+    .shade-chip.is-selected {
+      border: 2px solid var(--focus);
+      transform: scale(1.06);
+    }
+
+    /* Front desk button: desktop scrolled-in, mobile in-flow above footer */
+    .desk-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 400ms var(--ease-calm), transform 400ms var(--ease-calm);
+    }
+
+    .desk-fab.is-shown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .desk-fab {
+        position: static;
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+        width: 100%;
+      }
+      .desk-mobile-wrap {
+        padding: 0 20px 24px;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .desk-mobile-wrap {
+        display: contents;
+      }
+    }
+
+    .desk-drawer {
+      position: fixed;
+      right: 24px;
+      bottom: 84px;
+      width: min(380px, calc(100vw - 32px));
+      border: 1.5px solid var(--hairline);
+      border-radius: 16px;
+      background: var(--card-bg);
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(10, 10, 31, 0.16);
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .desk-drawer.is-open {
+      display: flex;
+    }
+
+    @media (max-width: 640px) {
+      .desk-drawer {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        border-radius: 18px 18px 0 0;
+      }
+    }
+
+    .desk-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      background: var(--surface-tint);
+      padding: 36px 0;
+      margin-top: 16px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .view-panel[hidden] {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .strand-divider {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+      .msg-card {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body data-library-palette="rose-gold" data-palette="rose-gold / midnight-bloom">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="?view=home">Wick &amp; Marlow Hair Studio</a>
+      <div class="nav-controls">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="?view=home" data-nav="home">Studio</a>
+          <a href="?view=menu" data-nav="menu">Menu</a>
+          <a href="?view=booking" data-nav="booking">Booking</a>
+          <a href="?view=home#nail-corner">Nails</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <span id="themeIcon" aria-hidden="true">&#9789;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW: HOME -->
+    <div id="view-home" class="view-panel">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="arch-frame">
+            <img src="images/salon-hero.jpg" alt="Woman with freshly finished hair seated at a round mirror in a bright salon" />
+          </div>
+          <div class="hero-copy">
+            <h1>A mirror kept for you, with the right hands already chosen.</h1>
+            <p class="lead">Pick a service, a stylist and a time, and both confirmations arrive before you leave the page. Three chairs, honest timings, and no phone call needed.</p>
+            <p class="field-label">Choose a service</p>
+            <div class="chip-row" id="heroServiceChips" role="group" aria-label="Choose a service">
+              <button type="button" class="chip is-selected" data-service="Cut and blow-dry" data-duration="60 min" data-price="A$120" data-stylist="Ravi">Cut and blow-dry · 60 min · A$120</button>
+              <button type="button" class="chip" data-service="Root colour" data-duration="90 min" data-price="A$130" data-stylist="Tamsin">Root colour · 90 min · A$130</button>
+              <button type="button" class="chip" data-service="Gel manicure" data-duration="60 min" data-price="A$75" data-stylist="Joss">Gel manicure · 60 min · A$75</button>
+            </div>
+            <div class="hero-actions">
+              <a href="?view=booking" class="btn cta" id="heroBookBtn">Book a time</a>
+              <span class="meta-note">Open Tuesday to Saturday · Reminder 24 hours before</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="strand-divider" data-strand></div>
+
+      <section class="section" id="stylists">
+        <div class="container">
+          <h2>Three chairs, three specialists</h2>
+          <p class="section-intro">Select a service above to see who looks after it first.</p>
+          <div class="swatch-grid" id="stylistGrid">
+            <article class="swatch-card is-highlighted" data-stylist-card="Ravi" data-services="Cut and blow-dry,Fringe trim,Smoothing treatment,Occasion hair">
+              <div class="swatch-ribbon">
+                <span>Cuts and texture</span>
+                <span class="swatch-hole" aria-hidden="true"></span>
+              </div>
+              <h3>Ravi</h3>
+              <p>Cut and blow-dry 60 min A$120, Fringe trim 15 min A$25, Smoothing treatment 2 h 30 A$380, Occasion hair 75 min A$140.</p>
+              <p class="swatch-days">Studio days: Tue, Wed, Thu, Fri</p>
+            </article>
+
+            <article class="swatch-card" data-stylist-card="Tamsin" data-services="Root colour,Balayage,Gloss and tone">
+              <div class="swatch-ribbon">
+                <span>Colour</span>
+                <span class="swatch-hole" aria-hidden="true"></span>
+              </div>
+              <h3>Tamsin</h3>
+              <p>Root colour 90 min A$130 with a 35 min processing wait, Balayage 3 h 30 from A$340 with two processing waits, Gloss and tone 45 min A$85.</p>
+              <p class="swatch-days">Studio days: Tue, Thu, Fri, Sat</p>
+            </article>
+
+            <article class="swatch-card" data-stylist-card="Joss" data-services="Gel manicure,Press-on fitting">
+              <div class="swatch-ribbon">
+                <span>Nails and finishes</span>
+                <span class="swatch-hole" aria-hidden="true"></span>
+              </div>
+              <h3>Joss</h3>
+              <p>Gel manicure 60 min A$75, Press-on fitting 45 min A$65, shade and finish matching.</p>
+              <p class="swatch-days">Studio days: Wed, Thu, Fri, Sat</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="strand-divider" data-strand></div>
+
+      <section class="section" id="nail-corner">
+        <div class="container nail-grid">
+          <img class="nail-photo" src="images/salon-nail-bench.jpg" alt="Press-on nail sets in rose and gold finishes beside a nail file and oil bottle" />
+          <div>
+            <h2>The nail corner</h2>
+            <p class="section-intro">Joss fits gel manicures (60 min A$75) and custom press-on sets (45 min A$65). Pick a shade, finish and size below.</p>
+            <p class="field-label">Shade</p>
+            <div class="shade-grid" role="group" aria-label="Press-on shades">
+              <button type="button" class="shade-chip" style="background:#FFF4EC" aria-label="Shade 1"></button>
+              <button type="button" class="shade-chip is-selected" style="background:#F8D7C9" aria-label="Shade 2"></button>
+              <button type="button" class="shade-chip" style="background:#E8A598" aria-label="Shade 3"></button>
+              <button type="button" class="shade-chip" style="background:#C27C7E" aria-label="Shade 4"></button>
+              <button type="button" class="shade-chip" style="background:#7A4A57" aria-label="Shade 5"></button>
+              <button type="button" class="shade-chip" style="background:#E05297" aria-label="Shade 6"></button>
+              <button type="button" class="shade-chip" style="background:#7B2CBF" aria-label="Shade 7"></button>
+              <button type="button" class="shade-chip" style="background:#2A1650" aria-label="Shade 8"></button>
+            </div>
+            <p class="field-label">Finish</p>
+            <div class="chip-row" role="group" aria-label="Nail finish">
+              <button type="button" class="chip is-selected" data-finish="Gloss">Gloss</button>
+              <button type="button" class="chip" data-finish="Matte">Matte</button>
+              <button type="button" class="chip" data-finish="Chrome">Chrome</button>
+            </div>
+            <p class="field-label">Size (0 to 9)</p>
+            <div class="chip-row" role="group" aria-label="Nail size 0 to 9">
+              <button type="button" class="chip" data-size="0">0</button>
+              <button type="button" class="chip" data-size="1">1</button>
+              <button type="button" class="chip" data-size="2">2</button>
+              <button type="button" class="chip" data-size="3">3</button>
+              <button type="button" class="chip is-selected" data-size="4">4</button>
+              <button type="button" class="chip" data-size="5">5</button>
+              <button type="button" class="chip" data-size="6">6</button>
+              <button type="button" class="chip" data-size="7">7</button>
+              <button type="button" class="chip" data-size="8">8</button>
+              <button type="button" class="chip" data-size="9">9</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: MENU -->
+    <div id="view-menu" class="view-panel" hidden>
+      <section class="section">
+        <div class="container">
+          <h2>The menu, with time and processing waits upfront</h2>
+          <p class="section-intro">Every duration and processing wait is shown before you pick a chair. Open Tuesday to Saturday.</p>
+          <div class="menu-layout">
+            <div class="menu-table">
+              <div class="menu-row">
+                <div><div class="menu-title">Cut and blow-dry</div></div>
+                <div class="menu-meta"><span class="menu-duration">60 min</span><span class="menu-price">A$120</span></div>
+              </div>
+              <div class="menu-row">
+                <div><div class="menu-title">Fringe trim</div></div>
+                <div class="menu-meta"><span class="menu-duration">15 min</span><span class="menu-price">A$25</span></div>
+              </div>
+              <div class="menu-row">
+                <div><div class="menu-title">Root colour</div><div class="menu-note">with a 35 min processing wait</div></div>
+                <div class="menu-meta"><span class="menu-duration">90 min</span><span class="menu-price">A$130</span></div>
+              </div>
+              <div class="menu-row">
+                <div><div class="menu-title">Balayage</div><div class="menu-note">with two processing waits</div></div>
+                <div class="menu-meta"><span class="menu-duration">3 h 30</span><span class="menu-price">from A$340</span></div>
+              </div>
+              <div class="menu-row">
+                <div><div class="menu-title">Gloss and tone</div></div>
+                <div class="menu-meta"><span class="menu-duration">45 min</span><span class="menu-price">A$85</span></div>
+              </div>
+              <div class="menu-row">
+                <div><div class="menu-title">Smoothing treatment</div></div>
+                <div class="menu-meta"><span class="menu-duration">2 h 30</span><span class="menu-price">A$380</span></div>
+              </div>
+              <div class="menu-row">
+                <div><div class="menu-title">Occasion hair</div></div>
+                <div class="menu-meta"><span class="menu-duration">75 min</span><span class="menu-price">A$140</span></div>
+              </div>
+              <div class="menu-row">
+                <div><div class="menu-title">Gel manicure</div></div>
+                <div class="menu-meta"><span class="menu-duration">60 min</span><span class="menu-price">A$75</span></div>
+              </div>
+              <div class="menu-row">
+                <div><div class="menu-title">Press-on fitting</div></div>
+                <div class="menu-meta"><span class="menu-duration">45 min</span><span class="menu-price">A$65</span></div>
+              </div>
+            </div>
+
+            <aside class="colour-aside">
+              <img src="images/salon-colour-station.jpg" alt="Colour bowl, brush, foils and comb on a marble shelf" />
+              <div class="menu-title">Colour with Tamsin</div>
+              <p class="meta-note" style="margin:0;">Root colour (90 min A$130 with a 35 min processing wait), Balayage (3 h 30 from A$340 with two processing waits), and Gloss and tone (45 min A$85).</p>
+              <a href="?view=booking" class="btn cta">Book a time</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: BOOKING -->
+    <div id="view-booking" class="view-panel" hidden>
+      <section class="section">
+        <div class="container">
+          <h2>Your booking mirror</h2>
+          <p class="section-intro">Select your service, stylist, day and time. Both your email and text confirmation preview side by side before you lock it in.</p>
+          <div class="mirror-panel">
+            <div>
+              <p class="field-label">Choose a service</p>
+              <div class="chip-row" id="bookingServiceChips">
+                <button type="button" class="chip is-selected" data-service="Root colour" data-duration="90 min" data-price="A$130" data-stylist="Tamsin">Root colour · 90 min · A$130</button>
+                <button type="button" class="chip" data-service="Cut and blow-dry" data-duration="60 min" data-price="A$120" data-stylist="Ravi">Cut and blow-dry · 60 min · A$120</button>
+                <button type="button" class="chip" data-service="Balayage" data-duration="3 h 30" data-price="from A$340" data-stylist="Tamsin">Balayage · 3 h 30 · from A$340</button>
+                <button type="button" class="chip" data-service="Gel manicure" data-duration="60 min" data-price="A$75" data-stylist="Joss">Gel manicure · 60 min · A$75</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="field-label">Choose your stylist</p>
+              <div class="stylist-radio-grid" id="bookingStylistRadios" role="radiogroup" aria-label="Choose your stylist">
+                <button type="button" class="radio-card is-selected" role="radio" aria-checked="true" data-stylist="Tamsin">
+                  <strong>Tamsin</strong>
+                  <span class="meta-note">Colour · Tue, Thu, Fri, Sat</span>
+                </button>
+                <button type="button" class="radio-card" role="radio" aria-checked="false" data-stylist="Ravi">
+                  <strong>Ravi</strong>
+                  <span class="meta-note">Cuts and texture · Tue, Wed, Thu, Fri</span>
+                </button>
+                <button type="button" class="radio-card" role="radio" aria-checked="false" data-stylist="Joss">
+                  <strong>Joss</strong>
+                  <span class="meta-note">Nails and finishes · Wed, Thu, Fri, Sat</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="field-label">Choose a day and time (Tuesday to Saturday)</p>
+              <div class="chip-row" id="dateStrip">
+                <button type="button" class="chip" data-day="Tue 15">Tue 15</button>
+                <button type="button" class="chip" data-day="Wed 16">Wed 16</button>
+                <button type="button" class="chip is-selected" data-day="Thu 17">Thu 17</button>
+                <button type="button" class="chip" data-day="Fri 18">Fri 18</button>
+                <button type="button" class="chip" data-day="Sat 19">Sat 19</button>
+                <button type="button" class="chip" data-day="Tue 22">Tue 22</button>
+                <button type="button" class="chip" data-day="Wed 23">Wed 23</button>
+                <button type="button" class="chip" data-day="Thu 24">Thu 24</button>
+                <button type="button" class="chip" data-day="Fri 25">Fri 25</button>
+                <button type="button" class="chip" data-day="Sat 26">Sat 26</button>
+              </div>
+              <div class="time-grid" id="timeGrid">
+                <button type="button" class="chip" data-time="09:00 am">09:00 am</button>
+                <button type="button" class="chip is-selected" data-time="10:30 am">10:30 am</button>
+                <button type="button" class="chip" data-time="12:00 pm">12:00 pm</button>
+                <button type="button" class="chip" data-time="01:30 pm">01:30 pm</button>
+                <button type="button" class="chip" data-time="03:00 pm">03:00 pm</button>
+                <button type="button" class="chip" data-time="04:15 pm">04:15 pm</button>
+              </div>
+            </div>
+
+            <div class="confirm-grid" id="confirmGrid">
+              <div class="msg-card is-visible">
+                <p class="msg-kicker">Your email</p>
+                <p class="msg-title" id="emailTitle">Wick &amp; Marlow Hair Studio: Root colour with Tamsin</p>
+                <p class="msg-body" id="emailBody">Thu 17 at 10:30 am · 90 min · A$130. Reference WM-4821. A reminder arrives 24 hours before. Use your reference to move or cancel.</p>
+              </div>
+              <div class="msg-card is-visible">
+                <p class="msg-kicker">Your text</p>
+                <p class="msg-title">Wick &amp; Marlow Hair Studio</p>
+                <p class="msg-body" id="smsBody">Booked with Tamsin on Thu 17 at 10:30 am for Root colour (90 min, A$130). Ref: WM-4821. Reminder 24 hours before.</p>
+              </div>
+            </div>
+
+            <div class="receipt-bar">
+              <span id="receiptStatus">Salon receipt · Ref WM-4821 · Reminder 24 hours before</span>
+              <button type="button" class="btn btn-ghost" id="cancelRefBtn">Move or cancel by reference</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="desk-mobile-wrap">
+    <button type="button" class="btn desk-fab" id="deskToggleBtn" aria-expanded="false">Front desk</button>
+  </div>
+  <aside class="desk-drawer" id="deskDrawer" aria-label="Front desk chat, answered automatically">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Front desk chat, answered automatically</strong>
+      <button type="button" class="chip" id="deskCloseBtn" style="min-height:36px;padding:4px 10px;">Close</button>
+    </div>
+    <p class="meta-note" style="margin:0;">Check studio hours (Tuesday to Saturday), processing waits, or move a booking by reference.</p>
+    <input type="text" class="desk-input" id="deskRefInput" placeholder="Enter booking reference (e.g. WM-4821)" aria-label="Booking reference" />
+    <button type="button" class="btn" id="deskCheckBtn">Check reference</button>
+    <p class="meta-note" id="deskReply" style="margin:0;"></p>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="brand" style="font-size:24px;">Wick &amp; Marlow Hair Studio</strong>
+      <span class="meta-note">Open Tuesday to Saturday · Reminder 24 hours before · Move or cancel by reference</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeIcon.innerHTML = t === 'dark' ? '&#9728;' : '&#9789;';
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const savedTheme = localStorage.getItem('wm-theme');
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      themeToggle.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('wm-theme', next);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const view = params.get('view') || 'home';
+      document.querySelectorAll('.view-panel').forEach(function (el) {
+        el.hidden = el.id !== 'view-' + view;
+      });
+      document.querySelectorAll('[data-nav]').forEach(function (a) {
+        a.classList.toggle('is-active', a.getAttribute('data-nav') === view);
+      });
+
+      const strands = document.querySelectorAll('[data-strand]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.classList.add('is-drawn');
+          });
+        }, { threshold: 0.1 });
+        strands.forEach(function (s) { io.observe(s); });
+      } else {
+        strands.forEach(function (s) { s.classList.add('is-drawn'); });
+      }
+
+      // Show floating desktop button only after scrolling past the hero
+      const deskToggleBtn = document.getElementById('deskToggleBtn');
+      function updateDeskFab() {
+        if (window.scrollY > 360 || view !== 'home') {
+          deskToggleBtn.classList.add('is-shown');
+        } else {
+          deskToggleBtn.classList.remove('is-shown');
+        }
+      }
+      window.addEventListener('scroll', updateDeskFab, { passive: true });
+      updateDeskFab();
+
+      const heroChips = document.querySelectorAll('#heroServiceChips .chip');
+      const stylistGrid = document.getElementById('stylistGrid');
+      heroChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          heroChips.forEach(function (c) { c.classList.remove('is-selected'); });
+          chip.classList.add('is-selected');
+          const svc = chip.getAttribute('data-service');
+          if (stylistGrid) {
+            const cards = Array.from(stylistGrid.children);
+            cards.sort(function (a, b) {
+              const aMatch = (a.getAttribute('data-services') || '').includes(svc) ? 0 : 1;
+              const bMatch = (b.getAttribute('data-services') || '').includes(svc) ? 0 : 1;
+              return aMatch - bMatch;
+            });
+            cards.forEach(function (c) {
+              const match = (c.getAttribute('data-services') || '').includes(svc);
+              c.classList.toggle('is-highlighted', match);
+              stylistGrid.appendChild(c);
+            });
+          }
+        });
+      });
+
+      document.querySelectorAll('.shade-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.shade-chip').forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+        });
+      });
+      document.querySelectorAll('#nail-corner .chip-row').forEach(function (group) {
+        group.querySelectorAll('.chip').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            group.querySelectorAll('.chip').forEach(function (b) { b.classList.remove('is-selected'); });
+            btn.classList.add('is-selected');
+          });
+        });
+      });
+
+      const state = {
+        service: 'Root colour',
+        duration: '90 min',
+        price: 'A$130',
+        stylist: 'Tamsin',
+        day: 'Thu 17',
+        time: '10:30 am',
+        ref: 'WM-4821'
+      };
+
+      function renderConfirmation() {
+        const emailTitle = document.getElementById('emailTitle');
+        const emailBody = document.getElementById('emailBody');
+        const smsBody = document.getElementById('smsBody');
+        const receiptStatus = document.getElementById('receiptStatus');
+        if (!emailTitle) return;
+        emailTitle.textContent = 'Wick & Marlow Hair Studio: ' + state.service + ' with ' + state.stylist;
+        emailBody.textContent = state.day + ' at ' + state.time + ' · ' + state.duration + ' · ' + state.price + '. Reference ' + state.ref + '. A reminder arrives 24 hours before. Use your reference to move or cancel.';
+        smsBody.textContent = 'Booked with ' + state.stylist + ' on ' + state.day + ' at ' + state.time + ' for ' + state.service + ' (' + state.duration + ', ' + state.price + '). Ref: ' + state.ref + '. Reminder 24 hours before.';
+        receiptStatus.textContent = 'Salon receipt · Ref ' + state.ref + ' · Reminder 24 hours before';
+      }
+
+      document.querySelectorAll('#bookingServiceChips .chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#bookingServiceChips .chip').forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          state.service = btn.getAttribute('data-service');
+          state.duration = btn.getAttribute('data-duration');
+          state.price = btn.getAttribute('data-price');
+          state.stylist = btn.getAttribute('data-stylist');
+          document.querySelectorAll('#bookingStylistRadios .radio-card').forEach(function (r) {
+            const match = r.getAttribute('data-stylist') === state.stylist;
+            r.classList.toggle('is-selected', match);
+            r.setAttribute('aria-checked', match ? 'true' : 'false');
+          });
+          renderConfirmation();
+        });
+      });
+
+      document.querySelectorAll('#bookingStylistRadios .radio-card').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#bookingStylistRadios .radio-card').forEach(function (b) {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-checked', 'false');
+          });
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-checked', 'true');
+          state.stylist = btn.getAttribute('data-stylist');
+          renderConfirmation();
+        });
+      });
+
+      document.querySelectorAll('#dateStrip .chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#dateStrip .chip').forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          state.day = btn.getAttribute('data-day');
+          renderConfirmation();
+        });
+      });
+
+      document.querySelectorAll('#timeGrid .chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#timeGrid .chip').forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          state.time = btn.getAttribute('data-time');
+          renderConfirmation();
+        });
+      });
+
+      const deskCloseBtn = document.getElementById('deskCloseBtn');
+      const deskDrawer = document.getElementById('deskDrawer');
+      const deskCheckBtn = document.getElementById('deskCheckBtn');
+      const deskRefInput = document.getElementById('deskRefInput');
+      const deskReply = document.getElementById('deskReply');
+      const cancelRefBtn = document.getElementById('cancelRefBtn');
+
+      function openDesk() {
+        deskDrawer.classList.add('is-open');
+        deskToggleBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      deskToggleBtn.addEventListener('click', function () {
+        const isOpen = deskDrawer.classList.toggle('is-open');
+        deskToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      deskCloseBtn.addEventListener('click', function () {
+        deskDrawer.classList.remove('is-open');
+        deskToggleBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      if (cancelRefBtn) {
+        cancelRefBtn.addEventListener('click', openDesk);
+      }
+
+      deskCheckBtn.addEventListener('click', function () {
+        const val = (deskRefInput.value || '').trim().toUpperCase() || state.ref;
+        deskReply.textContent = 'Reference ' + val + ' is active: ' + state.service + ' with ' + state.stylist + ' on ' + state.day + ' at ' + state.time + '. You can move or cancel up to 24 hours before.';
+      });
+    })();
+  </script>
+</body>
+</html>
