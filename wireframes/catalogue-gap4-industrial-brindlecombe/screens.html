@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brindlecombe Industrial Supply — Valves, Fittings, Hose &amp; Gaskets | Perth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --dim: #94A3B8;
+      --hero-bg: #0F172A;
+      --hero-ink: #F1F5F9;
+      --hero-muted: #CBD5E1;
+      --graphite: #4A4D52;
+      --orange: #FF4D1C;
+      --orange-ink: #0F172A;
+      --chip-active-bg: #CBD5E1;
+      --chip-active-ink: #0F172A;
+      --focus-ring: #0F172A;
+      --card-top-hi: transparent;
+      --surface-hover: #E2E8F0;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 40px;
+      --space-8: 48px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #172138;
+      --ink: #F1F5F9;
+      --muted: #CBD5E1;
+      --border: #475569;
+      --dim: #94A3B8;
+      --hero-bg: #0F172A;
+      --hero-ink: #F1F5F9;
+      --hero-muted: #CBD5E1;
+      --chip-active-bg: #CBD5E1;
+      --chip-active-ink: #0F172A;
+      --focus-ring: #F1F5F9;
+      --card-top-hi: #94A3B8;
+      --surface-hover: #24324E;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (max-width: 768px) {
+      html, body { font-size: 17px; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Engineering drawing sheet outer rule */
+    .sheet-frame {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--hero-bg);
+      color: var(--hero-ink);
+      border-bottom: 1px solid var(--graphite);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--hero-ink);
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--hero-ink);
+      color: var(--hero-bg);
+      padding: 4px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--hero-muted);
+      padding: 8px 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color 160ms ease-out, border-color 160ms ease-out;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--hero-ink);
+      border-bottom-color: var(--hero-ink);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      background: #172138;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: #CBD5E1;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 10px;
+      min-height: 44px;
+      transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .lang-btn:hover { background: #24324E; color: #F1F5F9; }
+    .lang-btn[aria-pressed="true"] {
+      background: #CBD5E1;
+      color: #0F172A;
+    }
+
+    .theme-btn {
+      background: #172138;
+      border: 1px solid #475569;
+      color: #F1F5F9;
+      border-radius: 4px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background-color 150ms ease-out;
+    }
+
+    .theme-btn:hover { background: #24324E; }
+
+    /* Buttons (motion-texture.css compliant: :hover + :active + prefers-reduced-motion) */
+    .btn, .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 150ms ease-out;
+    }
+
+    .btn:active, .cta:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-header {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-color: #CBD5E1;
+    }
+
+    .btn-header:hover { background: #E2E8F0; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover { background: var(--surface-hover); border-color: var(--dim); }
+
+    .basket-badge {
+      background: var(--orange);
+      color: var(--orange-ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .basket-badge.flip {
+      animation: splitFlap 200ms ease-out;
+    }
+
+    @keyframes splitFlap {
+      0% { transform: scaleY(0.2); }
+      60% { transform: scaleY(1.12); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* Main Sheet Container (1280px max width) */
+    .main-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-5) var(--space-8);
+      flex: 1;
+    }
+
+    /* Hero Band (max 1280px, never full-bleed at 1440) */
+    .hero-band {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border: 1px solid var(--graphite);
+      border-radius: 4px;
+      padding: var(--space-6) var(--space-6) var(--space-5);
+      margin-bottom: var(--space-7);
+    }
+
+    .sheet-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--dim);
+      margin-bottom: var(--space-4);
+    }
+
+    .hero-h1 {
+      margin: 0 0 var(--space-3);
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      max-width: 24ch;
+    }
+
+    .hero-sub {
+      margin: 0 0 var(--space-5);
+      font-size: 18px;
+      color: var(--hero-muted);
+      max-width: 64ch;
+    }
+
+    /* Search Bar + Type-ahead */
+    .search-wrap {
+      position: relative;
+      margin-bottom: var(--space-4);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 6px 6px 6px 16px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: #0F172A;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      min-height: 44px;
+    }
+
+    .search-input::placeholder { color: #475569; }
+    .search-input:focus { outline: none; }
+
+    .typeahead-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      z-index: 30;
+      display: none;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .typeahead-list.open { display: block; }
+
+    .typeahead-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      color: var(--ink);
+      font-size: 14px;
+      min-height: 44px;
+    }
+
+    .typeahead-item:hover { background: var(--surface-hover); }
+    .typeahead-pn { font-family: var(--font-mono); font-weight: 500; }
+
+    /* Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: var(--space-5);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 4px;
+      border: 1px solid #475569;
+      background: #0F172A;
+      color: #F1F5F9;
+      transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .chip:hover { background: #1E293B; }
+    .chip[aria-pressed="true"] {
+      background: #CBD5E1;
+      color: #0F172A;
+      border-color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    .chip-light {
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .chip-light:hover { background: var(--surface-hover); }
+    .chip-light[aria-pressed="true"] {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-ink);
+    }
+
+    /* Hero Letterbox Photo Strip (~3:1 desktop, 16:9 mobile) */
+    .hero-photo-box {
+      width: 100%;
+      aspect-ratio: 3 / 1;
+      overflow: hidden;
+      border-radius: 2px;
+      border: 1px solid var(--graphite);
+      background: #172138;
+    }
+
+    .hero-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .site-header { position: static; }
+      .header-inner { padding: 8px var(--space-4); gap: 8px; }
+      .brand-link { font-size: 15px; min-height: 36px; }
+      .nav-group { display: contents; }
+      .nav-links {
+        display: flex;
+        order: 3;
+        width: 100%;
+        gap: 16px;
+        border-top: 1px solid #24272C;
+        padding-top: 4px;
+      }
+      .nav-link { min-height: 36px; padding: 4px 2px; font-size: 13px; }
+      .nav-controls { order: 2; }
+      #headerQuoteBtn { display: none; }
+      .lang-btn { min-height: 36px; padding: 6px 8px; }
+      .theme-btn { width: 36px; height: 36px; }
+      .hero-band { padding: var(--space-4); display: flex; flex-direction: column; }
+      .hero-h1 { margin-bottom: 8px; }
+      .hero-sub { font-size: 16px; margin-bottom: 12px; }
+      .search-wrap { margin-bottom: 12px; }
+      .hero-photo-box { aspect-ratio: 16 / 9; order: 4; margin-bottom: 12px; }
+      .chip-row { order: 5; margin-bottom: 0; }
+      .search-bar { flex-direction: column; align-items: stretch; padding: 8px; }
+    }
+
+    /* Catalogue Grid: Left Rail + Right Table */
+    .catalogue-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-5);
+      align-items: start;
+      margin-bottom: var(--space-7);
+    }
+
+    @media (max-width: 980px) {
+      .catalogue-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top-color: var(--card-top-hi);
+      border-radius: 4px;
+      padding: var(--space-5);
+    }
+
+    html[data-theme="dark"] .panel {
+      box-shadow: inset 0 1px 0 var(--card-top-hi);
+    }
+
+    .filter-group { margin-bottom: var(--space-4); }
+    .filter-group:last-child { margin-bottom: 0; }
+
+    .filter-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .filter-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      min-height: 40px;
+      margin-bottom: 4px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      text-align: left;
+      transition: background-color 150ms ease-out;
+    }
+
+    .filter-btn:hover { background: var(--surface-hover); border-color: var(--dim); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-ink);
+      font-weight: 600;
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .filter-btn[aria-pressed="true"] .filter-count { color: #0F172A; }
+
+    /* Mobile Filter Trigger */
+    .mobile-filter-trigger {
+      display: none;
+      width: 100%;
+      justify-content: space-between;
+      margin-bottom: var(--space-3);
+    }
+
+    @media (max-width: 980px) {
+      .mobile-filter-trigger { display: flex; }
+      .filter-rail { display: none; }
+      .filter-rail.mobile-open {
+        display: block;
+        position: fixed;
+        inset: auto 0 0 0;
+        max-height: 82vh;
+        overflow-y: auto;
+        z-index: 60;
+        border-radius: 8px 8px 0 0;
+        box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.35);
+      }
+    }
+
+    /* Results Toolbar & Table */
+    .results-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: var(--space-4);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .spec-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .spec-table tr:last-child td { border-bottom: 0; }
+    .spec-table tbody tr:hover { background: var(--surface-hover); }
+
+    .mono { font-family: var(--font-mono); }
+
+    @media (max-width: 768px) {
+      .spec-table thead { display: none; }
+      .spec-table, .spec-table tbody, .spec-table tr, .spec-table td {
+        display: block;
+        width: 100%;
+      }
+      .spec-table tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .spec-table td {
+        padding: 4px 0;
+        border: 0;
+      }
+    }
+
+    /* Two-column Editorial / Yard Strip */
+    .yard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5);
+      margin-bottom: var(--space-7);
+    }
+
+    @media (max-width: 768px) {
+      .yard-grid { grid-template-columns: 1fr; }
+    }
+
+    .yard-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 2px;
+      margin-bottom: var(--space-4);
+      display: block;
+    }
+
+    .section-h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .muted-copy {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* Spec Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 70;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .spec-drawer {
+      width: min(560px, 100%);
+      height: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      border-left: 1px solid var(--border);
+      padding: var(--space-5);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .drawing-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+    }
+
+    .drawing-svg path, .drawing-svg rect, .drawing-svg line {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 0;
+    }
+
+    .drawer-backdrop.open .drawing-svg path,
+    .drawer-backdrop.open .drawing-svg rect {
+      animation: drawLine 200ms ease-out;
+    }
+
+    @keyframes drawLine {
+      from { stroke-dashoffset: 400; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    /* Dimension shoot line animation */
+    .shoot-line {
+      position: fixed;
+      height: 2px;
+      background: var(--orange);
+      z-index: 90;
+      pointer-events: none;
+      transform-origin: left center;
+      transition: transform 180ms ease-out, opacity 180ms ease-out;
+    }
+
+    /* Custom Listbox (no native select) */
+    .listbox-wrap { position: relative; display: inline-block; }
+    .listbox-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      min-width: 140px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      z-index: 50;
+      display: none;
+    }
+    .listbox-menu.open { display: block; }
+    .listbox-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 8px 12px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      min-height: 40px;
+    }
+    .listbox-opt:hover { background: var(--surface-hover); }
+
+    /* RFQ Stamp */
+    .rfq-stamp {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--orange-ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 3px;
+      animation: stampLand 180ms ease-out;
+    }
+
+    @keyframes stampLand {
+      from { transform: scale(1.25); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Sticky Mobile Basket Bar */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border-top: 1px solid var(--graphite);
+      padding: 10px 16px;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 45;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-sticky-bar { display: flex; }
+      .main-wrap { padding-bottom: 84px; }
+    }
+
+    /* Title-block Footer */
+    .site-footer {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border-top: 1px solid var(--graphite);
+      padding: var(--space-5);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--hero-muted);
+    }
+
+    .footer-links a:hover { color: var(--hero-ink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-library-palette="steel-sky" data-palette="steel-sky / volcanic-accent">
+  <div class="sheet-frame">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="?view=home" class="brand-link" data-nav="home">
+          <span class="brand-mark">BIS</span>
+          <span>Brindlecombe Industrial Supply</span>
+        </a>
+        <div class="nav-group">
+          <nav class="nav-links" aria-label="Main navigation">
+            <a href="?view=home" class="nav-link active" data-nav="home" data-i18n="navCatalogue">Catalogue</a>
+            <a href="?view=services" class="nav-link" data-nav="services" data-i18n="navServices">Services</a>
+            <a href="?view=quote" class="nav-link" data-nav="quote" data-i18n="navQuote">Quote request</a>
+          </nav>
+          <div class="nav-controls">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+              <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+            </div>
+            <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle colour theme">☾</button>
+            <button type="button" class="btn btn-header" id="headerQuoteBtn" data-nav="quote">
+              <span data-i18n="buildQuote">Build a quote</span>
+              <span class="basket-badge" id="headerCount">3</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- VIEW: HOME & CATALOGUE -->
+      <section id="view-home" class="view-section active">
+        <div class="hero-band">
+          <h1 class="hero-h1" data-i18n="heroTitle">Find the exact industrial part. Know it fits.</h1>
+          <p class="hero-sub" data-i18n="heroSub">Valves, fittings, hose, gaskets, fasteners and bearings with full pressure, thread and material specs. Build a quote request in under a minute.</p>
+
+          <div class="search-wrap">
+            <div class="search-bar">
+              <input type="search" id="partSearch" class="search-input" placeholder="Search by part number, size, pressure or thread (e.g. VLV-316-DN25-PN40)" aria-label="Search parts">
+              <button type="button" class="btn btn-primary" id="searchBtn" data-i18n="searchParts">Search parts</button>
+            </div>
+            <div id="typeaheadList" class="typeahead-list" role="listbox" aria-label="Matching parts"></div>
+          </div>
+
+          <div class="chip-row" id="appChips">
+            <button type="button" class="chip" data-app="all" aria-pressed="true">All applications</button>
+            <button type="button" class="chip" data-app="Food and beverage" aria-pressed="false">Food and beverage</button>
+            <button type="button" class="chip" data-app="Water and wastewater" aria-pressed="false">Water and wastewater</button>
+            <button type="button" class="chip" data-app="Mineral processing" aria-pressed="false">Mineral processing</button>
+            <button type="button" class="chip" data-app="General fabrication" aria-pressed="false">General fabrication</button>
+          </div>
+
+          <div class="hero-photo-box">
+            <img src="images/industrial-hero.jpg" alt="Stainless ball valve and tri-clamp fittings on a steel bench">
+          </div>
+        </div>
+
+        <!-- Catalogue Filter Rail + Results Table -->
+        <button type="button" class="btn btn-outline mobile-filter-trigger" id="mobileFilterToggle">
+          <span>Filters</span>
+          <span class="mono" id="mobilePartCount">24 parts</span>
+        </button>
+
+        <div class="catalogue-grid">
+          <aside class="panel filter-rail" id="filterRail" aria-label="Catalogue filters">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <span style="font-size:15px;font-weight:700;">Filters</span>
+              <button type="button" class="btn btn-outline" id="clearFiltersBtn" style="min-height:36px;padding:4px 10px;font-size:12px;">Reset</button>
+            </div>
+            <div class="filter-group" id="catFilters"></div>
+            <div class="filter-group" id="matFilters"></div>
+            <div class="filter-group" id="pnFilters"></div>
+            <div class="filter-group" id="dispFilters"></div>
+          </aside>
+
+          <div>
+            <div class="results-toolbar">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;" id="activeChipsBar">
+                <span class="mono" style="font-size:14px;color:var(--muted);" id="resultsCountText">Showing 24 of 24 parts</span>
+              </div>
+              <button type="button" class="btn btn-outline" id="compareBtn">Compare selected (<span id="compareCount">0</span>/3)</button>
+            </div>
+
+            <div id="comparePanel" class="panel" style="display:none;margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h2 class="section-h2" style="margin:0;">Side-by-side comparison</h2>
+                <button type="button" class="btn btn-outline" id="closeCompareBtn" style="min-height:36px;padding:4px 12px;">Close</button>
+              </div>
+              <div id="compareGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;"></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>PART NO.</th>
+                    <th>DESCRIPTION</th>
+                    <th>SIZE / PN / CONN.</th>
+                    <th>DISPATCH</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="catalogueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yard & Applications -->
+        <div class="yard-grid">
+          <article class="panel">
+            <img src="images/industrial-couplings.jpg" alt="Hose with stainless couplings beside spiral-wound gaskets" class="yard-img">
+            <h2 class="section-h2">Hose assemblies and spiral-wound gaskets</h2>
+            <p class="muted-copy">Matched couplings, crimp ferrules and flange seals stocked for washdown, food and beverage, and mineral processing lines.</p>
+          </article>
+          <article class="panel">
+            <img src="images/industrial-aisle.jpg" alt="Clean aisle of racking with plain bins and daylight from a roller door" class="yard-img">
+            <h2 class="section-h2">Perth yard stock holding and kitting</h2>
+            <p class="muted-copy">Same day from Perth on core 316 stainless lines, or order-in 3 to 5 days. All RFQs quoted within one business day of receipt.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW: QUOTE REQUEST (RFQ) -->
+      <section id="view-quote" class="view-section">
+        <div class="panel" style="max-width:860px;margin:0 auto;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+            <h1 class="section-h2" style="font-size:28px;margin:0;" data-i18n="quoteHeading">Quote request basket</h1>
+            <span class="rfq-stamp mono" id="rfqStatusStamp">RFQ · <span id="rfqLinesCount">3</span> LINES</span>
+          </div>
+          <p class="muted-copy" style="margin-bottom:20px;">Quoted within one business day of receipt. No prices shown online.</p>
+
+          <div id="basketList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;"></div>
+
+          <form id="rfqForm" style="display:grid;gap:14px;">
+            <div>
+              <label for="projRef" style="display:block;font-size:14px;font-weight:600;margin-bottom:4px;">Project reference</label>
+              <input id="projRef" type="text" value="Kwinana Shutdown Line B" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink);font-size:15px;min-height:44px;">
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+              <div>
+                <label for="reqDate" style="display:block;font-size:14px;font-weight:600;margin-bottom:4px;">Required by date</label>
+                <input id="reqDate" type="date" value="2026-12-18" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:14px;min-height:44px;">
+              </div>
+              <div>
+                <label for="postcodeInput" style="display:block;font-size:14px;font-weight:600;margin-bottom:4px;">Delivery postcode (4 digits)</label>
+                <input id="postcodeInput" type="text" maxlength="4" value="6105" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:14px;min-height:44px;">
+                <div id="postcodeMsg" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px;">6105 · Perth metro same-day courier eligible</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+              <button type="submit" class="btn btn-primary" data-i18n="submitRfq">Submit quote request</button>
+              <button type="button" class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
+              <button type="button" class="btn btn-outline" id="printSheetBtn">Print sheet</button>
+              <button type="button" class="btn btn-outline" data-nav="home">Back to catalogue</button>
+            </div>
+          </form>
+
+          <div id="rfqConfirm" style="display:none;margin-top:20px;padding:16px;border:1px solid var(--border);border-radius:4px;background:var(--bg);">
+            <span class="rfq-stamp mono" style="margin-bottom:8px;">RFQ SUBMITTED</span>
+            <p style="margin:8px 0 0;font-size:15px;">Your quote request has been logged for our Perth desk and will be quoted within one business day of receipt.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SERVICES & ABOUT THE YARD -->
+      <section id="view-services" class="view-section">
+        <div class="panel" style="margin-bottom:24px;">
+          <h1 class="section-h2" style="font-size:28px;">Industrial supply services</h1>
+          <p class="muted-copy">Practical yard support for maintenance planners and procurement teams across Western Australia.</p>
+        </div>
+        <div class="yard-grid">
+          <article class="panel">
+            <h2 class="section-h2">Sourcing</h2>
+            <p class="muted-copy">Non-stock sizes from DN15 to DN100, special alloys and flange standards sourced with 3 to 5 day order-in lead times.</p>
+          </article>
+          <article class="panel">
+            <h2 class="section-h2">Kitting</h2>
+            <p class="muted-copy">Pre-bagged valve, gasket and fastener kits labelled by shutdown line or tag number so fitters draw one pack from stores.</p>
+          </article>
+          <article class="panel">
+            <h2 class="section-h2">Stock holding</h2>
+            <p class="muted-copy">Dedicated bin allocation in our Perth yard for critical 316 stainless valves, braided hose assemblies and spiral-wound seals.</p>
+          </article>
+          <article class="panel">
+            <h2 class="section-h2">About the yard</h2>
+            <p class="muted-copy">Operated in Perth, Western Australia. Same day dispatch from Perth on stocked lines, or order-in 3 to 5 days.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Part Spec Drawer -->
+    <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="spec-drawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" id="drawerPartNo" style="font-size:14px;font-weight:500;">VLV-316-DN25-PN40</span>
+          <button type="button" class="btn btn-outline" id="closeDrawerBtn" style="min-height:40px;padding:6px 12px;">Close</button>
+        </div>
+        <h2 class="section-h2" id="drawerTitle" style="font-size:24px;margin:0;">Two-piece 316 stainless ball valve</h2>
+        <div class="drawing-box">
+          <svg class="drawing-svg" viewBox="0 0 420 120" width="100%" height="120" aria-hidden="true">
+            <rect x="140" y="34" width="140" height="46" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="105" y="42" width="35" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="280" y="42" width="35" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="202" y="18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="202" y1="12" x2="310" y2="12" stroke="currentColor" stroke-width="4"/>
+            <line x1="105" y1="98" x2="315" y2="98" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="148" y="114" fill="currentColor" font-family="DM Mono, monospace" font-size="11">L = 112 mm · BSP / FLANGED</text>
+          </svg>
+        </div>
+        <div id="drawerSpecs"></div>
+        <button type="button" class="btn btn-primary" id="drawerAddBtn">Add to quote basket</button>
+      </div>
+    </div>
+
+    <!-- Sticky Mobile Basket Bar -->
+    <div class="mobile-sticky-bar">
+      <span style="font-size:14px;font-weight:600;"><span id="mobileBasketCount">3</span> items in quote</span>
+      <button type="button" class="btn btn-header" data-nav="quote" style="min-height:40px;padding:6px 12px;">Review RFQ</button>
+    </div>
+
+    <!-- Title-Block Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div style="font-size:15px;font-weight:700;">Brindlecombe Industrial Supply</div>
+          <div style="font-size:13px;color:var(--hero-muted);">Perth, Western Australia</div>
+        </div>
+        <div class="footer-links">
+          <a href="?view=services" data-nav="services">Sourcing</a>
+          <a href="?view=services" data-nav="services">Kitting</a>
+          <a href="?view=services" data-nav="services">Stock holding</a>
+          <a href="?view=services" data-nav="services">About the yard</a>
+        </div>
+        <div style="font-size:13px;color:var(--hero-muted);">
+          <div>Quoted within one business day of receipt</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { pn: "VLV-316-DN25-PN40", name: "Two-piece 316 stainless ball valve, FKM seat", cat: "Valves", mat: "316 stainless", size: "DN25", pnRate: "PN40", conn: "BSP", app: "Food and beverage", disp: "Same day from Perth" },
+      { pn: "VLV-316-DN50-PN16", name: "Tri-clamp sanitary butterfly valve, EPDM seal", cat: "Valves", mat: "316 stainless", size: "DN50", pnRate: "PN16", conn: "Tri-clamp", app: "Food and beverage", disp: "Same day from Perth" },
+      { pn: "VLV-316-DN40-PN40", name: "Three-piece 316 ball valve, weld ends", cat: "Valves", mat: "316 stainless", size: "DN40", pnRate: "PN40", conn: "BSP", app: "Mineral processing", disp: "Same day from Perth" },
+      { pn: "VLV-BRS-DN20-PN25", name: "Forged brass swing check valve", cat: "Valves", mat: "Brass", size: "DN20", pnRate: "PN25", conn: "BSP", app: "General fabrication", disp: "Same day from Perth" },
+      { pn: "VLV-PVC-DN80-PN10", name: "PVC-U wafer butterfly valve, lever lock", cat: "Valves", mat: "PVC-U", size: "DN80", pnRate: "PN10", conn: "Flanged", app: "Water and wastewater", disp: "Same day from Perth" },
+      { pn: "VLV-CSL-DN100-PN16", name: "Carbon steel gate valve, rising stem", cat: "Valves", mat: "Carbon steel", size: "DN100", pnRate: "PN16", conn: "Flanged", app: "Mineral processing", disp: "Order-in 3 to 5 days" },
+      { pn: "FIT-316-DN15-PN40", name: "316 stainless hexagonal barrel nipple", cat: "Fittings", mat: "316 stainless", size: "DN15", pnRate: "PN40", conn: "BSP", app: "General fabrication", disp: "Same day from Perth" },
+      { pn: "FIT-304-DN20-PN40", name: "304 stainless equal tee, heavy wall", cat: "Fittings", mat: "304 stainless", size: "DN20", pnRate: "PN40", conn: "NPT", app: "General fabrication", disp: "Order-in 3 to 5 days" },
+      { pn: "FIT-316-DN32-PN25", name: "316 stainless tri-clamp concentric reducer", cat: "Fittings", mat: "316 stainless", size: "DN32", pnRate: "PN25", conn: "Tri-clamp", app: "Food and beverage", disp: "Same day from Perth" },
+      { pn: "FIT-BRS-DN25-PN16", name: "Brass 90-degree female elbow", cat: "Fittings", mat: "Brass", size: "DN25", pnRate: "PN16", conn: "BSP", app: "Water and wastewater", disp: "Same day from Perth" },
+      { pn: "HSE-316-DN25-PN25", name: "Braided 316 stainless hose assembly, 1.5m", cat: "Hose & couplings", mat: "316 stainless", size: "DN25", pnRate: "PN25", conn: "BSP", app: "Mineral processing", disp: "Same day from Perth" },
+      { pn: "HSE-316-DN32-PN16", name: "Food-grade washdown hose, tri-clamp ends", cat: "Hose & couplings", mat: "316 stainless", size: "DN32", pnRate: "PN16", conn: "Tri-clamp", app: "Food and beverage", disp: "Same day from Perth" },
+      { pn: "HSE-CSL-DN50-PN40", name: "High-pressure hydraulic hose, NPT swivel", cat: "Hose & couplings", mat: "Carbon steel", size: "DN50", pnRate: "PN40", conn: "NPT", app: "Mineral processing", disp: "Order-in 3 to 5 days" },
+      { pn: "HSE-PVC-DN40-PN10", name: "Clear reinforced suction hose, camlock", cat: "Hose & couplings", mat: "PVC-U", size: "DN40", pnRate: "PN10", conn: "BSP", app: "Water and wastewater", disp: "Same day from Perth" },
+      { pn: "GSK-316-DN50-PN40", name: "Spiral-wound 316/graphite gasket, inner ring", cat: "Gaskets & seals", mat: "316 stainless", size: "DN50", pnRate: "PN40", conn: "Flanged", app: "Mineral processing", disp: "Same day from Perth" },
+      { pn: "GSK-316-DN80-PN16", name: "PTFE envelope flange gasket, Table E", cat: "Gaskets & seals", mat: "316 stainless", size: "DN80", pnRate: "PN16", conn: "Flanged", app: "Water and wastewater", disp: "Same day from Perth" },
+      { pn: "GSK-304-DN25-PN16", name: "Tri-clamp EPDM sanitary seal pack (10)", cat: "Gaskets & seals", mat: "304 stainless", size: "DN25", pnRate: "PN16", conn: "Tri-clamp", app: "Food and beverage", disp: "Same day from Perth" },
+      { pn: "GSK-PVC-DN100-PN10", name: "Full-face EPDM flange gasket", cat: "Gaskets & seals", mat: "PVC-U", size: "DN100", pnRate: "PN10", conn: "Flanged", app: "Water and wastewater", disp: "Same day from Perth" },
+      { pn: "FST-316-DN15-PN40", name: "316 stainless stud bolt and 2H nut set M16", cat: "Fasteners", mat: "316 stainless", size: "DN15", pnRate: "PN40", conn: "Flanged", app: "Mineral processing", disp: "Same day from Perth" },
+      { pn: "FST-304-DN20-PN25", name: "304 stainless socket head cap screws (25)", cat: "Fasteners", mat: "304 stainless", size: "DN20", pnRate: "PN25", conn: "BSP", app: "General fabrication", disp: "Same day from Perth" },
+      { pn: "FST-CSL-DN25-PN40", name: "Galvanised structural hex bolt kit M20", cat: "Fasteners", mat: "Carbon steel", size: "DN25", pnRate: "PN40", conn: "Flanged", app: "General fabrication", disp: "Order-in 3 to 5 days" },
+      { pn: "BRG-316-DN30-PN16", name: "Stainless pillow block bearing unit, food-grade", cat: "Bearings", mat: "316 stainless", size: "DN30", pnRate: "PN16", conn: "Flanged", app: "Food and beverage", disp: "Order-in 3 to 5 days" },
+      { pn: "BRG-304-DN25-PN16", name: "Two-bolt flange bearing housing, sealed", cat: "Bearings", mat: "304 stainless", size: "DN25", pnRate: "PN16", conn: "Flanged", app: "Food and beverage", disp: "Same day from Perth" },
+      { pn: "BRG-BRS-DN20-PN10", name: "Sintered bronze flanged sleeve bush", cat: "Bearings", mat: "Brass", size: "DN20", pnRate: "PN10", conn: "BSP", app: "General fabrication", disp: "Order-in 3 to 5 days" }
+    ];
+
+    const I18N = {
+      en: {
+        navCatalogue: "Catalogue", navServices: "Services", navQuote: "Quote request",
+        buildQuote: "Build a quote", heroTitle: "Find the exact industrial part. Know it fits.",
+        heroSub: "Valves, fittings, hose, gaskets, fasteners and bearings with full pressure, thread and material specs. Build a quote request in under a minute.",
+        searchParts: "Search parts", quoteHeading: "Quote request basket", submitRfq: "Submit quote request"
+      },
+      es: {
+        navCatalogue: "Catálogo", navServices: "Servicios", navQuote: "Solicitar cotización",
+        buildQuote: "Armar cotización", heroTitle: "Encuentra la pieza industrial exacta. Confirma que encaja.",
+        heroSub: "Válvulas, conexiones, mangueras, juntas, fijaciones y rodamientos con especificaciones completas de presión, rosca y material.",
+        searchParts: "Buscar piezas", quoteHeading: "Lista de cotización (RFQ)", submitRfq: "Enviar solicitud"
+      },
+      fr: {
+        navCatalogue: "Catalogue", navServices: "Services", navQuote: "Demande de devis",
+        buildQuote: "Créer un devis", heroTitle: "Trouvez la pièce industrielle exacte. Vérifiez sa compatibilité.",
+        heroSub: "Vannes, raccords, flexibles, joints, boulonnerie et paliers avec spécifications complètes de pression, filetage et matière.",
+        searchParts: "Rechercher", quoteHeading: "Panier de demande de devis", submitRfq: "Envoyer le devis"
+      }
+    };
+
+    const state = {
+      view: new URLSearchParams(window.location.search).get("view") || "home",
+      lang: "en",
+      app: "all",
+      cat: null,
+      mat: null,
+      pnRate: null,
+      disp: null,
+      query: "",
+      compare: [],
+      basket: [
+        { pn: "VLV-316-DN25-PN40", qty: 4, unit: "Each" },
+        { pn: "HSE-316-DN25-PN25", qty: 2, unit: "Length" },
+        { pn: "GSK-316-DN50-PN40", qty: 12, unit: "Pack" }
+      ]
+    };
+
+    // Theme init (device default)
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", prefersDark ? "dark" : "light");
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.textContent = prefersDark ? "☀" : "☾";
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      themeToggle.textContent = next === "dark" ? "☀" : "☾";
+    });
+
+    // View router
+    function setView(viewName) {
+      state.view = ["home", "quote", "services"].includes(viewName) ? viewName : "home";
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + state.view).classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(a => a.classList.toggle("active", a.dataset.nav === state.view));
+      const url = new URL(window.location);
+      url.searchParams.set("view", state.view);
+      window.history.replaceState({}, "", url);
+      if (state.view === "quote") renderBasket();
+    }
+
+    document.querySelectorAll("[data-nav]").forEach(el => {
+      el.addEventListener("click", e => {
+        e.preventDefault();
+        setView(el.dataset.nav);
+      });
+    });
+
+    // Language switch
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        const dict = I18N[state.lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+        });
+      });
+    });
+
+    function filteredProducts() {
+      return PRODUCTS.filter(p => {
+        if (state.app !== "all" && p.app !== state.app) return false;
+        if (state.cat && p.cat !== state.cat) return false;
+        if (state.mat && p.mat !== state.mat) return false;
+        if (state.pnRate && p.pnRate !== state.pnRate) return false;
+        if (state.disp && p.disp !== state.disp) return false;
+        if (state.query) {
+          const q = state.query.toLowerCase();
+          const hay = `${p.pn} ${p.name} ${p.size} ${p.pnRate} ${p.mat} ${p.conn}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderFilterGroup(containerId, title, key, values) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = `<h3 class="filter-title">${title}</h3>`;
+      values.forEach(val => {
+        const count = PRODUCTS.filter(p => p[key] === val).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn";
+        btn.setAttribute("aria-pressed", String(state[key] === val));
+        btn.innerHTML = `<span>${val}</span><span class="filter-count">${count}</span>`;
+        btn.addEventListener("click", () => {
+          state[key] = state[key] === val ? null : val;
+          renderAll();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderAll() {
+      renderFilterGroup("catFilters", "Category", "cat", ["Valves", "Fittings", "Hose & couplings", "Gaskets & seals", "Fasteners", "Bearings"]);
+      renderFilterGroup("matFilters", "Material", "mat", ["316 stainless", "304 stainless", "Brass", "PVC-U", "Carbon steel"]);
+      renderFilterGroup("pnFilters", "Pressure rating", "pnRate", ["PN10", "PN16", "PN25", "PN40"]);
+      renderFilterGroup("dispFilters", "Dispatch", "disp", ["Same day from Perth", "Order-in 3 to 5 days"]);
+
+      const list = filteredProducts();
+      document.getElementById("resultsCountText").textContent = `Showing ${list.length} of ${PRODUCTS.length} parts`;
+      document.getElementById("mobilePartCount").textContent = `${list.length} parts`;
+
+      const bar = document.getElementById("activeChipsBar");
+      bar.querySelectorAll(".active-chip").forEach(c => c.remove());
+      [["cat", "Category"], ["mat", "Material"], ["pnRate", "PN"], ["disp", "Dispatch"]].forEach(([k, lbl]) => {
+        if (state[k]) {
+          const c = document.createElement("button");
+          c.type = "button";
+          c.className = "chip chip-light active-chip";
+          c.setAttribute("aria-pressed", "true");
+          c.textContent = `${lbl}: ${state[k]} ×`;
+          c.addEventListener("click", () => { state[k] = null; renderAll(); });
+          bar.prepend(c);
+        }
+      });
+
+      const tbody = document.getElementById("catalogueBody");
+      tbody.innerHTML = "";
+      list.forEach(p => {
+        const tr = document.createElement("tr");
+        const inComp = state.compare.includes(p.pn);
+        tr.innerHTML = `
+          <td class="mono" style="font-weight:500;">${p.pn}</td>
+          <td>${p.name}</td>
+          <td class="mono" style="color:var(--muted);">${p.size} · ${p.pnRate} · ${p.conn}</td>
+          <td>${p.disp}</td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" data-spec="${p.pn}" style="min-height:36px;padding:4px 10px;font-size:12px;">Spec</button>
+              <button type="button" class="btn btn-outline" data-comp="${p.pn}" style="min-height:36px;padding:4px 10px;font-size:12px;">${inComp ? "Comparing" : "Compare"}</button>
+              <button type="button" class="btn btn-primary" data-add="${p.pn}" style="min-height:36px;padding:4px 10px;font-size:12px;">+ Quote</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-spec]").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.spec)));
+      tbody.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => addToBasket(b.dataset.add, b)));
+      tbody.querySelectorAll("[data-comp]").forEach(b => b.addEventListener("click", () => toggleCompare(b.dataset.comp)));
+      updateBasketBadges(false);
+    }
+
+    function shootLineToBasket(sourceEl) {
+      if (!sourceEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const target = document.getElementById("headerQuoteBtn");
+      const r1 = sourceEl.getBoundingClientRect();
+      const r2 = target.getBoundingClientRect();
+      const dx = r2.left - r1.left;
+      const dy = r2.top - r1.top;
+      const len = Math.hypot(dx, dy);
+      const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      const line = document.createElement("div");
+      line.className = "shoot-line";
+      line.style.left = r1.left + "px";
+      line.style.top = r1.top + "px";
+      line.style.width = len + "px";
+      line.style.transform = `rotate(${ang}deg) scaleX(0.1)`;
+      document.body.appendChild(line);
+      requestAnimationFrame(() => { line.style.transform = `rotate(${ang}deg) scaleX(1)`; line.style.opacity = "0"; });
+      setTimeout(() => line.remove(), 220);
+    }
+
+    function addToBasket(pn, sourceEl) {
+      const existing = state.basket.find(i => i.pn === pn);
+      if (existing) existing.qty += 1;
+      else state.basket.push({ pn, qty: 1, unit: "Each" });
+      shootLineToBasket(sourceEl);
+      updateBasketBadges(true);
+    }
+
+    function updateBasketBadges(animate) {
+      const total = state.basket.length;
+      const hc = document.getElementById("headerCount");
+      hc.textContent = total;
+      document.getElementById("mobileBasketCount").textContent = total;
+      document.getElementById("rfqLinesCount").textContent = total;
+      if (animate) {
+        hc.classList.remove("flip");
+        void hc.offsetWidth;
+        hc.classList.add("flip");
+      }
+    }
+
+    function toggleCompare(pn) {
+      const idx = state.compare.indexOf(pn);
+      if (idx >= 0) state.compare.splice(idx, 1);
+      else if (state.compare.length < 3) state.compare.push(pn);
+      document.getElementById("compareCount").textContent = state.compare.length;
+      renderAll();
+    }
+
+    document.getElementById("compareBtn").addEventListener("click", () => {
+      const panel = document.getElementById("comparePanel");
+      const grid = document.getElementById("compareGrid");
+      if (!state.compare.length) return;
+      grid.innerHTML = state.compare.map(pn => {
+        const p = PRODUCTS.find(x => x.pn === pn);
+        return `<div style="border:1px solid var(--border);border-radius:4px;padding:12px;background:var(--bg);">
+          <div class="mono" style="font-size:13px;font-weight:500;">${p.pn}</div>
+          <div style="font-size:15px;font-weight:600;margin:4px 0;">${p.name}</div>
+          <div class="mono" style="font-size:13px;color:var(--muted);">${p.size} · ${p.pnRate} · ${p.mat} · ${p.conn}</div>
+          <div style="font-size:13px;margin-top:4px;">${p.disp}</div>
+        </div>`;
+      }).join("");
+      panel.style.display = "block";
+    });
+
+    document.getElementById("closeCompareBtn").addEventListener("click", () => {
+      document.getElementById("comparePanel").style.display = "none";
+    });
+
+    // Spec Drawer
+    let activeDrawerPn = "VLV-316-DN25-PN40";
+    function openDrawer(pn) {
+      const p = PRODUCTS.find(x => x.pn === pn);
+      if (!p) return;
+      activeDrawerPn = pn;
+      document.getElementById("drawerPartNo").textContent = p.pn;
+      document.getElementById("drawerTitle").textContent = p.name;
+      document.getElementById("drawerSpecs").innerHTML = [
+        ["Category", p.cat],
+        ["Material", p.mat],
+        ["Nominal size", p.size],
+        ["Pressure rating", p.pnRate],
+        ["Connection", p.conn],
+        ["Application", p.app],
+        ["Dispatch", p.disp]
+      ].map(([k, v]) => `<div class="kv-row"><span style="color:var(--muted);">${k}</span><span class="mono" style="font-weight:500;">${v}</span></div>`).join("");
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("drawerAddBtn").addEventListener("click", e => {
+      addToBasket(activeDrawerPn, e.currentTarget);
+    });
+
+    // Search & Typeahead
+    const searchInput = document.getElementById("partSearch");
+    function updateSearchPlaceholder() {
+      searchInput.placeholder = window.innerWidth <= 768
+        ? "Part number, size or thread"
+        : "Search by part number, size, pressure or thread (e.g. VLV-316-DN25-PN40)";
+    }
+    updateSearchPlaceholder();
+    window.addEventListener("resize", updateSearchPlaceholder);
+    const taList = document.getElementById("typeaheadList");
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value.trim();
+      const matches = state.query ? filteredProducts().slice(0, 5) : [];
+      if (!matches.length) { taList.classList.remove("open"); renderAll(); return; }
+      taList.innerHTML = matches.map(p => `<button type="button" class="typeahead-item" data-pick="${p.pn}"><span class="typeahead-pn">${p.pn}</span><span>${p.name}</span></button>`).join("");
+      taList.classList.add("open");
+      taList.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+        taList.classList.remove("open");
+        openDrawer(b.dataset.pick);
+      }));
+      renderAll();
+    });
+
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      taList.classList.remove("open");
+      renderAll();
+    });
+
+    // App chips
+    document.querySelectorAll("#appChips .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        state.app = c.dataset.app;
+        document.querySelectorAll("#appChips .chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+        renderAll();
+      });
+    });
+
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      state.cat = state.mat = state.pnRate = state.disp = null;
+      state.app = "all"; state.query = ""; searchInput.value = "";
+      document.querySelectorAll("#appChips .chip").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.app === "all")));
+      renderAll();
+    });
+
+    document.getElementById("mobileFilterToggle").addEventListener("click", () => {
+      document.getElementById("filterRail").classList.toggle("mobile-open");
+    });
+
+    // Basket & RFQ
+    function renderBasket() {
+      const box = document.getElementById("basketList");
+      box.innerHTML = "";
+      state.basket.forEach((item, idx) => {
+        const p = PRODUCTS.find(x => x.pn === item.pn) || PRODUCTS[0];
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:4px;background:var(--bg);";
+        row.innerHTML = `
+          <div>
+            <div class="mono" style="font-size:13px;font-weight:500;">${p.pn}</div>
+            <div style="font-size:14px;color:var(--muted);">${p.name}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="number" min="1" value="${item.qty}" aria-label="Quantity for ${p.pn}" style="width:72px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink);font-family:var(--font-mono);min-height:40px;" data-qty="${idx}">
+            <div class="listbox-wrap">
+              <button type="button" class="btn btn-outline" style="min-height:40px;padding:6px 12px;font-size:13px;" data-unit-btn="${idx}">${item.unit}</button>
+              <div class="listbox-menu" data-unit-menu="${idx}">
+                <button type="button" class="listbox-opt" data-set-unit="Each" data-idx="${idx}">Each</button>
+                <button type="button" class="listbox-opt" data-set-unit="Pack" data-idx="${idx}">Pack</button>
+                <button type="button" class="listbox-opt" data-set-unit="Length" data-idx="${idx}">Length</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline" style="min-height:40px;padding:6px 10px;font-size:12px;" data-rm="${idx}">Remove</button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+
+      box.querySelectorAll("[data-qty]").forEach(inp => inp.addEventListener("change", () => {
+        state.basket[Number(inp.dataset.qty)].qty = Math.max(1, Number(inp.value) || 1);
+      }));
+      box.querySelectorAll("[data-unit-btn]").forEach(btn => btn.addEventListener("click", () => {
+        box.querySelector(`[data-unit-menu="${btn.dataset.unitBtn}"]`).classList.toggle("open");
+      }));
+      box.querySelectorAll("[data-set-unit]").forEach(opt => opt.addEventListener("click", () => {
+        state.basket[Number(opt.dataset.idx)].unit = opt.dataset.setUnit;
+        renderBasket();
+      }));
+      box.querySelectorAll("[data-rm]").forEach(btn => btn.addEventListener("click", () => {
+        state.basket.splice(Number(btn.dataset.rm), 1);
+        updateBasketBadges(false);
+        renderBasket();
+      }));
+    }
+
+    document.getElementById("postcodeInput").addEventListener("input", e => {
+      const v = e.target.value.replace(/\D/g, "");
+      e.target.value = v;
+      const msg = document.getElementById("postcodeMsg");
+      if (v.length < 4) msg.textContent = "Enter a 4-digit Australian postcode";
+      else if (v.startsWith("60") || v.startsWith("61")) msg.textContent = `${v} · Perth metro same-day courier eligible`;
+      else msg.textContent = `${v} · Regional / interstate freight quoted on RFQ`;
+    });
+
+    document.getElementById("rfqForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("rfqConfirm").style.display = "block";
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const csv = ["Part Number,Quantity,Unit", ...state.basket.map(i => `${i.pn},${i.qty},${i.unit}`)].join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "brindlecombe-rfq.csv";
+      a.click();
+    });
+
+    document.getElementById("printSheetBtn").addEventListener("click", () => window.print());
+
+    setView(state.view);
+    renderAll();
+  </script>
+</body>
+</html>
