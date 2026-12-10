@@ -71,3 +71,10 @@ Checked all 7 rendered PNG screenshots from Figma (`Home — Desktop`, `Home —
 ## Left Undone
 
 Nothing left undone within the Figma-only scope of this brief. HTML export and GitHub Pages publish are intentionally out of scope for this Figma-only task.
+
+
+## Update (Grok, 10 Dec 2026, Nate 18:49 AWST: "Yes finish them off and publish")
+
+- The hero photo duplicated Bottlebrush Marketing Co's hero (same file, md5 5e39f2877ede304e8834b11344f03278). `images/img-hero.webp` is now the calm blue-hour office photo from the finance showcase (`wireframes/showcase-finance-shoebox/img/hero-1280.webp`, 1280x720), which suits a bookkeeper. No new image was generated.
+- screens.html: both hero <img> tags (Home and Services) updated to 1280x720 with new alt text.
+- Figma (mnkJRmXH9L6jom6ZNDX3ra): hero slots 1:28 (desktop) and 1:97 (mobile) refilled with the same office photo.
