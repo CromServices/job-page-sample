@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bottlebrush Marketing Co | Marketing that makes sense</title>
+<meta name="description" content="Plain-spoken marketing strategy, websites and campaigns for local businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5F9;--band:#FFFFFF;--line:#CBD5E1;--muted:#475569;--ink:#0F172A;--action:#475569;--on-action:#FFFFFF;--deep:#0F172A;--on-deep:#F1F5F9;--accent:#475569;--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;z-index:60}
+.skip:focus{left:8px}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;min-height:64px}
+.brand{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+nav{margin-left:auto}
+nav ul{display:flex;gap:32px;list-style:none;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current=page]{border-bottom-color:var(--action)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;border:2px solid var(--action);background:var(--action);color:var(--on-action);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s var(--ease),transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(0,0,0,.14)}
+.btn:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.btn:focus-visible,.link:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.on{background:var(--on-deep);color:var(--deep);border-color:var(--on-deep)}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.pad{padding:96px 0}
+.band{background:var(--band)}
+h1{font-size:46px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+h2{font-size:34px;line-height:1.2;letter-spacing:-.015em;font-weight:700}
+h3{font-size:20px;line-height:1.3;font-weight:600}
+.lede{font-size:20px;line-height:1.5;color:var(--muted);max-width:60ch;margin-top:16px}
+.meta{color:var(--muted);font-weight:500}
+.hero{padding:64px 0 96px;background:var(--band)}
+.hero.solo{padding:96px 0}
+.hero.solo h1{max-width:20ch}
+.acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split.rev .txt{order:2}
+.split .txt>*+*{margin-top:16px}
+.split .txt h1+.lede,.split .txt h2+p{margin-top:16px}
+.ph{background:var(--line);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
+.ph img{width:100%;height:100%;object-fit:cover}
+.cols{display:grid;gap:32px;margin-top:48px}
+.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c2{grid-template-columns:repeat(2,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}
+.col{border-top:2px solid var(--ink);padding-top:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.col .ph{width:100%;margin-bottom:12px}
+.rows{margin-top:48px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.plain{list-style:none;padding:0;display:grid;gap:12px}
+.plain li{padding-left:24px;position:relative}
+.plain li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:2px;background:var(--action)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.gal.g2{grid-template-columns:repeat(2,1fr)}.gal.g3{grid-template-columns:repeat(3,1fr)}
+.gal figure{display:flex;flex-direction:column;gap:12px}
+.gal img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.gal figcaption{color:var(--muted)}
+.ctaband{background:var(--deep);color:var(--on-deep);border-radius:8px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+.ctaband>div{flex:1}.ctaband p{margin-top:12px;opacity:.9}
+.ct{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
+.ct .txt>*+*{margin-top:16px}
+.note{border-top:1px solid var(--line);padding-top:24px;margin-top:32px}
+.note p{color:var(--muted);margin-top:8px}
+.form{display:grid;gap:24px;background:var(--band);border:1px solid var(--line);border-radius:8px;padding:32px}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:600;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);transition:background .15s var(--ease)}
+.chip input:checked+span{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.fld{display:grid;gap:8px;font-weight:600}
+input[type=text],input[type=email],textarea{font:inherit;font-weight:400;color:var(--ink);padding:12px 16px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+.send{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.send p{color:var(--muted)}
+.thanks{font-weight:600}
+footer{background:var(--deep);color:var(--on-deep);padding:48px 0;margin-top:0}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer p{opacity:.85;margin-top:8px;max-width:48ch}
+footer ul{list-style:none;padding:0;display:flex;gap:24px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.view{display:none}
+body[data-view=home] #v-home,body[data-view=inner] #v-inner,body[data-view=contact] #v-contact{display:block}
+@media (max-width:860px){
+ .wrap{width:calc(100% - 40px)}
+ .top .wrap{flex-wrap:wrap;gap:0 16px;padding:8px 0}
+ nav{margin-left:0;width:100%}nav ul{gap:24px}
+ .top .btn{display:none}
+ h1{font-size:34px}h2{font-size:26px}
+ .lede{font-size:16px}
+ .pad{padding:64px 0}.hero{padding:32px 0 64px}.hero.solo{padding:64px 0}
+ .split,.ct{grid-template-columns:minmax(0,1fr);gap:32px}.split.rev .txt{order:0}
+ .split .ph{order:-1}
+ .cols.c3,.cols.c2,.cols.c4{grid-template-columns:1fr}.cols{gap:48px;margin-top:32px}
+ .row{grid-template-columns:1fr;gap:8px}
+ .gal{grid-template-columns:repeat(2,1fr);margin-top:32px}
+ .ctaband{flex-direction:column;align-items:flex-start;padding:32px 24px}.ctaband .btn{width:100%}
+ .form{padding:24px 16px}.acts .btn,.send .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chip span{transition:none}.btn:hover,.btn:active{transform:none}}
+</style>
+</head>
+<body data-view="home" data-library-palette="steel-sky">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="?view=home" data-go="home">Bottlebrush Marketing Co</a><nav aria-label="Main"><ul><li><a href="?view=inner" data-go="inner">Services</a></li><li><a href="?view=contact" data-go="contact">Contact</a></li></ul></nav><a class="btn " href="?view=contact" data-go="contact">Book a call</a></div></header>
+<main id="main" tabindex="-1">
+<div class="view" id="v-home"><section class="hero"><div class="wrap split"><div class="txt"><h1>Marketing that makes sense, and brings the right people to your door.</h1><p class="lede">We work alongside local businesses to clarify what you offer, tidy up how you show up online, and run steady campaigns you can actually follow.</p><div class="acts"><a class="btn " href="?view=contact" data-go="contact">Book a call</a><a class="btn ghost" href="?view=inner" data-go="inner">See how we help</a></div></div><div class="ph"><img src="images/img-hero.webp" width="1600" height="1066" alt="Three people standing in a bright, empty room looking up as they plan a space." fetchpriority="high"></div></div></section><section class="pad"><div class="wrap"><h2>Where we focus our work</h2><p class="lede">Three practical areas that cover how people find your business, understand what you do, and decide to get in touch.</p><div class="cols c3"><article class="col"><h3>Strategy and planning</h3><p>We look at who your best customers are, how they currently search for you, and which channels deserve your time first. You leave with a plain-English plan for the quarter ahead.</p><a class="link" href="?view=contact" data-go="contact">Plan your priorities</a></article><article class="col"><h3>Websites and landing pages</h3><p>Clear structure, direct writing, and fast pages built around real enquiries. We strip out clutter so visitors immediately see what you do and how to reach you.</p><a class="link" href="?view=contact" data-go="contact">Review your site</a></article><article class="col"><h3>Campaigns and content</h3><p>Search ads, local visibility, and regular updates written in your own voice. Every campaign is tracked plainly so you know which work brings genuine leads.</p><a class="link" href="?view=inner" data-go="inner">Read about campaigns</a></article></div></div></section><section class="pad band"><div class="wrap"><h2>How we work</h2><div class="cols c3"><article class="col"><h3>A clear first conversation</h3><p>We listen to how your business wins work today, what has felt messy or unclear, and what kind of enquiries you want more of.</p></article><article class="col"><h3>A written plan in plain English</h3><p>Before anything goes live, we lay out the priorities, the pages or campaigns we will build, and what we will measure together.</p></article><article class="col"><h3>Steady delivery and open reporting</h3><p>We build, launch, and share short written check-ins that explain what changed, what people responded to, and what comes next.</p></article></div></div></section><section class="pad"><div class="wrap"><h2>Built for local owners who want straight answers</h2><div class="cols c2"><article class="col"><h3>Who we work with</h3><p>Bottlebrush Marketing Co works with independent trades, clinics, studios, and local service businesses that have outgrown word of mouth alone but do not want agency jargon or locked-in guesswork.</p><a class="link" href="?view=contact" data-go="contact">Book a call</a></article><article class="col"><h3>How you work with us</h3><p>You talk directly with the people planning your campaigns and writing your pages. Everything we build stays in your own accounts, and every decision is explained before it is made.</p></article></div></div></section></div>
+<div class="view" id="v-inner"><section class="hero"><div class="wrap split"><div class="txt"><h1>Campaigns and content that keep steady enquiries coming in</h1><p class="lede">Consistent visibility works better than short bursts of ad spend. We write, set up, and manage local campaigns in plain language so your ideal customers understand what you do before they reach out.</p><div class="acts"><a class="btn " href="?view=contact" data-go="contact">Enquire about campaigns</a></div></div><div class="ph"><img src="images/img-hero.webp" width="1600" height="1066" alt="Three people standing in a bright, empty room looking up as they plan a space." fetchpriority="high"></div></div></section><section class="pad"><div class="wrap"><h2>What is included</h2><div class="rows"><div class="row"><h3>Local search and profile visibility</h3><p>Keeping your core service pages and local listings accurate, clear, and matched to the terms nearby customers actually type. Every campaign and piece of writing stays inside accounts you own, with clear notes explaining what was built and why.</p></div><div class="row"><h3>Focused search and social campaigns</h3><p>Structured ad campaigns built around the specific services and suburbs you want more work from, avoiding broad wasted reach.</p></div><div class="row"><h3>Written articles, guides, and updates</h3><p>Straightforward explanations, service pages, and seasonal updates written in your own tone rather than agency filler.</p></div><div class="row"><h3>Plain-English review notes</h3><p>Regular written check-ins covering what ran, which enquiries came through, and the small refinements planned next.</p></div></div></div></section><section class="pad band"><div class="wrap"><h2>How a project starts</h2><div class="cols c3"><article class="col"><h3>Review what is already working</h3><p>We read through your existing site, listings, and any earlier campaigns so we keep what already earns enquiries.</p></article><article class="col"><h3>Agree a sensible first scope</h3><p>We match the channels, topics, and pace to the work your team actually wants to take on over the next few months.</p></article><article class="col"><h3>Launch and refine from real leads</h3><p>Once campaigns go live, we adjust wording and targeting based on the real enquiries landing in your inbox.</p></article></div></div></section><section class="pad"><div class="wrap"><div class="ctaband"><div><h2>Want to talk through your current campaigns?</h2><p>Share a quick note about your business and what you want help with, and we will come back by email with practical next steps.</p></div><a class="btn on" href="?view=contact" data-go="contact">Start an enquiry</a></div></div></section></div>
+<div class="view" id="v-contact"><section class="pad"><div class="wrap ct"><div class="txt"><h1>Start a plain conversation</h1><p class="lede">Whether you need a fresh plan, a clearer website, or steady campaign support, tell us where things stand right now. There is no sales pitch and no pressure to commit.</p><div class="note"><h3>How we reply</h3><p>Every enquiry goes straight to the people who plan and run the work. We read through what you share and reply by email with honest thoughts on whether we are the right fit.</p></div></div><form class="form" id="enq" novalidate><fieldset><legend>Business type</legend><div class="chips"><label class="chip"><input type="radio" name="g0" value="Local trade" checked><span>Local trade</span></label><label class="chip"><input type="radio" name="g0" value="Clinic or practice"><span>Clinic or practice</span></label><label class="chip"><input type="radio" name="g0" value="Retail or hospitality"><span>Retail or hospitality</span></label><label class="chip"><input type="radio" name="g0" value="Professional service"><span>Professional service</span></label><label class="chip"><input type="radio" name="g0" value="Other"><span>Other</span></label></div></fieldset><fieldset><legend>What do you need help with? Choose one or more</legend><div class="chips"><label class="chip"><input type="checkbox" name="g1" value="Strategy"><span>Strategy</span></label><label class="chip"><input type="checkbox" name="g1" value="Website"><span>Website</span></label><label class="chip"><input type="checkbox" name="g1" value="Campaigns"><span>Campaigns</span></label><label class="chip"><input type="checkbox" name="g1" value="Content"><span>Content</span></label></div></fieldset><fieldset><legend>Where are you at with budget?</legend><div class="chips"><label class="chip"><input type="radio" name="g2" value="Not sure yet" checked><span>Not sure yet</span></label><label class="chip"><input type="radio" name="g2" value="Starting small"><span>Starting small</span></label><label class="chip"><input type="radio" name="g2" value="Monthly support"><span>Monthly support</span></label><label class="chip"><input type="radio" name="g2" value="Full project"><span>Full project</span></label></div></fieldset><label class="fld"><span>Short note</span><textarea rows="4" placeholder="A few lines about what your business does and what you would like marketing to achieve."></textarea></label><label class="fld"><span>Your name</span><input type="text" placeholder="Enter your name"></label><label class="fld"><span>Email address</span><input type="email" placeholder="Enter your email address"></label><label class="fld"><span>Business name (optional)</span><input type="text" placeholder="Your business name"></label><div class="send"><button class="btn" type="submit">Send enquiry</button><p>We reply by email only.</p></div><p class="thanks" id="thanks" hidden>Thanks for your enquiry. We will reply by email.</p></form></div></section></div>
+</main>
+<footer><div class="wrap"><div><strong>Bottlebrush Marketing Co</strong><p>Plain-spoken marketing strategy, websites, and campaigns for local businesses.</p></div><ul><li><a href="?view=inner" data-go="inner">Services</a></li><li><a href="?view=contact" data-go="contact">Contact</a></li></ul></div></footer>
+<script>(function(){var b=document.body,V=['home','inner','contact'];function set(v){if(V.indexOf(v)<0)v='home';b.setAttribute('data-view',v);document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.go===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});var t={home:"Bottlebrush Marketing Co | Marketing that makes sense",inner:"Campaigns and content | Bottlebrush Marketing Co",contact:"Start a plain conversation | Bottlebrush Marketing Co"};document.title=t[v];window.scrollTo(0,0)}set(new URLSearchParams(location.search).get('view')||'home');document.addEventListener('click',function(ev){var a=ev.target.closest('[data-go]');if(!a)return;ev.preventDefault();var v=a.dataset.go;history.replaceState(null,'','?view='+v);set(v)});var f=document.getElementById('enq');f.addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('thanks').hidden=false})})();</script>
+</body>
+</html>
