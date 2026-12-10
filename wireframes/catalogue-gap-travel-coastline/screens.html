@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coastline Escapes Travel | Small-group coastal walks and treks</title>
+<meta name="description" content="Small-group coastal walks, family island weeks and highland treks led by guides who know the paths well.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2FFF9;--band:#C7F2E3;--line:#8FD9C4;--muted:#2F5D62;--ink:#1E3F43;--action:#2F5D62;--on-action:#F2FFF9;--deep:#2F5D62;--on-deep:#F2FFF9;--accent:#2F5D62;--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;z-index:60}
+.skip:focus{left:8px}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;min-height:64px}
+.brand{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+nav{margin-left:auto}
+nav ul{display:flex;gap:32px;list-style:none;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current=page]{border-bottom-color:var(--action)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;border:2px solid var(--action);background:var(--action);color:var(--on-action);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s var(--ease),transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(0,0,0,.14)}
+.btn:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.btn:focus-visible,.link:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.on{background:var(--on-deep);color:var(--deep);border-color:var(--on-deep)}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.pad{padding:96px 0}
+.band{background:var(--band)}
+h1{font-size:46px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+h2{font-size:34px;line-height:1.2;letter-spacing:-.015em;font-weight:700}
+h3{font-size:20px;line-height:1.3;font-weight:600}
+.lede{font-size:20px;line-height:1.5;color:var(--muted);max-width:60ch;margin-top:16px}
+.meta{color:var(--muted);font-weight:500}
+.hero{padding:64px 0 96px;background:var(--band)}
+.hero.solo{padding:96px 0}
+.hero.solo h1{max-width:20ch}
+.acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split.rev .txt{order:2}
+.split .txt>*+*{margin-top:16px}
+.split .txt h1+.lede,.split .txt h2+p{margin-top:16px}
+.ph{background:var(--line);border-radius:8px;overflow:hidden;aspect-ratio:3/2}
+.ph img{width:100%;height:100%;object-fit:cover}
+.cols{display:grid;gap:32px;margin-top:48px}
+.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c2{grid-template-columns:repeat(2,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}
+.col{border-top:2px solid var(--ink);padding-top:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.col .ph{width:100%;margin-bottom:12px}
+.rows{margin-top:48px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.plain{list-style:none;padding:0;display:grid;gap:12px}
+.plain li{padding-left:24px;position:relative}
+.plain li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:2px;background:var(--action)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.gal.g2{grid-template-columns:repeat(2,1fr)}.gal.g3{grid-template-columns:repeat(3,1fr)}
+.gal figure{display:flex;flex-direction:column;gap:12px}
+.gal img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.gal figcaption{color:var(--muted)}
+.ctaband{background:var(--deep);color:var(--on-deep);border-radius:8px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+.ctaband>div{flex:1}.ctaband p{margin-top:12px;opacity:.9}
+.ct{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
+.ct .txt>*+*{margin-top:16px}
+.note{border-top:1px solid var(--line);padding-top:24px;margin-top:32px}
+.note p{color:var(--muted);margin-top:8px}
+.form{display:grid;gap:24px;background:var(--band);border:1px solid var(--line);border-radius:8px;padding:32px}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:600;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);transition:background .15s var(--ease)}
+.chip input:checked+span{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.fld{display:grid;gap:8px;font-weight:600}
+input[type=text],input[type=email],textarea{font:inherit;font-weight:400;color:var(--ink);padding:12px 16px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+.send{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.send p{color:var(--muted)}
+.thanks{font-weight:600}
+footer{background:var(--deep);color:var(--on-deep);padding:48px 0;margin-top:0}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer p{opacity:.85;margin-top:8px;max-width:48ch}
+footer ul{list-style:none;padding:0;display:flex;gap:24px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.view{display:none}
+body[data-view=home] #v-home,body[data-view=inner] #v-inner,body[data-view=contact] #v-contact{display:block}
+@media (max-width:860px){
+ .wrap{width:calc(100% - 40px)}
+ .top .wrap{flex-wrap:wrap;gap:0 16px;padding:8px 0}
+ nav{margin-left:0;width:100%}nav ul{gap:24px}
+ .top .btn{display:none}
+ h1{font-size:34px}h2{font-size:26px}
+ .lede{font-size:16px}
+ .pad{padding:64px 0}.hero{padding:32px 0 64px}.hero.solo{padding:64px 0}
+ .split,.ct{grid-template-columns:minmax(0,1fr);gap:32px}.split.rev .txt{order:0}
+ .split .ph{order:-1}
+ .cols.c3,.cols.c2,.cols.c4{grid-template-columns:1fr}.cols{gap:48px;margin-top:32px}
+ .row{grid-template-columns:1fr;gap:8px}
+ .gal{grid-template-columns:repeat(2,1fr);margin-top:32px}
+ .ctaband{flex-direction:column;align-items:flex-start;padding:32px 24px}.ctaband .btn{width:100%}
+ .form{padding:24px 16px}.acts .btn,.send .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chip span{transition:none}.btn:hover,.btn:active{transform:none}}
+</style>
+</head>
+<body data-view="home" data-library-palette="sea-glass">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="?view=home" data-go="home">Coastline Escapes Travel</a><nav aria-label="Main"><ul><li><a href="?view=inner" data-go="inner">Journeys</a></li><li><a href="?view=contact" data-go="contact">Contact</a></li></ul></nav><a class="btn " href="?view=contact" data-go="contact">Plan my trip</a></div></header>
+<main id="main" tabindex="-1">
+<div class="view" id="v-home"><section class="hero solo"><div class="wrap"><h1>Stand on the ridge while the valley is still in cloud.</h1><p class="lede">Small-group coastal walks, family island weeks and highland treks planned with care, so you arrive ready to take the first trail at sunrise.</p><div class="acts"><a class="btn " href="?view=contact" data-go="contact">Plan my trip</a><a class="btn ghost" href="?view=inner" data-go="inner">Explore journeys</a></div></div></section><section class="pad"><div class="wrap"><h2>Journeys we run</h2><p class="lede">Three ways to explore the coast and highlands in small groups, led by guides who know the paths well.</p><div class="cols c3"><article class="col"><p class="meta">Moderate · Coastal walk · Ask for dates</p><h3>West Headland Ridge Walk</h3><p>Early starts along grassy headland paths above turquoise bays, guided at an unhurried pace with quiet evenings by the harbour.</p><a class="link" href="?view=inner" data-go="inner">Read the route</a></article><article class="col"><p class="meta">Easy · Family week · Ask for dates</p><h3>Tidepool Island Week</h3><p>Calm clear bays for paddling, short coastal loops and open afternoons shaped around families travelling with younger children.</p><a class="link" href="?view=contact" data-go="contact">Ask about this week</a></article><article class="col"><p class="meta">Challenging · Highland trek · Ask for dates</p><h3>North Pine &amp; Crag Traverse</h3><p>Steady climbs through misty pine trails onto open rocky ridges, led by a local guide who knows every turn of the highland path.</p><a class="link" href="?view=contact" data-go="contact">Ask about this trek</a></article></div></div></section><section class="pad band"><div class="wrap"><h2>How planning works</h2><div class="cols c3"><article class="col"><h3>Tell us how you like to travel</h3><p>Share the kind of trip you have in mind, who is coming along, and the walking pace that feels comfortable. Every trip starts with a short conversation about pace, company and the landscapes you want to wake up to.</p></article><article class="col"><h3>We shape a clear route</h3><p>A planner replies with a day-by-day outline, guest room notes and practical options for you to look over at your own pace.</p></article><article class="col"><h3>Set off with the route in hand</h3><p>Meet your guide at the trailhead with the map, daily rhythm and stays arranged ahead of time so you can simply walk.</p></article></div></div></section><section class="pad"><div class="wrap"><h2>Along the way</h2><p class="lede">Quiet harbour mornings, coastal rock picnics, trail maps on wooden tables and whitewashed rooms looking out to sea.</p><div class="rows"><div class="row"><h3>Early light</h3><p>Across the harbour village, before the first boats go out.</p></div><div class="row"><h3>Midday picnic</h3><p>On flat sea rocks, with bread, fruit and a flask.</p></div><div class="row"><h3>Trail map and compass</h3><p>Checked together before setting out each morning.</p></div><div class="row"><h3>Whitewashed rooms</h3><p>Facing the sea, ready when the walking is done.</p></div></div></div></section><section class="pad"><div class="wrap"><div class="ctaband"><div><h2>Thinking about a walk?</h2><p>Share your group size and rough season. Ask for dates anytime and we will reply with a clear outline.</p></div><a class="btn on" href="?view=contact" data-go="contact">Plan my trip</a></div></div></section></div>
+<div class="view" id="v-inner"><section class="hero solo"><div class="wrap"><h1>West Headland Ridge Walk</h1><p class="lede">A three-day guided coastal walk across grassy headland ridges above turquoise water, beginning in a small stone harbour village and finishing beside calm sheltered coves. Route: Cove Harbour to North Headland via East Bay. Difficulty: moderate.</p><div class="acts"><a class="btn " href="?view=contact" data-go="contact">Enquire about this journey</a><a class="btn ghost" href="?view=home" data-go="home">All journeys</a></div></div></section><section class="pad"><div class="wrap"><h2>Day-by-day itinerary</h2><div class="rows"><div class="row"><h3>Day 1 · Harbour arrival and headland warm-up</h3><p>Meet your guide beside the stone harbour cottages for an afternoon loop along the outer headland, followed by a trail map briefing over a relaxed evening meal.</p></div><div class="row"><h3>Day 2 · Sunrise ridge walk above the valley</h3><p>Set out early onto the grassy coastal ridge while low cloud still rests in the valley below. Pause on flat rocks above the sea for bread, fruit and a flask before walking down to East Bay.</p></div><div class="row"><h3>Day 3 · Lower cliff path and village return</h3><p>Follow the sheltered lower cliff path back towards the harbour village, with unhurried time beside the fishing boats before heading onward.</p></div></div></div></section><section class="pad band"><div class="wrap split"><div class="txt"><h2>What to pack</h2><p>Your guide shares a full route briefing and local weather note before the walk begins.</p><ul class="plain"><li>Worn-in walking boots with good grip on grass and stone</li><li>Light windproof jacket for open coastal ridges</li><li>Warm layer for early sunrise starts</li><li>Small daypack, reusable flask and sun hat</li><li>Swimwear and a light towel for quiet cove stops</li></ul></div></div></section><section class="pad"><div class="wrap"><div class="ctaband"><div><h2>Thinking about this walk?</h2><p>Share your group size and rough season. Ask for dates anytime and we will reply with a clear outline.</p></div><a class="btn on" href="?view=contact" data-go="contact">Plan my trip</a></div></div></section></div>
+<div class="view" id="v-contact"><section class="pad"><div class="wrap ct"><div class="txt"><h1>Get in touch</h1><p class="lede">Whether you already have a coastal ridge walk in mind or are starting to plan a family island week, write to the team at Coastline Escapes Travel. Every note goes straight to the planners who shape our routes and walk the paths. You are always welcome to ask for upcoming dates with no obligation.</p><div class="note"><h3>Helpful details to share</h3><p>Which journey or landscape caught your interest. How many travellers might be coming along. Any pace, family or room notes you want us to keep in mind.</p></div></div><form class="form" id="enq" novalidate><fieldset><legend>What are you writing about?</legend><div class="chips"><label class="chip"><input type="radio" name="g0" value="A listed journey" checked><span>A listed journey</span></label><label class="chip"><input type="radio" name="g0" value="Custom trip"><span>Custom trip</span></label><label class="chip"><input type="radio" name="g0" value="Ask for dates"><span>Ask for dates</span></label><label class="chip"><input type="radio" name="g0" value="General question"><span>General question</span></label></div></fieldset><label class="fld"><span>Your name</span><input type="text" placeholder="Enter your full name"></label><label class="fld"><span>Email address</span><input type="email" placeholder="Enter your email address"></label><label class="fld"><span>Your message</span><textarea rows="4" placeholder="Tell us a little about the trip you have in mind, rough timing and who is travelling."></textarea></label><div class="send"><button class="btn" type="submit">Send enquiry</button><p>We reply directly by email.</p></div><p class="thanks" id="thanks" hidden>Thanks for your enquiry. A planner will reply by email.</p></form></div></section></div>
+</main>
+<footer><div class="wrap"><div><strong>Coastline Escapes Travel</strong><p>Small-group coastal walks, family island weeks and highland treks.</p></div><ul><li><a href="?view=inner" data-go="inner">Journeys</a></li><li><a href="?view=contact" data-go="contact">Contact</a></li></ul></div></footer>
+<script>(function(){var b=document.body,V=['home','inner','contact'];function set(v){if(V.indexOf(v)<0)v='home';b.setAttribute('data-view',v);document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.go===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});var t={home:"Coastline Escapes Travel | Small-group coastal walks and treks",inner:"West Headland Ridge Walk | Coastline Escapes Travel",contact:"Send an enquiry | Coastline Escapes Travel"};document.title=t[v];window.scrollTo(0,0)}set(new URLSearchParams(location.search).get('view')||'home');document.addEventListener('click',function(ev){var a=ev.target.closest('[data-go]');if(!a)return;ev.preventDefault();var v=a.dataset.go;history.replaceState(null,'','?view='+v);set(v)});var f=document.getElementById('enq');f.addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('thanks').hidden=false})})();</script>
+</body>
+</html>
