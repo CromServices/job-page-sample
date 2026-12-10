@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boab &amp; Basalt Expeditions — Small-group guided walks in Australia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #E0F7FF;
+      --surface: #FFFFFF;
+      --surface-alt: #E0F7FF;
+      --ink: #0A1A4A;
+      --ink-muted: #1446A0;
+      --accent: #A10E0E;
+      --accent-ink: #FFFFFF;
+      --border: #7FD4F5;
+      --border-strong: #2A8FD8;
+      --hero-field: #0A1A4A;
+      --hero-ink: #E0F7FF;
+      --highlight: #A10E0E;
+      --focus-ring: #0A1A4A;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 32px;
+      --space-6: 48px;
+
+      --text-xs: 13px;
+      --text-sm: 15px;
+      --text-base: 18px;
+      --text-lg: 22px;
+      --text-xl: 30px;
+      --text-2xl: 40px;
+
+      --radius: 6px;
+      --ease-exhale: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D0D0D;
+      --surface: #0A1A4A;
+      --surface-alt: #0D0D0D;
+      --ink: #E0F7FF;
+      --ink-muted: #7FD4F5;
+      --accent: #FF4D1C;
+      --accent-ink: #0D0D0D;
+      --border: #1446A0;
+      --border-strong: #7FD4F5;
+      --hero-field: #0A1A4A;
+      --hero-ink: #E0F7FF;
+      --highlight: #FFB347;
+      --focus-ring: #7FD4F5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: var(--text-base);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      max-width: 100%;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0 0 var(--space-3);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    h1 { font-size: var(--text-2xl); }
+    h2 { font-size: var(--text-xl); }
+    h3 { font-size: var(--text-lg); }
+
+    p { margin: 0 0 var(--space-3); max-width: 66ch; }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+      font-size: var(--text-sm);
+    }
+
+    a {
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Static topographic contour background */
+    .contour-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      overflow: hidden;
+    }
+
+    .contour-bg svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .site-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    .site-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .nav-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cairn-icon {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .cairn-icon span {
+      display: block;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    .cairn-icon span:nth-child(1) { width: 8px; }
+    .cairn-icon span:nth-child(2) { width: 14px; }
+    .cairn-icon span:nth-child(3) { width: 20px; }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .nav-link {
+      background: transparent;
+      border: none;
+      padding: var(--space-2) var(--space-1);
+      font-family: 'Inter', sans-serif;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.6s var(--ease-exhale), border-color 0.6s var(--ease-exhale);
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-link.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .theme-toggle, .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.6s var(--ease-exhale), background-color 0.6s var(--ease-exhale);
+    }
+
+    .theme-toggle:hover, .menu-toggle:hover { transform: translateY(-2px); }
+    .theme-toggle:active, .menu-toggle:active { transform: translateY(0); }
+
+    .menu-toggle { display: none; }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-4);
+    }
+
+    /* Hero Panorama (1280px max, centred, never full-bleed at 1440) */
+    .hero-section {
+      padding-top: var(--space-4);
+      padding-bottom: var(--space-5);
+    }
+
+    .hero-panorama {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 540px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--hero-field);
+    }
+
+    .hero-panorama img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-elev-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: var(--space-2) var(--space-4);
+      background: rgba(10, 26, 74, 0.72);
+      color: #E0F7FF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .hero-elev-top svg {
+      flex: 1;
+      height: 28px;
+      max-width: 720px;
+    }
+
+    .hero-ridgeline-field {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 58%;
+      padding: var(--space-5) var(--space-6) var(--space-5) var(--space-5);
+      background: var(--hero-field);
+      color: var(--hero-ink);
+      clip-path: polygon(0 14%, 88% 0, 100% 100%, 0 100%);
+    }
+
+    .hero-ridgeline-field h1 {
+      color: var(--hero-ink);
+      margin-bottom: var(--space-2);
+    }
+
+    .hero-ridgeline-field p {
+      color: var(--hero-ink);
+      margin-bottom: 0;
+      font-size: var(--text-base);
+    }
+
+    /* Docked departure strip */
+    .departure-dock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--border-strong);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .departure-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform 0.6s var(--ease-exhale), background-color 0.6s var(--ease-exhale), box-shadow 0.6s var(--ease-exhale);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(10, 26, 74, 0.18);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    /* Styled Chips (no native selects, non-colour status indicators with SVG + text) */
+    .chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.6s var(--ease-exhale), background-color 0.6s var(--ease-exhale);
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .chip:active {
+      transform: translateY(0);
+    }
+
+    .chip[data-state="open"] {
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+
+    .chip[data-state="last"] {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip[data-state="full"] {
+      opacity: 0.78;
+      text-decoration: line-through;
+      border-style: dashed;
+    }
+
+    .chip.is-selected, .chip[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--ink);
+      border-width: 2px;
+      text-decoration: none;
+      opacity: 1;
+    }
+
+    .chip-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .corner-flag {
+      font-size: var(--text-xs);
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .chip.is-selected .corner-flag {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Rock strata divider */
+    .strata-divider {
+      padding: var(--space-5) 0;
+    }
+
+    .strata-line-1 {
+      height: 2px;
+      width: 100%;
+      background: var(--border-strong);
+      opacity: 0.5;
+      margin-bottom: var(--space-1);
+    }
+
+    .strata-line-2 {
+      height: 1px;
+      width: 78%;
+      background: var(--border);
+    }
+
+    /* Folded Map-Paper Card */
+    .map-card {
+      position: relative;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      box-shadow: inset 0 1px 0 rgba(127, 212, 245, 0.35);
+    }
+
+    .map-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Grid layouts */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .split-2 > *, .grid-3 > *, .quote-grid > * {
+      min-width: 0;
+    }
+
+    /* Interactive Map & Scrubber */
+    .route-svg-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .scrubber-wrap {
+      margin-top: var(--space-3);
+    }
+
+    .scrubber-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 28px;
+    }
+
+    /* Itinerary Accordion */
+    .day-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .day-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .day-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: var(--text-base);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .day-trigger:hover {
+      background: var(--surface-alt);
+    }
+
+    .day-item.is-open .day-trigger {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-panel {
+      display: none;
+      padding: var(--space-3);
+    }
+
+    .day-item.is-open .day-panel {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    .day-panel.no-img {
+      grid-template-columns: 1fr;
+    }
+
+    .day-panel img, .card-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      display: block;
+    }
+
+    /* Packing List */
+    .pack-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .pack-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Custom Form Inputs */
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-1);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: var(--text-base);
+    }
+
+    .error-msg {
+      color: var(--accent);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      margin-top: var(--space-1);
+      display: none;
+    }
+
+    .error-msg.is-visible { display: block; }
+
+    /* Views */
+    .view-pane { display: none; }
+    .view-pane.is-active { display: block; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--hero-field);
+      color: var(--hero-ink);
+      padding: var(--space-5) 0;
+      margin-top: var(--space-6);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Mobile 390px */
+    @media (max-width: 820px) {
+      body { font-size: 17px; }
+      h1 { font-size: 28px; }
+      h2 { font-size: 24px; }
+
+      .nav-inner {
+        padding: var(--space-2) var(--space-3);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-top-row {
+        width: 100%;
+      }
+
+      .brand { font-size: 15px; }
+
+      .menu-toggle { display: inline-flex; }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+        padding-top: var(--space-2);
+        margin-top: var(--space-2);
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+        padding: 10px 4px;
+      }
+
+      .container { padding: 0 var(--space-3); }
+
+      .hero-panorama {
+        height: auto;
+        border-radius: var(--radius) var(--radius) 0 0;
+      }
+
+      .hero-panorama img {
+        height: 240px;
+      }
+
+      .hero-elev-top {
+        position: static;
+        background: var(--hero-field);
+        padding: var(--space-2) var(--space-3);
+      }
+
+      .hero-ridgeline-field {
+        position: static;
+        width: 100%;
+        clip-path: none;
+        padding: var(--space-4) var(--space-3);
+      }
+
+      .departure-dock {
+        padding: var(--space-3);
+      }
+
+      .departure-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding-bottom: var(--space-1);
+      }
+
+      .departure-strip .chip {
+        flex-shrink: 0;
+      }
+
+      .split-2, .grid-3, .quote-grid, .day-item.is-open .day-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .sticky-mobile-summary {
+        position: sticky;
+        bottom: var(--space-2);
+        z-index: 15;
+      }
+    }
+  </style>
+</head>
+<body data-palette="deep-ocean / volcanic" data-library-palette="deep-ocean / volcanic">
+  <div class="contour-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" fill="none">
+      <path d="M-80 180 C 180 110, 420 260, 680 150 C 920 50, 1080 200, 1280 120" stroke="#2A8FD8" stroke-width="1.2"/>
+      <path d="M-80 310 C 200 240, 460 390, 720 270 C 960 160, 1100 320, 1280 250" stroke="#7FD4F5" stroke-width="1.2"/>
+      <path d="M-80 460 C 220 390, 480 540, 740 420 C 980 310, 1120 460, 1280 390" stroke="#2A8FD8" stroke-width="1.2"/>
+      <path d="M-80 620 C 240 550, 500 700, 760 580 C 1000 470, 1140 620, 1280 550" stroke="#7FD4F5" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <div class="site-shell">
+    <header class="site-nav">
+      <div class="nav-inner">
+        <div class="nav-top-row">
+          <a href="?view=home" class="brand" data-nav="home">
+            <span class="cairn-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Boab &amp; Basalt Expeditions</span>
+          </a>
+          <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+            </button>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">Menu</button>
+          </div>
+        </div>
+        <nav class="nav-links" id="primaryNav" aria-label="Primary">
+          <button type="button" class="nav-link is-active" data-nav="home">Walks</button>
+          <button type="button" class="nav-link" data-nav="trek">Kimberley 8-day</button>
+          <button type="button" class="nav-link" data-nav="quote">Quote &amp; custom trip</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- VIEW: HOME -->
+    <main id="view-home" class="view-pane is-active">
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-panorama">
+            <img src="images/travel-gorge.jpg" alt="Red gorge wall at dawn above a still pool with boab trees on the skyline">
+            <div class="hero-elev-top">
+              <span class="tnum">Start</span>
+              <svg viewBox="0 0 720 28" fill="none" aria-hidden="true">
+                <path d="M 0 22 L 90 18 L 180 8 L 280 16 L 380 4 L 490 14 L 600 9 L 720 20" stroke="#7FD4F5" stroke-width="2"/>
+              </svg>
+              <span class="tnum">Kimberley Gorge Country</span>
+            </div>
+            <div class="hero-ridgeline-field">
+              <h1>Stand in the gorge at first light with someone who knows the way</h1>
+              <p>Small-group guided walks of five to nine days in the Kimberley, Flinders Ranges and Tasmanian highlands — at most ten walkers, one guide for every five.</p>
+            </div>
+          </div>
+
+          <div class="departure-dock" role="region" aria-label="Departure picker">
+            <div class="departure-strip" id="homeDepartures">
+              <span class="field-label" style="margin:0 8px 0 0;">Pick your departure:</span>
+              <button type="button" class="chip is-selected" data-dep="Departure 1" data-state="open" aria-pressed="true">
+                <svg class="chip-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>
+                Departure 1 · Open
+              </button>
+              <button type="button" class="chip" data-dep="Departure 2" data-state="open" aria-pressed="false">
+                <svg class="chip-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>
+                Departure 2 · Open
+              </button>
+              <button type="button" class="chip" data-dep="Departure 3" data-state="last" aria-pressed="false">
+                <svg class="chip-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 2v12M3 3h9l-2 3 2 3H3"/></svg>
+                Departure 3 <span class="corner-flag">Last places</span>
+              </button>
+              <button type="button" class="chip" data-dep="Departure 4" data-state="full" aria-pressed="false">
+                <svg class="chip-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                Departure 4 · Waitlist
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary" data-nav="quote">Price this departure</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="strata-divider" aria-hidden="true"><div class="strata-line-1"></div><div class="strata-line-2"></div></div>
+
+        <!-- Kimberley Full Trek Section -->
+        <section aria-labelledby="kimberley-heading">
+          <h2 id="kimberley-heading">Kimberley Gorge Country, 8 days</h2>
+          <p>Eight days walking between permanent gorge pools and sandstone shelves. You carry a daypack while camp gear moves ahead, with two guides setting a steady pace from front to tail.</p>
+
+          <div class="split-2">
+            <div class="map-card">
+              <h3>Route map &amp; elevation scrubber</h3>
+              <div class="route-svg-box">
+                <svg id="routeMapSvg" viewBox="0 0 560 180" width="100%" height="180" fill="none" aria-label="Kimberley Gorge route map">
+                  <rect x="20" y="18" width="520" height="144" rx="48" stroke="#7FD4F5" stroke-width="1"/>
+                  <rect x="65" y="38" width="430" height="104" rx="36" stroke="#7FD4F5" stroke-width="1"/>
+                  <path d="M 55 125 L 120 92 L 195 108 L 270 55 L 345 78 L 420 42 L 485 68 L 515 110" stroke="#1446A0" stroke-width="3" stroke-linecap="round"/>
+                  <circle id="mapMarker" cx="55" cy="125" r="8" fill="#A10E0E" stroke="#FFFFFF" stroke-width="2"/>
+                </svg>
+              </div>
+              <p class="tnum" id="scrubberReadout">Day 1 · Creek bed approach and gorge rim camp</p>
+              <div class="scrubber-wrap">
+                <label for="elevScrubber" class="field-label">Scrub across Days 1 to 8 to move the cairn marker and open that day:</label>
+                <input id="elevScrubber" class="scrubber-range" type="range" min="1" max="8" value="1">
+              </div>
+            </div>
+
+            <div class="map-card">
+              <h3>Difficulty with its working shown</h3>
+              <p>We set out what the walking feels like each day so you know before booking whether the pace suits your legs.</p>
+              <ul style="padding-left:20px; margin:0;">
+                <li>Steady creek-bed and sandstone-shelf walking with unhurried climbs</li>
+                <li>Daypack only: water, lunch, rain shell and a warm layer</li>
+                <li>At most ten walkers, with one guide for every five</li>
+                <li>Turn-around rule: either guide calls an early camp if heat or weather shifts</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="map-card" style="margin-top:24px;">
+            <h3>Day-by-day itinerary</h3>
+            <div class="day-list" id="homeItinerary"></div>
+          </div>
+        </section>
+
+        <div class="strata-divider" aria-hidden="true"><div class="strata-line-1"></div><div class="strata-line-2"></div></div>
+
+        <!-- Three Treks & Guides -->
+        <section aria-labelledby="treks-heading">
+          <h2 id="treks-heading">Three walks across Australia, one steady hand</h2>
+          <p>Every departure caps at ten walkers with a guide for every five. You will never be left trailing at the back.</p>
+
+          <div class="grid-3">
+            <article class="map-card">
+              <img class="card-photo" src="images/travel-ridge.jpg" alt="Three walkers on a gorge ridge at sunrise, seen from behind">
+              <h3 style="margin-top:16px;">Kimberley Gorge Country · 8 days</h3>
+              <p>Red sandstone gorges, boab ridges and permanent swimming pools in Western Australia, led by two guides.</p>
+              <button type="button" class="btn btn-secondary" data-nav="trek">Read 8-day trek</button>
+            </article>
+
+            <article class="map-card">
+              <div class="route-svg-box" style="height:180px; margin-bottom:16px; display:flex; flex-direction:column; justify-content:space-between;">
+                <svg viewBox="0 0 320 120" width="100%" height="120" fill="none" aria-hidden="true">
+                  <ellipse cx="160" cy="60" rx="130" ry="46" stroke="#2A8FD8" stroke-width="1.4"/>
+                  <ellipse cx="160" cy="60" rx="92" ry="30" stroke="#7FD4F5" stroke-width="1.2"/>
+                  <ellipse cx="160" cy="60" rx="50" ry="16" stroke="#A10E0E" stroke-width="1.6"/>
+                </svg>
+                <span class="tnum">Flinders Ranges contours</span>
+              </div>
+              <h3>Flinders Ranges</h3>
+              <p>Rim traverses, dry creek camps and wide southern skies across South Australia, in small groups of five to nine days.</p>
+              <button type="button" class="btn btn-secondary" data-nav="quote">Build a quote</button>
+            </article>
+
+            <article class="map-card">
+              <div class="route-svg-box" style="height:180px; margin-bottom:16px; display:flex; flex-direction:column; justify-content:space-between;">
+                <svg viewBox="0 0 320 120" width="100%" height="120" fill="none" aria-hidden="true">
+                  <path d="M20 95 Q 90 25, 160 65 T 300 35" stroke="#2A8FD8" stroke-width="1.5"/>
+                  <path d="M20 105 Q 110 45, 180 80 T 300 55" stroke="#7FD4F5" stroke-width="1.2"/>
+                  <circle cx="160" cy="65" r="5" fill="#A10E0E"/>
+                </svg>
+                <span class="tnum">Tasmanian highlands contours</span>
+              </div>
+              <h3>Tasmanian highlands</h3>
+              <p>Dolerite ridges, highland tarns and sheltered camps with daily alpine weather checks, in five-to-nine-day walks.</p>
+              <button type="button" class="btn btn-secondary" data-nav="quote">Build a quote</button>
+            </article>
+          </div>
+        </section>
+
+        <div class="strata-divider" aria-hidden="true"><div class="strata-line-1"></div><div class="strata-line-2"></div></div>
+
+        <!-- Safety & Packing List -->
+        <section class="split-2" aria-label="Safety practice and packing list">
+          <div class="map-card">
+            <h2>Safety as daily practice</h2>
+            <p>Our guides work as a pair on every walk: one leads the route and checks water points, while the other walks with the tail of the group.</p>
+            <ul style="padding-left:20px; margin:0 0 16px;">
+              <li>Group size capped at ten walkers, one guide for every five</li>
+              <li>Morning weather check before leaving camp</li>
+              <li>Satellite messenger carried on every walk</li>
+              <li>Clear turn-around rule if heat, rain or footing changes</li>
+              <li>Home contact plan: who to call and when we check in</li>
+            </ul>
+            <h3>Plain answers before you book</h3>
+            <p><strong>Will I hold the group up?</strong> No. One guide walks at the front, one at the tail, and breaks are built into every climb.</p>
+            <p style="margin-bottom:0;"><strong>When is money taken?</strong> Deposit and balance-due dates are calculated from your departure and shown on your quote before any checkout link opens.</p>
+          </div>
+
+          <div class="map-card">
+            <h2>Packing list</h2>
+            <p>Tick what you already own. Your choices stay saved on this device.</p>
+            <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;" role="group" aria-label="Season toggle">
+              <button type="button" class="chip is-selected" data-season="dry" aria-pressed="true">Dry season</button>
+              <button type="button" class="chip" data-season="cool" aria-pressed="false">Cool highland</button>
+            </div>
+            <div id="packingList"></div>
+            <p class="tnum" style="margin-top:16px; margin-bottom:0;">Items ready: <strong id="packTickCount">0 of 5</strong></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VIEW: TREK -->
+    <main id="view-trek" class="view-pane">
+      <div class="container" style="padding-top:32px;">
+        <h1>Kimberley Gorge Country, 8 days</h1>
+        <p>Eight days on foot between permanent waterholes, red sandstone shelves and high boab ridges. At most ten walkers, one guide for every five.</p>
+        <div class="split-2">
+          <div class="map-card">
+            <img class="card-photo" style="height:260px;" src="images/travel-camp.jpg" alt="Two tents and a camp stove beside a gorge pool at dawn">
+            <h3 style="margin-top:16px;">Camp &amp; water rhythm</h3>
+            <p>Two small tents, boots by the door, a stove with a billy. Water points are checked each morning by your guides before the group sets off.</p>
+          </div>
+          <div class="map-card">
+            <img class="card-photo" style="height:260px;" src="images/travel-gorge.jpg" alt="Red gorge wall at dawn above a still pool with boab trees on the skyline">
+            <h3 style="margin-top:16px;">Pick a departure</h3>
+            <p>Select a departure below to carry it straight into your quote.</p>
+            <div class="departure-strip" style="margin-bottom:16px;">
+              <button type="button" class="chip is-selected" data-dep="Departure 1" data-state="open">
+                <svg class="chip-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>
+                Departure 1 · Open
+              </button>
+              <button type="button" class="chip" data-dep="Departure 2" data-state="open">
+                <svg class="chip-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>
+                Departure 2 · Open
+              </button>
+              <button type="button" class="chip" data-dep="Departure 3" data-state="last">
+                <svg class="chip-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 2v12M3 3h9l-2 3 2 3H3"/></svg>
+                Departure 3 <span class="corner-flag">Last places</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary" data-nav="quote">Open quote builder</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW: QUOTE & 5-STEP FORM -->
+    <main id="view-quote" class="view-pane">
+      <div class="container" style="padding-top:32px;">
+        <h1>Quote builder</h1>
+        <p>Choose your walk, departure and any optional add-ons. Your deposit and balance-due dates are calculated from your departure before anything is taken.</p>
+
+        <div class="quote-grid">
+          <div class="map-card">
+            <h3>1. Trek</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;" id="quoteTrekChips">
+              <button type="button" class="chip is-selected" data-qtrek="Kimberley Gorge Country (8 days)" aria-pressed="true">Kimberley Gorge Country · 8 days</button>
+              <button type="button" class="chip" data-qtrek="Flinders Ranges" aria-pressed="false">Flinders Ranges</button>
+              <button type="button" class="chip" data-qtrek="Tasmanian highlands" aria-pressed="false">Tasmanian highlands</button>
+            </div>
+
+            <h3>2. Departure</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;" id="quoteDepChips">
+              <button type="button" class="chip is-selected" data-qdep="Departure 1" aria-pressed="true">Departure 1 · Open</button>
+              <button type="button" class="chip" data-qdep="Departure 2" aria-pressed="false">Departure 2 · Open</button>
+              <button type="button" class="chip" data-qdep="Departure 3" data-state="last" aria-pressed="false">Departure 3 <span class="corner-flag">Last places</span></button>
+            </div>
+
+            <h3>3. Optional add-ons</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="quoteAddonChips">
+              <button type="button" class="chip is-selected" data-addon="Gear hire" aria-pressed="true">Gear hire</button>
+              <button type="button" class="chip" data-addon="Airport transfer" aria-pressed="false">Airport transfer</button>
+              <button type="button" class="chip" data-addon="Extra rest day" aria-pressed="false">Extra rest day</button>
+              <button type="button" class="chip" data-addon="Private guide" aria-pressed="false">Private guide</button>
+            </div>
+          </div>
+
+          <aside class="map-card sticky-mobile-summary" aria-label="Quote summary">
+            <h3>Your quote summary</h3>
+            <p><strong>Walk:</strong> <span id="sumTrek">Kimberley Gorge Country (8 days)</span></p>
+            <p><strong>Departure:</strong> <span id="sumDep">Departure 1</span></p>
+            <p><strong>Line items:</strong></p>
+            <ul id="sumLines" style="padding-left:20px; margin:0 0 16px;"></ul>
+            <p class="tnum"><strong>Deposit due:</strong> at booking confirmation</p>
+            <p class="tnum"><strong>Balance due:</strong> calculated from your chosen departure</p>
+            <p style="font-size:15px;">You will not be asked for card details to get a quote.</p>
+            <button type="button" class="btn btn-primary" id="lockQuoteBtn">Confirm quote summary</button>
+            <p id="quoteConfirmMsg" style="margin-top:12px; font-weight:600; display:none;"></p>
+          </aside>
+        </div>
+
+        <div class="strata-divider" aria-hidden="true"><div class="strata-line-1"></div><div class="strata-line-2"></div></div>
+
+        <section aria-labelledby="custom-form-heading">
+          <h2 id="custom-form-heading">Custom itinerary in five short steps</h2>
+          <p>Tell us where you want to walk and how you like to travel. Your written plan arrives within two business days of receipt.</p>
+
+          <div class="map-card">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;" id="stepProgress"></div>
+            <div id="stepContainer"></div>
+            <div style="display:flex; justify-content:space-between; gap:12px; margin-top:24px; flex-wrap:wrap;" id="stepNav">
+              <button type="button" class="btn btn-secondary" id="prevStepBtn">Back</button>
+              <button type="button" class="btn btn-primary" id="nextStepBtn">Continue</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="brand" style="color:var(--hero-ink);">
+          <span class="cairn-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Boab &amp; Basalt Expeditions</span>
+        </span>
+        <span style="font-size:15px;">Australia · Small-group guided walks of five to nine days</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Theme (device default, sun/moon toggle, no System option)
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem('bb_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('bb_theme', next);
+      });
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuToggle');
+      const navEl = document.getElementById('primaryNav');
+      menuBtn.addEventListener('click', function () {
+        const open = navEl.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', open);
+        menuBtn.textContent = open ? 'Close' : 'Menu';
+      });
+
+      // View switcher (?view=home|trek|quote)
+      const views = {
+        home: document.getElementById('view-home'),
+        trek: document.getElementById('view-trek'),
+        quote: document.getElementById('view-quote')
+      };
+
+      function showView(name) {
+        const target = views[name] ? name : 'home';
+        Object.keys(views).forEach(k => views[k].classList.toggle('is-active', k === target));
+        document.querySelectorAll('.nav-link[data-nav]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-nav') === target);
+        });
+        navEl.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = 'Menu';
+        const url = new URL(window.location);
+        url.searchParams.set('view', target);
+        window.history.replaceState({}, '', url);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          showView(el.getAttribute('data-nav'));
+        });
+      });
+
+      const initialView = new URLSearchParams(window.location.search).get('view') || 'home';
+      showView(initialView);
+
+      // Itinerary & Scrubber data (8 days Kimberley, plain walking descriptions without invented numbers or place names)
+      const days = [
+        { d: 1, title: 'Creek bed approach and gorge rim camp', x: 55, y: 125, camp: true, text: 'Two small tents, boots by the door, a stove with a billy. We follow the sandstone shelf above the pool before dark and check tomorrow’s water point.' },
+        { d: 2, title: 'Shaded creek banks onto the open plateau', x: 120, y: 92, camp: false, text: 'Easy morning along shaded creek banks before a steady climb onto the open plateau.' },
+        { d: 3, title: 'Cool shadow between steep gorge walls', x: 195, y: 108, camp: false, text: 'Morning walking in cool gorge shadow, stopping beside a permanent spring for lunch.' },
+        { d: 4, title: 'Steady ridge climb above the river valley', x: 270, y: 55, camp: false, text: 'A longer ridge day with wide views across the country and unhurried water breaks.' },
+        { d: 5, title: 'Shorter recovery walk under boab ridges', x: 345, y: 78, camp: false, text: 'An easier day beneath boabs with time at camp to wash gear and rest legs.' },
+        { d: 6, title: 'Basalt shelves and clear swimming holes', x: 420, y: 42, camp: false, text: 'Stepping across dark basalt shelves to clear pools above the gorge.' },
+        { d: 7, title: 'High ridge camp overlooking the gorge', x: 485, y: 68, camp: false, text: 'Final high camp looking back across the gorge walls at dusk.' },
+        { d: 8, title: 'Unhurried descent back to the trailhead', x: 515, y: 110, camp: false, text: 'Steady morning descent down from the ridge to finish at the trailhead.' }
+      ];
+
+      const itinContainer = document.getElementById('homeItinerary');
+      days.forEach((day, idx) => {
+        const item = document.createElement('div');
+        item.className = 'day-item' + (idx === 0 ? ' is-open' : '');
+        item.setAttribute('data-day', day.d);
+        item.innerHTML = `
+          <button type="button" class="day-trigger" aria-expanded="${idx === 0}">
+            <span>Day ${day.d} · ${day.title}</span>
+          </button>
+          <div class="day-panel ${day.camp ? '' : 'no-img'}">
+            ${day.camp ? '<img src="images/travel-camp.jpg" alt="Two tents and a camp stove beside a gorge pool at dawn">' : ''}
+            <p style="margin:0;">${day.text}</p>
+          </div>
+        `;
+        item.querySelector('.day-trigger').addEventListener('click', () => openDay(day.d));
+        itinContainer.appendChild(item);
+      });
+
+      function openDay(dayNum) {
+        const day = days.find(x => x.d === Number(dayNum)) || days[0];
+        document.getElementById('mapMarker').setAttribute('cx', day.x);
+        document.getElementById('mapMarker').setAttribute('cy', day.y);
+        document.getElementById('scrubberReadout').textContent = `Day ${day.d} · ${day.title}`;
+        document.getElementById('elevScrubber').value = day.d;
+        itinContainer.querySelectorAll('.day-item').forEach(el => {
+          const isMatch = Number(el.getAttribute('data-day')) === day.d;
+          el.classList.toggle('is-open', isMatch);
+          el.querySelector('.day-trigger').setAttribute('aria-expanded', isMatch);
+        });
+      }
+
+      document.getElementById('elevScrubber').addEventListener('input', function (e) {
+        openDay(e.target.value);
+      });
+
+      // Home departure chips
+      document.querySelectorAll('#homeDepartures .chip').forEach(chip => {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('#homeDepartures .chip').forEach(c => {
+            c.classList.remove('is-selected');
+            c.setAttribute('aria-pressed', 'false');
+          });
+          chip.classList.add('is-selected');
+          chip.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      // Packing list with item count + season toggle + localStorage (no invented gram weights)
+      const packItems = {
+        dry: [
+          { id: 'hat', name: 'Broad-brim sun hat' },
+          { id: 'shirt', name: 'Long-sleeve breathable shirt' },
+          { id: 'bottle', name: 'Refillable water bottles' },
+          { id: 'headlamp', name: 'Headlamp with spare cells' },
+          { id: 'firstaid', name: 'Personal blister and tape kit' }
+        ],
+        cool: [
+          { id: 'shell', name: 'Waterproof hooded shell' },
+          { id: 'fleece', name: 'Midweight fleece layer' },
+          { id: 'beanie', name: 'Warm beanie and light gloves' },
+          { id: 'headlamp', name: 'Headlamp with spare cells' },
+          { id: 'firstaid', name: 'Personal blister and tape kit' }
+        ]
+      };
+
+      let currentSeason = localStorage.getItem('bb_season') || 'dry';
+      let checkedSet = new Set(JSON.parse(localStorage.getItem('bb_pack_ticks') || '["hat","bottle"]'));
+
+      function renderPacking() {
+        const list = document.getElementById('packingList');
+        list.innerHTML = '';
+        let count = 0;
+        const items = packItems[currentSeason];
+        items.forEach(item => {
+          const isChecked = checkedSet.has(item.id);
+          if (isChecked) count++;
+          const row = document.createElement('label');
+          row.className = 'pack-item';
+          row.innerHTML = `
+            <span style="display:flex; align-items:center; gap:10px;">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} data-pack-id="${item.id}">
+              <span>${item.name}</span>
+            </span>
+          `;
+          row.querySelector('input').addEventListener('change', function (e) {
+            if (e.target.checked) checkedSet.add(item.id);
+            else checkedSet.delete(item.id);
+            localStorage.setItem('bb_pack_ticks', JSON.stringify(Array.from(checkedSet)));
+            renderPacking();
+          });
+          list.appendChild(row);
+        });
+        document.getElementById('packTickCount').textContent = `${count} of ${items.length}`;
+      }
+
+      document.querySelectorAll('[data-season]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          currentSeason = btn.getAttribute('data-season');
+          localStorage.setItem('bb_season', currentSeason);
+          document.querySelectorAll('[data-season]').forEach(b => {
+            const active = b.getAttribute('data-season') === currentSeason;
+            b.classList.toggle('is-selected', active);
+            b.setAttribute('aria-pressed', active);
+          });
+          renderPacking();
+        });
+      });
+      renderPacking();
+
+      // Quote builder (no dollar amounts)
+      let qState = {
+        trek: 'Kimberley Gorge Country (8 days)',
+        dep: 'Departure 1',
+        addons: new Set(['Gear hire'])
+      };
+
+      function renderQuote() {
+        document.getElementById('sumTrek').textContent = qState.trek;
+        document.getElementById('sumDep').textContent = qState.dep;
+        const ul = document.getElementById('sumLines');
+        ul.innerHTML = `<li>Guided walk: ${qState.trek}</li>`;
+        qState.addons.forEach(a => {
+          const li = document.createElement('li');
+          li.textContent = 'Add-on: ' + a;
+          ul.appendChild(li);
+        });
+      }
+
+      document.querySelectorAll('#quoteTrekChips .chip').forEach(c => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('#quoteTrekChips .chip').forEach(x => { x.classList.remove('is-selected'); x.setAttribute('aria-pressed', 'false'); });
+          c.classList.add('is-selected'); c.setAttribute('aria-pressed', 'true');
+          qState.trek = c.getAttribute('data-qtrek');
+          renderQuote();
+        });
+      });
+
+      document.querySelectorAll('#quoteDepChips .chip').forEach(c => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('#quoteDepChips .chip').forEach(x => { x.classList.remove('is-selected'); x.setAttribute('aria-pressed', 'false'); });
+          c.classList.add('is-selected'); c.setAttribute('aria-pressed', 'true');
+          qState.dep = c.getAttribute('data-qdep');
+          renderQuote();
+        });
+      });
+
+      document.querySelectorAll('#quoteAddonChips .chip').forEach(c => {
+        c.addEventListener('click', () => {
+          const addon = c.getAttribute('data-addon');
+          if (qState.addons.has(addon)) qState.addons.delete(addon);
+          else qState.addons.add(addon);
+          const on = qState.addons.has(addon);
+          c.classList.toggle('is-selected', on);
+          c.setAttribute('aria-pressed', on);
+          renderQuote();
+        });
+      });
+
+      document.getElementById('lockQuoteBtn').addEventListener('click', () => {
+        const msg = document.getElementById('quoteConfirmMsg');
+        msg.textContent = 'Quote summary saved for ' + qState.trek + ' (' + qState.dep + '). Hosted checkout opens only after you confirm.';
+        msg.style.display = 'block';
+      });
+      renderQuote();
+
+      // 5-Step Custom Itinerary Form
+      let formStep = 1;
+      const formAnswers = {
+        region: 'Kimberley',
+        days: '7 days',
+        group: 'At most ten walkers',
+        pace: 'Steady, unhurried',
+        name: '',
+        email: ''
+      };
+      let formSubmitted = false;
+
+      function renderForm() {
+        const prog = document.getElementById('stepProgress');
+        const cont = document.getElementById('stepContainer');
+        const nav = document.getElementById('stepNav');
+        const stepNames = ['Region', 'Days (5–9)', 'Group (max 10)', 'Pace & gear', 'Details'];
+
+        prog.innerHTML = stepNames.map((n, i) => {
+          const idx = i + 1;
+          const cls = idx === formStep && !formSubmitted ? 'chip is-selected' : 'chip';
+          return `<span class="${cls}">Step ${idx} · ${n}</span>`;
+        }).join('');
+
+        if (formSubmitted) {
+          nav.style.display = 'none';
+          cont.innerHTML = `
+            <h3>Custom itinerary request received</h3>
+            <p class="tnum"><strong>Reference:</strong> Custom request logged</p>
+            <p><strong>Summary:</strong> ${formAnswers.region} · ${formAnswers.days} · ${formAnswers.group} · ${formAnswers.pace}</p>
+            <p><strong>What happens next:</strong> Your written plan will arrive within two business days of receipt.</p>
+          `;
+          return;
+        }
+
+        nav.style.display = 'flex';
+        document.getElementById('prevStepBtn').style.visibility = formStep === 1 ? 'hidden' : 'visible';
+        document.getElementById('nextStepBtn').textContent = formStep === 5 ? 'Send custom request' : 'Continue';
+
+        if (formStep === 1) {
+          cont.innerHTML = `
+            <h3>Where would you like to walk?</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${['Kimberley', 'Flinders Ranges', 'Tasmanian highlands'].map(opt =>
+                `<button type="button" class="chip ${formAnswers.region === opt ? 'is-selected' : ''}" data-fval="${opt}" data-fkey="region">${opt}</button>`
+              ).join('')}
+            </div>`;
+        } else if (formStep === 2) {
+          cont.innerHTML = `
+            <h3>How many days on the trail?</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${['5 days', '6 days', '7 days', '8 days', '9 days'].map(opt =>
+                `<button type="button" class="chip ${formAnswers.days === opt ? 'is-selected' : ''}" data-fval="${opt}" data-fkey="days">${opt}</button>`
+              ).join('')}
+            </div>`;
+        } else if (formStep === 3) {
+          cont.innerHTML = `
+            <h3>How many walkers in your group?</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${['One walker', 'Small pair or family', 'Up to five walkers', 'At most ten walkers'].map(opt =>
+                `<button type="button" class="chip ${formAnswers.group === opt ? 'is-selected' : ''}" data-fval="${opt}" data-fkey="group">${opt}</button>`
+              ).join('')}
+            </div>`;
+        } else if (formStep === 4) {
+          cont.innerHTML = `
+            <h3>Preferred pace and gear hire</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${['Steady, unhurried', 'Longer ridge days', 'Need gear hire'].map(opt =>
+                `<button type="button" class="chip ${formAnswers.pace === opt ? 'is-selected' : ''}" data-fval="${opt}" data-fkey="pace">${opt}</button>`
+              ).join('')}
+            </div>`;
+        } else {
+          cont.innerHTML = `
+            <h3>Where should we send your written plan?</h3>
+            <div class="split-2">
+              <div>
+                <label class="field-label" for="custName">Your name</label>
+                <input id="custName" class="text-input" type="text" value="${formAnswers.name}" placeholder="First and last name">
+                <div class="error-msg" id="errName">Please enter your name.</div>
+              </div>
+              <div>
+                <label class="field-label" for="custEmail">Email address</label>
+                <input id="custEmail" class="text-input" type="email" value="${formAnswers.email}" placeholder="you@example.com">
+                <div class="error-msg" id="errEmail">Please enter a valid email address.</div>
+              </div>
+            </div>
+            <p style="margin-top:16px; margin-bottom:0; font-size:15px;">Selected: ${formAnswers.region} · ${formAnswers.days} · ${formAnswers.group} · ${formAnswers.pace}</p>`;
+        }
+
+        cont.querySelectorAll('[data-fkey]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            formAnswers[btn.getAttribute('data-fkey')] = btn.getAttribute('data-fval');
+            renderForm();
+          });
+        });
+      }
+
+      document.getElementById('prevStepBtn').addEventListener('click', () => {
+        if (formStep > 1) { formStep--; renderForm(); }
+      });
+
+      document.getElementById('nextStepBtn').addEventListener('click', () => {
+        if (formStep < 5) {
+          formStep++;
+          renderForm();
+          return;
+        }
+        const nameEl = document.getElementById('custName');
+        const emailEl = document.getElementById('custEmail');
+        formAnswers.name = nameEl.value.trim();
+        formAnswers.email = emailEl.value.trim();
+        const okName = formAnswers.name.length > 0;
+        const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formAnswers.email);
+        document.getElementById('errName').classList.toggle('is-visible', !okName);
+        document.getElementById('errEmail').classList.toggle('is-visible', !okEmail);
+        if (okName && okEmail) {
+          formSubmitted = true;
+          renderForm();
+        }
+      });
+
+      renderForm();
+    })();
+  </script>
+</body>
+</html>
