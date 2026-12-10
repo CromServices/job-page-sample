@@ -48,14 +48,14 @@ header.eave nav a:hover{border-color:#C9A892}
 .yard picture,.yard img.bg{position:absolute;inset:0;width:100%;height:100%}
 .yard img.bg{object-fit:cover;object-position:70% 50%}
 .yard::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,27,25,.28) 0,rgba(28,27,25,0) 55%)}
-.hang{position:relative;z-index:2;width:min(440px,calc(100% - 48px));margin:var(--s5) 0 var(--s7) var(--gut)}
-.docket{background:var(--cream);border:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(28,27,25,.55);display:grid;grid-template-columns:28px 1fr}
+.hang{position:relative;z-index:2;width:min(508px,calc(100% - 48px));margin:var(--s5) 0 var(--s7) var(--gut)}
+.docket{background:var(--cream);border:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(28,27,25,.55);display:grid;grid-template-columns:28px minmax(0,1fr)}
 .docket .stub{background:
  radial-gradient(circle at 14px 16px,transparent 5px,var(--cream) 6px) 0 0/28px 28px,
  linear-gradient(90deg,var(--eave),var(--eave)) 0 0/8px 100% no-repeat;
  border-right:1px dashed var(--line)}
-.docket .pad{padding:var(--s5) var(--s4) var(--s5) var(--s4)}
-.clip{width:28px;height:16px;background:#2A2A28;border-radius:0 0 4px 4px;margin:-8px auto 12px;box-shadow:0 2px 0 #111}
+.docket .pad{padding:var(--s5) var(--s4) var(--s5) var(--s4);min-width:0}
+.sub-row>*{min-width:0;max-width:100%}
 .hang h1{font-size:var(--t6);line-height:1.05;font-weight:650;letter-spacing:-.03em}
 .hang .lede{margin-top:var(--s3);font-size:var(--t4);line-height:1.35;max-width:22ch}
 .sub-row{display:flex;gap:var(--s2);margin-top:var(--s4)}
@@ -90,7 +90,17 @@ form.enquiry{margin-top:var(--s6);display:grid;gap:var(--s4);max-width:760px}
 .field label{font-weight:600}
 .field input,.field select,.field textarea{min-height:56px;border:2px solid #FFF8F0;border-radius:8px;background:transparent;padding:0 var(--s3);color:#FFF8F0;font-size:var(--t3)}
 .field textarea{min-height:96px;padding:var(--s3);resize:vertical}
-.field select option{color:var(--ink)}
+/* need: radio chips replace the native select (readable in both OS themes) */
+.need{border:0;margin:0;padding:0;min-width:0}
+.need legend{font-weight:600;padding:0;margin-bottom:var(--s1)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border:2px solid #FFF8F0;border-radius:999px;color:#FFF8F0;background:transparent;cursor:pointer;font-weight:500;line-height:1.2}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;min-height:0;border:0}
+.chip span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #FFF8F0;margin-right:10px;vertical-align:-2px;box-sizing:border-box}
+.chip:hover{background:rgba(255,248,240,.12)}
+.chip:has(input:checked){background:#FFF8F0;color:#7A2C0F;border-color:#FFF8F0;font-weight:650}
+.chip:has(input:checked) span::before{border:5px solid #7A2C0F;background:#FFF8F0}
+.chip:has(input:focus-visible){outline:3px solid #F3EDE4;outline-offset:3px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 .steps{display:none;font-weight:600;margin-bottom:var(--s2)}
 .form-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
@@ -224,7 +234,6 @@ footer a{text-decoration:none;font-weight:500}
    <div class="docket">
     <div class="stub" aria-hidden="true"></div>
     <div class="pad">
-     <div class="clip" aria-hidden="true"></div>
      <h1>A clear answer for your suburb, then a quote.</h1>
      <p class="lede">Heating and cooling for Melbourne homes. Check the list, then ask us to quote.</p>
      <form id="finder" novalidate>
@@ -280,7 +289,7 @@ footer a{text-decoration:none;font-weight:500}
 
 <section class="page" id="quote" data-feeling="ready">
  <h2>Ask for a quote.</h2>
- <p class="lead">The suburb you already checked is on the form. If you ran the rebate check, that sits here too.</p>
+ <p class="lead">The suburb you already checked is on the form.</p>
  <form class="enquiry" id="enquiry" novalidate>
   <input type="hidden" name="source" value="site">
   <p class="steps" id="step-label">Step 1 of 2</p>
@@ -290,13 +299,15 @@ footer a{text-decoration:none;font-weight:500}
     <input id="q-suburb" name="q-suburb" type="text" required autocomplete="address-level2">
    </div>
    <div class="field">
-    <label for="q-need">What do you need?</label>
-    <select id="q-need" name="q-need">
-     <option value="a split system">A split system</option>
-     <option value="a ducted system">A ducted system</option>
-     <option value="a quote, still deciding">I am still deciding</option>
-     <option value="commercial or a new build">Commercial or a new build</option>
-    </select>
+    <fieldset class="need" id="q-need">
+     <legend>What do you need?</legend>
+     <div class="chips">
+      <label class="chip"><input type="radio" name="q-need" value="a split system" checked><span>A split system</span></label>
+      <label class="chip"><input type="radio" name="q-need" value="a ducted system"><span>A ducted system</span></label>
+      <label class="chip"><input type="radio" name="q-need" value="a quote, still deciding"><span>I am still deciding</span></label>
+      <label class="chip"><input type="radio" name="q-need" value="commercial or a new build"><span>Commercial or a new build</span></label>
+     </div>
+    </fieldset>
    </div>
    <p id="rebate-note" aria-live="polite"></p>
    <div class="form-actions phone-only">
@@ -442,7 +453,7 @@ function setSub(name,ok){
 }
 function announce(name,ok){
  var el=$("sub-out");
- if(ok===true) el.textContent=name+" is on the list. You can ask for a quote from here.";
+ if(ok===true) el.textContent=name+" is on the list. You can ask for a quote.";
  else if(ok===false) el.textContent=name+" is not on the list. You can still send an enquiry and we will tell you if we can help.";
  else el.textContent="We could not place “"+name+"”. Try a suburb such as Brunswick, Footscray or Glen Waverley.";
 }
@@ -534,8 +545,9 @@ $("c-back").addEventListener("click",function(){
 });
 $("c-to-quote").addEventListener("click",function(){
  $("rebate-note").textContent=result().title+" The exact amount is confirmed on the quote.";
- if(S.ans[3]==="yes") $("q-need").value="a ducted system";
- if(S.ans[3]==="no" && S.ans[2]==="no") $("q-need").value="a split system";
+ function pickNeed(v){var r=document.querySelector('input[name="q-need"][value="'+v+'"]'); if(r) r.checked=true}
+ if(S.ans[3]==="yes") pickNeed("a ducted system");
+ if(S.ans[3]==="no" && S.ans[2]==="no") pickNeed("a split system");
  closeChecker();
  $("quote").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 });
@@ -567,7 +579,7 @@ $("enquiry").addEventListener("submit",function(e){
  if(!$("q-name").value.trim()){$("q-name").focus();return}
  if(!$("q-phone").value.trim() && !$("q-email").value.trim()){$("q-phone").focus();return}
  function esc(t){return t.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
- var need=$("q-need").value, sub=$("q-suburb").value.trim(), name=$("q-name").value.trim();
+ var need=(document.querySelector('input[name="q-need"]:checked')||{}).value||"a quote", sub=$("q-suburb").value.trim(), name=$("q-name").value.trim();
  var bit=S.rebate?" The rebate check you ran has been kept with the enquiry.":"";
  $("thanks-body").textContent="Thanks, "+name+". We’ve got your enquiry for "+need+" in "+sub+"."+bit+" We’ll read it and come back to you.";
  $("thanks").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
