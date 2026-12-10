@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridew — Call-back and quote software for Australian renovation businesses</title>
+  <meta name="description" content="Call-back and quote software for Australian bathroom and home renovation businesses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Meridew",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Call-back and quote software for Australian bathroom and home renovation businesses."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #F2FFF9;
+      --tile: #C7F2E3;
+      --grout: #8FD9C4;
+      --control-border: #2F5D62;
+      --mid: #5BA7A0;
+      --accent: #2F5D62;
+      --accent-hover: #24484C;
+      --accent-fg: #F2FFF9;
+      --text: #0A1A4A;
+      --muted: #2F5D62;
+      --chrome: #C0C0C0;
+      --focus: #0A1A4A;
+      --input-bg: #F2FFF9;
+      --gloss: rgba(242, 255, 249, 0.55);
+      --tile-top-highlight: transparent;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 36px;
+      --space-6: 56px;
+      --space-7: 72px;
+
+      --radius: 6px;
+      --radius-lg: 8px;
+      --font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0A1A4A;
+      --tile: #0A1A4A;
+      --grout: #1446A0;
+      --control-border: #2A8FD8;
+      --mid: #2A8FD8;
+      --accent: #7FD4F5;
+      --accent-hover: #9CE0FA;
+      --accent-fg: #0A1A4A;
+      --text: #E0F7FF;
+      --muted: #7FD4F5;
+      --chrome: #C0C0C0;
+      --focus: #7FD4F5;
+      --input-bg: #0E2361;
+      --gloss: rgba(42, 143, 216, 0.16);
+      --tile-top-highlight: inset 0 1px 0 #2A8FD8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Focus states */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Nav */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--grout);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn, .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      min-height: 44px;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+    }
+
+    .btn:hover, .cta:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active, .cta:active {
+      transform: translateY(0);
+    }
+
+    .btn-sticky {
+      box-shadow: 0 0 0 1.5px var(--chrome);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      border: 1px solid var(--control-border);
+      background-color: var(--tile);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--tile-top-highlight);
+      transition: border-color 150ms ease, transform 120ms ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--mid);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active { transform: translateY(0); }
+
+    /* Layout Container */
+    .page-stack {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* Glazed Tile Surface + Pointer Gloss */
+    .tile-surface {
+      position: relative;
+      background-color: var(--tile);
+      box-shadow: var(--tile-top-highlight);
+      overflow: hidden;
+    }
+
+    .tile-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--gx, 50%) var(--gy, 50%),
+        var(--gloss),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+
+    .tile-surface:hover::after {
+      opacity: 1;
+    }
+
+    /* Opening Board */
+    .board-shell {
+      border: 1px solid var(--grout);
+      border-radius: var(--radius-lg);
+      background-color: var(--grout);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      overflow: hidden;
+    }
+
+    .board-bar {
+      background-color: var(--tile);
+      box-shadow: var(--tile-top-highlight);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .board-status {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background-color: var(--grout);
+    }
+
+    .board-tile {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 1;
+      transition: outline-color 250ms ease, background-color 250ms ease;
+    }
+
+    .board-tile.is-active {
+      outline: 2px solid var(--control-border);
+      outline-offset: -2px;
+    }
+
+    .tile-meta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .board-tile p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--control-border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      border-color: var(--mid);
+    }
+
+    .chip.is-selected, .chip[aria-pressed="true"], .chip[aria-checked="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+
+    .chip-sm {
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    /* Cost of a slow reply */
+    .prose-band {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prose-band p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .photo-wide {
+      width: 100%;
+      max-width: 1280px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--grout);
+      overflow: hidden;
+      background-color: var(--tile);
+    }
+
+    .photo-wide img, .step-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .photo-wide img {
+      max-height: 480px;
+    }
+
+    /* ROI Calculator */
+    .calc-section {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      border: 1px solid var(--grout);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .calc-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .calc-head p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--bg);
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+    }
+
+    .stepper-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .stepper-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius);
+      border: 1px solid var(--control-border);
+      background-color: var(--tile);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .step-btn:hover { border-color: var(--accent); }
+
+    .step-val {
+      min-width: 84px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .calc-outputs {
+      background-color: var(--bg);
+      border: 1px solid var(--grout);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .out-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .out-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .out-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .calc-formula {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--grout);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-section {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pricing-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .plan-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background-color: var(--grout);
+      border: 1px solid var(--grout);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .plan-tile {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .plan-tile.is-chosen {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .plan-sub {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .plan-desc {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    /* How it works */
+    .how-section {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .step-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .step-split.reverse {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .step-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-prose p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .step-prose-solo {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-prose-solo p { margin: 0; }
+
+    .step-photo {
+      border-radius: var(--radius);
+      border: 1px solid var(--grout);
+      overflow: hidden;
+      background-color: var(--tile);
+    }
+
+    .step-photo img {
+      aspect-ratio: 16 / 10;
+    }
+
+    /* FAQ Accordion */
+    .faq-section {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius);
+      background-color: var(--tile);
+      box-shadow: var(--tile-top-highlight);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 18px 20px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .faq-panel {
+      padding: 0 20px 18px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .faq-panel[hidden] { display: none; }
+
+    /* Form Section */
+    .form-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      scroll-margin-top: 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .form-card {
+      max-width: 820px;
+      width: 100%;
+      border: 1px solid var(--grout);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-card p.lead {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--control-border);
+      background-color: var(--input-bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+    }
+
+    .text-input::placeholder {
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .field-error {
+      font-size: 13px;
+      color: #B42318;
+      min-height: 18px;
+    }
+
+    body[data-theme="dark"] .field-error {
+      color: #FFB4A9;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-track {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .privacy-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Success Tile + Single Water Ripple */
+    .success-card {
+      max-width: 820px;
+      width: 100%;
+      border: 1px solid var(--mid);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .success-card.is-rippling::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 20% 25%, var(--gloss) 0%, transparent 55%);
+      animation: waterRipple 950ms ease-out 1 forwards;
+    }
+
+    @keyframes waterRipple {
+      0% { opacity: 0.9; transform: scale(0.4); }
+      100% { opacity: 0; transform: scale(2.2); }
+    }
+
+    .owner-summary {
+      background-color: var(--bg);
+      border: 1px solid var(--grout);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .owner-summary ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--grout);
+      background-color: var(--bg);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Mobile 390px rules */
+    @media (max-width: 760px) {
+      body { font-size: 17px; }
+      .nav-inner { padding: 12px 16px; }
+      .wordmark { font-size: 20px; }
+      .btn, .cta { padding: 11px 14px; font-size: 14px; }
+      .page-stack { padding: 36px 16px 56px; gap: 48px; }
+      h1 { font-size: 32px; }
+      h2 { font-size: 26px; }
+      .board-grid { grid-template-columns: 1fr; }
+      .calc-section { padding: 20px; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .stepper-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .stepper-controls { justify-content: space-between; width: 100%; }
+      .plan-strip { grid-template-columns: 1fr; }
+      .plan-tile.is-chosen { order: -1; }
+      .step-split, .step-split.reverse { grid-template-columns: 1fr; gap: 20px; }
+      .form-card, .success-card { padding: 20px; }
+      .day-track {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .footer-inner { padding: 20px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-library-palette="sea-glass" data-palette="sea-glass / deep-ocean">
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="?view=home">Meridew</a>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="cta btn-sticky" href="#book-callback" data-scroll-form>Book a call-back</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-stack">
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Never lose a renovation job to a slow reply</h1>
+      <p>Meridew answers bathroom and home renovation enquiries within minutes, drafts the quote from your rates, and books your call-back window.</p>
+      <a class="cta" href="#book-callback" data-scroll-form>Book a call-back</a>
+    </section>
+
+    <section class="board-shell" aria-label="Live enquiry sequence">
+      <div class="board-bar">
+        <span class="board-status" id="boardStatus">Enquiry arrives to booked call-back (12 seconds)</span>
+        <button id="replayBoard" class="chip chip-sm" type="button">Replay</button>
+      </div>
+      <div class="board-grid" id="boardGrid">
+        <article class="board-tile tile-surface" data-step="0">
+          <span class="tile-meta">11:14 am · Website form</span>
+          <h3>Hannah, Balmain</h3>
+          <p>Looking to retile our main bathroom and fit a walk-in shower. Around 9 sqm.</p>
+        </article>
+        <article class="board-tile tile-surface" data-step="1">
+          <span class="tile-meta">11:17 am · Meridew reply</span>
+          <h3>First reply in 3 mins</h3>
+          <p>Hi Hannah, thanks for reaching out about your Balmain bathroom. We can call between 2 pm and 4 pm today.</p>
+        </article>
+        <article class="board-tile tile-surface" data-step="2">
+          <span class="tile-meta">11:19 am · Drafted quote</span>
+          <h3>Estimate ready to check</h3>
+          <p>Walk-in shower and 9 sqm floor retile from your saved rates: A$12,000.</p>
+        </article>
+        <article class="board-tile tile-surface" data-step="3">
+          <span class="tile-meta">11:21 am · Booked</span>
+          <h3>Call-back window held</h3>
+          <p>Thursday 2:00 pm – 4:00 pm added to your calendar with Hannah's scope notes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="cost-heading">
+      <div class="prose-band">
+        <h2 id="cost-heading">The cost of a slow reply</h2>
+        <p>When an enquiry lands while you are on site or in the ute, a reply four or six hours later often reaches someone who has already booked another builder. Answering within five minutes keeps the job warm until you are free to call.</p>
+      </div>
+    </section>
+
+    <div class="photo-wide">
+      <img src="images/saas-bathroom.jpg" alt="Finished bathroom with a walk-in shower, large tiles and a white vanity" width="1280" height="480">
+    </div>
+
+    <section class="calc-section tile-surface" aria-labelledby="calc-heading">
+      <div class="calc-head">
+        <h2 id="calc-heading">Work out what faster replies mean for your jobs</h2>
+        <p>Adjust the numbers below to match your business. Every assumption is yours to change.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="stepper-row">
+            <span class="stepper-label">Enquiries a month</span>
+            <div class="stepper-controls">
+              <button class="step-btn" type="button" data-calc="enquiries" data-delta="-5" aria-label="Decrease enquiries a month">-</button>
+              <span class="step-val tabular" id="val-enquiries">60</span>
+              <button class="step-btn" type="button" data-calc="enquiries" data-delta="5" aria-label="Increase enquiries a month">+</button>
+            </div>
+          </div>
+          <div class="stepper-row">
+            <span class="stepper-label">Average job value</span>
+            <div class="stepper-controls">
+              <button class="step-btn" type="button" data-calc="jobValue" data-delta="-1000" aria-label="Decrease average job value">-</button>
+              <span class="step-val tabular" id="val-jobValue">A$12,000</span>
+              <button class="step-btn" type="button" data-calc="jobValue" data-delta="1000" aria-label="Increase average job value">+</button>
+            </div>
+          </div>
+          <div class="stepper-row">
+            <span class="stepper-label">Current win rate</span>
+            <div class="stepper-controls">
+              <button class="step-btn" type="button" data-calc="winRate" data-delta="-1" aria-label="Decrease current win rate">-</button>
+              <span class="step-val tabular" id="val-winRate">20%</span>
+              <button class="step-btn" type="button" data-calc="winRate" data-delta="1" aria-label="Increase current win rate">+</button>
+            </div>
+          </div>
+          <div class="stepper-row">
+            <span class="stepper-label">Current hours to first reply</span>
+            <div class="stepper-controls">
+              <button class="step-btn" type="button" data-calc="replyHours" data-delta="-1" aria-label="Decrease hours to first reply">-</button>
+              <span class="step-val tabular" id="val-replyHours">6 hrs</span>
+              <button class="step-btn" type="button" data-calc="replyHours" data-delta="1" aria-label="Increase hours to first reply">+</button>
+            </div>
+          </div>
+          <div class="stepper-row">
+            <span class="stepper-label">Win-rate gain (under 5 min reply, yours to adjust)</span>
+            <div class="stepper-controls">
+              <button class="step-btn" type="button" data-calc="winGain" data-delta="-1" aria-label="Decrease win-rate gain assumption">-</button>
+              <span class="step-val tabular" id="val-winGain">+4 pts</span>
+              <button class="step-btn" type="button" data-calc="winGain" data-delta="1" aria-label="Increase win-rate gain assumption">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-outputs">
+          <div class="out-block">
+            <span class="out-label">Extra jobs a month</span>
+            <span class="out-num tabular" id="out-jobs">2.4</span>
+          </div>
+          <div class="out-block">
+            <span class="out-label">Extra revenue a month</span>
+            <span class="out-num tabular" id="out-revenue">A$28,800</span>
+          </div>
+          <div class="out-block">
+            <span class="out-label" id="out-payback-label">Crew plan comparison</span>
+            <span class="out-num tabular" id="out-payback">A$129 / mo</span>
+          </div>
+          <p class="calc-formula tabular" id="calc-formula">
+            Crew costs A$129 a month. The extra wins it brings are worth about A$28,800 a month at your numbers. How we worked this out: (60 × 4%) = 2.4 extra jobs; 2.4 × A$12,000 = A$28,800.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section" aria-labelledby="pricing-heading">
+      <div class="pricing-top">
+        <h2 id="pricing-heading">Simple plans, paid monthly or yearly</h2>
+        <div class="billing-toggle" role="group" aria-label="Billing interval">
+          <button class="chip is-selected" type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button class="chip" type="button" data-billing="yearly" aria-pressed="false">Yearly (10 months for 12)</button>
+        </div>
+      </div>
+
+      <div class="plan-strip" id="planStrip">
+        <article class="plan-tile tile-surface" data-plan="Solo">
+          <div>
+            <h3>Solo</h3>
+            <div class="plan-price tabular" data-price-for="Solo">A$49 / month</div>
+            <div class="plan-sub tabular" data-yearly-for="Solo">A$490 billed yearly</div>
+            <p class="plan-desc">For sole traders answering enquiries between jobs.</p>
+          </div>
+          <button class="cta" type="button" data-pick-plan="Solo">Book a call-back</button>
+        </article>
+
+        <article class="plan-tile tile-surface is-chosen" data-plan="Crew">
+          <div>
+            <h3>Crew</h3>
+            <div class="plan-price tabular" data-price-for="Crew">A$129 / month</div>
+            <div class="plan-sub tabular" data-yearly-for="Crew">A$1,290 billed yearly</div>
+            <p class="plan-desc">For small renovation teams sharing one call-back calendar.</p>
+          </div>
+          <button class="cta" type="button" data-pick-plan="Crew">Book a call-back</button>
+        </article>
+
+        <article class="plan-tile tile-surface" data-plan="Business">
+          <div>
+            <h3>Business</h3>
+            <div class="plan-price tabular" data-price-for="Business">A$289 / month</div>
+            <div class="plan-sub tabular" data-yearly-for="Business">A$2,890 billed yearly</div>
+            <p class="plan-desc">For multi-crew builders managing high monthly enquiry volume.</p>
+          </div>
+          <button class="cta" type="button" data-pick-plan="Business">Book a call-back</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-section" aria-labelledby="how-heading">
+      <h2 id="how-heading">How the call-back works</h2>
+
+      <div class="step-split">
+        <div class="step-prose">
+          <h3>Enquiry arrives</h3>
+          <p>Website forms, texts and social messages land in one queue. Meridew replies within minutes in your plain voice, confirms the suburb and room scope, and holds the lead while you finish on site.</p>
+        </div>
+        <div class="step-photo">
+          <img src="images/saas-tile-samples.jpg" alt="Tile samples and a grout float on a stone bench" width="440" height="275">
+        </div>
+      </div>
+
+      <div class="step-prose-solo">
+        <h3>Quote is drafted</h3>
+        <p>From your standard tile, labour and waterproofing rates, Meridew prepares a clear draft estimate for you to check before you pick up the phone.</p>
+      </div>
+
+      <div class="step-split reverse">
+        <div class="step-photo">
+          <img src="images/saas-level-spacers.jpg" alt="Spirit level, tile spacers and a cloth on a vanity top" width="440" height="275">
+        </div>
+        <div class="step-prose">
+          <h3>Call-back window is booked</h3>
+          <p>The homeowner picks one of your open two-hour call-back windows. It drops straight into your calendar with their notes attached, so you call back prepared.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-1">
+            <span>Where is my data stored?</span>
+            <span aria-hidden="true">-</span>
+          </button>
+          <div class="faq-panel" id="faq-1">Your enquiry records, drafted quotes and call-back schedule stay under your account and are used only to manage your bookings.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-2">
+            <span>How do I cancel?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" id="faq-2" hidden>You can cancel any monthly or yearly plan from your account settings before your next billing date.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-3">
+            <span>What happens to an enquiry at 2 a.m.?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" id="faq-3" hidden>Meridew sends a calm acknowledgement right away, gathers the bathroom or renovation details, and offers your next available daytime call-back window.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-4">
+            <span>Who sees the quotes?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" id="faq-4" hidden>Only you and the team members you add see your rates and draft quotes. Drafts are never sent as fixed prices without your review.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-wrap" id="book-callback" aria-labelledby="form-heading">
+      <form class="form-card tile-surface" id="callbackForm" novalidate>
+        <h2 id="form-heading">Book a call-back</h2>
+        <p class="lead">Pick a day and two-hour window that suits your schedule.</p>
+
+        <div class="field-group">
+          <span class="field-label">Selected plan</span>
+          <div class="chip-row" role="radiogroup" aria-label="Selected plan" id="formPlanChips">
+            <button class="chip" type="button" role="radio" aria-checked="false" data-form-plan="Solo">Solo · A$49/mo</button>
+            <button class="chip is-selected" type="button" role="radio" aria-checked="true" data-form-plan="Crew">Crew · A$129/mo</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-form-plan="Business">Business · A$289/mo</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inputName">Your name</label>
+          <input class="text-input" id="inputName" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+          <span class="field-error" id="errName" aria-live="polite"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inputEmail">Email address</label>
+          <input class="text-input" id="inputEmail" name="email" type="email" autocomplete="email" placeholder="Email" required>
+          <span class="field-error" id="errEmail" aria-live="polite"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inputPhone">Australian phone</label>
+          <input class="text-input" id="inputPhone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" required>
+          <span class="field-error" id="errPhone" aria-live="polite"></span>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Day (next five business days)</span>
+          <div class="day-track" id="dayStrip" role="radiogroup" aria-label="Call-back day"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Call-back window</span>
+          <div class="chip-row" id="windowStrip" role="radiogroup" aria-label="Call-back window">
+            <button class="chip" type="button" role="radio" aria-checked="false" data-window="8 to 10">8 to 10</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-window="10 to 12">10 to 12</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-window="12 to 2">12 to 2</button>
+            <button class="chip is-selected" type="button" role="radio" aria-checked="true" data-window="2 to 4">2 to 4</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-window="4 to 6">4 to 6</button>
+          </div>
+        </div>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="companyWebsite">Leave blank</label>
+          <input id="companyWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="privacy-note">We use your details only to make the call-back you requested. Nothing is shared or added to a mailing list.</p>
+
+        <div>
+          <button class="cta" type="submit">Book a call-back</button>
+        </div>
+      </form>
+
+      <section class="success-card tile-surface" id="successCard" hidden aria-live="polite">
+        <h2>Call-back window booked</h2>
+        <p id="successHeadline">We have reserved your call-back window.</p>
+        <div class="owner-summary">
+          <strong>Your booking details</strong>
+          <ul id="ownerFieldsList"></ul>
+        </div>
+        <div class="success-actions">
+          <button class="cta" type="button" id="downloadIcs">Download calendar invite (.ics)</button>
+          <button class="chip" type="button" id="editBooking">Change window</button>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="wordmark">Meridew</span>
+      <span class="footer-note">Call-back and quote software for Australian renovation businesses · Australia</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let currentTheme = prefersDark ? 'dark' : 'light';
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        document.body.setAttribute('data-theme', theme);
+        document.body.setAttribute('data-library-palette', theme === 'dark' ? 'deep-ocean' : 'sea-glass');
+        const icon = document.getElementById('themeIcon');
+        if (theme === 'dark') {
+          icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        } else {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+      }
+      applyTheme(currentTheme);
+
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Pointer gloss highlight on tiles
+      document.querySelectorAll('.tile-surface').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      // Opening board 12-second sequence
+      const tiles = Array.from(document.querySelectorAll('#boardGrid .board-tile'));
+      const statusEl = document.getElementById('boardStatus');
+      const statusMessages = [
+        'Step 1 of 4: Enquiry arrives from website form',
+        'Step 2 of 4: First reply sent in 3 minutes',
+        'Step 3 of 4: Draft quote prepared from your rates',
+        'Step 4 of 4: Call-back window booked on your calendar'
+      ];
+      let boardTimer = null;
+
+      function playBoard() {
+        if (boardTimer) clearInterval(boardTimer);
+        if (reducedMotion) {
+          tiles.forEach(function (t) { t.classList.add('is-laid'); t.classList.remove('is-active'); });
+          statusEl.textContent = statusMessages[3];
+          return;
+        }
+        let step = 0;
+        tiles.forEach(function (t) { t.classList.remove('is-laid', 'is-active'); });
+        function advance() {
+          tiles.forEach(function (t, idx) {
+            t.classList.toggle('is-laid', idx <= step);
+            t.classList.toggle('is-active', idx === step);
+          });
+          statusEl.textContent = statusMessages[step];
+          step += 1;
+          if (step >= tiles.length) {
+            clearInterval(boardTimer);
+            setTimeout(function () {
+              tiles.forEach(function (t) { t.classList.remove('is-active'); });
+            }, 1200);
+          }
+        }
+        advance();
+        boardTimer = setInterval(advance, 3000);
+      }
+      playBoard();
+      document.getElementById('replayBoard').addEventListener('click', playBoard);
+
+      // Calculator & Pricing state
+      const PLANS = {
+        Solo: { monthly: 49, yearly: 490 },
+        Crew: { monthly: 129, yearly: 1290 },
+        Business: { monthly: 289, yearly: 2890 }
+      };
+      const state = {
+        enquiries: 60,
+        jobValue: 12000,
+        winRate: 20,
+        replyHours: 6,
+        winGain: 4,
+        billing: 'monthly',
+        plan: 'Crew',
+        dayIndex: 1,
+        windowSlot: '2 to 4'
+      };
+
+      let lastPlanCost = 129;
+      function animateCurrency(el, from, to, suffix) {
+        if (reducedMotion) {
+          el.textContent = 'A$' + Math.round(to).toLocaleString('en-AU') + suffix;
+          return;
+        }
+        const start = performance.now();
+        const duration = 380;
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = from + (to - from) * eased;
+          el.textContent = 'A$' + Math.round(val).toLocaleString('en-AU') + suffix;
+          if (t < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function renderCalc(rollPlanCost) {
+        document.getElementById('val-enquiries').textContent = state.enquiries;
+        document.getElementById('val-jobValue').textContent = 'A$' + state.jobValue.toLocaleString('en-AU');
+        document.getElementById('val-winRate').textContent = state.winRate + '%';
+        document.getElementById('val-replyHours').textContent = state.replyHours + ' hrs';
+        document.getElementById('val-winGain').textContent = '+' + state.winGain + ' pts';
+
+        const extraJobs = state.enquiries * (state.winGain / 100);
+        const extraRev = extraJobs * state.jobValue;
+        const planCost = state.billing === 'yearly' ? (PLANS[state.plan].yearly / 12) : PLANS[state.plan].monthly;
+
+        document.getElementById('out-jobs').textContent = extraJobs.toFixed(1);
+        document.getElementById('out-revenue').textContent = 'A$' + Math.round(extraRev).toLocaleString('en-AU');
+        const billingSuffix = state.billing === 'yearly' ? ' / mo (yearly)' : ' / mo';
+        document.getElementById('out-payback-label').textContent = state.plan + ' plan comparison';
+
+        const paybackEl = document.getElementById('out-payback');
+        if (rollPlanCost) {
+          animateCurrency(paybackEl, lastPlanCost, planCost, billingSuffix);
+        } else {
+          paybackEl.textContent = 'A$' + Math.round(planCost).toLocaleString('en-AU') + billingSuffix;
+        }
+        lastPlanCost = planCost;
+
+        const planPhrase = state.billing === 'yearly'
+          ? state.plan + ' costs A$' + PLANS[state.plan].yearly.toLocaleString('en-AU') + ' a year (about A$' + Math.round(planCost) + ' a month).'
+          : state.plan + ' costs A$' + PLANS[state.plan].monthly + ' a month.';
+
+        document.getElementById('calc-formula').textContent =
+          planPhrase + ' The extra wins it brings are worth about A$' + Math.round(extraRev).toLocaleString('en-AU') +
+          ' a month at your numbers. How we worked this out: (' + state.enquiries + ' × ' + state.winGain + '%) = ' +
+          extraJobs.toFixed(1) + ' extra jobs; ' + extraJobs.toFixed(1) + ' × A$' +
+          state.jobValue.toLocaleString('en-AU') + ' = A$' + Math.round(extraRev).toLocaleString('en-AU') + '.';
+      }
+
+      document.querySelectorAll('[data-calc]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-calc');
+          const delta = Number(btn.getAttribute('data-delta'));
+          const limits = {
+            enquiries: [5, 500],
+            jobValue: [2000, 100000],
+            winRate: [5, 80],
+            replyHours: [1, 48],
+            winGain: [1, 20]
+          };
+          const next = state[key] + delta;
+          state[key] = Math.max(limits[key][0], Math.min(limits[key][1], next));
+          renderCalc(false);
+        });
+      });
+
+      function renderPricing() {
+        document.querySelectorAll('[data-billing]').forEach(function (btn) {
+          const active = btn.getAttribute('data-billing') === state.billing;
+          btn.classList.toggle('is-selected', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        Object.keys(PLANS).forEach(function (name) {
+          const p = PLANS[name];
+          const priceEl = document.querySelector('[data-price-for="' + name + '"]');
+          const subEl = document.querySelector('[data-yearly-for="' + name + '"]');
+          if (state.billing === 'yearly') {
+            priceEl.textContent = 'A$' + p.yearly.toLocaleString('en-AU') + ' / year';
+            subEl.textContent = '10 months for 12 (A$' + (p.yearly / 12).toFixed(2) + '/mo equiv.)';
+          } else {
+            priceEl.textContent = 'A$' + p.monthly + ' / month';
+            subEl.textContent = 'A$' + p.yearly.toLocaleString('en-AU') + ' billed yearly';
+          }
+        });
+        document.querySelectorAll('.plan-tile').forEach(function (tile) {
+          tile.classList.toggle('is-chosen', tile.getAttribute('data-plan') === state.plan);
+        });
+        document.querySelectorAll('[data-form-plan]').forEach(function (chip) {
+          const active = chip.getAttribute('data-form-plan') === state.plan;
+          chip.classList.toggle('is-selected', active);
+          chip.setAttribute('aria-checked', String(active));
+        });
+      }
+
+      document.querySelectorAll('[data-billing]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.billing = btn.getAttribute('data-billing');
+          renderPricing();
+          renderCalc(true);
+        });
+      });
+
+      document.querySelectorAll('[data-pick-plan]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.plan = btn.getAttribute('data-pick-plan');
+          renderPricing();
+          renderCalc(true);
+          document.getElementById('book-callback').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-form-plan]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.plan = chip.getAttribute('data-form-plan');
+          renderPricing();
+          renderCalc(true);
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          btn.setAttribute('aria-expanded', String(!expanded));
+          btn.lastElementChild.textContent = expanded ? '+' : '-';
+          panel.hidden = expanded;
+        });
+      });
+
+      // Next 5 business days
+      function getNextFiveBusinessDays() {
+        const days = [];
+        const d = new Date();
+        while (days.length < 5) {
+          d.setDate(d.getDate() + 1);
+          const wd = d.getDay();
+          if (wd !== 0 && wd !== 6) {
+            days.push(new Date(d.getTime()));
+          }
+        }
+        return days;
+      }
+
+      const businessDays = getNextFiveBusinessDays();
+      const dayStrip = document.getElementById('dayStrip');
+      businessDays.forEach(function (dt, idx) {
+        const label = dt.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip' + (idx === state.dayIndex ? ' is-selected' : '');
+        chip.setAttribute('role', 'radio');
+        chip.setAttribute('aria-checked', String(idx === state.dayIndex));
+        chip.textContent = label;
+        chip.addEventListener('click', function () {
+          state.dayIndex = idx;
+          dayStrip.querySelectorAll('.chip').forEach(function (c, i) {
+            c.classList.toggle('is-selected', i === idx);
+            c.setAttribute('aria-checked', String(i === idx));
+          });
+        });
+        dayStrip.appendChild(chip);
+      });
+
+      document.querySelectorAll('#windowStrip .chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.windowSlot = chip.getAttribute('data-window');
+          document.querySelectorAll('#windowStrip .chip').forEach(function (c) {
+            const active = c === chip;
+            c.classList.toggle('is-selected', active);
+            c.setAttribute('aria-checked', String(active));
+          });
+        });
+      });
+
+      // Australian phone validation: 04XX XXX XXX, 0[2378] XXXX XXXX, or +61
+      function isValidAuPhone(raw) {
+        const cleaned = raw.replace(/[\s\-()]/g, '');
+        return /^(?:\+?61|0)[23478]\d{8}$/.test(cleaned);
+      }
+
+      function showSuccess(details) {
+        const form = document.getElementById('callbackForm');
+        const card = document.getElementById('successCard');
+        form.hidden = true;
+        card.hidden = false;
+        card.classList.remove('is-rippling');
+        if (!reducedMotion) {
+          void card.offsetWidth;
+          card.classList.add('is-rippling');
+        }
+        document.getElementById('successHeadline').textContent =
+          'We have reserved ' + details.dayLabel + ', ' + details.windowLabel + ' for your ' + details.plan + ' plan call-back.';
+
+        const list = document.getElementById('ownerFieldsList');
+        list.innerHTML = '';
+        const rows = [];
+        if (details.name) rows.push('Name: ' + details.name);
+        if (details.email) rows.push('Email: ' + details.email);
+        if (details.phone) rows.push('Phone: ' + details.phone);
+        rows.push('Plan: ' + details.plan + ' (' + details.billing + ')');
+        rows.push('Day: ' + details.dayLabel);
+        rows.push('Window: ' + details.windowLabel);
+        rows.forEach(function (line) {
+          const li = document.createElement('li');
+          li.textContent = line;
+          list.appendChild(li);
+        });
+
+        card.dataset.icsDay = details.dayIso;
+        card.dataset.icsWindow = details.windowLabel;
+        card.dataset.icsPlan = details.plan;
+      }
+
+      document.getElementById('callbackForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (document.getElementById('companyWebsite').value.trim() !== '') return;
+
+        const nameEl = document.getElementById('inputName');
+        const emailEl = document.getElementById('inputEmail');
+        const phoneEl = document.getElementById('inputPhone');
+
+        const errName = document.getElementById('errName');
+        const errEmail = document.getElementById('errEmail');
+        const errPhone = document.getElementById('errPhone');
+
+        errName.textContent = '';
+        errEmail.textContent = '';
+        errPhone.textContent = '';
+
+        let valid = true;
+        if (nameEl.value.trim().length < 2) {
+          errName.textContent = 'Enter your name so we know who to ask for.';
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+          errEmail.textContent = 'Enter a valid email address.';
+          valid = false;
+        }
+        if (!isValidAuPhone(phoneEl.value.trim())) {
+          errPhone.textContent = 'Enter an Australian mobile or landline (e.g. 0412 345 678).';
+          valid = false;
+        }
+        if (!valid) return;
+
+        const chosenDate = businessDays[state.dayIndex];
+        const dayLabel = chosenDate.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'short' });
+        showSuccess({
+          name: nameEl.value.trim(),
+          email: emailEl.value.trim(),
+          phone: phoneEl.value.trim(),
+          plan: state.plan,
+          billing: state.billing,
+          dayLabel: dayLabel,
+          dayIso: chosenDate.toISOString().slice(0, 10).replace(/-/g, ''),
+          windowLabel: state.windowSlot
+        });
+      });
+
+      document.getElementById('editBooking').addEventListener('click', function () {
+        document.getElementById('successCard').hidden = true;
+        document.getElementById('callbackForm').hidden = false;
+      });
+
+      document.getElementById('downloadIcs').addEventListener('click', function () {
+        const card = document.getElementById('successCard');
+        const dayIso = card.dataset.icsDay || businessDays[state.dayIndex].toISOString().slice(0, 10).replace(/-/g, '');
+        const winMap = {
+          '8 to 10': ['080000', '100000'],
+          '10 to 12': ['100000', '120000'],
+          '12 to 2': ['120000', '140000'],
+          '2 to 4': ['140000', '160000'],
+          '4 to 6': ['160000', '180000']
+        };
+        const times = winMap[card.dataset.icsWindow || state.windowSlot] || ['140000', '160000'];
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Meridew//Call-back//EN',
+          'BEGIN:VEVENT',
+          'UID:meridew-' + dayIso + '-' + times[0] + '@meridew',
+          'DTSTAMP:' + dayIso + 'T' + times[0] + 'Z',
+          'DTSTART:' + dayIso + 'T' + times[0],
+          'DTEND:' + dayIso + 'T' + times[1],
+          'SUMMARY:Meridew call-back (' + (card.dataset.icsPlan || state.plan) + ' plan)',
+          'DESCRIPTION:Scheduled Meridew call-back window.',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'meridew-callback.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      renderPricing();
+      renderCalc(false);
+
+      // ?view=NAME handling
+      const params = new URLSearchParams(window.location.search);
+      const view = params.get('view') || 'home';
+      if (view === 'booking') {
+        document.getElementById('book-callback').scrollIntoView({ behavior: 'auto' });
+      } else if (view === 'success') {
+        const dt = businessDays[state.dayIndex];
+        showSuccess({
+          name: '',
+          email: '',
+          phone: '',
+          plan: state.plan,
+          billing: state.billing,
+          dayLabel: dt.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'short' }),
+          dayIso: dt.toISOString().slice(0, 10).replace(/-/g, ''),
+          windowLabel: state.windowSlot
+        });
+        document.getElementById('book-callback').scrollIntoView({ behavior: 'auto' });
+      }
+    })();
+  </script>
+</body>
+</html>
