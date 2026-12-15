@@ -1,1504 +1,1479 @@
 <!DOCTYPE html>
-<html lang="en-AU" data-palette="deep-ocean" data-theme="light">
+<html lang="en" data-library-palette="deep-ocean" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Corvane Pest Control — Perth Home Pest Control &amp; Termite Inspections</title>
-  <link rel="stylesheet" href="fonts/fonts.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Corvane Pest Control",
-    "areaServed": [
-      "Fremantle", "Subiaco", "Joondalup", "Midland", "Armadale",
-      "Rockingham", "Cottesloe", "Morley", "Canning Vale", "Nedlands",
-      "Victoria Park", "Scarborough", "Claremont", "Balcatta", "Kalamunda"
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Perth",
-      "addressRegion": "WA",
-      "addressCountry": "AU"
-    },
-    "openingHours": ["Mo-Fr 07:00-18:00", "Sa 08:00-14:00"]
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corvane Pest Control — Calm, clear pest control across Perth</title>
+<style>
+  :root {
+    --ice: #E0F7FF;
+    --sky: #7FD4F5;
+    --mid: #2A8FD8;
+    --royal: #1446A0;
+    --navy: #0A1A4A;
+    --white: #FFFFFF;
+    --dark: #0A0A0A;
+
+    --slab-royal: var(--royal);
+    --slab-mid: var(--mid);
+    --slab-sky: var(--sky);
+    --slab-navy: var(--navy);
+    --text-on-royal: var(--ice);
+    --text-on-mid: var(--navy);
+    --text-on-sky: var(--navy);
+    --text-on-navy: var(--ice);
   }
-  </script>
-  <style>
-    :root {
-      --ice: #E0F7FF;
-      --sky: #7FD4F5;
-      --mid: #2A8FD8;
-      --royal: #1446A0;
-      --navy: #0A1A4A;
-      --white: #FFFFFF;
-      --dark: #0A0A0A;
 
-      --slab-lead: var(--royal);
-      --slab-alt: var(--mid);
-      --slab-sky: var(--sky);
-      --slab-dark: var(--navy);
-      --text-on-lead: var(--ice);
-      --text-on-sky: var(--navy);
-      --text-on-mid: var(--navy);
-      --text-on-navy: var(--ice);
-      --card-bg: var(--ice);
-      --card-fg: var(--navy);
+  [data-theme="dark"] {
+    --slab-royal: var(--navy);
+    --slab-mid: var(--navy);
+    --slab-sky: var(--navy);
+    --text-on-mid: var(--ice);
+    --text-on-sky: var(--ice);
+  }
 
-      --font-display: 'Familjen Grotesk', sans-serif;
-      --font-body: 'IBM Plex Sans', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
+  *, *::before, *::after {
+    box-sizing: border-box;
+    border-radius: 0 !important;
+  }
 
-    html[data-theme="dark"] {
-      --slab-lead: var(--navy);
-      --slab-alt: var(--navy);
-      --slab-sky: var(--navy);
-      --text-on-lead: var(--ice);
-      --text-on-sky: var(--ice);
-      --text-on-mid: var(--ice);
-    }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--slab-royal);
+    color: var(--text-on-royal);
+    font-size: 18px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: 18px;
-      line-height: 1.55;
-      background: var(--slab-lead);
-      color: var(--text-on-lead);
-      overflow-x: hidden;
-    }
+  @media (max-width: 760px) {
+    html, body { font-size: 17px; }
+  }
 
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
-    input, textarea { font-family: inherit; }
+  a { color: inherit; }
 
-    :focus-visible {
-      outline: 3px solid var(--sky);
-      outline-offset: 2px;
-    }
-    .on-light :focus-visible,
-    .band-sky :focus-visible,
-    .band-mid :focus-visible {
-      outline-color: var(--navy);
-    }
+  :focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 2px;
+  }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-    }
+  .on-light :focus-visible,
+  .sheet :focus-visible,
+  .band-sky :focus-visible,
+  .band-mid :focus-visible {
+    outline-color: var(--navy);
+  }
 
-    /* Galvanised steel corrugated edge */
-    .galv-edge {
-      height: 2px;
-      width: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--sky) 0px,
-        var(--sky) 4px,
-        var(--navy) 4px,
-        var(--navy) 8px
-      );
-      border-top: 1px solid var(--sky);
-    }
+  /* Corrugated galvanised steel edge */
+  .corrugated-edge {
+    height: 6px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--sky) 0px,
+      var(--sky) 4px,
+      var(--navy) 4px,
+      var(--navy) 8px
+    );
+  }
 
-    /* Header */
-    .site-header {
-      background: var(--navy);
-      color: var(--ice);
-      position: sticky;
-      top: 0;
-      z-index: 60;
-    }
-    .header-inner {
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .wordmark {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 22px;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: nowrap;
-    }
-    .nav-links a, .nav-links button.nav-view-btn {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ice);
-      padding: 6px 2px;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      transition: border-color 160ms var(--ease), color 160ms var(--ease);
-    }
-    .nav-links a:hover, .nav-links button.nav-view-btn:hover,
-    .nav-links button.nav-view-btn[aria-current="page"] {
-      color: var(--sky);
-      border-bottom-color: var(--sky);
-    }
-    .theme-toggle {
-      width: 36px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--sky);
-      background: var(--royal);
-      color: var(--ice);
-      flex-shrink: 0;
-      transition: background 160ms var(--ease), transform 150ms var(--ease);
-    }
-    .theme-toggle:hover { background: var(--sky); color: var(--navy); }
+  /* Hand-drawn chalk divider */
+  .chalk-line {
+    height: 4px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0px,
+      currentColor 96px,
+      transparent 96px,
+      transparent 104px,
+      currentColor 104px,
+      currentColor 260px,
+      transparent 260px,
+      transparent 266px
+    );
+    margin-bottom: 24px;
+    opacity: 0.9;
+  }
 
-    /* Views */
-    .view-panel { display: none; }
-    .view-panel.active { display: block; }
+  /* Header */
+  .site-header {
+    background: var(--navy);
+    color: var(--ice);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
 
-    /* Hero */
-    .hero-slab {
-      background: var(--slab-lead);
-      color: var(--text-on-lead);
-      position: relative;
-      padding-bottom: 40px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 704px 1fr;
-      gap: 24px;
-      align-items: start;
-      min-height: 756px;
-    }
-    .hero-left {
-      padding-top: 24px;
-      padding-bottom: 24px;
-    }
-    .hero-h1 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 86px;
-      line-height: 84px;
-      letter-spacing: -0.02em;
-      margin: 0 0 24px 0;
-      color: var(--ice);
-    }
-    .picker-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 224px);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .picker-card {
-      position: relative;
-      height: 132px;
-      background: var(--ice);
-      color: var(--navy);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
-      transition: transform 160ms var(--ease), background 160ms var(--ease);
-    }
-    .picker-card:hover {
-      transform: rotate(-0.5deg) translateY(-2px);
-    }
-    .picker-card[aria-pressed="true"] {
-      background: var(--sky);
-      box-shadow: 8px 8px 0 0 var(--mid);
-    }
-    .picker-card-label {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 26px;
-      line-height: 1.05;
-    }
-    .picker-card svg {
-      width: 28px;
-      height: 28px;
-      stroke: var(--navy);
-      stroke-width: 2;
-      fill: none;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 240px;
-      height: 64px;
-      background: var(--sky);
-      color: var(--navy);
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 18px;
-      transition: transform 120ms var(--ease), box-shadow 150ms var(--ease);
-    }
-    .btn-primary:hover { box-shadow: 4px 4px 0 0 var(--mid); }
-    .btn-primary:active { transform: translateY(4px); }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 48px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
 
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 28px;
-      height: 64px;
-      border: 2px solid var(--ice);
-      color: var(--ice);
-      font-weight: 700;
-      font-size: 18px;
-      transition: background 150ms var(--ease), color 150ms var(--ease);
-    }
-    .btn-outline:hover { background: var(--ice); color: var(--navy); }
+  .wordmark {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
 
-    .hero-right {
-      position: relative;
-      display: flex;
-      justify-content: flex-end;
-    }
-    .hero-photo-wrap {
-      width: 480px;
-      height: 756px;
-      overflow: hidden;
-      background: var(--navy);
-      position: relative;
-    }
-    .hero-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 18% 74%;
-      display: block;
-    }
-    .hero-quote-tab {
-      position: absolute;
-      left: -144px;
-      bottom: 64px;
-      width: 240px;
-      height: 64px;
-      background: var(--sky);
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-      box-shadow: 6px 6px 0 0 var(--mid);
-      transition: transform 120ms var(--ease);
-    }
-    .hero-quote-tab:active { transform: translateY(4px); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
 
-    /* Band 2: How a visit works */
-    .band-sky {
-      background: var(--slab-sky);
-      color: var(--text-on-sky);
-      padding: 96px 0;
-    }
-    .section-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 56px;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin: 0 0 40px 0;
-    }
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      margin-bottom: 40px;
-    }
-    .step-num {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 176px;
-      line-height: 0.92;
-      letter-spacing: -0.03em;
-      margin-bottom: 12px;
-    }
-    .step-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 28px;
-      line-height: 1.15;
-      margin: 0 0 8px 0;
-    }
-    .chalk-svg {
-      width: 100%;
-      height: 10px;
-      display: block;
-    }
-    .chalk-path {
-      stroke: currentColor;
-      stroke-width: 4;
-      stroke-dasharray: 1280;
-      stroke-dashoffset: 1280;
-      fill: none;
-      transition: stroke-dashoffset 400ms var(--ease);
-    }
-    .chalk-path.drawn { stroke-dashoffset: 0; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+  }
 
-    /* Band 3: The pests accordion */
-    .band-royal {
-      background: var(--slab-lead);
-      color: var(--text-on-lead);
-      padding: 128px 0;
-    }
-    .job-sheet {
-      position: relative;
-      background: var(--ice);
-      color: var(--navy);
-      padding: 32px 40px;
-      clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
-    }
-    .job-sheet-ruled {
-      border-top: 1px solid var(--mid);
-      padding-top: 20px;
-      margin-top: 16px;
-    }
-    .ref-mono {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .acc-item {
-      border-bottom: 2px solid var(--sky);
-    }
-    .acc-trigger {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0;
-      text-align: left;
-      color: var(--ice);
-    }
-    .acc-trigger-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 28px;
-    }
-    .acc-panel {
-      display: none;
-      padding-bottom: 24px;
-    }
-    .acc-item.open .acc-panel { display: block; }
-    .sheet-3col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-    .sheet-3col h4 {
-      margin: 0 0 8px 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-    }
+  .nav-links a:hover {
+    border-bottom-color: var(--sky);
+  }
 
-    /* Not-sure helper */
-    .notsure-helper {
-      margin-top: 24px;
-      background: var(--ice);
-      color: var(--navy);
-      padding: 24px 28px;
-      border-left: 8px solid var(--sky);
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .chip-btn {
-      padding: 10px 18px;
-      background: var(--ice);
-      color: var(--navy);
-      border: 2px solid var(--royal);
-      font-weight: 600;
-      font-size: 16px;
-      transition: background 150ms var(--ease), color 150ms var(--ease);
-    }
-    .chip-btn[aria-pressed="true"] {
-      background: var(--sky);
-      border-color: var(--navy);
-      box-shadow: 4px 4px 0 0 var(--mid);
-    }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
-    /* Band 4: Termite inspection (#2A8FD8 — NEVER light text on #2A8FD8!) */
-    .band-mid {
-      background: var(--slab-alt);
-      color: var(--text-on-mid);
-      padding: 128px 0;
-      position: relative;
-    }
-    .insp-grid {
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 48px;
-      align-items: start;
-    }
-    .day-strip {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin: 24px 0 16px;
-    }
-    .day-btn {
-      min-width: 128px;
-      height: 52px;
-      background: var(--ice);
-      color: var(--navy);
-      border: 2px solid var(--navy);
-      font-weight: 700;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-    .day-btn[aria-pressed="true"] {
-      background: var(--sky);
-      box-shadow: 4px 4px 0 0 var(--navy);
-    }
-    .day-btn[disabled] {
-      background: var(--mid);
-      color: var(--navy);
-      opacity: 0.7;
-      cursor: not-allowed;
-      text-decoration: line-through;
-    }
-    .insp-photo-col {
-      position: relative;
-      margin-top: -192px; /* bleeds 64px off top of mid-blue slab */
-    }
-    .insp-photo-box {
-      width: 420px;
-      height: 560px;
-      overflow: hidden;
-      background: var(--navy);
-    }
-    .insp-photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 62% 70%;
-      display: block;
-    }
-    .insp-overlap-tag {
-      position: absolute;
-      left: -48px;
-      bottom: 32px;
-      width: 300px;
-      background: var(--navy);
-      color: var(--ice);
-      padding: 16px 20px;
-    }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--sky);
+    background: var(--navy);
+    color: var(--sky);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-    /* Band 5: Quote builder */
-    .quote-layout {
-      display: grid;
-      grid-template-columns: 880px 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-    .step-summary-col {
-      background: var(--navy);
-      color: var(--ice);
-      border-top: 4px solid var(--sky);
-      padding: 32px 28px;
-      position: sticky;
-      top: 96px;
-    }
-    .styled-input {
-      width: 100%;
-      height: 52px;
-      background: var(--ice);
-      color: var(--navy);
-      border: 2px solid var(--royal);
-      padding: 0 16px;
-      font-size: 18px;
-    }
-    .suggest-list {
-      margin-top: 6px;
-      border: 2px solid var(--royal);
-      background: var(--ice);
-      color: var(--navy);
-      display: none;
-    }
-    .suggest-list.open { display: block; }
-    .suggest-item {
-      width: 100%;
-      text-align: left;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--mid);
-      font-size: 16px;
-      color: var(--navy);
-    }
-    .suggest-item:hover { background: var(--sky); }
-    .field-error {
-      display: none;
-      margin-top: 6px;
-      font-weight: 700;
-      color: var(--navy);
-      border-bottom: 3px solid var(--navy);
-      padding-bottom: 2px;
-    }
-    .field-error.show { display: inline-block; }
+  .icon-btn:hover {
+    background: var(--sky);
+    color: var(--navy);
+  }
 
-    /* Band 6: Prepare for your visit */
-    .prep-feature {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      margin-bottom: 48px;
-    }
-    .prep-photo-box {
-      width: 640px;
-      height: 480px;
-      overflow: hidden;
-      background: var(--navy);
-    }
-    .prep-photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 70%;
-      display: block;
-    }
-    .prep-overlap-card {
-      width: 400px;
-      min-height: 260px;
-      background: var(--ice);
-      color: var(--navy);
-      padding: 24px 28px;
-      margin-left: -80px;
-      margin-bottom: 32px;
-      transform: rotate(1deg);
-      border: 1px solid var(--mid);
-      position: relative;
-      z-index: 4;
-    }
-    .prep-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .prep-mini-card {
-      background: var(--ice);
-      color: var(--navy);
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
+  .mobile-menu-btn {
+    display: none;
+    height: 44px;
+    padding: 0 14px;
+    background: var(--sky);
+    color: var(--navy);
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
 
-    /* Band 7: Service area */
-    .suburb-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      margin: 20px 0 32px;
-    }
-    .suburb-links a {
-      color: var(--sky);
-      font-weight: 600;
-      border-bottom: 2px solid transparent;
-    }
-    .suburb-links a:hover { border-bottom-color: var(--sky); }
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    padding: 0 24px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+  }
 
-    /* Footer */
-    .site-footer {
-      background: var(--navy);
-      color: var(--ice);
-      padding-bottom: 104px;
-    }
-    .footer-inner {
-      padding: 48px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+  .btn:active {
+    transform: translateY(2px);
+  }
 
-    /* Pinned 72px Office Drawer + Wow moment */
-    .office-drawer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 72px;
-      background: var(--navy);
-      color: var(--ice);
-      border-top: 2px solid var(--sky);
-      z-index: 80;
-      transition: height 220ms var(--ease);
-      overflow: hidden;
-    }
-    .office-drawer.expanded { height: 240px; }
-    .office-drawer-bar {
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .office-rows {
-      max-height: 152px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-bottom: 16px;
-    }
-    .office-row-item {
-      background: var(--ice);
-      color: var(--navy);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 15px;
-      animation: slideInTop 220ms var(--ease);
-    }
-    @keyframes slideInTop {
-      from { opacity: 0; transform: translateY(-12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .status-chip {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 10px;
-      background: var(--sky);
-      color: var(--navy);
-    }
-    .status-chip.called { background: var(--ice); border: 2px solid var(--royal); color: var(--navy); }
-    .status-chip.booked { background: var(--royal); color: var(--ice); }
-    .status-chip.lost { background: var(--ice); border: 2px solid var(--mid); color: var(--navy); }
+  .btn-primary {
+    background: var(--sky);
+    color: var(--navy);
+    border-color: var(--navy);
+  }
 
-    .pulse-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      background: var(--sky);
-      border-radius: 50%;
-      margin-right: 8px;
-    }
-    .pulse-dot.ping {
-      animation: pulseOnce 600ms ease-out 2;
-    }
-    @keyframes pulseOnce {
-      0% { box-shadow: 0 0 0 0 var(--sky); }
-      100% { box-shadow: 0 0 0 12px transparent; }
-    }
+  .btn-primary:hover {
+    background: var(--ice);
+  }
 
-    /* Flying job sheet */
-    .flying-sheet {
-      position: fixed;
-      width: 240px;
-      height: 96px;
-      background: var(--ice);
-      color: var(--navy);
-      padding: 12px 16px;
-      border: 2px solid var(--sky);
-      z-index: 120;
-      pointer-events: none;
-      font-size: 14px;
-    }
+  .btn-outline-light {
+    background: transparent;
+    color: var(--ice);
+    border-color: var(--ice);
+  }
 
-    /* Modals (Call sheet & Print sheet) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 26, 74, 0.86);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 140;
-      padding: 24px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%;
-      max-width: 560px;
-      background: var(--ice);
-      color: var(--navy);
-      padding: 32px;
-    }
+  .btn-outline-light:hover {
+    background: var(--ice);
+    color: var(--navy);
+  }
 
-    /* Potential Frame A: inspection in layers */
-    .pot-a-wrap {
-      background: var(--navy);
-      color: var(--ice);
-      min-height: calc(100vh - 74px);
-      padding: 48px 0 96px;
-    }
-    .pot-a-grid {
-      display: grid;
-      grid-template-columns: 380px 1fr 360px;
-      gap: 24px;
-      align-items: center;
-    }
-    .iso-scene {
-      position: relative;
-      height: 580px;
-      background: var(--navy);
-    }
-    .iso-plane {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 340px;
-      border: 2px solid var(--ice);
-      transition: transform 350ms var(--ease);
-    }
-    .iso-roof { top: 40px; height: 120px; background: var(--mid); color: var(--navy); padding: 14px; font-weight: 700; }
-    .iso-walls { top: 190px; height: 220px; background: var(--royal); color: var(--ice); padding: 14px; font-weight: 700; }
-    .iso-subfloor { top: 440px; height: 80px; background: var(--sky); color: var(--navy); padding: 14px; font-weight: 700; }
-    .iso-scene.opened .iso-roof { transform: translate(-50%, -28px); }
-    .iso-scene.opened .iso-subfloor { transform: translate(-50%, 28px); }
-    .pot-a-sheet {
-      position: absolute;
-      width: 220px;
-      background: var(--ice);
-      color: var(--navy);
-      padding: 12px 14px;
-      font-size: 14px;
-      border-left: 6px solid var(--mid);
-    }
+  .btn-outline-navy {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--navy);
+  }
 
-    /* Potential Frame B: Office dashboard */
-    .pot-b-grid {
-      display: grid;
-      grid-template-columns: 1fr 440px;
-      min-height: 760px;
-    }
+  .btn-outline-navy:hover {
+    background: var(--navy);
+    color: var(--ice);
+  }
 
-    /* Mobile sticky bar */
-    .mobile-sticky {
-      display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 68px;
-      background: var(--navy);
-      border-top: 2px solid var(--sky);
-      padding: 10px 16px;
-      gap: 12px;
-      z-index: 90;
-    }
+  /* Mid-blue strip */
+  .where-strip {
+    background: var(--slab-mid);
+    color: var(--text-on-mid);
+    border-bottom: 2px solid var(--navy);
+  }
 
-    @media (max-width: 1120px) {
-      .hero-grid { grid-template-columns: 1fr; min-height: auto; }
-      .hero-right { justify-content: flex-start; }
-      .hero-photo-wrap { width: 100%; max-width: 640px; height: 360px; }
-      .hero-quote-tab { left: 24px; bottom: 24px; }
-      .quote-layout { grid-template-columns: 1fr; }
-      .insp-grid { grid-template-columns: 1fr; }
-      .insp-photo-col { margin-top: 0; }
-      .insp-overlap-tag { left: 16px; }
-      .pot-a-grid { grid-template-columns: 1fr; }
-      .pot-b-grid { grid-template-columns: 1fr; }
-    }
+  .where-strip-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 700;
+  }
 
-    @media (max-width: 760px) {
-      body { font-size: 17px; }
-      .nav-links a { display: none; }
-      .hero-h1 { font-size: 52px; line-height: 54px; }
-      .picker-grid { grid-template-columns: repeat(2, 1fr); }
-      .picker-card { height: 112px; }
-      .picker-card-label { font-size: 22px; }
-      .hero-photo-wrap {
-        width: 100vw;
-        margin-left: -24px;
-        margin-right: -24px;
-        height: 220px;
-        max-width: none;
-      }
-      .hero-quote-tab { display: none; }
-      .steps-grid { grid-template-columns: 1fr; }
-      .step-num { font-size: 112px; }
-      .sheet-3col { grid-template-columns: 1fr; }
-      .insp-photo-box { width: 100%; height: auto; aspect-ratio: 4 / 3; }
-      .prep-feature { flex-direction: column; align-items: stretch; }
-      .prep-photo-box { width: 100%; height: auto; aspect-ratio: 4 / 3; }
-      .prep-overlap-card { width: auto; margin: -32px 16px 0; transform: none; }
-      .prep-cards-grid { grid-template-columns: 1fr; }
-      .office-drawer { display: none; }
-      .mobile-sticky { display: flex; }
-      .band-royal, .band-mid { padding: 72px 0; }
-      .band-sky { padding: 72px 0; }
-      .site-footer { padding-bottom: 92px; }
-    }
+  /* Hero */
+  .hero {
+    background: var(--slab-royal);
+    color: var(--text-on-royal);
+    position: relative;
+  }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+  .hero-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    min-height: 620px;
+  }
+
+  .hero-left {
+    padding: 48px 32px 48px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(32px, 3.8vw, 54px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ice);
+    max-width: 780px;
+  }
+
+  /* 9-card Pest Picker */
+  .picker-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 820px;
+  }
+
+  .picker-card {
+    position: relative;
+    background: var(--ice);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 14px;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+  }
+
+  .picker-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .picker-card.is-selected {
+    background: var(--sky);
+    box-shadow: 8px 8px 0 0 var(--mid);
+  }
+
+  .picker-card svg {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .picker-label {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-lede {
+    margin: 0;
+    max-width: 520px;
+    font-size: 18px;
+    color: var(--ice);
+  }
+
+  .hero-right {
+    position: relative;
+    min-height: 620px;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0% 70%;
+    display: block;
+  }
+
+  .quote-tab {
+    position: absolute;
+    left: -76px;
+    bottom: 32px;
+    z-index: 5;
+    box-shadow: 8px 8px 0 0 var(--mid);
+  }
+
+  /* Bands */
+  .band {
+    padding: 64px 48px 72px;
+  }
+
+  .band-inner {
+    max-width: 1344px;
+    margin: 0 auto;
+  }
+
+  .band-sky {
+    background: var(--slab-sky);
+    color: var(--text-on-sky);
+  }
+
+  .band-royal {
+    background: var(--slab-royal);
+    color: var(--text-on-royal);
+  }
+
+  .band-mid {
+    background: var(--slab-mid);
+    color: var(--text-on-mid);
+  }
+
+  .band h2 {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 2.8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* 4 steps */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .step-num {
+    font-size: 72px;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .step-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .step-desc {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  /* Job sheet with punched corner */
+  .sheet {
+    position: relative;
+    background: var(--ice);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 28px 36px 32px 54px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(42, 143, 216, 0.14) 31px,
+      rgba(42, 143, 216, 0.14) 32px
+    );
+  }
+
+  .sheet::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50% !important;
+    background: var(--punch-bg, var(--royal));
+    border: 2px solid var(--navy);
+  }
+
+  .sheet-royal { --punch-bg: var(--slab-royal); }
+  .sheet-mid { --punch-bg: var(--slab-mid); }
+
+  /* Accordion */
+  .accordion-list {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .acc-item {
+    border-bottom: 2px solid var(--sky);
+  }
+
+  .acc-trigger {
+    width: 100%;
+    background: transparent;
+    color: var(--ice);
+    border: none;
+    padding: 18px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .acc-trigger span.acc-action {
+    font-size: 14px;
+    color: var(--sky);
+  }
+
+  .acc-panel {
+    display: none;
+    padding-bottom: 20px;
+  }
+
+  .acc-item.is-open .acc-panel {
+    display: block;
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .sheet-ref {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border: 1px solid var(--navy);
+  }
+
+  .sheet-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .sheet-cols h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  .sheet-cols p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  /* Termite inspection */
+  .termite-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .day-strip {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin: 20px 0 24px;
+  }
+
+  .day-tile {
+    min-width: 170px;
+    background: var(--ice);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 14px 16px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .day-tile.is-selected {
+    background: var(--sky);
+    box-shadow: 6px 6px 0 0 var(--navy);
+  }
+
+  .day-tile.is-full {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .insp-photo-wrap {
+    position: relative;
+    margin-top: -88px;
+  }
+
+  .insp-photo {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    object-position: 65% 70%;
+    border: 2px solid var(--navy);
+    display: block;
+  }
+
+  .insp-label {
+    background: var(--navy);
+    color: var(--ice);
+    display: inline-block;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: -20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Quote builder */
+  .quote-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    margin-top: 24px;
+    border: 2px solid var(--sky);
+  }
+
+  .quote-summary {
+    background: var(--navy);
+    color: var(--ice);
+    padding: 32px 28px;
+    border-left: 3px solid var(--sky);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 20px;
+  }
+
+  .chip {
+    background: var(--ice);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .chip.is-selected {
+    background: var(--sky);
+    box-shadow: 4px 4px 0 0 var(--mid);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .text-input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 2px solid var(--navy);
+    background: var(--white);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .suggest-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .error-note {
+    display: none;
+    color: var(--navy);
+    font-weight: 700;
+    border-bottom: 3px solid var(--navy);
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+  }
+
+  /* Prepare */
+  .prepare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 36px;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  .kitchen-photo {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    object-position: 50% 70%;
+    border: 2px solid var(--navy);
+    display: block;
+  }
+
+  .prep-sheets-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  /* Footer + Pinned Office Drawer */
+  .site-footer {
+    background: var(--navy);
+    color: var(--ice);
+    padding-bottom: 68px;
+  }
+
+  .footer-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 36px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .office-drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--navy);
+    color: var(--ice);
+    border-top: 3px solid var(--sky);
+    z-index: 60;
+  }
+
+  .office-drawer-bar {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .office-drawer-panel {
+    display: none;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 48px 28px;
+    max-height: 62vh;
+    overflow-y: auto;
+    border-top: 1px solid rgba(127, 212, 245, 0.35);
+  }
+
+  .office-drawer.is-open .office-drawer-panel {
+    display: block;
+  }
+
+  .inbox-row {
+    background: var(--ice);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .inbox-row.is-new {
+    background: var(--sky);
+  }
+
+  .status-badge {
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 2px solid var(--navy);
+    background: var(--ice);
+    color: var(--navy);
+  }
+
+  .status-badge.status-new { background: var(--sky); }
+  .status-badge.status-booked { background: var(--royal); color: var(--ice); }
+  .status-badge.status-lost { border-color: var(--mid); }
+
+  .track-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--sky);
+    margin-right: 8px;
+  }
+
+  @keyframes pulseDot {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.7); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .track-dot.is-pulsing {
+    animation: pulseDot 0.6s ease 2;
+  }
+
+  /* Flying ticket */
+  .flying-ticket {
+    position: fixed;
+    width: 200px;
+    padding: 12px;
+    background: var(--ice);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    font-weight: 700;
+    font-size: 13px;
+    z-index: 90;
+    pointer-events: none;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  }
+
+  /* Call modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 26, 74, 0.78);
+    z-index: 80;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.is-open { display: flex; }
+
+  /* Standalone potential screens (hidden unless selected by URL) */
+  .screen-view { display: block; }
+  .screen-view[hidden] { display: none; }
+
+  /* Mobile sticky bar */
+  .mobile-sticky {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--navy);
+    border-top: 2px solid var(--sky);
+    padding: 10px 16px;
+    gap: 10px;
+    z-index: 70;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-right { min-height: 280px; }
+    .quote-tab { position: static; margin-top: 12px; }
+    .termite-grid, .quote-layout, .prepare-grid { grid-template-columns: 1fr; }
+    .insp-photo-wrap { margin-top: 0; }
+    .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sheet-cols { grid-template-columns: 1fr; }
+    .prep-sheets-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 760px) {
+    .header-inner, .where-strip-inner, .band, .footer-inner, .office-drawer-bar, .office-drawer-panel {
+      padding-left: 20px;
+      padding-right: 20px;
     }
-  </style>
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: inline-flex; align-items: center; }
+    .hero-left { padding: 28px 20px; }
+    .picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps-grid, .prep-sheets-row { grid-template-columns: 1fr; }
+    .office-drawer { bottom: 76px; }
+    .mobile-sticky { display: flex; }
+    .mobile-sticky .btn { flex: 1; }
+    .site-footer { padding-bottom: 140px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="wordmark" data-view-jump="site">Corvane Pest Control</a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#the-pests" data-view-jump="site">The pests</a>
-        <a href="#how-it-works" data-view-jump="site">How a visit works</a>
-        <a href="#termite-inspection" data-view-jump="site">Termites</a>
-        <a href="#quote-builder" data-view-jump="site">Get a quote</a>
-        <a href="#prepare" data-view-jump="site">Prepare</a>
-        <a href="#service-area" data-view-jump="site">Service area</a>
-        <button type="button" class="nav-view-btn" data-view="site" aria-current="page">Site</button>
-        <button type="button" class="nav-view-btn" data-view="office">Office</button>
-        <button type="button" class="nav-view-btn" data-view="potential-a">Layers</button>
-        <button type="button" class="nav-view-btn" data-view="potential-b">Dashboard</button>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
-      </nav>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="wordmark" data-nav="home">Corvane Pest Control</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#pests">Pests</a>
+      <a href="#termite-inspection">Termite inspection</a>
+      <a href="#prepare">Prepare</a>
+      <a href="#where-we-work">Where we work</a>
+      <a href="#office" id="navOfficeLink">Office</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
     </div>
-    <div class="galv-edge" aria-hidden="true"></div>
-  </header>
-
-  <!-- VIEW 1: MAIN SITE -->
-  <main id="view-site" class="view-panel active">
-    <section id="top" class="hero-slab">
-      <div class="container hero-grid">
-        <div class="hero-left">
-          <h1 class="hero-h1">Tell us what you found.<br />See what happens next.</h1>
-          <div class="picker-grid" id="pickerGrid" role="group" aria-label="What did you find?"></div>
-          <div class="hero-actions">
-            <a href="#quote-builder" class="btn-primary" id="heroQuoteBtn" data-track="quote_start">Get a quote</a>
-            <button type="button" class="btn-outline" id="heroCallBtn" data-track="call_click">Call now</button>
-          </div>
-        </div>
-        <div class="hero-right">
-          <div class="hero-photo-wrap">
-            <img src="images/pest-hero.jpg" alt="White brick house with a technician's open tool case and torch on the front step" />
-          </div>
-          <a href="#quote-builder" class="hero-quote-tab" data-track="quote_start">Get a quote</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="how-it-works" class="band-sky on-light">
-      <div class="container">
-        <h2 class="section-title">How a visit works</h2>
-        <div class="steps-grid">
-          <div>
-            <div class="step-num">01</div>
-            <h3 class="step-title">Tell us what you saw</h3>
-            <p>Pick the pest or describe the sign in under a minute.</p>
-          </div>
-          <div>
-            <div class="step-num">02</div>
-            <h3 class="step-title">Confirm suburb &amp; time</h3>
-            <p>Choose a two-hour arrival window that suits your week.</p>
-          </div>
-          <div>
-            <div class="step-num">03</div>
-            <h3 class="step-title">Measured inspection</h3>
-            <p>The technician checks access points, moisture and harbourage.</p>
-          </div>
-          <div>
-            <div class="step-num">04</div>
-            <h3 class="step-title">Clear written report</h3>
-            <p>You get plain notes on what was found and what comes next.</p>
-          </div>
-        </div>
-        <svg class="chalk-svg" viewBox="0 0 1280 10" preserveAspectRatio="none" aria-hidden="true">
-          <path class="chalk-path" id="chalkLine" d="M0 5 Q 320 2, 640 6 T 1280 4" stroke-dasharray="14 6 38 4" />
-        </svg>
-      </div>
-    </section>
-
-    <section id="the-pests" class="band-royal">
-      <div class="container">
-        <h2 class="section-title">The pests</h2>
-        <div id="pestAccordion"></div>
-        <div id="notSureHelper" class="notsure-helper" hidden>
-          <span class="ref-mono">HELPER // CPC-09</span>
-          <h3 style="margin:6px 0 8px;font-family:var(--font-display);font-size:26px;">Not sure what left the sign?</h3>
-          <p style="margin:0;">Answer three quick questions and we will pre-fill your quote notes.</p>
-          <div style="margin-top:14px;">
-            <strong>1. Where did you notice it?</strong>
-            <div class="chip-row" data-q="where">
-              <button type="button" class="chip-btn" aria-pressed="true">Kitchen / wet area</button>
-              <button type="button" class="chip-btn" aria-pressed="false">Skirting / wall</button>
-              <button type="button" class="chip-btn" aria-pressed="false">Roof void / eaves</button>
-              <button type="button" class="chip-btn" aria-pressed="false">Bedroom / rug</button>
-            </div>
-          </div>
-          <div style="margin-top:14px;">
-            <strong>2. What did you see?</strong>
-            <div class="chip-row" data-q="sign">
-              <button type="button" class="chip-btn" aria-pressed="true">Droppings or marks</button>
-              <button type="button" class="chip-btn" aria-pressed="false">Mud trail or dust</button>
-              <button type="button" class="chip-btn" aria-pressed="false">Scratching / movement</button>
-            </div>
-          </div>
-          <div style="margin-top:14px;">
-            <strong>3. Time of day?</strong>
-            <div class="chip-row" data-q="time">
-              <button type="button" class="chip-btn" aria-pressed="true">Night / lights off</button>
-              <button type="button" class="chip-btn" aria-pressed="false">Daylight</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="termite-inspection" class="band-mid on-light">
-      <div class="container insp-grid">
-        <div>
-          <h2 class="section-title">Termite inspection</h2>
-          <p>Two-hour arrival windows across Perth. Final price confirmed after the technician sees the property — <strong>Get a quote</strong>.</p>
-          <div class="day-strip" id="dayStrip" role="group" aria-label="Inspection days"></div>
-          <div class="chip-row" id="windowStrip" role="group" aria-label="Arrival windows"></div>
-          <div style="margin-top:24px;">
-            <button type="button" class="btn-primary" id="bookInspectionBtn" data-track="inspection_book" style="background:var(--navy);color:var(--ice);">Book inspection window</button>
-          </div>
-          <div class="job-sheet" style="margin-top:28px;">
-            <span class="ref-mono">REF // INS-02</span>
-            <h3 style="margin:6px 0 10px;font-family:var(--font-display);font-size:24px;">What the inspector checks &amp; written report</h3>
-            <p style="margin:0 0 10px;">Clear access to the roof void and subfloor, skirting boards, wet areas and external brick piers. You receive a plain-language written report with moisture readings.</p>
-            <p style="margin:0;"><strong>Inspection fee:</strong> Get a quote · Fees on request.</p>
-          </div>
-        </div>
-        <div class="insp-photo-col">
-          <div class="insp-photo-box">
-            <img src="images/pest-inspection.jpg" alt="Torch light along a skirting board beside a moisture meter" />
-          </div>
-          <div class="insp-overlap-tag">
-            <div class="ref-mono" style="color:var(--sky);font-size:14px;">REF // INS-01</div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:20px;">What the inspector checks</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="quote-builder" class="band-royal">
-      <div class="container">
-        <h2 class="section-title">Build your quote</h2>
-        <div class="quote-layout">
-          <form class="job-sheet" id="quoteForm" novalidate>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="ref-mono" id="quoteStepLabel">STEP 1 OF 3 // DETAILS</span>
-              <span class="ref-mono">REF // QTE-2026</span>
-            </div>
-            <div class="job-sheet-ruled">
-              <div id="qStep1">
-                <h3 style="margin:0 0 12px;font-family:var(--font-display);font-size:28px;">What you found &amp; property type</h3>
-                <p id="quotePestPrompt" style="margin:0 0 14px;">Selected pest: <strong>Termites</strong> — tell us if you have roof void or subfloor access.</p>
-                <div class="chip-row" id="propTypeChips">
-                  <button type="button" class="chip-btn" aria-pressed="true">House</button>
-                  <button type="button" class="chip-btn" aria-pressed="false">Unit / Townhouse</button>
-                  <button type="button" class="chip-btn" aria-pressed="false">Rental / Managed</button>
-                </div>
-              </div>
-              <div id="qStep2" style="margin-top:24px;">
-                <h3 style="margin:0 0 12px;font-family:var(--font-display);font-size:28px;">Suburb &amp; access notes</h3>
-                <input type="text" class="styled-input" id="quoteSuburbInput" placeholder="Type Perth suburb (e.g. Fremantle 6160)" autocomplete="off" />
-                <div class="suggest-list" id="quoteSuggestList"></div>
-                <div class="field-error" id="quoteSuburbError">Please enter a Perth suburb and 4-digit postcode.</div>
-                <div class="chip-row" id="urgencyChips" style="margin-top:14px;">
-                  <button type="button" class="chip-btn" aria-pressed="true">Today if possible</button>
-                  <button type="button" class="chip-btn" aria-pressed="false">This week</button>
-                  <button type="button" class="chip-btn" aria-pressed="false">Just planning</button>
-                </div>
-              </div>
-              <div id="qStep3" style="margin-top:24px;">
-                <p style="margin:0 0 16px;"><strong>Get a quote</strong> · Final price confirmed after the technician sees the property.</p>
-                <button type="submit" class="btn-primary" id="quoteSubmitBtn" data-track="quote_submit">Get a quote</button>
-              </div>
-            </div>
-          </form>
-          <aside class="step-summary-col" aria-label="Quote step summary">
-            <div class="ref-mono" style="color:var(--sky);margin-bottom:12px;">JOB SUMMARY</div>
-            <p style="margin:0 0 8px;">Pest: <strong id="sumPest">Termites</strong></p>
-            <p style="margin:0 0 8px;">Property: <strong id="sumProp">House</strong></p>
-            <p style="margin:0 0 8px;">Suburb: <strong id="sumSuburb">Fremantle 6160</strong></p>
-            <p style="margin:0 0 16px;">Urgency: <strong id="sumUrgency">Today if possible</strong></p>
-            <p style="margin:0;color:var(--sky);font-size:15px;">Fee: Get a quote</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="prepare" class="band-mid on-light">
-      <div class="container">
-        <h2 class="section-title">Prepare for your visit</h2>
-        <div class="prep-feature">
-          <div class="prep-photo-box">
-            <img src="images/pest-kitchen.jpg" alt="Tidy kitchen bench with a cloth over the tap and a clipboard" />
-          </div>
-          <div class="prep-overlap-card">
-            <div class="ref-mono" style="color:var(--royal);font-size:14px;margin-bottom:6px;">REF // PREP-03</div>
-            <h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:24px;">Cockroaches: clear under the sink</h3>
-            <p style="margin:0;">Empty the cupboard under the kitchen sink, wipe benchtops dry and leave fridge kickboards accessible before the technician arrives.</p>
-          </div>
-        </div>
-        <div class="prep-cards-grid" id="prepGrid"></div>
-      </div>
-    </section>
-
-    <section id="service-area" class="band-royal">
-      <div class="container">
-        <h2 class="section-title">Service area &amp; contact</h2>
-        <p style="max-width:680px;margin:0 0 18px;">Check your Perth suburb and four-digit postcode. If you are outside our metro run, we will tell you straight away.</p>
-        <div style="display:flex;gap:12px;max-width:620px;flex-wrap:wrap;">
-          <input type="text" class="styled-input" id="areaInput" placeholder="Suburb or 4-digit postcode" style="flex:1;min-width:240px;" />
-          <button type="button" class="btn-primary" id="areaCheckBtn" style="width:180px;height:52px;" data-track="suburb_check">Check suburb</button>
-        </div>
-        <p id="areaResult" style="margin-top:14px;font-weight:600;color:var(--sky);"></p>
-        <div class="suburb-links" aria-label="Where we work">
-          <a href="#quote-builder">Fremantle</a>
-          <a href="#quote-builder">Subiaco</a>
-          <a href="#quote-builder">Joondalup</a>
-          <a href="#quote-builder">Midland</a>
-          <a href="#quote-builder">Armadale</a>
-          <a href="#quote-builder">Rockingham</a>
-          <a href="#quote-builder">Cottesloe</a>
-          <a href="#quote-builder">Morley</a>
-          <a href="#quote-builder">Canning Vale</a>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="galv-edge" aria-hidden="true"></div>
-      <div class="container footer-inner">
-        <div class="wordmark">Corvane Pest Control</div>
-        <p style="margin:0;">Australia · Mon–Fri 7:00 am – 6:00 pm · Sat 8:00 am – 2:00 pm</p>
-        <p style="margin:0;color:var(--sky);font-size:15px;">The look and the features can all change to suit you.</p>
-      </div>
-    </footer>
-  </main>
-
-  <!-- VIEW 2: OFFICE -->
-  <section id="view-office" class="view-panel">
-    <div class="band-royal" style="min-height:calc(100vh - 74px);padding:48px 0 96px;">
-      <div class="container">
-        <h2 class="section-title">Office — Enquiries &amp; tracking</h2>
-        <div id="officeFullRows" style="display:flex;flex-direction:column;gap:12px;"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 3: POTENTIAL FRAME A -->
-  <section id="view-potential-a" class="view-panel pot-a-wrap">
-    <div class="container pot-a-grid">
-      <div>
-        <span class="ref-mono" style="color:var(--sky);">POTENTIAL // FRAME A</span>
-        <h2 style="font-family:var(--font-display);font-size:76px;line-height:0.96;margin:12px 0 24px;">Every layer<br />checked.</h2>
-        <p style="margin:0 0 24px;">Inspection fee: Get a quote. Clear access to the roof void and subfloor.</p>
-        <button type="button" class="btn-primary" id="toggleLayersBtn">Toggle cut-away</button>
-      </div>
-      <div class="iso-scene opened" id="isoScene">
-        <div class="iso-plane iso-roof">Roof void plane</div>
-        <div class="iso-plane iso-walls">External &amp; skirting walls</div>
-        <div class="iso-plane iso-subfloor">Subfloor piers</div>
-        <div class="pot-a-sheet" style="top:16px;left:0;"><strong>Roof void</strong><br />What the inspector checks</div>
-        <div class="pot-a-sheet" style="top:210px;right:0;"><strong>Skirting</strong><br />Moisture meter &amp; torch</div>
-        <div class="pot-a-sheet" style="bottom:36px;left:0;"><strong>Subfloor</strong><br />Clear access to subfloor</div>
-      </div>
-      <div style="height:560px;overflow:hidden;">
-        <img src="images/pest-inspection.jpg" alt="Torch light along a skirting board beside a moisture meter" style="width:100%;height:100%;object-fit:cover;object-position:65% 70%;" />
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 4: POTENTIAL FRAME B -->
-  <section id="view-potential-b" class="view-panel">
-    <div class="pot-b-grid">
-      <div class="band-royal" style="padding:48px 40px;">
-        <h2 class="section-title" style="font-size:44px;">Enquiries inbox</h2>
-        <div id="potBInbox" style="display:flex;flex-direction:column;gap:12px;"></div>
-      </div>
-      <div style="background:var(--navy);color:var(--ice);padding:48px 36px;">
-        <h3 style="font-family:var(--font-display);font-size:32px;margin:0 0 16px;">Live tracking</h3>
-        <div id="potBTrack" class="ref-mono" style="font-size:15px;color:var(--sky);display:flex;flex-direction:column;gap:8px;margin-bottom:24px;"></div>
-        <img src="images/pest-kitchen.jpg" alt="Tidy kitchen bench with a cloth over the tap and a clipboard" style="width:240px;height:180px;object-fit:cover;object-position:50% 70%;" />
-      </div>
-    </div>
-    <div class="band-mid on-light" style="padding:36px 40px;">
-      <div class="container">
-        <strong>Today's inspection windows:</strong> 8:00–10:00 am (Booked) · 10:00 am–12:00 pm (Open) · 1:00–3:00 pm (Open)
-      </div>
-    </div>
-  </section>
-
-  <!-- Pinned 72px Office Drawer -->
-  <aside class="office-drawer" id="officeDrawer" aria-label="Office live drawer">
-    <div class="container">
-      <div class="office-drawer-bar">
-        <div>
-          <span class="pulse-dot" id="drawerDot"></span>
-          <span class="ref-mono">Office</span>
-          <span style="margin-left:12px;font-size:15px;color:var(--sky);" id="drawerHint">Live enquiries &amp; tracking</span>
-        </div>
-        <button type="button" class="chip-btn" id="drawerToggleBtn" style="padding:6px 14px;font-size:14px;">Expand</button>
-      </div>
-      <div class="office-rows" id="drawerRows"></div>
-    </div>
-  </aside>
-
-  <!-- Mobile Sticky Bar -->
-  <div class="mobile-sticky">
-    <button type="button" class="btn-outline" id="mobileCallBtn" style="flex:1;height:48px;" data-track="call_click">Call now</button>
-    <a href="#quote-builder" class="btn-primary" style="flex:1;height:48px;" data-track="quote_start">Get a quote</a>
   </div>
+  <div class="corrugated-edge" aria-hidden="true"></div>
+</header>
 
-  <!-- Call Sheet Modal -->
-  <div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callModalTitle">
-    <div class="modal-card">
-      <span class="ref-mono">CALL LOGGED // CALL_CLICK</span>
-      <h3 id="callModalTitle" style="font-family:var(--font-display);font-size:28px;margin:8px 0 12px;">Request a call back</h3>
-      <p style="margin:0 0 16px;">Leave your preferred time and suburb. A Perth technician will call you back during opening hours.</p>
-      <button type="button" class="btn-primary" id="closeCallModal" style="width:180px;height:48px;">Close</button>
+<main id="screen-main" class="screen-view">
+  <div class="where-strip" id="where-we-work-bar">
+    <div class="where-strip-inner">
+      <span>Where we work: Perth metropolitan suburbs across Western Australia</span>
+      <a href="#where-we-work">Check your suburb →</a>
     </div>
   </div>
 
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    const PESTS = [
-      { name: 'Termites', ref: 'CPC-01', means: 'Mud leads on brick piers or hollow skirting point to active foraging.', hour: 'Do keep the area undisturbed. Do not spray or break open mud tubes.', check: 'Subfloor piers, skirting moisture readings, roof void timbers and wet areas.', prompt: 'roof void or subfloor access?', icon: '<path d="M2 22h24M2 14h24M6 4v10"/>' },
-      { name: 'Rodents', ref: 'CPC-02', means: 'Scratching in the roof void or droppings behind pantry shelves.', hour: 'Do store dry food in sealed tubs. Do not block wall cavities before inspection.', check: 'Roof void, subfloor vents, eaves and kitchen kickboards.', prompt: 'roof void or pantry access?', icon: '<path d="M2 10h24M2 20h24M6 12v8M20 12v8"/>' },
-      { name: 'Cockroaches', ref: 'CPC-03', means: 'Warmth and moisture under sinks, dishwashers or bathroom vanities.', hour: 'Do wipe counters dry tonight. Do not bomb the room with aerosol foggers.', check: 'Under-sink plumbing, fridge motor cavity and bathroom tile edges.', prompt: 'kitchen or bathroom?', icon: '<path d="M4 14h20M6 16h16v8H6zM13 6v8M13 6h6"/>' },
-      { name: 'Ants', ref: 'CPC-04', means: 'Foraging trails following moisture or food scent along door sills.', hour: 'Do note where the trail enters. Do not wash trails with harsh bleach.', check: 'Door sills, weep holes, garden beds against slab and wet areas.', prompt: 'indoor sill or outdoor slab?', icon: '<path d="M2 22h24M6 4v18M20 4v18M6 4h14"/>' },
-      { name: 'Spiders', ref: 'CPC-05', means: 'Webbing around window corners, eaves and outdoor brick alcoves.', hour: 'Do leave webs until after assessment if safe. Do not brush eaves before visit.', check: 'Window frames, eaves, pergola beams and garden perimeter.', prompt: 'eaves or window frames?', icon: '<rect x="4" y="4" width="20" height="18"/><path d="M14 4v18"/>' },
-      { name: 'Bed bugs', ref: 'CPC-06', means: 'Tiny dark spots along mattress seams or bed frame joints.', hour: 'Do keep bedding in the room. Do not move mattresses to other rooms.', check: 'Bed frame joints, mattress seams, skirting and bedside power points.', prompt: 'how many bedrooms?', icon: '<path d="M2 16h24M2 10v14M26 14v10M4 12h8v4H4z"/>' },
-      { name: 'Wasps & bees', ref: 'CPC-07', means: 'Activity entering under roof eaves, brick vents or garden sheds.', hour: 'Do keep clear of the flight path. Do not plug the entry hole.', check: 'Eave line, roof tiles, brick weep holes and shed framing.', prompt: 'eave height or shed?', icon: '<path d="M2 8h24M6 10v14M2 8l12 6"/>' },
-      { name: 'Fleas', ref: 'CPC-08', means: 'Bites around ankles near rugs, pet bedding or shaded lawn.', hour: 'Do vacuum rugs and wash pet bedding hot. Do not skip outdoor shaded sand.', check: 'Rugs, skirting junctions, pet sleeping spots and shaded yard.', prompt: 'indoors, yard or both?', icon: '<rect x="2" y="8" width="24" height="12"/>' },
-      { name: 'Not sure', ref: 'CPC-09', means: 'Use the three-question helper below to narrow down what left the sign.', hour: 'Do take a clear photo in daylight if safe. Do not disturb droppings.', check: 'Likely entry points based on your three helper answers.', prompt: 'where you noticed the sign?', icon: '<circle cx="14" cy="14" r="10"/><path d="M11 11a3 3 0 1 1 3 3v2M14 19h.01"/>' },
-    ];
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1>Tell us what you found<br>and see what happens next.</h1>
 
-    const SUBURBS = [
-      'Fremantle 6160', 'Subiaco 6008', 'Joondalup 6027', 'Midland 6056',
-      'Armadale 6112', 'Rockingham 6168', 'Cottesloe 6011', 'Morley 6062',
-      'Canning Vale 6155', 'Nedlands 6009', 'Victoria Park 6100', 'Scarborough 6019'
-    ];
-
-    const enquiries = [
-      { time: '08:14', pest: 'Termites', suburb: 'Fremantle 6160', urgency: 'Today if possible', source: 'quote_submit', status: 'new' },
-      { time: '09:02', pest: 'Cockroaches', suburb: 'Subiaco 6008', urgency: 'This week', source: 'inspection_book', status: 'called' },
-      { time: '10:35', pest: 'Rodents', suburb: 'Joondalup 6027', urgency: 'Just planning', source: 'call_click', status: 'booked' }
-    ];
-
-    let selectedPest = PESTS[0];
-    let selectedDay = 'Mon 15';
-    let selectedWindow = '8:00–10:00 am';
-
-    function pushTrack(ev, extra = {}) {
-      window.dataLayer.push({ event: ev, ...extra, ts: new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' }) });
-      renderOffice();
-    }
-
-    // Theme init (device default, no System option)
-    const root = document.documentElement;
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      root.setAttribute('data-theme', 'dark');
-    }
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-
-    // Render 3x3 picker
-    const pickerGrid = document.getElementById('pickerGrid');
-    const accWrap = document.getElementById('pestAccordion');
-    const prepGrid = document.getElementById('prepGrid');
-
-    function renderAllPests() {
-      pickerGrid.innerHTML = '';
-      accWrap.innerHTML = '';
-      prepGrid.innerHTML = '';
-      PESTS.forEach((p, idx) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'picker-card';
-        card.setAttribute('aria-pressed', p.name === selectedPest.name ? 'true' : 'false');
-        card.innerHTML = `<svg viewBox="0 0 28 28" aria-hidden="true">${p.icon}</svg><span class="picker-card-label">${p.name}</span>`;
-        card.addEventListener('click', () => selectPest(p));
-        pickerGrid.appendChild(card);
-
-        const item = document.createElement('div');
-        item.className = 'acc-item' + (p.name === selectedPest.name ? ' open' : '');
-        item.innerHTML = `
-          <button type="button" class="acc-trigger" aria-expanded="${p.name === selectedPest.name}">
-            <span class="acc-trigger-title">${p.name}</span>
-            <span class="ref-mono" style="color:var(--sky);">${p.ref} ${p.name === selectedPest.name ? '−' : '+'}</span>
+        <div class="picker-grid" id="pestPicker" role="listbox" aria-label="What did you find?">
+          <button type="button" class="picker-card" data-pest="Termites">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 24H28M4 16H28M8 20H24" stroke="#0A1A4A" stroke-width="2.2"/><path d="M6 16V24M26 16V24" stroke="#0A1A4A" stroke-width="2.2"/></svg>
+            <span class="picker-label">Termites</span>
           </button>
-          <div class="acc-panel">
-            <div class="job-sheet">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-family:var(--font-display);font-size:28px;">${p.name}</strong>
-                <span class="ref-mono" style="color:var(--royal);">REF // ${p.ref}</span>
-              </div>
-              <div class="job-sheet-ruled sheet-3col">
-                <div><h4>What it usually means</h4><p style="margin:0;">${p.means}</p></div>
-                <div><h4>The next hour (do and do not)</h4><p style="margin:0;">${p.hour}</p></div>
-                <div><h4>What the technician will look at</h4><p style="margin:0;">${p.check}</p></div>
-              </div>
-            </div>
-          </div>`;
-        item.querySelector('.acc-trigger').addEventListener('click', () => {
-          selectPest(p);
-        });
-        accWrap.appendChild(item);
+          <button type="button" class="picker-card" data-pest="Rodents">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 10H28M4 22H28M6 10V26M26 10V26" stroke="#0A1A4A" stroke-width="2.2"/><rect x="10" y="14" width="6" height="8" stroke="#0A1A4A" stroke-width="2"/></svg>
+            <span class="picker-label">Rodents</span>
+          </button>
+          <button type="button" class="picker-card" data-pest="Cockroaches">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 16H27V22C27 24 25 26 23 26H9C7 26 5 24 5 22V16Z" stroke="#0A1A4A" stroke-width="2.2"/><path d="M16 16V10C16 8 18 7 20 8" stroke="#0A1A4A" stroke-width="2.2"/></svg>
+            <span class="picker-label">Cockroaches</span>
+          </button>
+          <button type="button" class="picker-card is-selected" data-pest="Ants" aria-selected="true">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 24H28M6 24V8H26V24" stroke="#0A1A4A" stroke-width="2.2"/><path d="M10 20H14M18 20H22" stroke="#0A1A4A" stroke-width="2.2"/></svg>
+            <span class="picker-label">Ants</span>
+          </button>
+          <button type="button" class="picker-card" data-pest="Spiders">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 6H26V26H6V6Z" stroke="#0A1A4A" stroke-width="2.2"/><path d="M6 14L14 6M6 20L20 6" stroke="#0A1A4A" stroke-width="2"/></svg>
+            <span class="picker-label">Spiders</span>
+          </button>
+          <button type="button" class="picker-card" data-pest="Bed bugs">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 20H28M4 14H14V20M14 16H28V24M6 20V26M26 20V26" stroke="#0A1A4A" stroke-width="2.2"/></svg>
+            <span class="picker-label">Bed bugs</span>
+          </button>
+          <button type="button" class="picker-card" data-pest="Wasps & bees">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 14L16 6L28 14" stroke="#0A1A4A" stroke-width="2.2"/><path d="M8 14V26M24 14V26M14 12H18" stroke="#0A1A4A" stroke-width="2.2"/></svg>
+            <span class="picker-label">Wasps &amp; bees</span>
+          </button>
+          <button type="button" class="picker-card" data-pest="Fleas">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="10" width="20" height="14" stroke="#0A1A4A" stroke-width="2.2"/><path d="M4 13H6M4 17H6M4 21H6M26 13H28M26 17H28M26 21H28" stroke="#0A1A4A" stroke-width="2"/></svg>
+            <span class="picker-label">Fleas</span>
+          </button>
+          <button type="button" class="picker-card" data-pest="Not sure">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="#0A1A4A" stroke-width="2.2"/><path d="M13 13C13 11.2 14.3 10 16 10C17.7 10 19 11.2 19 12.8C19 14.3 17.5 15 16 16V18" stroke="#0A1A4A" stroke-width="2.2"/><circle cx="16" cy="21.5" r="1.2" fill="#0A1A4A"/></svg>
+            <span class="picker-label">Not sure</span>
+          </button>
+        </div>
 
-        if (idx < 6) {
-          const pc = document.createElement('div');
-          pc.className = 'prep-mini-card';
-          pc.innerHTML = `<div><span class="ref-mono" style="color:var(--royal);font-size:13px;">PREP // ${p.ref}</span><h3 style="margin:6px 0;font-family:var(--font-display);font-size:22px;">${p.name}</h3><p style="margin:0;font-size:16px;">${p.hour}</p></div><button type="button" class="chip-btn" style="align-self:flex-start;" onclick="window.print()">Print sheet</button>`;
-          prepGrid.appendChild(pc);
-        }
+        <div class="hero-cta-row">
+          <p class="hero-lede">Pick what you saw for a calm next step — no scare language, no obligation.</p>
+          <button type="button" class="btn btn-outline-light" id="heroCallBtn">Call now</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="images/pest-hero.jpg" alt="White-brick Perth house in daylight with technician tool case open on the front step" class="hero-photo">
+        <a href="#quote-builder" class="btn btn-primary quote-tab">Get a quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW A VISIT WORKS -->
+  <section class="band band-sky">
+    <div class="band-inner">
+      <div class="chalk-line" aria-hidden="true"></div>
+      <h2>How a visit works</h2>
+      <div class="steps-grid">
+        <div>
+          <div class="step-num">1</div>
+          <h3 class="step-title">Tell us what you saw</h3>
+          <p class="step-desc">Pick the pest or describe the signs in under a minute.</p>
+        </div>
+        <div>
+          <div class="step-num">2</div>
+          <h3 class="step-title">Get a clear plan</h3>
+          <p class="step-desc">See what it usually means and what to do in the next hour.</p>
+        </div>
+        <div>
+          <div class="step-num">3</div>
+          <h3 class="step-title">Pick a two-hour window</h3>
+          <p class="step-desc">Choose a day and arrival window that suits your schedule.</p>
+        </div>
+        <div>
+          <div class="step-num">4</div>
+          <h3 class="step-title">Written job report</h3>
+          <p class="step-desc">Technician inspects, confirms the fee, and leaves a tidy record.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PESTS -->
+  <section class="band band-royal" id="pests">
+    <div class="band-inner">
+      <div class="chalk-line" aria-hidden="true"></div>
+      <h2>The pests</h2>
+      <p>Select any row to open the job sheet for what it means, what to do in the next hour, and what our technician checks.</p>
+      <div class="accordion-list" id="pestAccordion"></div>
+    </div>
+  </section>
+
+  <!-- TERMITE INSPECTION -->
+  <section class="band band-mid" id="termite-inspection">
+    <div class="band-inner termite-grid">
+      <div>
+        <h2>Termite inspection</h2>
+        <p>Pick a day and two-hour arrival window. Final price confirmed after the technician sees the property.</p>
+        <div class="day-strip" id="dayStrip" role="radiogroup" aria-label="Available inspection windows"></div>
+        <div class="sheet sheet-mid">
+          <div class="sheet-head">
+            <h3 style="margin:0;">What the inspector checks &amp; your written report</h3>
+            <span class="sheet-ref">REF #CPC-TERM</span>
+          </div>
+          <p style="margin:0 0 10px;">• Roof void timbers, subfloor piers, skirting boards, window frames and external weep holes.</p>
+          <p style="margin:0 0 10px;">• Clear access to hatches and subfloor doors helps the visit run on time.</p>
+          <p style="margin:0;"><strong>Fee: Get a quote.</strong> Final price confirmed after the technician sees the property.</p>
+        </div>
+      </div>
+      <div class="insp-photo-wrap">
+        <img src="images/pest-inspection.jpg" alt="Moisture meter and torchlight along a skirting board" class="insp-photo">
+        <div class="insp-label">What the inspector checks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BUILDER -->
+  <section class="band band-royal" id="quote-builder">
+    <div class="band-inner">
+      <div class="chalk-line" aria-hidden="true"></div>
+      <h2>Build your quote request</h2>
+      <div class="quote-layout">
+        <form class="sheet sheet-royal" id="quoteForm" novalidate>
+          <div class="sheet-head">
+            <h3 style="margin:0;" id="quotePestHeading">Step 1 of 3 — Ants</h3>
+            <span class="sheet-ref" id="quoteRef">REF #CPC-104</span>
+          </div>
+
+          <label class="field-label" for="quoteNotes">Where did you see signs?</label>
+          <input class="text-input" id="quoteNotes" type="text" value="Kitchen bench and front door sill">
+
+          <span class="field-label">Urgency</span>
+          <div class="chips-row" id="urgencyChips">
+            <button type="button" class="chip is-selected" data-val="Today if possible">Today if possible</button>
+            <button type="button" class="chip" data-val="This week">This week</button>
+            <button type="button" class="chip" data-val="Just planning">Just planning</button>
+          </div>
+
+          <label class="field-label" for="quoteSuburb">Perth suburb or 4-digit postcode</label>
+          <input class="text-input" id="quoteSuburb" type="text" value="Subiaco 6008" autocomplete="off">
+          <div class="error-note" id="quoteError">Please enter a Perth suburb or 4-digit postcode.</div>
+
+          <button type="submit" class="btn btn-primary" id="quoteSubmitBtn">Get a quote</button>
+        </form>
+
+        <aside class="quote-summary" aria-label="Job summary">
+          <div style="font-family:monospace;color:var(--sky);font-weight:700;">JOB SUMMARY</div>
+          <div><strong>Pest:</strong> <span id="sumPest">Ants</span></div>
+          <div><strong>Where:</strong> <span id="sumWhere">Kitchen bench and front door sill</span></div>
+          <div><strong>Urgency:</strong> <span id="sumUrgency">Today if possible</span></div>
+          <div><strong>Suburb:</strong> <span id="sumSuburb">Subiaco 6008</span></div>
+          <div><strong>Fee:</strong> Get a quote</div>
+          <p style="margin:8px 0 0;font-size:15px;">Final price confirmed after the technician sees the property.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREPARE FOR YOUR VISIT -->
+  <section class="band band-mid" id="prepare">
+    <div class="band-inner">
+      <h2>Prepare for your visit</h2>
+      <div class="prepare-grid">
+        <img src="images/pest-kitchen.jpg" alt="Kitchen sink tap with folded cloth and clipboard" class="kitchen-photo">
+        <div class="sheet sheet-mid">
+          <div class="sheet-head">
+            <h3 style="margin:0;">Kitchen &amp; cockroach preparation checklist</h3>
+            <span class="sheet-ref">PREP-03</span>
+          </div>
+          <p style="margin:0 0 8px;">1. Clear benchtops and put open food in sealed containers.</p>
+          <p style="margin:0 0 8px;">2. Pull small appliances slightly forward from the wall.</p>
+          <p style="margin:0;">3. Keep pets away from treated skirting until dry.</p>
+        </div>
+      </div>
+
+      <div class="prep-sheets-row">
+        <div class="sheet sheet-mid" style="padding:20px 20px 20px 44px;">
+          <strong>Termite prep</strong>
+          <p style="margin:6px 0 0;font-size:15px;">Clear manhole and subfloor hatch access.</p>
+        </div>
+        <div class="sheet sheet-mid" style="padding:20px 20px 20px 44px;">
+          <strong>Ants prep</strong>
+          <p style="margin:6px 0 0;font-size:15px;">Leave active trails undisturbed for inspection.</p>
+        </div>
+        <div class="sheet sheet-mid" style="padding:20px 20px 20px 44px;">
+          <strong>Rodents prep</strong>
+          <p style="margin:6px 0 0;font-size:15px;">Note roof noises and pantry entry points.</p>
+        </div>
+        <div class="sheet sheet-mid" style="padding:20px 20px 20px 44px;">
+          <strong>Fleas &amp; bed bugs</strong>
+          <p style="margin:6px 0 0;font-size:15px;">Vacuum floors and wash pet bedding hot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA & CONTACT -->
+  <section class="band band-royal" id="where-we-work">
+    <div class="band-inner">
+      <div class="chalk-line" aria-hidden="true"></div>
+      <h2>Service area &amp; contact</h2>
+      <div class="sheet sheet-royal" style="max-width:860px;">
+        <label class="field-label" for="suburbCheckInput">Check your Perth suburb or postcode</label>
+        <input class="text-input" id="suburbCheckInput" type="text" placeholder="Type a suburb e.g. Subiaco, Joondalup, Fremantle">
+        <div class="suggest-list" id="suburbSuggests">
+          <button type="button" class="chip" data-suburb="Subiaco 6008">Subiaco 6008</button>
+          <button type="button" class="chip" data-suburb="Fremantle 6160">Fremantle 6160</button>
+          <button type="button" class="chip" data-suburb="Joondalup 6027">Joondalup 6027</button>
+          <button type="button" class="chip" data-suburb="Scarborough 6019">Scarborough 6019</button>
+          <button type="button" class="chip" data-suburb="Perth 6000">Perth 6000</button>
+          <button type="button" class="chip" data-suburb="Mandurah 6210">Mandurah 6210 (Outside metro)</button>
+        </div>
+        <p id="suburbResult" style="margin:0;font-weight:700;">Subiaco 6008 is in our daily Perth service area.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- STANDALONE POTENTIAL A -->
+<section id="screen-potential-a" class="screen-view" hidden style="background:var(--navy);color:var(--ice);min-height:92vh;padding:48px;">
+  <div style="max-width:1344px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr 360px;gap:32px;align-items:center;">
+    <div>
+      <h1 style="font-size:48px;line-height:1.1;margin:0 0 18px;">Where the<br>inspector<br>looks</h1>
+      <p style="margin:0 0 24px;">A torch, a moisture meter and a clipboard: roof void, subfloor, skirting and outside walls, in that order.</p>
+      <a href="#termite-inspection" class="btn btn-primary" onclick="switchView('main')">Book an inspection</a>
+    </div>
+    <div style="display:grid;gap:14px;">
+      <div class="sheet sheet-royal"><strong>Roof void</strong><p style="margin:6px 0 0;">Access hatch, rafters and insulation edges.</p></div>
+      <div class="sheet sheet-royal"><strong>Outside walls</strong><p style="margin:6px 0 0;">Weep holes, vents and garden beds against the brick.</p></div>
+      <div class="sheet sheet-royal"><strong>Skirting</strong><p style="margin:6px 0 0;">Torch along the lower wall and a meter on the plaster.</p></div>
+      <div class="sheet sheet-royal"><strong>Subfloor</strong><p style="margin:6px 0 0;">Piers, timber and any moisture. Clear access helps.</p></div>
+    </div>
+    <img src="images/pest-inspection.jpg" alt="Termite inspection moisture meter" style="width:100%;height:560px;object-fit:cover;object-position:65% 70%;border:2px solid var(--sky);">
+  </div>
+</section>
+
+<!-- STANDALONE POTENTIAL B -->
+<section id="screen-potential-b" class="screen-view" hidden style="background:var(--royal);color:var(--ice);min-height:92vh;padding:48px;">
+  <div style="max-width:1344px;margin:0 auto;">
+    <h1 style="margin:0 0 20px;">Office dashboard</h1>
+    <p style="margin:0 0 24px;">Live enquiries inbox, tracking funnel, and Perth inspection windows.</p>
+    <div class="sheet sheet-royal"><strong>9:41 pm · Termites · Subiaco · This week · quote_submit · NEW</strong></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="corrugated-edge" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <div>
+      <strong style="font-size:18px;">Corvane Pest Control · Australia</strong>
+      <div style="font-size:14px;margin-top:6px;">Mon–Sat 7:00 am – 6:00 pm · The look and the features can all change to suit you.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- PINNED OFFICE DRAWER -->
+<div class="office-drawer" id="officeDrawer">
+  <div class="office-drawer-bar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="font-family:monospace;font-weight:700;color:var(--sky);">OFFICE</span>
+      <span id="drawerCountLabel">6 enquiries · live log</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="toggleOfficeBtn" style="height:40px;padding:0 16px;font-size:14px;">Open Office</button>
+  </div>
+  <div class="office-drawer-panel" id="officeDrawerPanel">
+    <div class="chips-row" id="officeFilterChips">
+      <button type="button" class="chip is-selected" data-filter="all">All</button>
+      <button type="button" class="chip" data-filter="new">New</button>
+      <button type="button" class="chip" data-filter="called">Called</button>
+      <button type="button" class="chip" data-filter="booked">Booked</button>
+      <button type="button" class="chip" data-filter="lost">Lost</button>
+    </div>
+    <div id="officeRows"></div>
+    <div style="margin-top:16px;font-family:monospace;font-size:14px;" id="trackingLog">
+      <div><span class="track-dot" id="latestTrackDot"></span><strong>Tracking:</strong> page_view → pest_chosen (Ants)</div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE STICKY BAR -->
+<div class="mobile-sticky">
+  <button type="button" class="btn btn-outline-light" id="mobCallBtn">Call now</button>
+  <a href="#quote-builder" class="btn btn-primary">Get a quote</a>
+</div>
+
+<!-- CALL MODAL -->
+<div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callModalTitle">
+  <div class="sheet sheet-royal" style="max-width:480px;width:100%;">
+    <h3 id="callModalTitle" style="margin:0 0 10px;">Request an immediate call back</h3>
+    <p style="margin:0 0 18px;">Your call request is logged straight to the Office inbox. A technician will call you back shortly.</p>
+    <button type="button" class="btn btn-primary" id="closeCallModal">Done</button>
+  </div>
+</div>
+
+<script>
+const PEST_DATA = [
+  { name: 'Termites', ref: '#CPC-101', example: 'Skirting board hollow sound and mud tube in garage', means: 'Subterranean termites travel from soil moisture into timber framing via concealed mud tubes.', hour: 'Do leave mud tubes undisturbed so the inspector can trace active entry. Do not disturb or spray.', check: 'Roof void timbers, subfloor piers, skirting boards, moisture readings and external weep holes.' },
+  { name: 'Rodents', ref: '#CPC-102', example: 'Scratching in roof void and droppings in pantry', means: 'Rats or mice are sheltering in roof insulation and foraging along kitchen wall cavities.', hour: 'Do store dry food in sealed tubs. Do not block holes before activity is assessed.', check: 'Roof void runs, pantry kickboards, external pipe entries and tree branches near eaves.' },
+  { name: 'Cockroaches', ref: '#CPC-103', example: 'Kitchen sink, dishwasher warmth and cupboard hinges', means: 'German or Australian cockroaches congregate near warm motor housings and moisture.', hour: 'Do wipe spills and empty bins tonight. Do not apply aerosol near baiting zones.', check: 'Under-sink plumbing, fridge motor, hinge recesses and laundry wet areas.' },
+  { name: 'Ants', ref: '#CPC-104', example: 'Kitchen bench and front door sill', means: 'Scout ants have found moisture or food and laid a scent trail back to a nest in the wall cavity or paving.', hour: 'Do wipe benches with plain soapy water. Do not spray surface aerosol over active trails.', check: 'Door sills, weep holes, sink edges and outdoor nest activity along paths.' },
+  { name: 'Spiders', ref: '#CPC-105', example: 'Window corners, eaves and outdoor pergola', means: 'Web-building spiders settle around exterior lighting and window frames where insects gather.', hour: 'Do keep window flyscreens closed at dusk. Do not brush webs before treatment if active.', check: 'Window corners, eaves, letterbox, fence lines and garage rafters.' },
+  { name: 'Bed bugs', ref: '#CPC-106', example: 'Mattress seams, bed head and bedside skirting', means: 'Hitchhiking insects hiding in tight fabric seams and timber bed joints.', hour: 'Do keep bedding in the room in sealed bags until inspected. Do not move mattresses to other rooms.', check: 'Mattress piping, slat joints, bedhead crevices and nearby skirting.' },
+  { name: 'Wasps & bees', ref: '#CPC-107', example: 'Under front eaves and brick weep holes', means: 'Paper wasps or European wasps nesting in sheltered eaves or wall cavities.', hour: 'Do keep children and pets clear of the flight path. Do not knock down an active nest.', check: 'Eave soffits, roof vents, weep holes and garden retaining walls.' },
+  { name: 'Fleas', ref: '#CPC-108', example: 'Living room rug and pet sleeping corner', means: 'Flea larvae developing in carpet pile and shaded outdoor sand.', hour: 'Do vacuum rugs and wash pet bedding in hot water. Do not skip outdoor shaded areas.', check: 'Rugs, lounges, pet bedding zones and shaded yard perimeter.' },
+  { name: 'Not sure', ref: '#CPC-109', example: 'Small droppings or wings near window sill', means: 'Our 3-question check narrows down timber, pantry, or moisture pests in under a minute.', hour: 'Do take a clear photo of the sign if safe. Do not sweep away evidence before notes are taken.', check: 'All likely entry points, moisture sources and exterior perimeter.' },
+];
+
+let enquiries = [
+  { time: '9:41 pm', pest: 'Termites', suburb: 'Subiaco', urgency: 'This week', source: 'quote_submit', status: 'new' },
+  { time: '9:12 pm', pest: 'Cockroaches', suburb: 'Joondalup', urgency: 'Today if possible', source: 'call_click', status: 'called' },
+  { time: '8:40 pm', pest: 'Rodents', suburb: 'Fremantle', urgency: 'Today if possible', source: 'quote_submit', status: 'booked' },
+  { time: '7:55 pm', pest: 'Ants', suburb: 'Scarborough', urgency: 'Just planning', source: 'quote_submit', status: 'new' },
+  { time: '6:30 pm', pest: 'Bed bugs', suburb: 'Perth', urgency: 'This week', source: 'quote_submit', status: 'called' },
+  { time: '5:15 pm', pest: 'Wasps & bees', suburb: 'Rockingham', urgency: 'Just planning', source: 'call_click', status: 'lost' },
+];
+
+let currentPest = 'Ants';
+let currentUrgency = 'Today if possible';
+let currentFilter = 'all';
+
+function renderAccordion() {
+  const list = document.getElementById('pestAccordion');
+  list.innerHTML = PEST_DATA.map((p) => `
+    <div class="acc-item ${p.name === currentPest ? 'is-open' : ''}" data-acc="${p.name}">
+      <button type="button" class="acc-trigger" aria-expanded="${p.name === currentPest}">
+        <span>${p.name}</span>
+        <span class="acc-action">${p.name === currentPest ? '− Close sheet' : '+ Open sheet'}</span>
+      </button>
+      <div class="acc-panel">
+        <div class="sheet sheet-royal">
+          <div class="sheet-head">
+            <h3 style="margin:0;">${p.name}</h3>
+            <span class="sheet-ref">REF ${p.ref}</span>
+          </div>
+          <div class="sheet-cols">
+            <div><h4>What it usually means</h4><p>${p.means}</p></div>
+            <div><h4>The next hour (do and do not)</h4><p>${p.hour}</p></div>
+            <div><h4>What the technician will look at</h4><p>${p.check}</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.acc-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.acc-item');
+      const isOpen = item.classList.contains('is-open');
+      list.querySelectorAll('.acc-item').forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+        el.querySelector('.acc-action').textContent = '+ Open sheet';
       });
-    }
-
-    function selectPest(p) {
-      selectedPest = p;
-      document.getElementById('sumPest').textContent = p.name;
-      document.getElementById('quotePestPrompt').innerHTML = `Selected pest: <strong>${p.name}</strong> — tell us ${p.prompt}`;
-      document.getElementById('notSureHelper').hidden = p.name !== 'Not sure';
-      renderAllPests();
-    }
-    renderAllPests();
-
-    // Inspection day strip + windows
-    const DAYS = [
-      { label: 'Mon 15', full: false },
-      { label: 'Tue 16', full: false },
-      { label: 'Wed 17 (Full)', full: true },
-      { label: 'Thu 18', full: false },
-      { label: 'Fri 19', full: false },
-    ];
-    const dayStrip = document.getElementById('dayStrip');
-    DAYS.forEach(d => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'day-btn';
-      b.textContent = d.label;
-      if (d.full) b.disabled = true;
-      b.setAttribute('aria-pressed', d.label === selectedDay ? 'true' : 'false');
-      b.addEventListener('click', () => {
-        selectedDay = d.label;
-        [...dayStrip.children].forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
-      });
-      dayStrip.appendChild(b);
-    });
-
-    const winStrip = document.getElementById('windowStrip');
-    ['8:00–10:00 am', '10:00 am–12:00 pm', '1:00–3:00 pm'].forEach(w => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip-btn';
-      b.textContent = w;
-      b.setAttribute('aria-pressed', w === selectedWindow ? 'true' : 'false');
-      b.addEventListener('click', () => {
-        selectedWindow = w;
-        [...winStrip.children].forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
-      });
-      winStrip.appendChild(b);
-    });
-
-    document.getElementById('bookInspectionBtn').addEventListener('click', () => {
-      enquiries.unshift({
-        time: new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' }),
-        pest: 'Termites',
-        suburb: document.getElementById('sumSuburb').textContent,
-        urgency: `${selectedDay} ${selectedWindow}`,
-        source: 'inspection_book',
-        status: 'new'
-      });
-      pushTrack('inspection_book', { day: selectedDay, window: selectedWindow });
-      openDrawerWithPulse();
-    });
-
-    // Chip groups
-    function wireChips(id, targetId) {
-      const wrap = document.getElementById(id);
-      wrap.querySelectorAll('.chip-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          wrap.querySelectorAll('.chip-btn').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-          if (targetId) document.getElementById(targetId).textContent = btn.textContent;
-        });
-      });
-    }
-    wireChips('propTypeChips', 'sumProp');
-    wireChips('urgencyChips', 'sumUrgency');
-
-    // Suburb suggest list
-    const qSub = document.getElementById('quoteSuburbInput');
-    const qSug = document.getElementById('quoteSuggestList');
-    qSub.addEventListener('input', () => {
-      const val = qSub.value.trim().toLowerCase();
-      qSug.innerHTML = '';
-      if (!val) { qSug.classList.remove('open'); return; }
-      const matches = SUBURBS.filter(s => s.toLowerCase().includes(val));
-      if (!matches.length) { qSug.classList.remove('open'); return; }
-      matches.forEach(m => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'suggest-item';
-        b.textContent = m;
-        b.addEventListener('click', () => {
-          qSub.value = m;
-          document.getElementById('sumSuburb').textContent = m;
-          qSug.classList.remove('open');
-        });
-        qSug.appendChild(b);
-      });
-      qSug.classList.add('open');
-    });
-
-    // Service area check
-    document.getElementById('areaCheckBtn').addEventListener('click', () => {
-      const v = document.getElementById('areaInput').value.trim().toLowerCase();
-      const match = SUBURBS.find(s => s.toLowerCase().includes(v) && v.length >= 3);
-      const out = document.getElementById('areaResult');
-      if (match) {
-        out.textContent = `Yes — we cover ${match}.`;
-      } else {
-        out.textContent = 'Outside our current Perth metro run — leave your suburb in the quote form and we will confirm.';
+      if (!isOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.querySelector('.acc-action').textContent = '− Close sheet';
       }
-      pushTrack('suburb_check', { query: v, covered: !!match });
     });
+  });
+}
 
-    // Signature wow moment: Quote lands in Office drawer live
-    function openDrawerWithPulse() {
-      const drawer = document.getElementById('officeDrawer');
-      drawer.classList.add('expanded');
-      document.getElementById('drawerToggleBtn').textContent = 'Collapse';
-      const dot = document.getElementById('drawerDot');
-      dot.classList.remove('ping');
-      void dot.offsetWidth;
-      dot.classList.add('ping');
-    }
+function selectPest(name) {
+  currentPest = name;
+  const info = PEST_DATA.find((p) => p.name === name) || PEST_DATA[3];
+  document.querySelectorAll('#pestPicker .picker-card').forEach((c) => {
+    const match = c.dataset.pest === name;
+    c.classList.toggle('is-selected', match);
+    c.setAttribute('aria-selected', match ? 'true' : 'false');
+  });
+  document.getElementById('quotePestHeading').textContent = `Step 1 of 3 — ${info.name}`;
+  document.getElementById('quoteRef').textContent = `REF ${info.ref}`;
+  document.getElementById('quoteNotes').value = info.example;
+  document.getElementById('sumPest').textContent = info.name;
+  document.getElementById('sumWhere').textContent = info.example;
+  renderAccordion();
+}
 
-    document.getElementById('quoteForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const subVal = qSub.value.trim() || 'Fremantle 6160';
-      document.getElementById('sumSuburb').textContent = subVal;
-      const btn = document.getElementById('quoteSubmitBtn');
-      const now = new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' });
-      const entry = {
-        time: now,
-        pest: selectedPest.name,
-        suburb: subVal,
-        urgency: document.getElementById('sumUrgency').textContent,
-        source: 'quote_submit',
-        status: 'new'
-      };
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) {
-        enquiries.unshift(entry);
-        pushTrack('quote_submit', entry);
-        openDrawerWithPulse();
-        return;
-      }
-      const rect = btn.getBoundingClientRect();
-      const flyer = document.createElement('div');
-      flyer.className = 'flying-sheet';
-      flyer.innerHTML = `<strong>${entry.pest}</strong><br />${entry.suburb}<br /><span class="ref-mono">quote_submit</span>`;
-      flyer.style.left = rect.left + 'px';
-      flyer.style.top = rect.top + 'px';
-      document.body.appendChild(flyer);
-      const targetY = window.innerHeight - 108;
-      const targetX = Math.max(40, window.innerWidth * 0.25);
-      const anim = flyer.animate([
-        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-        { transform: `translate(${(targetX - rect.left) * 0.5}px, -60px) scale(0.95)`, opacity: 0.95 },
-        { transform: `translate(${targetX - rect.left}px, ${targetY - rect.top}px) scale(0.8)`, opacity: 0.2 }
-      ], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-      anim.onfinish = () => {
-        flyer.remove();
-        enquiries.unshift(entry);
-        pushTrack('quote_submit', entry);
-        openDrawerWithPulse();
-      };
+document.querySelectorAll('#pestPicker .picker-card').forEach((card) => {
+  card.addEventListener('click', () => selectPest(card.dataset.pest));
+});
+
+// Day strip
+const DAYS = [
+  { day: 'Tue', win: '8–10 am', full: false },
+  { day: 'Wed', win: '10–12 pm', full: false, selected: true },
+  { day: 'Thu', win: '12–2 pm', full: true },
+  { day: 'Fri', win: '2–4 pm', full: false },
+];
+const dayStrip = document.getElementById('dayStrip');
+dayStrip.innerHTML = DAYS.map((d) => `
+  <button type="button" class="day-tile ${d.selected ? 'is-selected' : ''} ${d.full ? 'is-full' : ''}" ${d.full ? 'disabled' : ''}>
+    <div style="font-size:14px;font-weight:700;">${d.day}</div>
+    <div style="font-size:16px;font-weight:700;">${d.win}${d.full ? ' · Full' : ''}</div>
+  </button>
+`).join('');
+dayStrip.querySelectorAll('.day-tile:not(.is-full)').forEach((tile) => {
+  tile.addEventListener('click', () => {
+    dayStrip.querySelectorAll('.day-tile').forEach((t) => t.classList.remove('is-selected'));
+    tile.classList.add('is-selected');
+  });
+});
+
+// Urgency chips
+document.querySelectorAll('#urgencyChips .chip').forEach((ch) => {
+  ch.addEventListener('click', () => {
+    document.querySelectorAll('#urgencyChips .chip').forEach((c) => c.classList.remove('is-selected'));
+    ch.classList.add('is-selected');
+    currentUrgency = ch.dataset.val;
+    document.getElementById('sumUrgency').textContent = currentUrgency;
+  });
+});
+
+document.getElementById('quoteNotes').addEventListener('input', (e) => {
+  document.getElementById('sumWhere').textContent = e.target.value || '—';
+});
+document.getElementById('quoteSuburb').addEventListener('input', (e) => {
+  document.getElementById('sumSuburb').textContent = e.target.value || '—';
+});
+
+// Suburb check
+document.querySelectorAll('#suburbSuggests .chip').forEach((ch) => {
+  ch.addEventListener('click', () => {
+    const val = ch.dataset.suburb;
+    document.getElementById('suburbCheckInput').value = val;
+    const out = val.includes('Mandurah')
+      ? `${val} is outside our standard Perth metro zone — send a request and we will confirm availability.`
+      : `${val} is in our daily Perth service area.`;
+    document.getElementById('suburbResult').textContent = out;
+  });
+});
+
+// Office drawer
+function renderOffice() {
+  const filtered = currentFilter === 'all' ? enquiries : enquiries.filter((e) => e.status === currentFilter);
+  document.getElementById('drawerCountLabel').textContent = `${enquiries.length} enquiries · live log`;
+  document.getElementById('officeRows').innerHTML = filtered.map((e) => `
+    <div class="inbox-row ${e.status === 'new' ? 'is-new' : ''}">
+      <span><strong>${e.time}</strong> · ${e.pest} · ${e.suburb} · ${e.urgency} · <code>${e.source}</code></span>
+      <span class="status-badge status-${e.status}">${e.status}</span>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('#officeFilterChips .chip').forEach((ch) => {
+  ch.addEventListener('click', () => {
+    document.querySelectorAll('#officeFilterChips .chip').forEach((c) => c.classList.remove('is-selected'));
+    ch.classList.add('is-selected');
+    currentFilter = ch.dataset.filter;
+    renderOffice();
+  });
+});
+
+const drawer = document.getElementById('officeDrawer');
+const toggleOfficeBtn = document.getElementById('toggleOfficeBtn');
+function setDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  toggleOfficeBtn.textContent = open ? 'Close Office' : 'Open Office';
+}
+toggleOfficeBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('is-open')));
+document.getElementById('navOfficeLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  setDrawer(true);
+});
+
+// Signature wow moment: Quote submit flies ticket into Office drawer
+document.getElementById('quoteForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const sub = document.getElementById('quoteSuburb').value.trim();
+  const err = document.getElementById('quoteError');
+  if (!sub) {
+    err.style.display = 'block';
+    return;
+  }
+  err.style.display = 'none';
+
+  const btnRect = document.getElementById('quoteSubmitBtn').getBoundingClientRect();
+  const drawerRect = drawer.getBoundingClientRect();
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const addRow = () => {
+    enquiries.unshift({
+      time: 'Just now',
+      pest: currentPest,
+      suburb: sub,
+      urgency: currentUrgency,
+      source: 'quote_submit',
+      status: 'new',
     });
+    renderOffice();
+    setDrawer(true);
+    const dot = document.getElementById('latestTrackDot');
+    dot.classList.remove('is-pulsing');
+    void dot.offsetWidth;
+    dot.classList.add('is-pulsing');
+  };
 
-    // Render Office rows
-    function renderOffice() {
-      const html = enquiries.map(e => `
-        <div class="office-row-item">
-          <span><strong>${e.time}</strong> · ${e.pest} · ${e.suburb} · ${e.urgency}</span>
-          <span><span class="ref-mono" style="margin-right:10px;font-size:13px;">${e.source}</span><span class="status-chip ${e.status}">${e.status}</span></span>
-        </div>`).join('');
-      document.getElementById('drawerRows').innerHTML = html;
-      document.getElementById('officeFullRows').innerHTML = html;
-      document.getElementById('potBInbox').innerHTML = html;
-      document.getElementById('potBTrack').innerHTML = window.dataLayer.slice(-7).map(ev => `<div>● ${ev.event}</div>`).join('');
-    }
-    pushTrack('page_view');
+  if (reduced) {
+    addRow();
+    return;
+  }
 
-    // Drawer toggle
-    document.getElementById('drawerToggleBtn').addEventListener('click', () => {
-      const d = document.getElementById('officeDrawer');
-      const exp = d.classList.toggle('expanded');
-      document.getElementById('drawerToggleBtn').textContent = exp ? 'Collapse' : 'Expand';
-    });
+  const ticket = document.createElement('div');
+  ticket.className = 'flying-ticket';
+  ticket.textContent = `${currentPest} · ${sub}`;
+  ticket.style.left = `${btnRect.left}px`;
+  ticket.style.top = `${btnRect.top}px`;
+  document.body.appendChild(ticket);
 
-    // Call modal
-    const callModal = document.getElementById('callModal');
-    [document.getElementById('heroCallBtn'), document.getElementById('mobileCallBtn')].forEach(b => {
-      b.addEventListener('click', () => {
-        pushTrack('call_click');
-        callModal.classList.add('open');
-      });
-    });
-    document.getElementById('closeCallModal').addEventListener('click', () => callModal.classList.remove('open'));
+  requestAnimationFrame(() => {
+    const dx = (drawerRect.left + 120) - btnRect.left;
+    const dy = drawerRect.top - btnRect.top;
+    ticket.style.transform = `translate(${dx}px, ${dy}px) scale(0.85)`;
+    ticket.style.opacity = '0.2';
+  });
 
-    // View switcher
-    const views = {
-      'site': document.getElementById('view-site'),
-      'office': document.getElementById('view-office'),
-      'potential-a': document.getElementById('view-potential-a'),
-      'potential-b': document.getElementById('view-potential-b'),
-    };
-    document.querySelectorAll('.nav-view-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const v = btn.dataset.view;
-        Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === v));
-        document.querySelectorAll('.nav-view-btn').forEach(b => b.setAttribute('aria-current', b === btn ? 'page' : 'false'));
-        window.scrollTo(0, 0);
-      });
-    });
-    document.querySelectorAll('[data-view-jump="site"]').forEach(a => {
-      a.addEventListener('click', () => {
-        Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === 'site'));
-        document.querySelectorAll('.nav-view-btn').forEach(b => b.setAttribute('aria-current', b.dataset.view === 'site' ? 'page' : 'false'));
-      });
-    });
+  setTimeout(() => {
+    ticket.remove();
+    addRow();
+  }, 440);
+});
 
-    // Chalk line draw on scroll
-    const chalk = document.getElementById('chalkLine');
-    const io = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) { chalk.classList.add('drawn'); io.disconnect(); }
-    }, { threshold: 0.2 });
-    io.observe(chalk);
+// Call modal
+const callModal = document.getElementById('callModal');
+function openCallModal() {
+  callModal.classList.add('is-open');
+  enquiries.unshift({
+    time: 'Just now',
+    pest: currentPest,
+    suburb: document.getElementById('quoteSuburb').value.trim() || 'Perth',
+    urgency: 'Today if possible',
+    source: 'call_click',
+    status: 'new',
+  });
+  renderOffice();
+}
+document.getElementById('heroCallBtn').addEventListener('click', openCallModal);
+document.getElementById('mobCallBtn').addEventListener('click', openCallModal);
+document.getElementById('closeCallModal').addEventListener('click', () => callModal.classList.remove('is-open'));
 
-    // Potential Frame A toggle
-    document.getElementById('toggleLayersBtn').addEventListener('click', () => {
-      document.getElementById('isoScene').classList.toggle('opened');
-    });
-  </script>
+// Theme toggle
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const html = document.documentElement;
+  html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+// Standalone potential views (never linked in nav/footer)
+function switchView(name) {
+  document.querySelectorAll('.screen-view').forEach((v) => { v.hidden = true; });
+  const target = document.getElementById(`screen-${name}`) || document.getElementById('screen-main');
+  target.hidden = false;
+}
+function checkHashView() {
+  const h = window.location.hash.replace('#', '');
+  const q = new URLSearchParams(window.location.search).get('view');
+  const v = q || h;
+  if (v === 'potential-a' || v === 'potential-b') switchView(v);
+  else switchView('main');
+}
+window.addEventListener('hashchange', checkHashView);
+
+renderAccordion();
+renderOffice();
+checkHashView();
+</script>
 </body>
 </html>
