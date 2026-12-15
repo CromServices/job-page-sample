@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-library-palette="cherry-cola">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ostler Lane Recruitment — Technology &amp; Digital Roles in Australia</title>
+  <style>
+/* Crom wireframe motion + texture module (Production upgrade, 5 Dec 2026).
+ * Values inspired by MIT-licensed community skills — not vendored wholesale:
+ * - https://github.com/jakubkrehel/skills (MIT)
+ * - https://github.com/emilkowalski/skills (MIT)
+ */
+
+:root {
+  --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --crom-btn-pad: 14px 28px;
+  --crom-btn-radius: 6px;
+  --crom-btn-radius-outer: calc(var(--crom-btn-radius) + 4px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.11;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+body[data-surface="light"]::before {
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.04;
+  background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+}
+
+.btn,
+button.btn,
+a.btn,
+a.cta,
+.cta.primary,
+.cta.secondary {
+  display: inline-block;
+  padding: var(--crom-btn-pad);
+  border-radius: var(--crom-btn-radius);
+  text-decoration: none;
+  font-weight: 650;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out), opacity 150ms var(--crom-ease-out);
+}
+
+.btn:hover,
+a.cta:hover,
+.cta.primary:hover,
+.cta.secondary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.btn:active,
+a.cta:active,
+.cta.primary:active,
+.cta.secondary:active {
+  transform: scale(0.96);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.crom-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.crom-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms var(--crom-ease-out), transform 500ms var(--crom-ease-out);
+}
+
+.hero-depth {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.hero-depth .hero-media-layer {
+  transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.hero-depth .hero-media-back {
+  position: absolute;
+  inset: 8% 6% auto 6%;
+  height: 70%;
+  transform: rotateY(-2deg) translateZ(-12px);
+  opacity: 0.45;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  a.cta,
+  .cta.primary,
+  .cta.secondary,
+  .crom-reveal,
+  .crom-reveal.is-visible,
+  .hero-depth .hero-media-layer,
+  .hero-depth .hero-media-back {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  a.cta:hover,
+  a.cta:active {
+    transform: none !important;
+  }
+}
+  </style>
+  <style>
+    :root {
+      --blush: #FFE4E1;
+      --coral: #F28B82;
+      --red: #C0262E;
+      --wine: #6E0F1A;
+      --ink: #2A0A0D;
+      --white: #FFFFFF;
+      --dark: #0A0A0A;
+
+      --bg: var(--white);
+      --text: var(--ink);
+      --card-bg: var(--blush);
+      --card-text: var(--ink);
+      --card-meta: var(--wine);
+      --cta-bg: var(--wine);
+      --cta-text: var(--white);
+      --focus-ring: var(--ink);
+      --panel-bg: var(--blush);
+      --rule-color: rgba(42, 10, 13, 0.14);
+    }
+
+    html[data-theme="dark"] {
+      --bg: var(--ink);
+      --text: var(--blush);
+      --card-bg: var(--wine);
+      --card-text: var(--blush);
+      --card-meta: var(--coral);
+      --cta-bg: var(--coral);
+      --cta-text: var(--ink);
+      --focus-ring: var(--coral);
+      --panel-bg: var(--wine);
+      --rule-color: rgba(255, 228, 225, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .mono-num { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; font-size: 16px; line-height: 20px; font-weight: 700; }
+
+    /* Focus ring: 3px offset 2px */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .on-ink :focus-visible, .ink-band :focus-visible, .topbar :focus-visible, .footer :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Grain texture for red & ink slabs */
+    .grain-surface {
+      position: relative;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 72px;
+      background: var(--ink);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      background: var(--ink);
+      border: 0;
+      color: var(--blush);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--coral); background: var(--ink); }
+    .nav-link.active { color: var(--white); background: var(--ink); border-bottom-color: var(--red); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--wine);
+      color: var(--blush);
+      border: 1.5px solid var(--coral);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .theme-btn:hover { background: var(--red); color: var(--white); transform: scale(1.06); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--cta-bg); color: var(--cta-text); }
+    .btn-primary:hover { background: var(--wine); color: var(--white); }
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-red:hover { background: var(--wine); color: var(--white); }
+    .btn-ink { background: var(--ink); color: var(--white); }
+    .btn-ink:hover { background: var(--wine); }
+    .btn-white { background: var(--white); color: var(--ink); }
+    .btn-white:hover { background: var(--blush); }
+    .btn-outline-white { background: var(--red); color: var(--white); border-color: var(--white); }
+    .btn-outline-white:hover { background: var(--white); color: var(--ink); }
+
+    /* Chips (custom buttons, no native selects) */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+    }
+    .chip {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 4px;
+      background: var(--blush);
+      color: var(--ink);
+      border: 1.5px solid var(--wine);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .chip:hover { background: var(--coral); color: var(--ink); border-color: var(--ink); }
+    .chip.selected { background: var(--wine); color: var(--white); border-color: var(--wine); }
+    html[data-theme="dark"] .chip { background: var(--ink); color: var(--blush); border-color: var(--coral); }
+    html[data-theme="dark"] .chip:hover { background: var(--coral); color: var(--ink); }
+    html[data-theme="dark"] .chip.selected { background: var(--coral); color: var(--ink); border-color: var(--coral); }
+
+    /* Index Cards */
+    .index-card {
+      position: relative;
+      background: var(--card-bg);
+      color: var(--card-text);
+      border-top: 3px solid var(--wine);
+      box-shadow: 0 8px 0 var(--ink);
+      padding: 20px 20px 22px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        var(--rule-color) 27px,
+        var(--rule-color) 28px
+      );
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    html[data-theme="dark"] .index-card {
+      border-top-color: var(--coral);
+      box-shadow: 0 8px 0 var(--dark);
+    }
+    .index-card:hover {
+      transform: translateY(-3px);
+    }
+    .index-card:active {
+      transform: translateY(0);
+    }
+    .corner-clip {
+      position: absolute;
+      top: -6px;
+      left: 14px;
+      width: 10px;
+      height: 22px;
+      border: 2px solid var(--white);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-ref {
+      color: var(--card-meta);
+      font-weight: 700;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stamp-badge {
+      display: inline-block;
+      border: 2px solid var(--wine);
+      padding: 2px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background: rgba(255, 228, 225, 0.85);
+    }
+    html[data-theme="dark"] .stamp-badge {
+      border-color: var(--coral);
+      color: var(--coral);
+      background: rgba(42, 10, 13, 0.7);
+    }
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .card-sector {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .card-loc {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--card-meta);
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* F1 HOME HERO */
+    .hero-wrap {
+      padding: 0 24px;
+    }
+    .hero-slab {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      min-height: 680px;
+      background: var(--red);
+      color: var(--white);
+      padding: 64px 48px 64px 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .hero-h1 {
+      position: relative;
+      margin: 0 0 20px;
+      font-size: clamp(56px, 7.8vw, 120px);
+      line-height: 0.94;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .hero-sub {
+      position: relative;
+      margin: 0 0 48px;
+      max-width: 480px;
+      font-size: 22px;
+      line-height: 32px;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .hero-photo {
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: 50% 50%;
+      display: block;
+      margin-bottom: -140px;
+      background: var(--ink);
+    }
+    .pinned-stack {
+      position: absolute;
+      left: 20px;
+      top: 24px;
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 15;
+    }
+    .tilt-neg6 { transform: rotate(-6deg); }
+    .tilt-pos3 { transform: rotate(3deg); }
+    .tilt-neg2 { transform: rotate(-2deg); }
+
+    /* Search Card inside red slab */
+    .search-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 640px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 0 8px 0 var(--ink);
+      padding: 20px;
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+    html[data-theme="dark"] .search-card {
+      background: var(--ink);
+      color: var(--blush);
+      border-color: var(--coral);
+    }
+    .search-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .input-box {
+      flex: 1;
+      height: 60px;
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 18px;
+      background: var(--blush);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+    }
+    html[data-theme="dark"] .input-box {
+      background: var(--wine);
+      color: var(--blush);
+      border-color: var(--coral);
+    }
+
+    /* Sections */
+    .section {
+      padding: 120px 24px;
+    }
+    .section-title {
+      margin: 0 0 16px;
+      font-size: clamp(40px, 4.5vw, 64px);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    /* Two Paths */
+    .path-slab {
+      padding: 48px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .path-red { background: var(--red); color: var(--white); }
+    .path-ink { background: var(--ink); color: var(--blush); }
+    .path-h2 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 4.5vw, 64px);
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    /* Employer Band */
+    .ink-band {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--ink);
+      color: var(--blush);
+      padding: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+    }
+    .desk-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 80% 70%;
+      display: block;
+      margin-top: -80px;
+    }
+    .emp-step {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 228, 225, 0.18);
+      font-size: 18px;
+      color: var(--white);
+    }
+
+    /* Candidate 4 steps */
+    .steps-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .step-card {
+      background: var(--red);
+      color: var(--white);
+      padding: 24px;
+    }
+    .step-card h3 {
+      font-size: 22px;
+    }
+    .step-num {
+      font-size: 88px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1.5px solid var(--text);
+      padding: 18px 0;
+    }
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: 0;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .faq-plus { color: var(--wine); font-size: 22px; font-weight: 800; }
+    html[data-theme="dark"] .faq-plus { color: var(--coral); }
+    .faq-ans { display: none; margin-top: 10px; font-size: 17px; }
+    .faq-item.open .faq-ans { display: block; }
+
+    /* Inner Page Header Band (1280 x 320) */
+    .inner-band {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--red);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 320px;
+      align-items: stretch;
+    }
+    .inner-band-left {
+      padding: 48px 48px 48px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .inner-band-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      object-position: 85% 60%;
+      display: block;
+    }
+
+    /* Jobs Board Layout */
+    .board-layout {
+      max-width: 1280px;
+      margin: 48px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .filter-panel {
+      background: var(--panel-bg);
+      border: 2px solid var(--ink);
+      padding: 24px;
+    }
+    .alert-ticket {
+      margin-top: 24px;
+      background: var(--wine);
+      color: var(--white);
+      padding: 20px;
+      border-radius: 4px;
+    }
+
+    /* Job Detail */
+    .detail-layout {
+      max-width: 1280px;
+      margin: 48px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: start;
+    }
+    .match-panel {
+      position: sticky;
+      top: 96px;
+      background: var(--ink);
+      color: var(--blush);
+      padding: 32px;
+      box-shadow: 0 8px 0 var(--wine);
+    }
+
+    /* F4 Confirmation Stamp Moment */
+    .confirm-field {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--red);
+      color: var(--white);
+      padding: 56px 48px;
+    }
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .confirm-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: 70% 60%;
+      display: block;
+    }
+    .confirm-card-wrap {
+      position: relative;
+      margin-left: -80px;
+      max-width: 560px;
+    }
+    .wow-stamp {
+      position: absolute;
+      top: -20px;
+      right: -28px;
+      width: 220px;
+      height: 96px;
+      border: 4px solid var(--wine);
+      background: rgba(255, 228, 225, 0.92);
+      color: var(--wine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      transform: scale(1);
+      box-shadow: 0 4px 0 rgba(42, 10, 13, 0.35);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, box-shadow 0.45s ease;
+    }
+    .wow-stamp.before {
+      opacity: 0.35;
+      border-style: dashed;
+      background: transparent;
+      transform: scale(1);
+      box-shadow: none;
+    }
+    .wow-stamp.mid {
+      opacity: 1;
+      border-style: solid;
+      transform: scale(1.18) translateY(-24px);
+      box-shadow: 0 24px 0 rgba(42, 10, 13, 0.25);
+    }
+    .wow-stamp.after {
+      opacity: 1;
+      border-style: solid;
+      transform: scale(1);
+      box-shadow: 0 6px 0 rgba(42, 10, 13, 0.4);
+    }
+    .tracker-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--ink);
+      padding: 20px;
+      margin-top: 32px;
+    }
+    .tracker-stage {
+      padding: 10px 12px;
+      border: 1.5px solid var(--wine);
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .tracker-stage.done {
+      background: var(--wine);
+      border-color: var(--coral);
+      color: var(--white);
+    }
+
+    /* F6 Employer Board */
+    .board-ink-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--ink);
+      color: var(--white);
+      padding: 48px 32px;
+    }
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) 280px;
+      gap: 16px;
+      margin-top: 28px;
+      align-items: start;
+    }
+    .col-tab {
+      background: var(--red);
+      color: var(--white);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .cand-card {
+      background: var(--blush);
+      color: var(--ink);
+      border-top: 3px solid var(--wine);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 0 var(--dark);
+    }
+    .mirrored-panel {
+      background: var(--wine);
+      color: var(--blush);
+      padding: 20px;
+      box-shadow: 0 8px 0 var(--dark);
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1280px;
+      margin: 80px auto 0;
+      background: var(--ink);
+      color: var(--blush);
+      padding: 56px 64px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+    }
+    .footer-link {
+      background: none;
+      border: 0;
+      color: var(--coral);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .footer-link:hover { color: var(--white); text-decoration: underline; }
+
+    /* Mobile (390px) */
+    @media (max-width: 960px) {
+      body { font-size: 17px; }
+      .topbar-inner { padding: 0 16px; gap: 8px; }
+      .wordmark { font-size: 17px; }
+      .topbar .btn { padding: 8px 14px; font-size: 14px; }
+      .nav-links { display: none; }
+      .hero-wrap { padding: 0; }
+      .hero-slab {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px 20px 40px;
+      }
+      .hero-right { order: -1; flex-direction: column; }
+      .hero-photo { margin-bottom: 0; max-width: 100%; aspect-ratio: 390 / 420; }
+      .pinned-stack {
+        position: static;
+        width: 100%;
+        flex-direction: column;
+        overflow-x: visible;
+        margin-top: 20px;
+        padding-bottom: 12px;
+      }
+      .pinned-stack .index-card { width: 100%; min-width: 0; transform: none; }
+      .search-card { margin-top: 0; margin-bottom: 0; }
+      .search-row { flex-direction: column; }
+      .input-box { width: 100%; min-width: 0; }
+      .section { padding: 72px 20px; }
+      .grid-3, .grid-2, .steps-grid, .ink-band, .inner-band, .board-layout, .detail-layout, .confirm-grid, .tracker-row, .kanban-grid, .footer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .inner-band-left { padding: 32px 20px; }
+      .desk-photo { margin-top: 0; }
+      .confirm-field { padding: 32px 20px; }
+      .confirm-card-wrap { margin-left: 0; }
+      .wow-stamp { right: 0; top: -16px; width: 180px; height: 76px; font-size: 22px; }
+      .footer { padding: 40px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .index-card, .wow-stamp, .nav-link, .theme-btn, .chip {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="wordmark" onclick="showView('home')">Ostler Lane Recruitment</button>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-link active" data-view="home" onclick="showView('home')">Home</button>
+        <button class="nav-link" data-view="jobs" onclick="showView('jobs')">Jobs</button>
+        <button class="nav-link" data-view="detail" onclick="showView('detail')">Job detail</button>
+        <button class="nav-link" data-view="confirm" onclick="showView('confirm')">Confirmation</button>
+        <button class="nav-link" data-view="employers" onclick="showView('employers')">Employers</button>
+        <button class="nav-link" data-view="board" onclick="showView('board')">Employer board</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+        <button class="btn btn-red" onclick="showView('confirm')">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- F1 HOME -->
+  <main id="view-home" class="view active">
+    <div class="hero-wrap">
+      <section class="hero-slab grain-surface">
+        <div>
+          <h1 class="hero-h1">Know where<br />you stand.</h1>
+          <p class="hero-sub">Every application gets a live tracker and a real person reading it from our Perth desk.</p>
+
+          <div class="search-card">
+            <div class="search-row">
+              <input class="input-box" id="homeSearchInput" type="text" placeholder="Role title, skill or reference..." aria-label="Search roles" />
+              <button class="btn btn-red" onclick="searchFromHome()">Search roles</button>
+            </div>
+            <div class="chip-row" style="margin-bottom: 10px;">
+              <button class="chip" onclick="toggleHomeChip(this, 'Perth CBD')">Perth CBD</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Subiaco')">Subiaco</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Joondalup')">Joondalup</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Fremantle')">Fremantle</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Remote within Australia')">Remote within Australia</button>
+            </div>
+            <div class="chip-row">
+              <button class="chip selected" onclick="toggleHomeChip(this, 'Full-time')">Full-time</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Contract')">Contract</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Hybrid')">Hybrid</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <img class="hero-photo" src="images/recruitment-hero.jpg" alt="Laptop open on a window ledge in a dark red office, a jacket over an empty chair" />
+          <div class="pinned-stack">
+            <article class="index-card tilt-neg6" onclick="showView('detail')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">SE-12-01</span>
+                <span class="stamp-badge">RECEIVED</span>
+              </div>
+              <h3 class="card-title">Senior Front-End Engineer</h3>
+              <p class="card-sector">Retail platform team</p>
+              <p class="card-loc">Perth CBD · Hybrid</p>
+            </article>
+            <article class="index-card tilt-pos3" onclick="showView('detail')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">DA-12-02</span>
+                <span class="stamp-badge">REVIEWING</span>
+              </div>
+              <h3 class="card-title">Data &amp; Analytics Lead</h3>
+              <p class="card-sector">Logistics business</p>
+              <p class="card-loc">Subiaco · On site</p>
+            </article>
+            <article class="index-card tilt-neg2" onclick="showView('detail')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">CI-12-03</span>
+                <span class="stamp-badge">SHORTLIST</span>
+              </div>
+              <h3 class="card-title">Platform Engineer</h3>
+              <p class="card-sector">Mining services team</p>
+              <p class="card-loc">Remote Australia</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section container" style="padding-top: 180px;">
+      <h2 class="section-title">Latest roles</h2>
+      <p style="max-width: 580px; margin: 0;">Twelve live technology and digital roles across Western Australia and remote Australia.</p>
+      <div class="grid-3" id="homeLatestGrid"></div>
+    </section>
+
+    <section class="section container" style="padding-top: 20px;">
+      <div class="grid-2">
+        <div class="path-slab path-red grain-surface">
+          <div>
+            <h2 class="path-h2">Looking for<br />a role</h2>
+            <p style="color: var(--white); max-width: 440px;">No ghosting. See every stage from received to outcome, with real dates.</p>
+          </div>
+          <div>
+            <button class="btn btn-white" onclick="showView('jobs')">Browse 12 roles</button>
+          </div>
+        </div>
+        <div class="path-slab path-ink grain-surface on-ink">
+          <div>
+            <h2 class="path-h2">Hiring for<br />your team</h2>
+            <p style="color: var(--white); max-width: 440px;">Brief us once in 15 minutes. Shortlists of people we have already spoken with.</p>
+          </div>
+          <div>
+            <button class="btn btn-red" onclick="showView('employers')">Brief us on a role</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 20px;">
+      <div class="ink-band grain-surface on-ink">
+        <div>
+          <h2 class="section-title" style="color: var(--white);">How we hire<br />with you</h2>
+          <div class="emp-step"><strong>1.</strong> &nbsp;15-minute brief call — scope, team and must-haves.</div>
+          <div class="emp-step"><strong>2.</strong> &nbsp;Shortlist of people we have already spoken with.</div>
+          <div class="emp-step"><strong>3.</strong> &nbsp;Structured interviews — clear feedback both ways.</div>
+          <div class="emp-step" style="border-bottom:0;"><strong>4.</strong> &nbsp;Offer handled cleanly; fees agreed on the brief call.</div>
+        </div>
+        <div>
+          <img class="desk-photo" src="images/recruitment-desk.jpg" alt="Desk with a laptop, a blank notepad under a lamp, and a pinboard of blank cards" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top: 20px;">
+      <h2 class="section-title">Four steps for candidates</h2>
+      <div class="steps-grid">
+        <div class="step-card grain-surface">
+          <div class="step-num">1</div>
+          <h3 style="margin:0 0 8px;">Find a fit</h3>
+          <p style="margin:0; color:var(--white); font-size:16px;">Filter by specialism, arrangement and suburb.</p>
+        </div>
+        <div class="step-card grain-surface">
+          <div class="step-num">2</div>
+          <h3 style="margin:0 0 8px;">Apply quickly</h3>
+          <p style="margin:0; color:var(--white); font-size:16px;">Attach a CV or use your saved profile.</p>
+        </div>
+        <div class="step-card grain-surface">
+          <div class="step-num">3</div>
+          <h3 style="margin:0 0 8px;">Get stamped</h3>
+          <p style="margin:0; color:var(--white); font-size:16px;">Immediate receipt and live 6-stage tracker.</p>
+        </div>
+        <div class="step-card grain-surface">
+          <div class="step-num">4</div>
+          <h3 style="margin:0 0 8px;">Hear back</h3>
+          <p style="margin:0; color:var(--white); font-size:16px;">Consultant review and clear outcome dates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top: 20px;">
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">Questions</h2>
+        </div>
+        <div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><h3 style="margin:0; font:inherit; display:inline;">How fast do I hear back after applying?</h3> <span class="faq-plus">+</span></button>
+            <div class="faq-ans">A named consultant reviews every application within two working days and updates your tracker.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><h3 style="margin:0; font:inherit; display:inline;">Do you share my details without asking me?</h3> <span class="faq-plus">+</span></button>
+            <div class="faq-ans">Never. Your contact details stay hidden until a consultant speaks with you and you confirm.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><h3 style="margin:0; font:inherit; display:inline;">How is pay shared on listed roles?</h3> <span class="faq-plus">+</span></button>
+            <div class="faq-ans">Pay is shared as a clear range at the first conversation with your consultant.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><h3 style="margin:0; font:inherit; display:inline;">Can I withdraw an application at any stage?</h3> <span class="faq-plus">+</span></button>
+            <div class="faq-ans">Yes. You can withdraw in one click from My applications at any point.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- F2 JOBS BOARD -->
+  <main id="view-jobs" class="view">
+    <section class="inner-band grain-surface">
+      <div class="inner-band-left">
+        <h1 class="hero-h1" style="margin-bottom: 12px;">Roles</h1>
+        <p style="margin:0; color:var(--white); font-size:20px;">Twelve open technology and digital roles across Perth and remote Australia.</p>
+      </div>
+      <img class="inner-band-img" src="images/recruitment-meeting.jpg" alt="Small meeting room with a round black table, two chairs and a water jug" />
+    </section>
+
+    <section class="board-layout">
+      <aside class="filter-panel" aria-label="Role filters">
+        <h2 style="margin:0 0 16px; font-size:24px; font-weight:800;">Filter roles</h2>
+        <input class="input-box" id="boardKeyword" type="text" placeholder="Keyword or reference..." style="width:100%; height:48px; margin-bottom:20px;" oninput="renderJobsBoard()" />
+
+        <p style="margin:0 0 8px; font-weight:700; color:var(--card-meta); font-size:15px;">Specialism</p>
+        <div class="chip-row" id="specChips" style="margin-bottom:18px;"></div>
+
+        <p style="margin:0 0 8px; font-weight:700; color:var(--card-meta); font-size:15px;">Arrangement</p>
+        <div class="chip-row" id="arrChips" style="margin-bottom:18px;"></div>
+
+        <p style="margin:0 0 8px; font-weight:700; color:var(--card-meta); font-size:15px;">Posted within</p>
+        <div class="chip-row" id="postedChips"></div>
+
+        <div class="alert-ticket">
+          <h3 style="margin:0 0 8px; font-size:18px;">Create an alert from this search</h3>
+          <p style="margin:0 0 12px; font-size:14px; color:var(--blush);">Daily or weekly email when matching roles open.</p>
+          <button class="btn btn-white" style="padding:8px 14px; font-size:14px;" onclick="alert('Search alert saved for your current filters.')">Save search alert</button>
+        </div>
+      </aside>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <strong id="roleCountLabel" style="font-size:22px;">12 open roles</strong>
+            <div class="chip-row" id="activeFilterChips"></div>
+          </div>
+          <div class="chip-row" id="sortChips">
+            <button class="chip selected" onclick="setSort(this, 'newest')">Newest</button>
+            <button class="chip" onclick="setSort(this, 'closing')">Closing soon</button>
+            <button class="chip" onclick="setSort(this, 'match')">Best match for me</button>
+          </div>
+        </div>
+        <div class="grid-2" id="jobsBoardGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- F3 JOB DETAIL -->
+  <main id="view-detail" class="view">
+    <section class="inner-band grain-surface" style="min-height: 240px; grid-template-columns: 1fr;">
+      <div class="inner-band-left">
+        <span class="mono-num" style="color:var(--white);">SE-12-01 &nbsp;·&nbsp; Software Engineering</span>
+        <h1 style="margin:8px 0 10px; font-size:clamp(36px, 4.5vw, 58px); line-height:1.05; font-weight:800; letter-spacing:-0.03em;">Senior Front-End Engineer</h1>
+        <p style="margin:0; color:var(--white);">Perth CBD · Hybrid · Full-time · Range shared at first conversation</p>
+      </div>
+    </section>
+
+    <section class="detail-layout">
+      <div>
+        <h2 style="margin:0 0 12px; font-size:28px;">Role summary</h2>
+        <p>Join a mid-sized retail platform team in Perth building checkout, inventory and store-operations tools used daily across Australia. You will work directly with two staff engineers and a product owner.</p>
+
+        <h2 style="margin:36px 0 12px; font-size:28px;">What you will do</h2>
+        <ul>
+          <li>Own the TypeScript and React component system across customer and staff portals.</li>
+          <li>Pair with design and backend engineers to ship accessible, fast interfaces.</li>
+          <li>Review pull requests and mentor two mid-level front-end developers.</li>
+        </ul>
+
+        <h2 style="margin:36px 0 12px; font-size:28px;">What you bring</h2>
+        <ul>
+          <li>Production React and TypeScript experience</li>
+          <li>Strong CSS architecture and WCAG AA accessibility habits</li>
+          <li>Clear written communication for async handovers</li>
+          <li>Nice to have: GraphQL or automated Playwright testing</li>
+        </ul>
+
+        <h2 style="margin:36px 0 12px; font-size:28px;">About the client</h2>
+        <p>A mid-sized Australian retail technology business headquartered in Perth CBD, with a forty-person engineering group.</p>
+      </div>
+
+      <aside class="match-panel on-ink">
+        <p class="mono-num" style="margin:0 0 8px; color:var(--coral);">SKILL TAG MATCH</p>
+        <h2 style="margin:0 0 12px; font-size:30px; line-height:1.15;">You match 5 of 6 listed skills</h2>
+        <p style="margin:0 0 20px; font-size:15px;">Count of matching skill tags from your profile — never an opaque score.</p>
+        <ul style="list-style:none; padding:0; margin:0 0 28px; display:grid; gap:8px; font-size:16px; font-weight:600;">
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>TypeScript</li>
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>React 18</li>
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>WCAG AA</li>
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>Design systems</li>
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>REST &amp; GraphQL</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><circle cx="8" cy="8" r="5"/></svg>Playwright</li>
+        </ul>
+        <button class="btn btn-red" style="width:100%;" onclick="showView('confirm')">Apply for this role</button>
+      </aside>
+    </section>
+  </main>
+
+  <!-- F4 APPLICATION CONFIRMATION (THE WOW) -->
+  <main id="view-confirm" class="view">
+    <section class="confirm-field grain-surface">
+      <div class="confirm-grid">
+        <img class="confirm-photo" src="images/recruitment-hero.jpg" alt="Laptop open on a window ledge in a dark red office" />
+        <div class="confirm-card-wrap">
+          <article class="index-card" style="padding: 32px; min-height: 320px;">
+            <span class="corner-clip" aria-hidden="true"></span>
+            <p class="card-ref mono-num" style="margin:0 0 12px;">SE-12-01 &nbsp;·&nbsp; APPLICATION</p>
+            <h1 style="margin:0 0 14px; font-size:38px; line-height:1.08; font-weight:800; letter-spacing:-0.03em;">Senior Front-End<br />Engineer</h1>
+            <p style="margin:0 0 8px; font-size:18px; font-weight:500;">Software Engineering · Retail platform team</p>
+            <p style="margin:0 0 24px; font-size:16px; font-weight:600; color:var(--wine);">Perth CBD · Hybrid · Full-time</p>
+            <p class="mono-num" style="margin:0;">Submitted 15 Dec 2026 · Consultant: Hannah Gallagher</p>
+          </article>
+          <div class="wow-stamp after" id="wowStamp">RECEIVED</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-white" onclick="replayStamp()">Replay stamp landing</button>
+        <button class="btn btn-outline-white" onclick="withdrawApp()">Withdraw application</button>
+        <span id="withdrawStatus" style="font-size:15px; font-weight:600; color:var(--white);"></span>
+      </div>
+
+      <div class="tracker-row" id="confirmTracker">
+        <div class="tracker-stage done">1. Received</div>
+        <div class="tracker-stage">2. With a consultant</div>
+        <div class="tracker-stage">3. Put to the client</div>
+        <div class="tracker-stage">4. Interview</div>
+        <div class="tracker-stage">5. Outcome</div>
+        <div class="tracker-stage">6. Closed</div>
+      </div>
+
+      <div style="margin-top: 32px; max-width: 680px;">
+        <h2 style="margin:0 0 10px; font-size:32px;">What happens next</h2>
+        <p style="margin:0; color:var(--white);">Hannah Gallagher reads every application for Software Engineering within two working days. You will see the tracker move to With a consultant before your details are ever shared with a client.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- F5 EMPLOYERS -->
+  <main id="view-employers" class="view">
+    <section class="inner-band grain-surface" style="min-height:380px; grid-template-columns:1fr;">
+      <div class="inner-band-left">
+        <h1 class="hero-h1" style="font-size:clamp(44px, 5.5vw, 76px); margin-bottom:16px;">Brief us once,<br />meet people who fit.</h1>
+        <p style="margin:0 0 28px; color:var(--white); max-width:600px;">No CV dumps. We speak with every shortlisted person before you see a profile. Fees are agreed on the brief call.</p>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <button class="btn btn-ink" onclick="showView('board')">Brief us on a role</button>
+          <button class="btn btn-white" onclick="showView('board')">Employer sign-in</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top: 64px;">
+      <h2 class="section-title">Four steps from brief to offer</h2>
+      <div class="grid-2" style="margin-top:32px;">
+        <div class="index-card">
+          <span class="card-ref mono-num">Step 1</span>
+          <h3 class="card-title">15-minute brief call</h3>
+          <p class="card-sector">We clarify must-haves, team context, and pay range.</p>
+        </div>
+        <div class="index-card">
+          <span class="card-ref mono-num">Step 2</span>
+          <h3 class="card-title">Curated shortlist</h3>
+          <p class="card-sector">Only candidates we have spoken with directly.</p>
+        </div>
+        <div class="index-card">
+          <span class="card-ref mono-num">Step 3</span>
+          <h3 class="card-title">Structured interviews</h3>
+          <p class="card-sector">Clear scheduling and honest feedback both ways.</p>
+        </div>
+        <div class="index-card">
+          <span class="card-ref mono-num">Step 4</span>
+          <h3 class="card-title">Clean offer</h3>
+          <p class="card-sector">Notice periods, start dates, and fees agreed on the call.</p>
+        </div>
+      </div>
+
+      <div class="filter-panel" style="margin-top:48px;">
+        <h3 style="margin:0 0 12px; font-size:28px;">What the employer provides</h3>
+        <ul style="margin:0 0 16px; padding-left:20px;">
+          <li>15 minutes for the brief call</li>
+          <li>An honest split between must-haves and nice-to-haves</li>
+          <li>Interview stages and who is in the room</li>
+          <li>Feedback within 48 hours of each conversation</li>
+        </ul>
+        <p style="margin:0; font-weight:700; color:var(--card-meta);">Fees are agreed on the brief call. Retention: until you ask us to delete it or the role closes.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- F6 EMPLOYER BOARD -->
+  <main id="view-board" class="view">
+    <section class="board-ink-wrap grain-surface on-ink">
+      <h1 style="margin:0 0 8px; font-size:36px; font-weight:800;">Applicant board — SE-12-01 Senior Front-End Engineer</h1>
+      <p style="margin:0; color:var(--blush);">Move Lachlan R. between stages below to see the mirrored candidate tracker update live.</p>
+
+      <div class="kanban-grid">
+        <div>
+          <div class="col-tab">New · 3</div>
+          <div class="cand-card"><strong>Maya K.</strong><br /><span class="mono-num">5 of 6 tags</span><br />Perth CBD</div>
+        </div>
+        <div>
+          <div class="col-tab">Shortlisted · 2</div>
+          <div class="cand-card" id="lachlanCard">
+            <strong>Lachlan R.</strong><br />
+            <span class="mono-num">6 of 6 tags</span><br />
+            Subiaco · Hybrid
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="chip" style="padding:4px 8px; font-size:12px;" onclick="moveTracker('With a consultant', 2)">To Consultant</button>
+              <button class="chip" style="padding:4px 8px; font-size:12px;" onclick="moveTracker('Put to the client', 3)">Shortlist</button>
+              <button class="chip selected" style="padding:4px 8px; font-size:12px;" onclick="moveTracker('Interview', 4)">Interview</button>
+              <button class="chip" style="padding:4px 8px; font-size:12px;" onclick="moveTracker('Outcome', 5)">Offer</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="col-tab">Interview · 1</div>
+          <div class="cand-card"><strong>Sienna T.</strong><br /><span class="mono-num">5 of 6 tags</span><br />Fremantle</div>
+        </div>
+        <div>
+          <div class="col-tab">Offer · 1</div>
+          <div class="cand-card"><strong>Noah W.</strong><br /><span class="mono-num">6 of 6 tags</span><br />Perth CBD</div>
+        </div>
+        <div>
+          <div class="col-tab">Closed · 2</div>
+          <div class="cand-card"><strong>Ethan B.</strong><br /><span class="mono-num">Withdrawn</span><br />Remote</div>
+        </div>
+
+        <aside class="mirrored-panel">
+          <p class="mono-num" style="margin:0 0 6px; color:var(--coral);">MIRRORED TRACKER</p>
+          <h3 style="margin:0 0 14px; font-size:20px; color:var(--white);">Lachlan R. sees:</h3>
+          <ol id="mirroredList" style="padding-left:18px; margin:0 0 18px; display:grid; gap:8px; font-size:15px;">
+            <li>Received</li>
+            <li>With a consultant</li>
+            <li>Put to the client</li>
+            <li style="color:var(--coral); font-weight:800;">Interview ← LIVE</li>
+            <li>Outcome</li>
+            <li>Closed</li>
+          </ol>
+          <p style="margin:0; font-size:13px;">Contact details stay hidden until a consultant puts the candidate forward.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer grain-surface">
+    <div>
+      <div style="font-size:22px; font-weight:800; color:var(--white); margin-bottom:10px;">Ostler Lane Recruitment</div>
+      <p style="margin:0 0 24px; max-width:440px; font-size:16px;">Technology and digital roles across Australia, from our desk in Perth.</p>
+      <p style="margin:0; font-size:16px; font-weight:600; color:var(--blush);">The look and the features can all change to suit you.</p>
+    </div>
+    <div class="footer-links">
+      <button class="footer-link" onclick="showView('jobs')">Jobs</button>
+      <button class="footer-link" onclick="showView('confirm')">Candidates</button>
+      <button class="footer-link" onclick="showView('employers')">Employers</button>
+      <button class="footer-link" onclick="showView('board')">Employer board</button>
+      <button class="footer-link" onclick="showView('detail')">Job detail</button>
+      <button class="footer-link" onclick="showView('home')">Privacy &amp; terms</button>
+      <button class="footer-link" onclick="showView('home')">Contact Perth desk</button>
+      <button class="footer-link" onclick="showView('board')">Desk</button>
+    </div>
+  </footer>
+
+  <script>
+    const ROLES = [
+      { ref: "SE-12-01", title: "Senior Front-End Engineer", sector: "Retail platform team", loc: "Perth CBD · Hybrid", arr: "Hybrid", spec: "Software Engineering", posted: "24 hours", stamp: "OPEN" },
+      { ref: "DA-12-02", title: "Data & Analytics Lead", sector: "Logistics business", loc: "Subiaco · On site", arr: "On site", spec: "Data & Analytics", posted: "24 hours", stamp: "OPEN" },
+      { ref: "CI-12-03", title: "Platform Engineer", sector: "Mining services company", loc: "Remote Australia", arr: "Remote", spec: "Cloud & Infra", posted: "7 days", stamp: "OPEN" },
+      { ref: "CS-12-04", title: "Cyber Security Analyst", sector: "Regional energy operator", loc: "Perth CBD · Hybrid", arr: "Hybrid", spec: "Cyber Security", posted: "7 days", stamp: "REVIEWING" },
+      { ref: "IT-12-05", title: "Service Desk Lead", sector: "Professional services firm", loc: "Osborne Park · On site", arr: "On site", spec: "IT Support", posted: "7 days", stamp: "OPEN" },
+      { ref: "PP-12-06", title: "Product Owner", sector: "Health-software team", loc: "Fremantle · Hybrid", arr: "Hybrid", spec: "Product & Project", posted: "30 days", stamp: "OPEN" },
+      { ref: "UX-12-07", title: "Senior UX Designer", sector: "Fintech product team", loc: "Perth CBD · Hybrid", arr: "Hybrid", spec: "Design & UX", posted: "7 days", stamp: "OPEN" },
+      { ref: "SE-12-08", title: "Back-End Go Engineer", sector: "Payments infrastructure", loc: "Remote Australia", arr: "Remote", spec: "Software Engineering", posted: "24 hours", stamp: "OPEN" },
+      { ref: "DA-12-09", title: "Analytics Engineer", sector: "Retail operations", loc: "Perth CBD · Hybrid", arr: "Hybrid", spec: "Data & Analytics", posted: "30 days", stamp: "OPEN" },
+      { ref: "CI-12-10", title: "Cloud Security Architect", sector: "Utilities provider", loc: "Subiaco · Hybrid", arr: "Hybrid", spec: "Cloud & Infra", posted: "7 days", stamp: "REVIEWING" },
+      { ref: "PP-12-11", title: "Delivery Lead", sector: "State health program", loc: "Perth CBD · On site", arr: "On site", spec: "Product & Project", posted: "30 days", stamp: "OPEN" },
+      { ref: "IT-12-12", title: "Systems Administrator", sector: "Engineering consultancy", loc: "Joondalup · On site", arr: "On site", spec: "IT Support", posted: "7 days", stamp: "OPEN" }
+    ];
+
+    const state = {
+      spec: null,
+      arr: null,
+      posted: null,
+      sort: "newest",
+      saved: new Set()
+    };
+
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.view === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    });
+
+    function toggleHomeChip(btn, val) {
+      btn.classList.toggle("selected");
+    }
+
+    function searchFromHome() {
+      const kw = document.getElementById("homeSearchInput").value.trim();
+      document.getElementById("boardKeyword").value = kw;
+      showView("jobs");
+      renderJobsBoard();
+    }
+
+    function renderHomeLatest() {
+      const grid = document.getElementById("homeLatestGrid");
+      grid.innerHTML = ROLES.slice(0, 6).map((r, i) => `
+        <article class="index-card" style="cursor:pointer;" onclick="showView('detail')">
+          <span class="corner-clip" aria-hidden="true"></span>
+          <div class="card-top">
+            <span class="card-ref">${r.ref}</span>
+            <span class="stamp-badge">${r.stamp}</span>
+          </div>
+          <h3 class="card-title">${r.title}</h3>
+          <p class="card-sector">${r.sector}</p>
+          <p class="card-loc">${r.loc}</p>
+        </article>
+      `).join("");
+    }
+
+    function buildFilterChips() {
+      const specs = ["Software Engineering", "Data & Analytics", "Cloud & Infra", "Cyber Security", "Product & Project", "IT Support", "Design & UX"];
+      const arrs = ["On site", "Hybrid", "Remote"];
+      const posteds = ["24 hours", "7 days", "30 days"];
+
+      document.getElementById("specChips").innerHTML = specs.map(s =>
+        `<button class="chip ${state.spec === s ? "selected" : ""}" onclick="toggleFilter('spec', '${s}')">${s}</button>`
+      ).join("");
+      document.getElementById("arrChips").innerHTML = arrs.map(a =>
+        `<button class="chip ${state.arr === a ? "selected" : ""}" onclick="toggleFilter('arr', '${a}')">${a}</button>`
+      ).join("");
+      document.getElementById("postedChips").innerHTML = posteds.map(p =>
+        `<button class="chip ${state.posted === p ? "selected" : ""}" onclick="toggleFilter('posted', '${p}')">${p}</button>`
+      ).join("");
+    }
+
+    function toggleFilter(key, val) {
+      state[key] = state[key] === val ? null : val;
+      buildFilterChips();
+      renderJobsBoard();
+    }
+
+    function setSort(btn, mode) {
+      state.sort = mode;
+      document.querySelectorAll("#sortChips .chip").forEach(c => c.classList.remove("selected"));
+      btn.classList.add("selected");
+      renderJobsBoard();
+    }
+
+    function toggleSave(e, ref) {
+      e.stopPropagation();
+      if (state.saved.has(ref)) state.saved.delete(ref);
+      else state.saved.add(ref);
+      renderJobsBoard();
+    }
+
+    function renderJobsBoard() {
+      const kw = (document.getElementById("boardKeyword").value || "").toLowerCase();
+      let list = ROLES.filter(r => {
+        if (state.spec && r.spec !== state.spec) return false;
+        if (state.arr && r.arr !== state.arr) return false;
+        if (state.posted === "24 hours" && r.posted !== "24 hours") return false;
+        if (state.posted === "7 days" && r.posted === "30 days") return false;
+        if (kw && !(`${r.ref} ${r.title} ${r.sector} ${r.loc}`.toLowerCase().includes(kw))) return false;
+        return true;
+      });
+      if (state.sort === "match") list = [...list].reverse();
+
+      document.getElementById("roleCountLabel").textContent = `${list.length} open role${list.length === 1 ? "" : "s"}`;
+
+      const active = [];
+      if (state.spec) active.push(["spec", state.spec]);
+      if (state.arr) active.push(["arr", state.arr]);
+      if (state.posted) active.push(["posted", state.posted]);
+      document.getElementById("activeFilterChips").innerHTML = active.map(([k, v]) =>
+        `<button class="chip selected" onclick="toggleFilter('${k}', '${v}')">${v} ×</button>`
+      ).join("");
+
+      document.getElementById("jobsBoardGrid").innerHTML = list.map(r => `
+        <article class="index-card" style="cursor:pointer;" onclick="showView('detail')">
+          <span class="corner-clip" aria-hidden="true"></span>
+          <div class="card-top">
+            <span class="card-ref">${r.ref}</span>
+            <button class="chip ${state.saved.has(r.ref) ? "selected" : ""}" style="padding:4px 10px; font-size:12px;" onclick="toggleSave(event, '${r.ref}')">${state.saved.has(r.ref) ? "♥ SAVED" : "♡ SAVE"}</button>
+          </div>
+          <h3 class="card-title">${r.title}</h3>
+          <p class="card-sector">${r.sector}</p>
+          <p class="card-loc">${r.loc}</p>
+        </article>
+      `).join("");
+    }
+
+    function replayStamp() {
+      const st = document.getElementById("wowStamp");
+      st.className = "wow-stamp before";
+      setTimeout(() => { st.className = "wow-stamp mid"; }, 220);
+      setTimeout(() => { st.className = "wow-stamp after"; }, 650);
+    }
+
+    function withdrawApp() {
+      const st = document.getElementById("wowStamp");
+      st.textContent = "WITHDRAWN";
+      document.getElementById("withdrawStatus").textContent = "Application withdrawn — tracker closed.";
+      const stages = document.querySelectorAll("#confirmTracker .tracker-stage");
+      stages.forEach((s, i) => s.classList.toggle("done", i === 5));
+    }
+
+    function moveTracker(label, stageNum) {
+      const stages = ["Received", "With a consultant", "Put to the client", "Interview", "Outcome", "Closed"];
+      document.getElementById("mirroredList").innerHTML = stages.map((s, i) =>
+        i + 1 === stageNum
+          ? `<li style="color:var(--coral); font-weight:800;">${s} ← LIVE</li>`
+          : `<li>${s}</li>`
+      ).join("");
+    }
+
+    renderHomeLatest();
+    buildFilterChips();
+    renderJobsBoard();
+  </script>
+</body>
+</html>
