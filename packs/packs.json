@@ -216,19 +216,6 @@
       "ctas": []
     },
     {
-      "id": "squarespace",
-      "public": true,
-      "title": "Squarespace page fix or new page",
-      "body_html": "Up to 5 fixes on existing pages, or 1 new page plus up to 3 fixes. Your text and photos placed and tidied. Checked on phones and desktop before handover.",
-      "thumb": {
-        "png": "crom-card-squarespace.png",
-        "webp": "crom-card-squarespace.webp",
-        "alt": "Squarespace page fix pack thumbnail",
-        "v": "1791988324"
-      },
-      "ctas": []
-    },
-    {
       "id": "care-plan",
       "public": true,
       "title": "Monthly care plan",
