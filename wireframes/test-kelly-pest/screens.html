@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelly Pest Control: Perth pest control and termite inspections</title>
+<meta name="description" content="Tell us what you found and see what happens next. Pest control and termite inspections across Perth suburbs. Get a quote.">
+<link rel="preload" as="image" type="image/webp" media="(max-width:900px)" imagesrcset="images/family-hero-phone-600.webp 600w, images/family-hero-phone-864.webp 864w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(min-width:901px)" imagesrcset="images/family-hero-960.webp 960w, images/family-hero-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"PestControl","name":"Kelly Pest Control","areaServed":["Perth","Subiaco","Fremantle","Joondalup","Victoria Park","Scarborough","Mount Lawley","Como","Midland","Cottesloe","Morley","Bayswater"],"address":{"@type":"PostalAddress","addressRegion":"WA","addressCountry":"AU"},"openingHours":["Mo-Fr 07:00-18:00","Sa 08:00-14:00"]}</script>
+<style>
+:root{--ice:#E0F7FF;--sky:#7FD4F5;--mid:#2A8FD8;--royal:#1446A0;--navy:#0A1A4A;--ink:#0A0A0A;--white:#FFFFFF;
+--disp:"Familjen Grotesk",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--lift:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.5;color:var(--ice);background:var(--navy);padding-bottom:56px;overflow-x:clip}
+img{display:block;max-width:100%}
+button,input,textarea{font-family:inherit;font-size:inherit}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;letter-spacing:-0.02em;line-height:1}
+h2{font-size:56px}
+h4{font-size:18px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 8px}
+.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.sheet :focus-visible,.on-ice :focus-visible{outline-color:var(--navy)}
+.mid :focus-visible,.sky-band :focus-visible{outline-color:var(--navy)}
+.wrap{padding:0 64px}
+/* buttons: square */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;font:700 18px/1 var(--body);border:0;border-radius:0;cursor:pointer;text-decoration:none;transition:transform .2s var(--lift)}
+.btn.sky{background:var(--sky);color:var(--navy)}
+.btn:active{transform:scaleY(.94)}
+.btn.sky:active{transform:scaleY(.9)}
+.btn.outline{background:transparent;color:var(--ice);box-shadow:inset 0 0 0 3px var(--ice)}
+.btn.outline-navy{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 3px var(--navy);height:48px;padding:0 24px;font-size:16px}
+.btn.navy{background:var(--navy);color:var(--ice)}
+/* punched corner + ruled job sheet */
+.sheet{position:relative;background:var(--ice);color:var(--navy);
+ -webkit-mask:radial-gradient(circle 12px at 24px 24px,transparent 11.5px,#000 12px);mask:radial-gradient(circle 12px at 24px 24px,transparent 11.5px,#000 12px)}
+.ruled{background-image:linear-gradient(to bottom,transparent 31px,var(--mid) 31px);background-size:100% 32px;background-position:0 8px;line-height:32px}
+.ruled p,.ruled li{line-height:32px;margin-bottom:0}
+.sref{position:absolute;top:16px;right:24px;font-size:15px;color:var(--royal)}
+/* chalk */
+.chalk{display:block;width:100%;height:14px;overflow:visible}
+.chalk path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:140 6 90 5 60 7 180 4;vector-effect:non-scaling-stroke}
+.chalk.sky path{stroke:var(--sky)}.chalk.navy path{stroke:var(--navy)}
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:var(--navy);color:var(--ice)}
+.hdr-in{display:flex;align-items:center;gap:32px;height:72px;padding:0 64px}
+.word{font:700 24px/1 var(--disp);color:var(--ice);text-decoration:none;letter-spacing:-0.01em;margin-right:auto}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{color:var(--ice);text-decoration:none;font-size:16px}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .call{color:var(--sky);font-weight:700;text-decoration:underline;text-underline-offset:6px;background:none;border:0;font:700 16px var(--body);cursor:pointer}
+.sq{width:48px;height:48px;border:3px solid var(--ice);background:transparent;color:var(--ice);display:grid;place-items:center;cursor:pointer;border-radius:0}
+.sq svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.5}
+.menu{display:none}
+.steel{height:8px;background:var(--navy);border-top:2px solid var(--sky);background-image:repeating-linear-gradient(90deg,var(--sky) 0 2px,transparent 2px 8px);background-size:100% 6px;background-repeat:no-repeat;background-position:0 0}
+/* mid strip */
+.strip{background:var(--mid);color:var(--navy);display:flex;gap:24px;align-items:center;height:48px;padding:0 64px;font-size:16px}
+.strip b{font-weight:700}.strip a{font-weight:700;text-underline-offset:5px}
+/* hero: full-bleed family photo, royal scrim left, torch pool right (round 5) */
+:root{--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .878 0 0 0 0 .969 0 0 0 0 1 .22 0 0 0 -.08'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.hero{position:relative;height:max(620px,calc(100svh - 184px));background:var(--royal);color:var(--ice);overflow:hidden;isolation:isolate}
+.hero-ph{position:absolute;inset:0;z-index:0}
+.hero-ph img,.hero-ph picture{width:100%;height:100%}
+.hero-ph img{object-fit:cover;object-position:60% 42%}
+.scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,70,160,.96) 0%,rgba(20,70,160,.94) 38%,rgba(20,70,160,.72) 49%,rgba(20,70,160,.22) 58%,rgba(20,70,160,0) 64%)}
+.scrim::after{content:"";position:absolute;inset:0;background-image:var(--grain);-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 66%);mask-image:linear-gradient(90deg,#000 45%,transparent 66%)}
+.hero-copy{position:relative;z-index:3;padding:88px 64px 0;max-width:1000px}
+h1{font-size:62px;line-height:1.02;color:var(--ice);margin-bottom:28px;width:max-content;max-width:100%}
+.hl-line{display:block;white-space:nowrap;overflow:clip;padding-bottom:.06em}
+.hl-line>span{display:inline-block}
+.hl-p{display:none}
+.hero .lede{font-size:19px;max-width:500px;margin:0 0 32px;color:var(--ice)}
+.hero .acts{display:flex;align-items:center;gap:16px}
+.torch,.pool{position:absolute;z-index:2;left:calc(89% - 230px);top:calc(79% - 230px);width:460px;height:460px}
+.torch{display:grid;place-items:center;z-index:3}
+.pool{pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle closest-side,rgba(224,247,255,.92) 0%,rgba(224,247,255,.74) 22%,rgba(127,212,245,.52) 50%,rgba(127,212,245,.2) 77%,rgba(127,212,245,0) 100%)}
+.qtab{position:relative;z-index:3;height:64px;padding:0 32px;font-size:20px;margin-top:40px}
+.hero-chalk{position:absolute;left:64px;right:64px;bottom:20px;z-index:3}
+/* torch-pool marker beside section titles */
+main h2::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.26em;vertical-align:-.04em;border-radius:50%;background:radial-gradient(circle closest-side,var(--ice) 0 32%,var(--sky) 64%,rgba(127,212,245,0) 100%)}
+/* grain on deep slabs */
+.slab,.find,.foot{background-image:var(--grain)}
+/* What did you find? (own royal section) */
+.find{background-color:var(--royal);color:var(--ice);padding:96px 64px}
+.find h2{margin-bottom:16px}
+.find .find-sub{font-size:19px;margin:0 0 40px;max-width:640px}
+.picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.pcard{position:relative;height:148px;background:var(--ice);color:var(--navy);border:0;border-radius:0;padding:20px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer;font:700 19px/1.2 var(--body);transition:transform .2s var(--lift),box-shadow .2s var(--lift)}
+.pcard:hover{transform:translateY(-4px)}
+.pcard .pic,.qtile .pic{width:48px;height:42px;fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pcard.sel{background:var(--sky);box-shadow:8px 8px 0 var(--mid)}
+.calm{display:none;margin-top:32px;padding:40px 32px 24px}
+.calm.show{display:block}
+.calm .acols{grid-template-columns:repeat(3,1fr)}
+/* sky band */
+.sky-band{background:var(--sky);color:var(--navy);padding:96px 64px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:56px}
+.steps .chalk{position:absolute;left:0;right:0;top:96px;z-index:0}
+.step{position:relative;z-index:1}
+.digit{font:700 224px/.8 var(--disp);color:var(--navy);letter-spacing:-0.04em;display:block;margin-bottom:24px;background:var(--sky);width:max-content;padding-right:16px}
+.step h3{font-size:28px;margin-bottom:8px}
+.draw .chalk{clip-path:inset(0 100% 0 0)}
+.draw.go .chalk{clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--lift)}
+/* royal slabs */
+.slab{padding:96px 64px;color:var(--ice);background:var(--royal);position:relative}
+.slab h2{color:var(--ice)}
+.lede{font-size:20px;max-width:720px;margin-top:16px}
+.acc{margin-top:48px;border-top:3px solid var(--sky)}
+.arow{border-bottom:3px solid var(--sky)}
+.ahead{font:inherit;width:100%;display:flex;align-items:center;gap:24px;background:transparent;border:0;color:var(--ice);padding:24px 0;cursor:pointer;text-align:left}
+.aname{font:700 32px/1 var(--disp);margin-right:auto}
+.aref{font-size:15px;color:var(--sky);white-space:nowrap}
+.achev{width:24px;height:24px;border-right:3px solid var(--sky);border-bottom:3px solid var(--sky);transform:rotate(45deg);transition:transform .2s var(--lift);margin:-8px 8px 0}
+.arow.open .achev{transform:rotate(225deg);margin-top:8px}
+.asheet{display:none;padding:56px 40px 32px;margin-bottom:32px}
+.arow.open .asheet{display:block}
+.acols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.afoot{display:flex;align-items:center;gap:24px;margin-top:24px}
+.afoot p{margin:0}
+/* termite mid band */
+.mid{background:var(--mid);color:var(--navy);padding:96px 64px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;position:relative}
+.mid h2{color:var(--navy)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:40px 0 32px}
+.day{background:var(--ice);padding:16px 8px 8px}
+.day .mono{font-size:15px;display:block;margin-bottom:8px;padding-left:8px}
+.day .dname{font:700 18px var(--body);padding-left:8px;display:block}
+.win{display:block;width:100%;height:40px;margin-top:8px;border:0;background:var(--navy);color:var(--ice);font:600 15px var(--body);cursor:pointer;border-radius:0}
+.win.full{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);cursor:not-allowed}
+.win.on{background:var(--sky);color:var(--navy);box-shadow:4px 4px 0 var(--navy)}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.lists ul{margin:0;padding-left:20px}.lists li{margin-bottom:8px}
+.report{padding:48px 32px 24px;margin-top:32px;display:flex;gap:32px;align-items:center;justify-content:space-between}
+.report div{max-width:560px}
+.insp{position:relative;margin-top:-200px;align-self:start}
+.insp img{width:400px;height:560px;object-fit:cover;object-position:65% 70%}
+.insp .lab{position:absolute;left:-24px;bottom:32px;background:var(--navy);color:var(--ice);padding:12px 20px;font:700 18px var(--body)}
+/* quote */
+.qsheet{display:grid;grid-template-columns:minmax(0,1fr) 320px;margin-top:48px;background:var(--ice);-webkit-mask:radial-gradient(circle 12px at 24px 24px,transparent 11.5px,#000 12px);mask:radial-gradient(circle 12px at 24px 24px,transparent 11.5px,#000 12px)}
+.qmain{padding:56px 48px 48px;color:var(--navy)}
+.qsteps{display:flex;gap:8px;margin-bottom:32px}
+.qsteps button{height:48px;padding:0 24px;border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy);font:700 16px var(--body);cursor:pointer}
+.qsteps button.on{background:var(--sky);box-shadow:none}
+.qpane{display:none}.qpane.on{display:block}
+.qpane h3{font-size:32px;margin-bottom:24px}
+.qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.qtile{height:104px;border:0;border-radius:0;background:var(--white);box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy);padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font:700 16px var(--body);cursor:pointer;transition:transform .2s var(--lift)}
+.qtile:hover{transform:translateY(-4px)}
+.qtile .pic{width:40px;height:34px}
+.qtile[aria-pressed=true]{background:var(--sky);box-shadow:6px 6px 0 var(--mid)}
+.field{display:block;margin-bottom:24px;position:relative}
+.field>span{display:block;font-weight:700;margin-bottom:8px;font-size:16px}
+.field input,.field textarea{width:100%;height:56px;border:0;border-radius:0;box-shadow:inset 0 0 0 2px var(--navy);background:var(--white);padding:0 16px;font:18px var(--body);color:var(--navy)}
+.field textarea{height:112px;padding:16px;resize:vertical}
+.hint{font-size:15px;margin-top:8px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{height:48px;padding:0 20px;border:0;border-radius:0;background:var(--white);box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy);font:600 16px var(--body);cursor:pointer}
+.tile.on{background:var(--sky);box-shadow:4px 4px 0 var(--mid)}
+.qnav{display:flex;gap:16px;margin-top:32px}
+.qsum{background:var(--navy);color:var(--ice);padding:56px 32px 32px;border-left:8px solid var(--sky)}
+.qsum h3{font-size:28px;margin-bottom:24px}
+.qsum .mono{font-size:15px;color:var(--sky)}
+.qsum ul{list-style:none;margin:0 0 24px;padding:0}
+.qsum li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px solid var(--royal);font-size:16px}
+.qsum li b{color:var(--sky);font-weight:700}
+.qsum p{font-size:16px}
+.suggest{position:absolute;left:0;right:0;top:100%;z-index:5;list-style:none;margin:4px 0 0;padding:0;background:var(--navy);display:none;max-height:264px;overflow:auto}
+.suggest.show{display:block}
+.suggest li{padding:12px 16px;color:var(--ice);cursor:pointer;font-size:17px}
+.suggest li[aria-selected=true],.suggest li:hover{background:var(--sky);color:var(--navy)}
+/* prepare */
+.prep{background:var(--mid);color:var(--navy);padding:96px 64px}
+.prep h2{color:var(--navy)}
+.prep-top{display:grid;grid-template-columns:720px 1fr;gap:64px;margin-top:48px;align-items:start}
+.kit{position:relative;padding-bottom:96px}
+.kit img{width:640px;height:480px;object-fit:cover;object-position:50% 70%}
+.kcard{position:absolute;right:0;bottom:0;width:340px;padding:48px 28px 20px;transform:rotate(-2deg)}
+.kcard ul{margin:0;padding-left:20px;font-size:17px}
+.psheets{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.psheet{padding:48px 24px 24px}
+.psheet h4{font:700 24px/1.1 var(--disp)}
+.psheet p{font-size:16px}
+.psheet .btn{margin-top:8px}
+/* area + contact */
+.area{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px}
+.area>div .field>span{color:var(--ice)}
+.result{margin-top:8px;padding:20px 24px;background:var(--navy);color:var(--ice);font-size:17px;display:none}
+.result.show{display:block}
+.subs{columns:3;margin:24px 0 32px;padding:0;list-style:none}
+.subs a{color:var(--ice);text-underline-offset:4px;line-height:2}
+.hours{font-size:17px}
+.contact{padding:56px 40px 40px}
+/* footer */
+.foot{background:var(--navy);color:var(--ice);padding:64px 64px 96px}
+.foot-in{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px}
+.foot .closer{font:700 40px/1.1 var(--disp);letter-spacing:-0.02em;max-width:640px;color:var(--ice)}
+.foot a{color:var(--ice)}
+.fsteel{margin:-64px -64px 56px}
+.foot p{font-size:16px}
+/* office drawer */
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);color:var(--ice);border-top:2px solid var(--sky);transform:translateY(calc(100% - 56px));transition:transform .3s var(--lift)}
+.drawer.open{transform:translateY(0)}
+.dbar{display:flex;align-items:center;gap:24px;height:54px;padding:0 64px;cursor:pointer;width:100%;background:transparent;border:0;color:var(--ice);font:16px var(--body);text-align:left}
+.dbar .mono.t{font-size:18px;font-weight:700}
+.dbar .latest{margin-right:auto;font-family:var(--mono);font-size:15px;color:var(--sky)}
+.dbar .tog{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.dbody{height:340px;overflow:auto;padding:16px 64px 24px}
+.filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filters button{height:40px;padding:0 16px;border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 2px var(--ice);color:var(--ice);font:600 15px var(--body);cursor:pointer}
+.filters button.on{background:var(--sky);color:var(--navy);box-shadow:none}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:96px 1.2fr 1.2fr 1.2fr 1.2fr 96px;gap:16px;align-items:center;background:var(--ice);color:var(--navy);padding:12px 16px;margin-bottom:8px;font-size:16px}
+.row .mono{font-size:15px}
+.mark{display:inline-block;padding:4px 10px;font:700 15px var(--mono);border-radius:0}
+.mark.new{background:var(--sky);color:var(--navy)}
+.mark.called{background:var(--ice);color:var(--navy);box-shadow:inset 0 0 0 2px var(--royal)}
+.mark.booked{background:var(--royal);color:var(--ice)}
+.mark.lost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--mid)}
+.row.fresh{animation:rowin .2s var(--lift)}
+.dot{display:inline-block;width:10px;height:10px;background:var(--sky);margin-right:8px}
+.row.fresh .dot{animation:pulse .6s var(--lift) 1}
+@keyframes rowin{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.8)}100%{transform:scale(1)}}
+.fly{position:fixed;z-index:80;width:200px;height:120px;pointer-events:none;padding:32px 16px 8px;font:700 16px var(--body)}
+/* call sheet */
+dialog.callsheet{border:0;padding:48px;max-width:520px;background:var(--navy);color:var(--ice);border-radius:0}
+dialog.callsheet::backdrop{background:rgba(10,26,74,.6)}
+dialog.callsheet h3{font-size:36px;margin-bottom:16px}
+dialog.callsheet .row2{display:flex;gap:16px;margin-top:24px}
+/* bottom bar phone */
+.bbar{display:none}
+/* screens */
+[hidden]{display:none!important}
+/* office view screen */
+.office{background:var(--navy);color:var(--ice);min-height:100vh;padding-bottom:64px}
+.ohead{display:flex;align-items:center;gap:40px;padding:0 64px;height:80px;border-bottom:2px solid var(--royal)}
+.ohead .mono{font-size:28px;font-weight:700;color:var(--ice)}
+.otabs{display:flex;gap:32px}
+.otabs button{background:none;border:0;color:var(--ice);font:600 17px var(--body);padding:8px 0;cursor:pointer;border-bottom:3px solid transparent}
+.otabs button.on{border-bottom-color:var(--sky)}
+.ohead a{margin-left:auto;color:var(--sky);font-weight:700}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) 400px}
+.oin{background:var(--royal);padding:48px 64px}
+.oin h2{font-size:48px;margin-bottom:24px}
+.otrack{padding:48px 40px}
+.otrack h3{font-size:32px;margin-bottom:24px}
+.ev{list-style:none;margin:0 0 32px;padding:0;font-family:var(--mono);font-size:15px}
+.ev li{display:flex;align-items:center;padding:10px 0;border-bottom:2px solid var(--royal)}
+.ev li .when{margin-left:auto;color:var(--sky)}
+.sw{padding:48px 24px 16px}
+.sw h4{font-size:20px;margin-bottom:16px}
+.swi{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--mid);font-size:16px}
+.toggle{width:56px;height:28px;border:0;border-radius:0;background:var(--royal);position:relative;cursor:pointer;padding:0}
+.toggle::after{content:"";position:absolute;top:4px;left:32px;width:20px;height:20px;background:var(--sky);transition:transform .2s var(--lift)}
+.toggle[aria-checked=false]{background:transparent;box-shadow:inset 0 0 0 2px var(--royal)}
+.toggle[aria-checked=false]::after{transform:translateX(-28px);background:var(--royal)}
+/* potential A */
+.pot{background:var(--navy);color:var(--ice);min-width:1440px;width:1440px;position:relative;overflow:hidden}
+.pot .hdr{position:relative}
+.pa-body{position:relative;height:820px}
+.pa-copy{position:absolute;left:64px;top:72px;width:360px;z-index:3}
+.pa-copy h1{font-size:80px;line-height:.98;margin-bottom:24px}
+.pa-copy p{font-size:19px;margin-bottom:32px}
+.pa-copy .links{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.pa-copy .links a.tl{color:var(--sky);font-weight:700;text-underline-offset:5px}
+.pa-stage{position:absolute;left:400px;top:0;width:760px;height:820px}
+.pa-stage svg.house{position:absolute;left:60px;top:80px;width:640px;height:640px;overflow:visible}
+.pa-photo{position:absolute;right:0;top:0;width:300px;height:820px}
+.pa-photo img{width:100%;height:100%;object-fit:cover;object-position:65% 70%}
+.lwrap{position:absolute;z-index:4;filter:drop-shadow(8px 8px 0 #2A8FD8);transition:transform .25s var(--lift)}
+.lsheet{width:248px;padding:40px 20px 16px}
+.lsheet h4{font:700 22px/1.1 var(--disp);margin-bottom:6px}
+.lsheet p{font-size:16px;margin:0}
+.pa-lead{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible}
+.pa-lead path{fill:none;stroke:var(--sky);stroke-width:4;stroke-linecap:round;stroke-dasharray:22 5 40 4}
+.pa-foot{background:var(--mid);color:var(--navy);padding:24px 64px;font:600 19px var(--body)}
+/* potential B */
+.pb-grid{display:grid;grid-template-columns:minmax(0,1fr) 440px}
+.pb-in{background:var(--royal);padding:48px 56px}
+.pb-in h2{font-size:72px;margin-bottom:24px}
+.pb-in .row{grid-template-columns:96px 1.1fr 1.1fr 1.2fr 1.1fr 92px}
+.pb-in .row.sel{background:var(--sky);box-shadow:8px 8px 0 var(--mid);margin-bottom:16px}
+.funnel{list-style:none;margin:0 0 32px;padding:0}
+.funnel li{display:flex;align-items:center;gap:12px;padding:10px 0;font:15px var(--mono);border-bottom:2px solid var(--royal)}
+.funnel .bar{height:12px;background:var(--sky);margin-left:auto}
+.pb-band{background:var(--mid);color:var(--navy);padding:40px 56px;display:grid;grid-template-columns:repeat(4,1fr) 320px;gap:16px;align-items:stretch}
+.pb-band h3{grid-column:1/-1;font-size:32px}
+.dtile{background:var(--ice);padding:16px}
+.dtile b{display:block;font:700 18px var(--body);margin-bottom:8px}
+.dtile span{display:block;font:15px var(--mono);padding:6px 8px;margin-bottom:6px;background:var(--royal);color:var(--ice)}
+.dtile span.full{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.pb-photo{position:relative}
+.pb-photo img{width:100%;height:180px;object-fit:cover}
+.pb-photo a{display:inline-block;margin-top:12px;font-weight:700;color:var(--navy);text-underline-offset:5px}
+/* dark theme */
+[data-theme=dark] .slab,[data-theme=dark] .find,[data-theme=dark] body{background-color:var(--navy)}
+[data-theme=dark] .sky-band{background:var(--navy);color:var(--ice)}
+[data-theme=dark] .sky-band .digit{color:var(--sky);background:var(--navy)}
+[data-theme=dark] .mid,[data-theme=dark] .prep{background:var(--navy);color:var(--ice)}
+[data-theme=dark] .mid h2,[data-theme=dark] .prep h2{color:var(--ice)}
+/* phone */
+@media (max-width:900px){
+ body{font-size:17px;padding-bottom:72px}
+ h2{font-size:40px}
+ .wrap,.hdr-in,.strip{padding-left:24px;padding-right:24px}
+ .hdr-in{height:64px;gap:12px}
+ .word{font-size:21px}
+ .nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;gap:16px}
+ .nav.show{display:flex}
+ .menu{display:grid}
+ .strip{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:4px 16px}
+ .hero{height:max(560px,calc(100svh - 216px))}
+ .hero-ph img{object-position:74% 0%}
+ .scrim{background:linear-gradient(0deg,rgba(20,70,160,.97) 0%,rgba(20,70,160,.94) 44%,rgba(20,70,160,.66) 53%,rgba(20,70,160,0) 63%)}
+ .scrim::after{-webkit-mask-image:linear-gradient(0deg,#000 44%,transparent 60%);mask-image:linear-gradient(0deg,#000 44%,transparent 60%)}
+ .hero-copy{position:absolute;left:0;right:0;bottom:0;padding:0 24px 44px;max-width:none}
+ h1{font-size:36px;margin-bottom:14px}
+ .hl-d{display:none}.hl-p{display:block}
+ .hero .lede{font-size:17px;margin-bottom:20px;max-width:none}
+ .hero .acts .btn{height:56px;padding:0 22px}
+ .torch,.pool{left:auto;top:auto;right:-26px;bottom:-48px;width:240px;height:240px}
+ .qtab{height:56px;padding:0 22px;font-size:18px;margin-top:0}
+ .hero-chalk{left:24px;right:24px;bottom:14px}
+ .find{padding:64px 24px}
+ .picker{grid-template-columns:1fr 1fr;gap:12px}
+ .pcard{height:104px;font-size:17px}
+ .pcard:last-child{grid-column:1/-1}
+ .calm .acols,.acols{grid-template-columns:1fr;gap:16px}
+ .sky-band,.slab,.mid,.prep{padding:64px 24px}
+ .steps{grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+ .steps .chalk{display:none}
+ .digit{font-size:128px;margin-bottom:12px}
+ .step h3{font-size:22px}
+ .aname{font-size:24px}
+ .asheet{padding:48px 20px 20px}
+ .afoot{flex-direction:column;align-items:flex-start}
+ .mid{grid-template-columns:minmax(0,1fr);gap:32px}
+ .days{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:32px -24px 24px;padding:0 24px 8px}
+ .day{flex:0 0 132px;scroll-snap-align:start}
+ .lists{grid-template-columns:1fr;gap:16px}
+ .report{flex-direction:column;align-items:flex-start;padding:48px 20px 20px}
+ .insp{margin-top:0;order:-1}
+ .insp img{width:100%;height:360px}
+ .insp .lab{left:0}
+ .qsheet{grid-template-columns:1fr}
+ .qmain{padding:48px 20px 24px}
+ .qsteps{flex-direction:column}
+ .qsteps button{width:100%;text-align:left}
+ .qgrid{grid-template-columns:1fr 1fr}
+ .qtile:last-child{grid-column:1/-1}
+ .qnav{flex-direction:column}
+ .qnav .btn{width:100%}
+ .qsum{border-left:0;border-top:8px solid var(--sky);padding:32px 20px}
+ .prep-top{grid-template-columns:1fr;gap:24px}
+ .kit{padding-bottom:160px}
+ .kit img{width:100%;height:280px}
+ .kcard{width:calc(100% - 24px);right:0}
+ .psheets{grid-template-columns:1fr}
+ .area{grid-template-columns:1fr;gap:40px}
+ .subs{columns:2}
+ .contact{padding:48px 20px 24px}
+ .foot{padding:48px 24px 112px}
+ .fsteel{margin:-48px -24px 40px}
+ .foot-in{grid-template-columns:1fr;gap:24px}
+ .foot .closer{font-size:30px}
+ .drawer{bottom:72px;transform:translateY(calc(100% + 80px))}
+ .drawer.open{transform:none}
+ .dbar{padding:0 20px}
+ .dbody{padding:12px 20px 20px;height:300px}
+ .row{grid-template-columns:1fr 1fr;gap:4px 12px}
+ .bbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;height:72px;z-index:70;background:var(--navy);border-top:2px solid var(--sky)}
+ .bbar .btn{height:72px;width:100%}
+ .bbar .btn.outline{box-shadow:none;border-right:2px solid var(--sky)}
+ .ohead{padding:0 20px;gap:16px;flex-wrap:wrap;height:auto;padding-top:16px;padding-bottom:8px}
+ .otabs{gap:16px;overflow-x:auto;max-width:100%}
+ .ogrid{grid-template-columns:1fr}
+ .oin,.otrack{padding:32px 20px}
+}
+
+/* Round 5: hero entrance (Production motion brief). Static final state is the default CSS above; the entrance only runs here. */
+@media (prefers-reduced-motion: no-preference){
+ .hero-ph{animation:wipeR 450ms cubic-bezier(.2,.7,.2,1) backwards}
+ .pool{animation:pool 500ms cubic-bezier(.2,.7,.2,1) 300ms backwards}
+ @media (min-width:901px){
+  .hl-d .hl-line{animation:hlmask 400ms cubic-bezier(.2,.7,.2,1) 350ms backwards}
+  .hl-d .hl-line>span{animation:hlrise 400ms cubic-bezier(.2,.7,.2,1) 350ms backwards}
+  .hl-d .hl-line:nth-child(2),.hl-d .hl-line:nth-child(2)>span{animation-delay:450ms}
+ }
+ @media (max-width:900px){
+  .hl-p .hl-line{animation:hlmask 400ms cubic-bezier(.2,.7,.2,1) 350ms backwards}
+  .hl-p .hl-line>span{animation:hlrise 400ms cubic-bezier(.2,.7,.2,1) 350ms backwards}
+  .hl-p .hl-line:nth-child(2),.hl-p .hl-line:nth-child(2)>span{animation-delay:430ms}
+  .hl-p .hl-line:nth-child(3),.hl-p .hl-line:nth-child(3)>span{animation-delay:510ms}
+ }
+ .hero .lede,.hero .acts,.hero .qtab{animation:settle 250ms cubic-bezier(.2,.7,.2,1) 850ms backwards}
+ .hero-chalk{animation:wipe 400ms cubic-bezier(.2,.7,.2,1) 800ms backwards}
+}
+@keyframes hlmask{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hlrise{from{transform:translateY(.4em)}to{transform:translateY(0)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pool{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(71% at 50% 50%)}}
+@keyframes settle{from{transform:translateY(6px);opacity:.001}to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
+</style>
+</head>
+<body data-library-palette="deep-ocean" data-brand-hex="#E0F7FF #7FD4F5 #2A8FD8 #1446A0 #0A1A4A">
+
+<a class="btn sky" href="#main" style="position:absolute;left:-9999px" id="skip">Skip to content</a>
+<div id="main-view">
+<header class="hdr"><div class="hdr-in"><a class="word" href="#top">Kelly Pest Control</a>
+<nav class="nav" id="nav" aria-label="Main"><a href="#pests">The pests</a><a href="#termite-inspection">Termite inspection</a><a href="#quote">Get a quote</a><a href="#prepare">Prepare</a><a href="#area">Where we work</a><a href="#office">Office</a><button type="button" class="call" data-call>Call now</button></nav>
+<button type="button" class="sq theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false" ><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div><div class="steel"></div></header>
+<div class="strip"><b>Where we work:</b><span>Perth and nearby suburbs</span><a href="#area">Check your suburb</a></div>
+<main id="main">
+<section id="top" class="hero" aria-label="Kelly Pest Control">
+ <div class="hero-ph"><picture>
+  <source media="(max-width:900px)" type="image/webp" srcset="images/family-hero-phone-600.webp 600w, images/family-hero-phone-864.webp 864w" sizes="100vw">
+  <source media="(max-width:900px)" srcset="images/family-hero-phone-600.jpg 600w, images/family-hero-phone-864.jpg 864w" sizes="100vw">
+  <source type="image/webp" srcset="images/family-hero-960.webp 960w, images/family-hero-1280.webp 1280w" sizes="100vw">
+  <img src="images/family-hero-1280.jpg" srcset="images/family-hero-960.jpg 960w, images/family-hero-1280.jpg 1280w" sizes="100vw" alt="A family relaxing in their living room: two children playing a board game on the rug while their mother reads on the sofa" width="1280" height="720" fetchpriority="high">
+ </picture></div>
+ <div class="scrim" aria-hidden="true"></div>
+ <div class="pool" aria-hidden="true"></div>
+ <div class="torch"><a class="btn sky qtab" href="#quote">Get a quote</a></div>
+ <div class="hero-copy">
+  <h1><span class="hl-d"><span class="hl-line"><span>Tell us what you found</span></span><span class="hl-line"><span>and see what happens next.</span></span></span><span class="hl-p"><span class="hl-line"><span>Tell us what</span></span><span class="hl-line"><span>you found and see</span></span><span class="hl-line"><span>what happens next.</span></span></span></h1>
+  <p class="lede">Calm, tidy pest control across Perth. Pick what you found to see the next hour, then ask for a quote.</p>
+  <div class="acts"><button type="button" class="btn outline callnow" data-call>Call now</button></div>
+ </div>
+ <div class="hero-chalk"><svg class="chalk sky" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 70 5, 140 10, 230 7 S 380 9, 470 6 S 610 10, 700 7 S 850 4, 950 8 S 1100 6, 1197 7"/></svg></div>
+</section>
+<section id="find" class="find" aria-labelledby="find-h">
+ <h2 id="find-h">What did you find?</h2>
+ <p class="find-sub">Tap the closest match. You'll see what it usually means, what to do in the next hour, and what the technician will look at.</p>
+ <div class="picker" role="group" aria-label="What did you find?">
+<button type="button" class="pcard" data-pest="termites" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M4 34h40M4 27h40M4 27v7M44 27v7M10 20c6 0 8 3 14 3s8-3 14-3"/></svg><span>Termites</span></button>
+<button type="button" class="pcard" data-pest="rodents" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M4 12h40M4 26h40M4 36h40M10 12V5h9v7M27 26v-8h11v8"/></svg><span>Rodents</span></button>
+<button type="button" class="pcard" data-pest="cockroaches" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M6 20h36v5a11 11 0 0 1-11 11H17A11 11 0 0 1 6 25zM24 20V9h9"/></svg><span>Cockroaches</span></button>
+<button type="button" class="pcard sel" data-pest="ants" aria-pressed="true"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M9 4v30M39 4v30M4 34h40M8 39h32M14 30h3M21 30h3M28 30h3"/></svg><span>Ants</span></button>
+<button type="button" class="pcard" data-pest="spiders" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M6 6h36v30H6zM24 6v30M6 21h36M6 15a9 9 0 0 0 9-9"/></svg><span>Spiders</span></button>
+<button type="button" class="pcard" data-pest="bedbugs" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M4 30h40M4 22h40v8M4 16v20M44 16v20M8 22v-6h12v6"/></svg><span>Bed bugs</span></button>
+<button type="button" class="pcard" data-pest="wasps" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M2 19L24 6l22 13M9 15v21M9 22h30"/></svg><span>Wasps and bees</span></button>
+<button type="button" class="pcard" data-pest="fleas" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M4 23h40v9H4zM8 32v5M14 32v5M20 32v5M26 32v5M32 32v5M38 32v5"/></svg><span>Fleas</span></button>
+<button type="button" class="pcard" data-pest="notsure" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><circle cx="24" cy="20" r="15"/><path d="M19 16a5 5 0 1 1 7 4.6c-1.6.7-2 1.6-2 3.4M24 28.5v1.5"/></svg><span>Not sure</span></button>
+ </div>
+ <div class="calm sheet ruled" id="calm" aria-live="polite"></div>
+</section>
+
+<section class="sky-band" id="visit" aria-labelledby="visit-h">
+ <h2 id="visit-h">How a visit works</h2>
+ <div class="steps draw"><svg class="chalk navy" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 70 5, 140 10, 230 7 S 380 9, 470 6 S 610 10, 700 7 S 850 4, 950 8 S 1100 6, 1197 7"/></svg>
+  <div class="step"><span class="digit" aria-hidden="true">1</span><h3>Tell us what you found</h3><p>Pick the pest and your suburb. It takes about a minute.</p></div>
+  <div class="step"><span class="digit" aria-hidden="true">2</span><h3>We call to confirm</h3><p>We ring back, check the details and offer a time.</p></div>
+  <div class="step"><span class="digit" aria-hidden="true">3</span><h3>The visit</h3><p>The technician looks first, then explains what they found.</p></div>
+  <div class="step"><span class="digit" aria-hidden="true">4</span><h3>Written notes</h3><p>You get a short written summary and what to watch for next.</p></div>
+ </div>
+</section>
+
+<section id="pests" class="slab" aria-labelledby="pests-h">
+ <h2 id="pests-h">The pests</h2>
+ <p class="lede">What it usually means, what to do in the next hour, and what the technician will look at. No lecture.</p>
+ <div class="acc">
+<div class="arow open" data-pest="termites">
+ <button type="button" class="ahead" aria-expanded="true"><span class="aname">Termites</span><span class="mono aref">CV-T 2207</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-T 2207</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>Mud tubes or soft, hollow-sounding timber usually mean termites are feeding nearby, often out of sight.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Leave the tubes and timber as they are, so the trail stays readable.</p><p><b>Don't:</b> Don't spray, break the tubes open or pull the timber off.</p></div>
+  <div><h4>What the technician will look at</h4><p>Roof void, subfloor, skirting, door frames and the outside walls, with a torch and a moisture meter.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="termites">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+<div class="arow" data-pest="rodents">
+ <button type="button" class="ahead" aria-expanded="false"><span class="aname">Rodents</span><span class="mono aref">CV-R 1184</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-R 1184</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>Droppings or chewed packets usually mean mice or rats are using a run along the walls.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Put open food into sealed tubs and note where the droppings are.</p><p><b>Don't:</b> Don't lay bait where children or pets can reach it.</p></div>
+  <div><h4>What the technician will look at</h4><p>Pantry, roof void, wall gaps, pipe entries and the garden edge.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="rodents">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+<div class="arow" data-pest="cockroaches">
+ <button type="button" class="ahead" aria-expanded="false"><span class="aname">Cockroaches</span><span class="mono aref">CV-C 3051</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-C 3051</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>A few at night near the sink usually means they are sheltering in warm gaps nearby.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Wipe the benches, cover food and clear the cupboard under the sink.</p><p><b>Don't:</b> Don't fill the cupboards with spray before the visit.</p></div>
+  <div><h4>What the technician will look at</h4><p>Under the sink, behind the fridge and stove, drains and cupboard hinges.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="cockroaches">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+<div class="arow" data-pest="ants">
+ <button type="button" class="ahead" aria-expanded="false"><span class="aname">Ants</span><span class="mono aref">CV-A 2418</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-A 2418</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>A trail across the bench usually means a nest outside and something sweet inside.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Wipe the trail with soapy water and put sweet food away.</p><p><b>Don't:</b> Don't block the doorway trail yet; it shows where they come in.</p></div>
+  <div><h4>What the technician will look at</h4><p>Door sills, window frames, paving joints and garden beds against the brick.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="ants">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+<div class="arow" data-pest="spiders">
+ <button type="button" class="ahead" aria-expanded="false"><span class="aname">Spiders</span><span class="mono aref">CV-S 1730</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-S 1730</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>Webs in window corners and eaves are common, and most house spiders are a nuisance more than a worry.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Keep children and pets away from any spider you're unsure of.</p><p><b>Don't:</b> Don't reach into dark gaps with bare hands.</p></div>
+  <div><h4>What the technician will look at</h4><p>Eaves, window frames, the shed, the letterbox and outdoor furniture.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="spiders">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+<div class="arow" data-pest="bedbugs">
+ <button type="button" class="ahead" aria-expanded="false"><span class="aname">Bed bugs</span><span class="mono aref">CV-B 0962</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-B 0962</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>Small bites in a line and dark spots along the mattress seam can point to bed bugs.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Bag the bedding and wash it hot.</p><p><b>Don't:</b> Don't move the mattress to another room yet.</p></div>
+  <div><h4>What the technician will look at</h4><p>Mattress seams, bed frame joints, the skirting behind the bed and nearby furniture.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="bedbugs">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+<div class="arow" data-pest="wasps">
+ <button type="button" class="ahead" aria-expanded="false"><span class="aname">Wasps and bees</span><span class="mono aref">CV-W 2875</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-W 2875</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>Steady traffic in and out of one spot usually means a nest in an eave or a wall gap.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Keep people and pets clear of the entry point.</p><p><b>Don't:</b> Don't block the hole or spray it up close.</p></div>
+  <div><h4>What the technician will look at</h4><p>Eaves, wall vents, roof tiles and garden shrubs.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="wasps">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+<div class="arow" data-pest="fleas">
+ <button type="button" class="ahead" aria-expanded="false"><span class="aname">Fleas</span><span class="mono aref">CV-F 1349</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-F 1349</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>Bites around the ankles after a pet has been home usually mean fleas in the rugs or bedding.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Vacuum the rugs and wash the pet bedding hot.</p><p><b>Don't:</b> Don't treat the house before talking to your vet about the pet.</p></div>
+  <div><h4>What the technician will look at</h4><p>Rugs, pet bedding, under furniture and shady spots in the yard.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="fleas">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+<div class="arow" data-pest="notsure">
+ <button type="button" class="ahead" aria-expanded="false"><span class="aname">Not sure</span><span class="mono aref">CV-N 4120</span><span class="achev" aria-hidden="true"></span></button>
+ <div class="asheet sheet"><span class="mono sref">CV-N 4120</span>
+  <div class="acols"><div><h4>What it usually means</h4><p>That's fine. Three quick questions help us work out who to send.</p></div>
+  <div><h4>The next hour</h4><p><b>Do:</b> Take a photo if it's safe to.</p><p><b>Don't:</b> Don't touch anything you can't name.</p></div>
+  <div><h4>What the technician will look at</h4><p>Wherever you saw it, plus the likely way in.</p></div></div>
+  <div class="afoot"><a class="btn sky" href="#quote" data-q="notsure">Get a quote</a><p>Final price confirmed after the technician sees the property.</p></div>
+ </div></div>
+ </div>
+</section>
+
+<section id="termite-inspection" class="mid" aria-labelledby="ti-h">
+ <div>
+  <h2 id="ti-h">Termite inspection</h2>
+  <p class="lede">Pick a day and a two-hour arrival window. Some days are already full.</p>
+  <div class="days" id="days" role="group" aria-label="Arrival windows"></div>
+  <div class="lists">
+   <div><h4>What the inspector checks</h4><ul><li>Roof void and insulation edges</li><li>Subfloor piers and timber</li><li>Skirting and door frames, with a moisture meter</li><li>Outside walls, weep holes and garden beds</li></ul></div>
+   <div><h4>How to prepare</h4><ul><li>Clear the roof hatch and the subfloor access</li><li>Move stored boxes off the garage walls</li><li>Pull garden mulch back from the brick if you can</li><li>Leave any mud tubes as they are</li></ul></div>
+  </div>
+  <div class="report sheet"><div><h4>The written report</h4><p>Each inspection ends with a written report: what was checked, what was found, and what to keep an eye on.</p><p><b>Inspection fee:</b> Get a quote. Final price confirmed after the technician sees the property.</p></div><button type="button" class="btn navy" id="book">Book an inspection</button></div>
+ </div>
+ <figure class="insp" style="margin:0"><img src="images/pest-inspection-864.webp" decoding="async" alt="Torchlight along a skirting board with a moisture meter" width="864" height="1152"><span class="lab">What the inspector checks</span></figure>
+</section>
+
+<section id="quote" class="slab" aria-labelledby="q-h">
+ <h2 id="q-h">Get a quote</h2>
+ <p class="lede">Three short steps. We call back to confirm before anything is booked.</p>
+ <form class="qsheet" id="qform" novalidate>
+  <div class="qmain">
+   <div class="qsteps" role="tablist"><button type="button" class="on" data-step="0">1 What you found</button><button type="button" data-step="1">2 Where and when</button><button type="button" data-step="2">3 Your details</button></div>
+   <div class="qpane on" data-pane="0"><h3>What did you find?</h3><div class="qgrid"><button type="button" class="qtile" data-q="termites" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M4 34h40M4 27h40M4 27v7M44 27v7M10 20c6 0 8 3 14 3s8-3 14-3"/></svg><span>Termites</span></button><button type="button" class="qtile" data-q="rodents" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M4 12h40M4 26h40M4 36h40M10 12V5h9v7M27 26v-8h11v8"/></svg><span>Rodents</span></button><button type="button" class="qtile" data-q="cockroaches" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M6 20h36v5a11 11 0 0 1-11 11H17A11 11 0 0 1 6 25zM24 20V9h9"/></svg><span>Cockroaches</span></button><button type="button" class="qtile" data-q="ants" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M9 4v30M39 4v30M4 34h40M8 39h32M14 30h3M21 30h3M28 30h3"/></svg><span>Ants</span></button><button type="button" class="qtile" data-q="spiders" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M6 6h36v30H6zM24 6v30M6 21h36M6 15a9 9 0 0 0 9-9"/></svg><span>Spiders</span></button><button type="button" class="qtile" data-q="bedbugs" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M4 30h40M4 22h40v8M4 16v20M44 16v20M8 22v-6h12v6"/></svg><span>Bed bugs</span></button><button type="button" class="qtile" data-q="wasps" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M2 19L24 6l22 13M9 15v21M9 22h30"/></svg><span>Wasps and bees</span></button><button type="button" class="qtile" data-q="fleas" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><path d="M4 23h40v9H4zM8 32v5M14 32v5M20 32v5M26 32v5M32 32v5M38 32v5"/></svg><span>Fleas</span></button><button type="button" class="qtile" data-q="notsure" aria-pressed="false"><svg class="pic" viewBox="0 0 48 42" aria-hidden="true"><circle cx="24" cy="20" r="15"/><path d="M19 16a5 5 0 1 1 7 4.6c-1.6.7-2 1.6-2 3.4M24 28.5v1.5"/></svg><span>Not sure</span></button></div><p class="hint">Pick one or more.</p></div>
+   <div class="qpane" data-pane="1"><h3>Where and when</h3>
+    <label class="field"><span>Suburb or postcode</span><input id="qsub" autocomplete="off" placeholder="Start typing, for example Subiaco or 6008" role="combobox" aria-expanded="false" aria-controls="qsug"><ul class="suggest" id="qsug" role="listbox"></ul></label>
+    <div class="field"><span>How soon?</span><div class="tiles" role="radiogroup" data-name="urgency"><button type="button" role="radio" class="tile" aria-checked="false">Today if possible</button><button type="button" role="radio" class="tile on" aria-checked="true">This week</button><button type="button" role="radio" class="tile" aria-checked="false">Just planning</button></div></div>
+    <label class="field"><span id="qex">Where should the technician look?</span><input id="qaccess" placeholder="Roof void, subfloor, kitchen..."></label></div>
+   <div class="qpane" data-pane="2"><h3>Your details</h3>
+    <label class="field"><span>Your name</span><input id="qname" autocomplete="name"></label>
+    <label class="field"><span>Phone or email</span><input id="qcontact" autocomplete="email"></label>
+    <div class="field"><span>Best time to call</span><div class="tiles" role="radiogroup" data-name="time"><button type="button" role="radio" class="tile on" aria-checked="true">Morning</button><button type="button" role="radio" class="tile" aria-checked="false">Midday</button><button type="button" role="radio" class="tile" aria-checked="false">Afternoon</button></div></div></div>
+   <div class="qnav"><button type="button" class="btn outline-navy" id="qback">Back</button><button type="button" class="btn navy" id="qnext">Next</button><button type="submit" class="btn sky" id="qsend" hidden>Get a quote</button></div>
+  </div>
+  <aside class="qsum" aria-live="polite"><span class="mono">Quote sheet CV-Q 5530</span><h3>Your quote</h3><ul id="qlist"><li>Pick what you found<b>Get a quote</b></li></ul><p id="qwhere">Suburb: not set yet</p><p>Final price confirmed after the technician sees the property.</p></aside>
+ </form>
+</section>
+
+<section id="prepare" class="prep" aria-labelledby="pr-h">
+ <h2 id="pr-h">Prepare for your visit</h2>
+ <div class="prep-top">
+  <div class="kit"><img src="images/pest-kitchen-900.webp" decoding="async" alt="A kitchen tap with a folded cloth and a clipboard beside it" width="1152" height="864">
+   <div class="kcard sheet ruled"><span class="mono sref">CV-C 3051</span><h4>Cockroaches: before we arrive</h4><ul><li>Clear the cupboard under the sink</li><li>Wipe the benches and stovetop</li><li>Put food and pet bowls away</li><li>Leave the fridge where it is; we'll move it</li></ul></div></div>
+  <div><p class="lede" style="margin-top:0">A one-page sheet for each pest, in plain words. Print it, stick it on the fridge, and the visit goes faster.</p><p>Each sheet lists what to clear, what to leave alone, and what the technician will need to reach.</p></div>
+ </div>
+ <div class="psheets">
+<article class="psheet sheet"><span class="mono sref">CV-T 2207</span><h4>Termites</h4><p>Leave the tubes and timber as they are, so the trail stays readable.</p><p>Don't spray, break the tubes open or pull the timber off.</p><button type="button" class="btn outline-navy" data-print="termites">Print this sheet</button></article>
+<article class="psheet sheet"><span class="mono sref">CV-R 1184</span><h4>Rodents</h4><p>Put open food into sealed tubs and note where the droppings are.</p><p>Don't lay bait where children or pets can reach it.</p><button type="button" class="btn outline-navy" data-print="rodents">Print this sheet</button></article>
+<article class="psheet sheet"><span class="mono sref">CV-C 3051</span><h4>Cockroaches</h4><p>Wipe the benches, cover food and clear the cupboard under the sink.</p><p>Don't fill the cupboards with spray before the visit.</p><button type="button" class="btn outline-navy" data-print="cockroaches">Print this sheet</button></article>
+<article class="psheet sheet"><span class="mono sref">CV-A 2418</span><h4>Ants</h4><p>Wipe the trail with soapy water and put sweet food away.</p><p>Don't block the doorway trail yet; it shows where they come in.</p><button type="button" class="btn outline-navy" data-print="ants">Print this sheet</button></article>
+<article class="psheet sheet"><span class="mono sref">CV-S 1730</span><h4>Spiders</h4><p>Keep children and pets away from any spider you're unsure of.</p><p>Don't reach into dark gaps with bare hands.</p><button type="button" class="btn outline-navy" data-print="spiders">Print this sheet</button></article>
+<article class="psheet sheet"><span class="mono sref">CV-B 0962</span><h4>Bed bugs</h4><p>Bag the bedding and wash it hot.</p><p>Don't move the mattress to another room yet.</p><button type="button" class="btn outline-navy" data-print="bedbugs">Print this sheet</button></article>
+<article class="psheet sheet"><span class="mono sref">CV-W 2875</span><h4>Wasps and bees</h4><p>Keep people and pets clear of the entry point.</p><p>Don't block the hole or spray it up close.</p><button type="button" class="btn outline-navy" data-print="wasps">Print this sheet</button></article>
+<article class="psheet sheet"><span class="mono sref">CV-F 1349</span><h4>Fleas</h4><p>Vacuum the rugs and wash the pet bedding hot.</p><p>Don't treat the house before talking to your vet about the pet.</p><button type="button" class="btn outline-navy" data-print="fleas">Print this sheet</button></article>
+ </div>
+</section>
+
+<section id="area" class="slab" aria-labelledby="ar-h">
+ <h2 id="ar-h">Where we work</h2>
+ <div class="area">
+  <div>
+   <label class="field"><span>Check your suburb or postcode</span><input id="asub" autocomplete="off" placeholder="For example Fremantle or 6160" role="combobox" aria-expanded="false" aria-controls="asug"><ul class="suggest" id="asug" role="listbox"></ul></label>
+   <div class="result" id="ares" aria-live="polite"></div>
+   <ul class="subs"><li><a href="#area" data-sub="Subiaco">Subiaco</a></li><li><a href="#area" data-sub="Fremantle">Fremantle</a></li><li><a href="#area" data-sub="Joondalup">Joondalup</a></li><li><a href="#area" data-sub="Victoria Park">Victoria Park</a></li><li><a href="#area" data-sub="Scarborough">Scarborough</a></li><li><a href="#area" data-sub="Mount Lawley">Mount Lawley</a></li><li><a href="#area" data-sub="Como">Como</a></li><li><a href="#area" data-sub="Midland">Midland</a></li><li><a href="#area" data-sub="Perth">Perth</a></li><li><a href="#area" data-sub="Cottesloe">Cottesloe</a></li><li><a href="#area" data-sub="Morley">Morley</a></li><li><a href="#area" data-sub="Bayswater">Bayswater</a></li></ul>
+   <div class="hours"><h4>Opening hours</h4><p>Monday to Friday, 7 am to 6 pm</p><p>Saturday, 8 am to 2 pm</p><p>Sunday, closed</p></div>
+  </div>
+  <form class="contact sheet" id="cform" novalidate><span class="mono sref">CV-K 7714</span><h3 style="font-size:32px;margin-bottom:24px">Send us a note</h3>
+   <label class="field"><span>Your name</span><input autocomplete="name" id="cname"></label>
+   <label class="field"><span>Phone or email</span><input id="ccontact"></label>
+   <label class="field"><span>What did you find?</span><textarea id="cmsg"></textarea></label>
+   <div class="field"><span>Preferred time</span><div class="tiles" role="radiogroup" data-name="ctime"><button type="button" role="radio" class="tile on" aria-checked="true">Morning</button><button type="button" role="radio" class="tile" aria-checked="false">Midday</button><button type="button" role="radio" class="tile" aria-checked="false">Afternoon</button></div></div>
+   <button type="submit" class="btn sky">Send</button></form>
+ </div>
+</section>
+</main>
+<footer class="foot"><div class="steel fsteel"></div><div class="foot-in">
+ <div><p class="closer">The look and the features can all change to suit you.</p></div>
+ <div><h4>Kelly Pest Control</h4><p>Perth, Australia</p><p>Monday to Friday, 7 am to 6 pm<br>Saturday, 8 am to 2 pm</p></div>
+ <div><h4>Pages</h4><p><a href="#pests">The pests</a><br><a href="#termite-inspection">Termite inspection</a><br><a href="#prepare">Prepare</a><br><a href="#area">Where we work</a><br><a href="#office">Office</a></p></div>
+</div></footer>
+<div class="drawer" id="drawer"><button type="button" class="dbar" id="dbar" aria-expanded="false"><span class="mono t">Office</span><span class="latest" id="dlatest">9:41 pm · Termites · Subiaco · quote_submit · new</span><span class="tog" id="dtog">Open</span></button>
+ <div class="dbody"><div class="filters" role="group" aria-label="Filter enquiries"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="new">New</button><button type="button" data-f="called">Called</button><button type="button" data-f="booked">Booked</button><button type="button" data-f="lost">Lost</button></div><ul class="rows" id="drows"><li class="row " data-status="new"><span class="mono"><i class="dot"></i>9:41 pm</span><span><b>Termites</b></span><span>Subiaco</span><span>This week</span><span class="mono">quote_submit</span><span><span class="mark new">new</span></span></li><li class="row " data-status="called"><span class="mono"><i class="dot"></i>9:12 pm</span><span><b>Cockroaches</b></span><span>Joondalup</span><span>Today if possible</span><span class="mono">call_click</span><span><span class="mark called">called</span></span></li><li class="row " data-status="booked"><span class="mono"><i class="dot"></i>8:40 pm</span><span><b>Rodents</b></span><span>Fremantle</span><span>Today if possible</span><span class="mono">quote_submit</span><span><span class="mark booked">booked</span></span></li><li class="row " data-status="new"><span class="mono"><i class="dot"></i>7:55 pm</span><span><b>Ants</b></span><span>Scarborough</span><span>Just planning</span><span class="mono">quote_submit</span><span><span class="mark new">new</span></span></li><li class="row " data-status="called"><span class="mono"><i class="dot"></i>6:30 pm</span><span><b>Bed bugs</b></span><span>Perth</span><span>This week</span><span class="mono">quote_submit</span><span><span class="mark called">called</span></span></li><li class="row " data-status="lost"><span class="mono"><i class="dot"></i>5:15 pm</span><span><b>Wasps and bees</b></span><span>Rockingham</span><span>Just planning</span><span class="mono">call_click</span><span><span class="mark lost">lost</span></span></li></ul></div></div>
+<div class="bbar"><button type="button" class="btn outline" data-call>Call</button><a class="btn sky" href="#quote">Quote</a></div>
+</div>
+
+<section id="office-view" class="screen office" hidden aria-label="Office view">
+ <div class="ohead"><span class="mono">Office</span><div class="otabs"><button type="button" class="on">Enquiries</button><button type="button">Tracking</button><button type="button">Areas and windows</button></div><a href="#top">Back to the site</a></div>
+ <div class="ogrid"><div class="oin"><h2>Enquiries</h2><div class="filters" role="group" aria-label="Filter enquiries"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="new">New</button><button type="button" data-f="called">Called</button><button type="button" data-f="booked">Booked</button><button type="button" data-f="lost">Lost</button></div><ul class="rows" id="orows"><li class="row " data-status="new"><span class="mono"><i class="dot"></i>9:41 pm</span><span><b>Termites</b></span><span>Subiaco</span><span>This week</span><span class="mono">quote_submit</span><span><span class="mark new">new</span></span></li><li class="row " data-status="called"><span class="mono"><i class="dot"></i>9:12 pm</span><span><b>Cockroaches</b></span><span>Joondalup</span><span>Today if possible</span><span class="mono">call_click</span><span><span class="mark called">called</span></span></li><li class="row " data-status="booked"><span class="mono"><i class="dot"></i>8:40 pm</span><span><b>Rodents</b></span><span>Fremantle</span><span>Today if possible</span><span class="mono">quote_submit</span><span><span class="mark booked">booked</span></span></li><li class="row " data-status="new"><span class="mono"><i class="dot"></i>7:55 pm</span><span><b>Ants</b></span><span>Scarborough</span><span>Just planning</span><span class="mono">quote_submit</span><span><span class="mark new">new</span></span></li><li class="row " data-status="called"><span class="mono"><i class="dot"></i>6:30 pm</span><span><b>Bed bugs</b></span><span>Perth</span><span>This week</span><span class="mono">quote_submit</span><span><span class="mark called">called</span></span></li><li class="row " data-status="lost"><span class="mono"><i class="dot"></i>5:15 pm</span><span><b>Wasps and bees</b></span><span>Rockingham</span><span>Just planning</span><span class="mono">call_click</span><span><span class="mark lost">lost</span></span></li></ul></div>
+ <div class="otrack"><h3>Tracking</h3><ul class="ev" id="oev"><li><i class="dot"></i>page_view<span class="when">9:38 pm</span></li><li><i class="dot"></i>pest chosen: termites<span class="when">9:38 pm</span></li><li><i class="dot"></i>suburb_check<span class="when">9:39 pm</span></li><li><i class="dot"></i>quote_start<span class="when">9:40 pm</span></li><li><i class="dot"></i>quote_submit<span class="when">9:41 pm</span></li><li><i class="dot"></i>inspection_book<span class="when">9:44 pm</span></li><li><i class="dot"></i>call_click<span class="when">9:46 pm</span></li></ul><div class="sw sheet"><h4>Service areas and visit windows</h4>
+<div class="swi">Perth and inner suburbs<button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Perth and inner suburbs"></button></div>
+<div class="swi">Northern suburbs<button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Northern suburbs"></button></div>
+<div class="swi">Southern suburbs<button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Southern suburbs"></button></div>
+<div class="swi">Morning window<button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Morning window"></button></div></div></div></div>
+</section>
+
+<section id="potential-a" class="screen pot" hidden aria-label="Potential: inspection in layers">
+ <header class="hdr"><div class="hdr-in"><a class="word" href="#top">Kelly Pest Control</a>
+<nav class="nav" id="nav" aria-label="Main"><a href="#pests">Pests</a><a href="#termite-inspection">Termite inspection</a><a href="#prepare">Prepare</a><a href="#area">Where we work</a></nav>
+
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false" style="display:grid"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div><div class="steel"></div></header>
+ <div class="pa-body">
+  <div class="pa-copy"><h1>Where the inspector looks</h1><p>A torch, a moisture meter and a clipboard: roof void, subfloor, skirting and outside walls, in that order.</p><div class="links"><a class="btn sky" href="#termite-inspection">Book an inspection</a><a class="tl" href="#prepare">What to prepare</a></div></div>
+   <div class="pa-stage" id="stage"><svg class="house" viewBox="0 0 640 640" aria-hidden="true">
+<g class="sub"><line x1="112" y1="584" x2="528" y2="584" stroke="#7FD4F5" stroke-width="4" stroke-dasharray="26 6 14 5"/>
+<g fill="#0A1A4A" stroke="#E0F7FF" stroke-width="3"><rect x="166" y="516" width="16" height="66"/><rect x="258" y="516" width="16" height="66"/><rect x="366" y="516" width="16" height="66"/><rect x="458" y="516" width="16" height="66"/></g></g>
+<rect x="150" y="500" width="340" height="16" fill="#7FD4F5" stroke="#E0F7FF" stroke-width="3"/>
+<rect x="150" y="300" width="340" height="200" fill="#1446A0" stroke="#E0F7FF" stroke-width="3"/>
+<g stroke="#E0F7FF" stroke-width="2"><rect x="186" y="340" width="62" height="52" fill="#7FD4F5"/><rect x="392" y="340" width="62" height="52" fill="#7FD4F5"/><rect x="290" y="402" width="60" height="98" fill="#0A1A4A"/></g>
+<polygon points="150,300 320,148 490,300" fill="#0A1A4A" stroke="#E0F7FF" stroke-width="2"/>
+<g stroke="#1446A0" stroke-linecap="square"><line x1="160" y1="294" x2="480" y2="294" stroke-width="7"/><line x1="320" y1="160" x2="320" y2="292" stroke-width="9"/><line x1="320" y1="290" x2="240" y2="222" stroke-width="7"/><line x1="320" y1="290" x2="400" y2="222" stroke-width="7"/></g>
+<polygon class="near" points="150,300 320,148 490,300" fill="#1446A0" stroke="#E0F7FF" stroke-width="2" opacity="0"/>
+<polygon class="roofp" points="104,322 320,112 536,322 499,322 320,148 141,322" fill="#2A8FD8" stroke="#E0F7FF" stroke-width="3" stroke-linejoin="miter"/>
+</svg>
+   <svg class="pa-lead" viewBox="0 0 760 820" aria-hidden="true"><path d="M482 152 Q446 236 420 306"/><path d="M584 520 Q560 516 548 486"/><path d="M128 606 Q190 600 228 572"/><path d="M400 666 Q396 656 392 646"/></svg>
+   <div class="lwrap" style="left:470px;top:24px" data-depth="14"><div class="lsheet sheet"><span class="mono sref">1</span><h4>Roof void</h4><p>Access hatch, rafters and insulation edges.</p></div></div>
+   <div class="lwrap" style="left:580px;top:470px" data-depth="22"><div class="lsheet sheet"><span class="mono sref">4</span><h4>Outside walls</h4><p>Weep holes, vents and garden beds against the brick.</p></div></div>
+   <div class="lwrap" style="left:10px;top:600px" data-depth="10"><div class="lsheet sheet"><span class="mono sref">3</span><h4>Skirting</h4><p>Torch along the lower wall and a meter on the plaster.</p></div></div>
+   <div class="lwrap" style="left:330px;top:664px" data-depth="18"><div class="lsheet sheet"><span class="mono sref">2</span><h4>Subfloor</h4><p>Piers, timber and any moisture. Clear access helps.</p></div></div>
+  </div>
+  </div>
+  <div class="pa-photo"><img src="images/pest-inspection-864.webp" decoding="async" alt="Torchlight along a skirting board with a moisture meter" width="864" height="1152"></div>
+ </div>
+ <div class="pa-foot">Inspection fee: get a quote. Final price confirmed after the technician sees the property.</div>
+</section>
+
+<section id="potential-b" class="screen pot" hidden aria-label="Potential: Office dashboard">
+ <div class="ohead" style="height:88px"><span class="mono">Office</span><div class="otabs"><button type="button" class="on">Enquiries</button><button type="button">Tracking</button><button type="button">Areas and windows</button></div></div>
+ <div class="steel"></div>
+ <div class="pb-grid">
+  <div class="pb-in"><h2>Enquiries</h2><div class="filters" role="group" aria-label="Filter enquiries"><button type="button" data-f="all">All</button><button type="button" class="on" data-f="new">New</button><button type="button" data-f="called">Called</button><button type="button" data-f="booked">Booked</button><button type="button" data-f="lost">Lost</button></div><ul class="rows" id="prows"><li class="row sel" data-status="new"><span class="mono"><i class="dot"></i>9:41 pm</span><span><b>Termites</b></span><span>Subiaco</span><span>This week</span><span class="mono">quote_submit</span><span><span class="mark new">new</span></span></li><li class="row " data-status="called"><span class="mono"><i class="dot"></i>9:12 pm</span><span><b>Cockroaches</b></span><span>Joondalup</span><span>Today if possible</span><span class="mono">call_click</span><span><span class="mark called">called</span></span></li><li class="row " data-status="booked"><span class="mono"><i class="dot"></i>8:40 pm</span><span><b>Rodents</b></span><span>Fremantle</span><span>Today if possible</span><span class="mono">quote_submit</span><span><span class="mark booked">booked</span></span></li><li class="row " data-status="new"><span class="mono"><i class="dot"></i>7:55 pm</span><span><b>Ants</b></span><span>Scarborough</span><span>Just planning</span><span class="mono">quote_submit</span><span><span class="mark new">new</span></span></li><li class="row " data-status="called"><span class="mono"><i class="dot"></i>6:30 pm</span><span><b>Bed bugs</b></span><span>Perth</span><span>This week</span><span class="mono">quote_submit</span><span><span class="mark called">called</span></span></li><li class="row " data-status="lost"><span class="mono"><i class="dot"></i>5:15 pm</span><span><b>Wasps and bees</b></span><span>Rockingham</span><span>Just planning</span><span class="mono">call_click</span><span><span class="mark lost">lost</span></span></li></ul></div>
+  <div class="otrack"><h3>Tracking</h3><ul class="funnel"><li><i class="dot"></i>page_view<span class="bar" style="width:120px"></span></li><li><i class="dot"></i>pest chosen: termites<span class="bar" style="width:104px"></span></li><li><i class="dot"></i>suburb_check<span class="bar" style="width:88px"></span></li><li><i class="dot"></i>quote_start<span class="bar" style="width:72px"></span></li><li><i class="dot"></i>quote_submit<span class="bar" style="width:56px"></span></li><li><i class="dot"></i>inspection_book<span class="bar" style="width:40px"></span></li><li><i class="dot"></i>call_click<span class="bar" style="width:48px"></span></li></ul><div class="sw sheet"><h4>Service areas and visit windows</h4>
+<div class="swi">Perth and inner suburbs<button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Perth and inner suburbs"></button></div>
+<div class="swi">Northern suburbs<button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Northern suburbs"></button></div>
+<div class="swi">Southern suburbs<button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Southern suburbs"></button></div>
+<div class="swi">Morning window<button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Morning window"></button></div></div></div>
+ </div>
+ <div class="pb-band"><h3>Today's inspection windows</h3>
+  <div class="dtile"><b>Mon</b><span>8 to 10</span><span>10 to 12</span><span>12 to 2</span><span>2 to 4</span></div><div class="dtile"><b>Tue</b><span class="full">8 to 10 · Full</span><span>10 to 12</span><span>12 to 2</span><span>2 to 4</span></div><div class="dtile"><b>Wed</b><span>8 to 10</span><span>10 to 12</span><span>12 to 2</span><span>2 to 4</span></div><div class="dtile"><b>Thu</b><span>8 to 10</span><span>10 to 12</span><span class="full">12 to 2 · Full</span><span>2 to 4</span></div>
+  <div class="pb-photo"><img src="images/pest-kitchen-900.webp" decoding="async" alt="A kitchen tap with a folded cloth and a clipboard" width="1152" height="864"><a href="#prepare">Prepare for your visit</a></div>
+ </div>
+</section>
+
+<dialog class="callsheet" id="callsheet"><h3>Call the office</h3><p>Calls go straight to the Kelly Pest Control office during opening hours: Monday to Friday 7 am to 6 pm, Saturday 8 am to 2 pm.</p><p>Outside those hours, send a quote request and we'll ring you back.</p><div class="row2"><button type="button" class="btn sky" id="callgo">Start the call</button><button type="button" class="btn outline" id="callx">Close</button></div></dialog>
+
+<script>
+(function(){
+var PESTS=[{"k":"termites","n":"Termites","ref":"CV-T 2207","means":"Mud tubes or soft, hollow-sounding timber usually mean termites are feeding nearby, often out of sight.","doo":"Leave the tubes and timber as they are, so the trail stays readable.","dont":"Don't spray, break the tubes open or pull the timber off.","looks":"Roof void, subfloor, skirting, door frames and the outside walls, with a torch and a moisture meter.","ex":"Can we get into the roof void or subfloor?"},{"k":"rodents","n":"Rodents","ref":"CV-R 1184","means":"Droppings or chewed packets usually mean mice or rats are using a run along the walls.","doo":"Put open food into sealed tubs and note where the droppings are.","dont":"Don't lay bait where children or pets can reach it.","looks":"Pantry, roof void, wall gaps, pipe entries and the garden edge.","ex":"Pantry, roof void or garage?"},{"k":"cockroaches","n":"Cockroaches","ref":"CV-C 3051","means":"A few at night near the sink usually means they are sheltering in warm gaps nearby.","doo":"Wipe the benches, cover food and clear the cupboard under the sink.","dont":"Don't fill the cupboards with spray before the visit.","looks":"Under the sink, behind the fridge and stove, drains and cupboard hinges.","ex":"Kitchen or bathroom?"},{"k":"ants","n":"Ants","ref":"CV-A 2418","means":"A trail across the bench usually means a nest outside and something sweet inside.","doo":"Wipe the trail with soapy water and put sweet food away.","dont":"Don't block the doorway trail yet; it shows where they come in.","looks":"Door sills, window frames, paving joints and garden beds against the brick.","ex":"Inside, outside or both?"},{"k":"spiders","n":"Spiders","ref":"CV-S 1730","means":"Webs in window corners and eaves are common, and most house spiders are a nuisance more than a worry.","doo":"Keep children and pets away from any spider you're unsure of.","dont":"Don't reach into dark gaps with bare hands.","looks":"Eaves, window frames, the shed, the letterbox and outdoor furniture.","ex":"Eaves, shed or inside?"},{"k":"bedbugs","n":"Bed bugs","ref":"CV-B 0962","means":"Small bites in a line and dark spots along the mattress seam can point to bed bugs.","doo":"Bag the bedding and wash it hot.","dont":"Don't move the mattress to another room yet.","looks":"Mattress seams, bed frame joints, the skirting behind the bed and nearby furniture.","ex":"Which rooms?"},{"k":"wasps","n":"Wasps and bees","ref":"CV-W 2875","means":"Steady traffic in and out of one spot usually means a nest in an eave or a wall gap.","doo":"Keep people and pets clear of the entry point.","dont":"Don't block the hole or spray it up close.","looks":"Eaves, wall vents, roof tiles and garden shrubs.","ex":"Eave, wall or garden?"},{"k":"fleas","n":"Fleas","ref":"CV-F 1349","means":"Bites around the ankles after a pet has been home usually mean fleas in the rugs or bedding.","doo":"Vacuum the rugs and wash the pet bedding hot.","dont":"Don't treat the house before talking to your vet about the pet.","looks":"Rugs, pet bedding, under furniture and shady spots in the yard.","ex":"Inside, the yard or both?"},{"k":"notsure","n":"Not sure","ref":"CV-N 4120","means":"That's fine. Three quick questions help us work out who to send.","doo":"Take a photo if it's safe to.","dont":"Don't touch anything you can't name.","looks":"Wherever you saw it, plus the likely way in.","ex":"Where did you see it?"}];
+var byK={};PESTS.forEach(function(p){byK[p.k]=p});
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function now(){var d=new Date(),h=d.getHours(),m=d.getMinutes();return ((h%12)||12)+':'+(m<10?'0':'')+m+(h<12?' am':' pm')}
+/* tracking */
+function track(name){var li=document.createElement('li');li.innerHTML='<i class="dot"></i>'+name+'<span class="when">'+now()+'</span>';var ev=$('#oev');if(ev)ev.insertBefore(li,ev.firstChild)}
+/* office rows */
+function addRow(pest,sub,urg,src){
+ var html='<span class="mono"><i class="dot"></i>'+now()+'</span><span><b>'+pest+'</b></span><span>'+(sub||'Perth')+'</span><span>'+(urg||'This week')+'</span><span class="mono">'+src+'</span><span><span class="mark new">new</span></span>';
+ ['#drows','#orows'].forEach(function(id){var ul=$(id);if(!ul)return;var li=document.createElement('li');li.className='row'+(RM?'':' fresh');li.dataset.status='new';li.innerHTML=html;ul.insertBefore(li,ul.firstChild)});
+ $('#dlatest').textContent=now()+' · '+pest+' · '+(sub||'Perth')+' · '+src+' · new';track(src);
+}
+function openDrawer(o){var d=$('#drawer');d.classList.toggle('open',o);$('#dbar').setAttribute('aria-expanded',o);$('#dtog').textContent=o?'Close':'Open'}
+$('#dbar').addEventListener('click',function(){openDrawer(!$('#drawer').classList.contains('open'))});
+$$('.filters').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',g).forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;var list=g.parentElement.querySelector('.rows');$$('.row',list).forEach(function(r){r.style.display=(f==='all'||r.dataset.status===f)?'':'none'})})});
+$$('.toggle').forEach(function(t){t.addEventListener('click',function(){t.setAttribute('aria-checked',t.getAttribute('aria-checked')!=='true')})});
+/* picker + calm panel */
+function calm(k){var p=byK[k],c=$('#calm');c.innerHTML='<span class="mono sref">'+p.ref+'</span><h4 style="font:700 28px/1 var(--disp);margin-bottom:16px">'+p.n+'</h4><div class="acols"><div><h4>What it usually means</h4><p>'+p.means+'</p></div><div><h4>The next hour</h4><p><b>Do:</b> '+p.doo+'</p><p><b>Don\'t:</b> '+p.dont+'</p></div><div><h4>What the technician will look at</h4><p>'+p.looks+'</p></div></div>'+(k==='notsure'?helper():'');c.classList.add('show');bindHelper()}
+function helper(){return '<div style="margin-top:16px"><h4>Three quick questions</h4><div class="tiles" data-h="where"><button type="button" class="tile">Kitchen</button><button type="button" class="tile">Bedroom</button><button type="button" class="tile">Outside</button><button type="button" class="tile">Roof or walls</button></div><div class="tiles" data-h="what" style="margin-top:8px"><button type="button" class="tile">Droppings</button><button type="button" class="tile">A trail</button><button type="button" class="tile">Webs</button><button type="button" class="tile">Damage</button><button type="button" class="tile">Bites</button></div><div class="tiles" data-h="when" style="margin-top:8px"><button type="button" class="tile">At night</button><button type="button" class="tile">In the day</button></div><p id="hguess" class="hint"></p></div>'}
+function bindHelper(){var ans={};$$('#calm .tiles').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.tile');if(!b)return;$$('.tile',g).forEach(function(x){x.classList.toggle('on',x===b)});ans[g.dataset.h]=b.textContent;var w=ans.what,guess=w==='Droppings'?'Rodents':w==='A trail'?'Ants':w==='Webs'?'Spiders':w==='Damage'?'Termites':w==='Bites'?(ans.where==='Bedroom'?'Bed bugs':'Fleas'):'';if(guess)$('#hguess').textContent='It sounds most like '+guess.toLowerCase()+'. The technician will confirm on the day.'})})}
+$$('.pcard').forEach(function(b){b.addEventListener('click',function(){$$('.pcard').forEach(function(x){x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});calm(b.dataset.pest);setQ(b.dataset.pest,true);track('pest chosen: '+byK[b.dataset.pest].n.toLowerCase())})});
+/* accordion */
+$$('.arow').forEach(function(r){$('.ahead',r).addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);this.setAttribute('aria-expanded',o)})});
+/* visit chalk draws once */
+var steps=$('.steps.draw');
+if(!RM && 'IntersectionObserver' in window){steps.classList.add('pre');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.classList.add('go');io.disconnect()}})},{threshold:.4});io.observe(steps)} else steps.classList.add('go');
+/* day strip from seeded bookings */
+var days=$('#days'),d=new Date(),n=0,WIN=['8 to 10','10 to 12','12 to 2','2 to 4'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var seeded={1:[0,1,2,3],3:[0,2],4:[1],6:[3]};
+while(n<7){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;var full=seeded[n]||[];var all=full.length===4;var h='<div class="day"><span class="dname">'+DN[d.getDay()]+'</span><span class="mono">'+d.getDate()+' '+MN[d.getMonth()]+'</span>';WIN.forEach(function(w,i){var f=full.indexOf(i)>-1;h+='<button type="button" class="win'+(f?' full':'')+'"'+(f?' disabled aria-label="'+w+', full"':'')+'>'+(f&&all&&i===0?'Full':w)+'</button>'});days.insertAdjacentHTML('beforeend',h+'</div>');n++}
+days.addEventListener('click',function(e){var b=e.target.closest('.win');if(!b||b.disabled)return;$$('.win',days).forEach(function(x){x.classList.toggle('on',x===b)})});
+$('#book').addEventListener('click',function(){addRow('Termites','Perth','This week','inspection_book');openDrawer(true)});
+/* suburb suggest */
+var SUBS=['Subiaco 6008','Fremantle 6160','Joondalup 6027','Victoria Park 6100','Scarborough 6019','Mount Lawley 6050','Como 6152','Midland 6056','Perth 6000','Cottesloe 6011','Morley 6062','Bayswater 6053','Leederville 6007','Claremont 6010','Mandurah 6210','Yanchep 6035','Rockingham 6168'];
+var OUT={'Mandurah 6210':1,'Yanchep 6035':1,'Rockingham 6168':1};
+function suggest(inp,ul,done){inp.addEventListener('input',function(){var v=inp.value.trim().toLowerCase();ul.innerHTML='';if(!v){ul.classList.remove('show');inp.setAttribute('aria-expanded','false');return}SUBS.filter(function(s){return s.toLowerCase().indexOf(v)>-1}).slice(0,6).forEach(function(s,i){var li=document.createElement('li');li.setAttribute('role','option');li.setAttribute('aria-selected',i===0);li.textContent=s;li.addEventListener('mousedown',function(ev){ev.preventDefault();inp.value=s;ul.classList.remove('show');done(s)});ul.appendChild(li)});ul.classList.toggle('show',ul.children.length>0);inp.setAttribute('aria-expanded',ul.children.length>0);if(/^\d{4}$/.test(v)&&!ul.children.length){done(v)}});inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var f=ul.querySelector('li');if(f){inp.value=f.textContent;ul.classList.remove('show');done(f.textContent)}}});inp.addEventListener('blur',function(){setTimeout(function(){ul.classList.remove('show')},120)})}
+function areaRes(s){var r=$('#ares');var pc=(s.match(/\d{4}/)||[''])[0];var out=OUT[s]||(pc&&(+pc<6000||+pc>6175));r.innerHTML=out?'<b>'+s+' is outside our area for now.</b> Leave your details below and we\'ll tell you if that changes.':'<b>Yes, we work in '+s+'.</b> Morning and afternoon windows are open this week.';r.classList.add('show');track('suburb_check')}
+suggest($('#asub'),$('#asug'),areaRes);
+var qSub='';suggest($('#qsub'),$('#qsug'),function(s){qSub=s.replace(/ \d{4}$/,'');$('#qwhere').textContent='Suburb: '+s});
+$$('.subs a').forEach(function(a){a.addEventListener('click',function(){$('#asub').value=a.dataset.sub;areaRes(a.dataset.sub)})});
+/* tiles */
+document.addEventListener('click',function(e){var t=e.target.closest('.tiles[role=radiogroup] .tile');if(!t)return;$$('.tile',t.parentElement).forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-checked',x===t)})});
+/* quote builder */
+var sel=[];function setQ(k,only){if(only){sel=[k]}else{var i=sel.indexOf(k);if(i>-1)sel.splice(i,1);else sel.push(k)}$$('.qtile').forEach(function(t){t.setAttribute('aria-pressed',sel.indexOf(t.dataset.q)>-1)});var l=$('#qlist');l.innerHTML=sel.length?sel.map(function(k){return '<li>'+byK[k].n+'<b>Get a quote</b></li>'}).join(''):'<li>Pick what you found<b>Get a quote</b></li>';if(sel.length)$('#qex').textContent=byK[sel[sel.length-1]].ex}
+$$('.qtile').forEach(function(t){t.addEventListener('click',function(){setQ(t.dataset.q);if(sel.length===1)track('quote_start')})});
+$$('[data-q]').forEach(function(a){if(a.tagName==='A')a.addEventListener('click',function(){setQ(a.dataset.q,true)})});
+var step=0;function go(s){step=Math.max(0,Math.min(2,s));$$('.qpane').forEach(function(p){p.classList.toggle('on',+p.dataset.pane===step)});$$('.qsteps button').forEach(function(b){b.classList.toggle('on',+b.dataset.step===step)});$('#qback').hidden=step===0;$('#qnext').hidden=step===2;$('#qsend').hidden=step!==2}
+go(0);$('#qnext').addEventListener('click',function(){go(step+1)});$('#qback').addEventListener('click',function(){go(step-1)});$$('.qsteps button').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.step)})});
+function land(btn,pest,sub,urg,src){openDrawer(true);if(RM){addRow(pest,sub,urg,src);return}
+ var r=btn.getBoundingClientRect(),dr=$('#drows').getBoundingClientRect();var c=document.createElement('div');c.className='fly sheet';c.innerHTML='<span class="mono" style="font-size:15px">'+src+'</span><br>'+pest;document.body.appendChild(c);
+ var x0=r.left,y0=r.top-60,x1=Math.max(24,dr.left+40),y1=window.innerHeight-260,cx=(x0+x1)/2,cy=Math.min(y0,y1)-240,k=[];
+ for(var i=0;i<=12;i++){var t=i/12,x=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1;k.push({transform:'translate('+x+'px,'+y+'px) rotate('+(-8*t)+'deg) scale('+(1-.35*t)+')'})}
+ c.style.left='0';c.style.top='0';var a=c.animate(k,{duration:520,easing:'cubic-bezier(.3,.6,.3,1)'});a.onfinish=function(){c.remove();addRow(pest,sub,urg,src)}}
+$('#qform').addEventListener('submit',function(e){e.preventDefault();var btn=$('#qsend');btn.animate([{transform:'scaleY(1)'},{transform:'scaleY(.88)'},{transform:'scaleY(1)'}],{duration:RM?0:160});var urg=($('[data-name=urgency] .tile.on')||{}).textContent;setTimeout(function(){land(btn,sel.length?sel.map(function(k){return byK[k].n}).join(', '):'Not sure',qSub,urg,'quote_submit')},RM?0:140)});
+$('#cform').addEventListener('submit',function(e){e.preventDefault();land(this.querySelector('button[type=submit]'),'Note','Perth','This week','contact_submit')});
+/* call sheet */
+var cs=$('#callsheet');$$('[data-call]').forEach(function(b){b.addEventListener('click',function(){cs.showModal()})});$('#callx').addEventListener('click',function(){cs.close()});$('#callgo').addEventListener('click',function(){cs.close();addRow('Call','Perth','Today if possible','call_click');openDrawer(true)});
+/* print sheet */
+$$('[data-print]').forEach(function(b){b.addEventListener('click',function(){track('sheet_print');window.print()})});
+/* theme + menu */
+$$('.theme').forEach(function(b){b.addEventListener('click',function(){var h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'})});
+$$('.menu').forEach(function(b){b.addEventListener('click',function(){var n=b.parentElement.querySelector('.nav');var o=!n.classList.contains('show');n.classList.toggle('show',o);b.setAttribute('aria-expanded',o)})});
+/* screens */
+var SCR={'#office':'office-view','#potential-a':'potential-a','#potential-b':'potential-b'};
+function route(){var id=SCR[location.hash];$('#main-view').hidden=!!id;$$('.screen').forEach(function(s){s.hidden=s.id!==id});if(id){window.scrollTo(0,0);if(id==='potential-a')openHouse();if(id==='potential-b')liveRow()}}
+window.addEventListener('hashchange',route);route();
+var opened=false;function openHouse(){if(opened||RM)return;opened=true;var E='cubic-bezier(.2,.7,.2,1)',nf=$('#potential-a .near'),sub=$('#potential-a .sub');nf.animate([{opacity:1},{opacity:0}],{duration:700,easing:E,delay:200,fill:'backwards'});sub.animate([{transform:'translateY(-40px)'},{transform:'none'}],{duration:700,easing:E,delay:300,fill:'backwards'});$$('#potential-a .lwrap').forEach(function(s,i){s.animate([{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}],{duration:300,delay:900+i*140,easing:E,fill:'backwards'})})}
+var st=$('#stage');st.addEventListener('pointermove',function(e){if(RM)return;var r=st.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;$$('.lwrap',st).forEach(function(s){var dp=+s.dataset.depth;s.style.transform='translate('+(dx*dp)+'px,'+(dy*dp)+'px)'})});
+var lr=false;function liveRow(){if(lr)return;lr=true;setTimeout(function(){var ul=$('#prows');var li=document.createElement('li');li.className='row'+(RM?'':' fresh');li.innerHTML='<span class="mono"><i class="dot"></i>9:52 pm</span><span><b>Fleas</b></span><span>Cottesloe</span><span>This week</span><span class="mono">quote_submit</span><span><span class="mark new">new</span></span>';ul.insertBefore(li,ul.firstChild.nextSibling)},1400)}
+})();
+</script>
+</body>
+</html>
