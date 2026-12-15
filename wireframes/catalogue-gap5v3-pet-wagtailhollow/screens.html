@@ -1,231 +1,56 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="tropical-punch" data-library-palette="tropical-punch">
+<html lang="en" data-palette="tropical-punch" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wagtail Hollow Pet Lodge — Dog Boarding, Daycare &amp; Grooming</title>
-  <link rel="stylesheet" href="fonts/fonts.css" />
-  <style id="motion-texture">
-    /* Crom wireframe motion + texture module (Production upgrade, 5 Dec 2026).
-     * Values inspired by MIT-licensed community skills — not vendored wholesale:
-     * - https://github.com/jakubkrehel/skills (MIT)
-     * - https://github.com/emilkowalski/skills (MIT)
-     */
-
-    :root {
-      --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
-      --crom-btn-pad: 14px 28px;
-      --crom-btn-radius: 6px;
-      --crom-btn-radius-outer: calc(var(--crom-btn-radius) + 4px);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9998;
-      opacity: 0.11;
-      mix-blend-mode: soft-light;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-    }
-
-    body[data-surface="light"]::before {
-      opacity: 0.07;
-      mix-blend-mode: multiply;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9997;
-      opacity: 0.04;
-      background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
-    }
-
-    .btn,
-    button.btn,
-    a.btn,
-    a.cta,
-    .cta.primary,
-    .cta.secondary {
-      display: inline-block;
-      padding: var(--crom-btn-pad);
-      border-radius: var(--crom-btn-radius);
-      text-decoration: none;
-      font-weight: 650;
-      border: none;
-      cursor: pointer;
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.12) inset,
-        0 2px 4px rgba(0, 0, 0, 0.18),
-        0 8px 20px rgba(0, 0, 0, 0.12);
-      transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out), opacity 150ms var(--crom-ease-out);
-    }
-
-    .btn:hover,
-    a.cta:hover,
-    .cta.primary:hover,
-    .cta.secondary:hover {
-      transform: translateY(-1px);
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.14) inset,
-        0 4px 8px rgba(0, 0, 0, 0.2),
-        0 12px 28px rgba(0, 0, 0, 0.16);
-    }
-
-    .btn:active,
-    a.cta:active,
-    .cta.primary:active,
-    .cta.secondary:active {
-      transform: scale(0.96);
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.08) inset,
-        0 1px 2px rgba(0, 0, 0, 0.22);
-    }
-
-    .crom-reveal {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-
-    .crom-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 500ms var(--crom-ease-out), transform 500ms var(--crom-ease-out);
-    }
-
-    .hero-depth {
-      perspective: 900px;
-      transform-style: preserve-3d;
-    }
-
-    .hero-depth .hero-media-layer {
-      transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-depth .hero-media-back {
-      position: absolute;
-      inset: 8% 6% auto 6%;
-      height: 70%;
-      transform: rotateY(-2deg) translateZ(-12px);
-      opacity: 0.45;
-      filter: blur(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn,
-      a.cta,
-      .cta.primary,
-      .cta.secondary,
-      .crom-reveal,
-      .crom-reveal.is-visible,
-      .hero-depth .hero-media-layer,
-      .hero-depth .hero-media-back {
-        transition: none !important;
-        transform: none !important;
-      }
-
-      .btn:hover,
-      .btn:active,
-      a.cta:hover,
-      a.cta:active {
-        transform: none !important;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wagtail Hollow Pet Lodge — Dog boarding, daycare and grooming</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <style>
     :root {
-      --violet: #5A189A;
       --yellow: #FFE14D;
       --orange: #FF9F1C;
       --pink: #FF4F79;
       --magenta: #B5179E;
+      --violet: #5A189A;
       --ink: #0A0A0A;
       --white: #FFFFFF;
-
-      --page-bg: #FFFFFF;
-      --text-main: #0A0A0A;
-      --card-bg: #FFFFFF;
-      --card-text: #0A0A0A;
-      --card-heading: #5A189A;
-      --stage-bg: #FFE14D;
-      --stage-heading: #5A189A;
-      --stage-text: #0A0A0A;
-      --white-band-bg: #FFFFFF;
-      --white-band-heading: #5A189A;
-      --white-band-text: #0A0A0A;
-      --chip-bg: #FFFFFF;
-      --chip-text: #5A189A;
-      --chip-border: #5A189A;
-      --focus-on-light: #5A189A;
-      --focus-on-violet: #FFE14D;
-      --band-rule: none;
+      --font-display: 'Rethink Sans', system-ui, sans-serif;
+      --font-body: 'Mulish', system-ui, sans-serif;
+      --focus-on-dark: 3px solid #FFE14D;
+      --focus-on-light: 3px solid #5A189A;
     }
 
-    [data-theme="dark"] {
-      --page-bg: #5A189A;
-      --text-main: #FFFFFF;
-      --card-bg: #B5179E;
-      --card-text: #FFFFFF;
-      --card-heading: #FFFFFF;
-      --stage-bg: #5A189A;
-      --stage-heading: #FFE14D;
-      --stage-text: #FFFFFF;
-      --white-band-bg: #5A189A;
-      --white-band-heading: #FFE14D;
-      --white-band-text: #FFFFFF;
-      --chip-bg: #B5179E;
-      --chip-text: #FFFFFF;
-      --chip-border: #FFE14D;
-      --focus-on-light: #FFE14D;
-      --band-rule: 2px solid #FFE14D;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-family: 'Mulish', sans-serif;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 0;
-      font-family: 'Mulish', sans-serif;
+      font-family: var(--font-body);
       font-size: 18px;
       line-height: 1.55;
-      background: var(--page-bg);
-      color: var(--text-main);
+      color: var(--ink);
+      background: var(--white);
       overflow-x: hidden;
     }
 
-    h1, h2, h3, h4, p, ul, li {
-      margin: 0;
-    }
-
-    h1, h2, h3, h4,
-    .wordmark,
-    .step-num,
-    .timeline-readout,
-    .tag-dog-name,
-    .tag-name-input {
-      font-family: 'Rethink Sans', sans-serif;
+    h1, h2, h3, .display {
+      font-family: var(--font-display);
       font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
     }
 
     button, input, textarea {
-      font-family: 'Mulish', sans-serif;
-      font-size: 16px;
+      font-family: var(--font-body);
+      font-size: 17px;
     }
 
-    a {
-      color: inherit;
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: var(--focus-on-light);
+      outline-offset: 2px;
+    }
+    .on-violet button:focus-visible, .on-violet a:focus-visible, .on-violet input:focus-visible, .site-nav button:focus-visible, .site-nav a:focus-visible, .site-footer a:focus-visible {
+      outline: var(--focus-on-dark);
+      outline-offset: 2px;
     }
 
     .container {
@@ -234,97 +59,67 @@
       padding: 0 24px;
     }
 
-    /* Focus rings */
-    :focus-visible {
-      outline: 3px solid var(--focus-on-light);
-      outline-offset: 2px;
-    }
-
-    .band-violet :focus-visible,
-    .site-header :focus-visible,
-    .site-footer :focus-visible {
-      outline: 3px solid var(--focus-on-violet);
-      outline-offset: 2px;
-    }
-
-    /* Header */
-    .site-header {
+    /* Navigation */
+    .site-nav {
       background: var(--violet);
       color: var(--white);
-      border-bottom: 2px solid var(--yellow);
+      height: 72px;
       position: sticky;
       top: 0;
       z-index: 50;
+      border-bottom: 2px solid var(--violet);
     }
-
     .nav-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 0 24px;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
     }
-
-    .wordmark {
-      font-size: 24px;
+    .brand {
+      font-family: var(--font-display);
       font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 21px;
       color: var(--white);
       text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-
     .nav-links {
       display: flex;
       align-items: center;
       gap: 18px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
-
     .nav-link {
-      background: var(--violet);
-      border: 0;
+      background: none;
+      border: none;
       color: var(--white);
-      font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 16px;
       cursor: pointer;
       padding: 6px 8px;
       border-radius: 8px;
+      white-space: nowrap;
       text-decoration: none;
-      transition: background-color 160ms ease, color 160ms ease;
     }
-
-    .nav-link:hover,
-    .nav-link[aria-current="page"] {
+    .nav-link:hover, .nav-link.active {
       background: var(--yellow);
       color: var(--violet);
     }
-
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
     }
-
-    .menu-toggle {
-      display: none;
-      background: var(--yellow);
-      color: var(--violet);
-      border: 2px solid var(--yellow);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .theme-toggle {
+    .theme-btn {
       width: 36px;
       height: 36px;
-      border-radius: 8px;
+      border-radius: 999px;
       border: 2px solid var(--yellow);
       background: var(--violet);
       color: var(--yellow);
@@ -332,470 +127,459 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 160ms ease, background-color 160ms ease;
+      padding: 0;
     }
-
-    .theme-toggle:hover {
-      background: var(--yellow);
-      color: var(--violet);
-      transform: scale(1.06);
-    }
-
-    .theme-toggle:active {
-      transform: scale(0.96);
-    }
-
+    .theme-btn:hover { background: var(--yellow); color: var(--violet); }
     .btn-primary {
       background: var(--orange);
       color: var(--ink);
       border: 2px solid var(--orange);
-      border-radius: 8px;
-      padding: 10px 22px;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 800;
+      font-family: var(--font-display);
       font-size: 16px;
-      font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
     }
-
     .btn-primary:hover {
       background: var(--yellow);
       border-color: var(--violet);
-      transform: translateY(-1px);
+      color: var(--ink);
     }
-
-    .btn-primary:active {
-      transform: scale(0.96);
+    .menu-btn {
+      display: none;
+      background: var(--yellow);
+      color: var(--violet);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
     }
-
-    .btn-square {
-      border-radius: 12px;
-      padding: 12px 24px;
-    }
-
-    /* Bands */
-    .band {
-      padding: 120px 0;
-      overflow-x: hidden;
-    }
-
-    .band-violet {
+    .mobile-drawer {
+      display: none;
       background: var(--violet);
-      color: var(--white);
+      padding: 16px 24px 24px;
+      border-top: 2px solid var(--yellow);
     }
+    .mobile-drawer.open { display: flex; flex-direction: column; gap: 10px; }
+    .mobile-drawer .nav-link { text-align: left; font-size: 18px; }
 
-    .band-yellow {
-      background: var(--stage-bg);
-      color: var(--stage-text);
-      border-top: var(--band-rule);
-    }
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
 
-    .band-white {
-      background: var(--white-band-bg);
-      color: var(--white-band-text);
-      border-top: var(--band-rule);
-    }
-
-    /* Hero */
+    /* Hero Desktop (1440px bleed to right edge, ~900px total height) */
     .hero-band {
       background: var(--violet);
       color: var(--white);
-      padding: 0;
+      position: relative;
+      min-height: 828px;
       overflow: hidden;
-      min-height: 896px;
     }
-
     .hero-grid {
       max-width: 1280px;
-      min-height: 896px;
       margin: 0 auto;
       padding: 0 24px;
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 24px;
-      align-items: stretch;
+      min-height: 828px;
       position: relative;
     }
-
     .hero-copy {
-      grid-column: 1 / 7;
+      grid-column: 1 / 6;
+      padding: 44px 0 64px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 24px;
-      padding: 64px 168px 64px 0;
+      gap: 18px;
       z-index: 2;
     }
-
     .hero-h1 {
       font-size: 88px;
       line-height: 1.0;
-      font-weight: 800;
-      letter-spacing: -0.03em;
       color: var(--white);
     }
-
-    .hero-sub {
+    .hero-lead {
       font-size: 18px;
-      line-height: 1.55;
-      color: var(--white);
-      max-width: 44ch;
+      max-width: 440px;
+      margin: 0;
     }
-
     .hero-photo-wrap {
-      grid-column: 7 / 13;
-      position: relative;
-      min-height: 896px;
-      width: calc(100% + max(24px, 50vw - 616px));
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: calc(50% - 40px);
+      border-top-left-radius: 32px;
+      border-bottom-left-radius: 32px;
+      overflow: hidden;
+      z-index: 1;
     }
-
-    .hero-photo {
+    .hero-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 100% 70%;
-      border-top-left-radius: 32px;
-      border-bottom-left-radius: 32px;
       display: block;
     }
-
-    /* Hanging luggage tag on seam */
-    .hero-tag-anchor {
+    /* Hanging tag centred on seam, overlapping photo left 48px over empty lawn */
+    .hero-rope {
       position: absolute;
-      left: -160px;
       top: 0;
-      width: 288px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 5;
-      pointer-events: auto;
-    }
-
-    .pink-rope {
+      left: calc(50% - 42px);
       width: 4px;
-      height: 112px;
+      height: 500px;
       background: var(--pink);
+      z-index: 3;
     }
-
-    .luggage-tag {
+    .hero-tag {
+      position: absolute;
+      top: 476px;
+      left: calc(50% - 332px);
+      width: 338px;
       background: var(--yellow);
-      color: var(--ink);
+      color: var(--violet);
       border: 2px solid var(--violet);
-      border-radius: 18px;
-      padding: 16px 24px 24px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: 24px;
+      padding: 44px 24px 24px;
+      z-index: 4;
     }
-
     .tag-hole {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
       background: var(--violet);
-      margin: 0 auto 4px;
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
     }
-
-    .tag-kicker {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+    .hero-tag label {
+      display: block;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
       color: var(--violet);
     }
-
-    .tag-dog-name {
-      font-size: 56px;
-      line-height: 1.05;
-      font-weight: 800;
-      color: var(--violet);
-      white-space: nowrap;
-    }
-
     .tag-name-input {
-      background: transparent;
-      border: 0;
-      border-bottom: 2px solid var(--violet);
-      border-radius: 0;
-      padding: 4px 0;
-      font-family: 'Rethink Sans', sans-serif;
+      width: 100%;
+      background: var(--white);
+      border: 2px solid var(--violet);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
       font-size: 56px;
       line-height: 1.05;
-      font-weight: 800;
       color: var(--violet);
-      width: 100%;
-      min-width: 0;
+      margin-bottom: 14px;
     }
 
-    .tag-name-input::placeholder {
+    /* Yellow Stays Band */
+    .yellow-band {
+      background: var(--yellow);
       color: var(--violet);
-      font-size: 18px;
-      font-weight: 700;
+      padding: 120px 0;
     }
-
-    .tag-meta {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* Section headings */
-    .section-h2 {
+    .band-title {
       font-size: 48px;
       line-height: 1.08;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 36px;
+      margin-bottom: 48px;
     }
-
-    .band-yellow .section-h2 {
-      color: var(--stage-heading);
-    }
-
-    .band-white .section-h2 {
-      color: var(--white-band-heading);
-    }
-
-    .band-violet .section-h2 {
-      color: var(--white);
-    }
-
-    /* Three Stays */
     .stays-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr 0.85fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
       align-items: start;
     }
-
-    .stay-col-1 { margin-top: 24px; }
-    .stay-col-2 { margin-top: 0; }
-    .stay-col-3 { margin-top: 48px; }
-
     .stay-card {
-      background: var(--card-bg);
-      color: var(--card-text);
+      background: var(--white);
+      color: var(--ink);
       border-top: 4px solid var(--violet);
       border-radius: 16px;
       padding: 32px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      transition: transform 160ms ease;
     }
-
-    .stay-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .stay-card:active {
-      transform: scale(0.99);
-    }
-
-    [data-theme="dark"] .stay-card {
-      border-top-color: var(--yellow);
-    }
-
+    .stay-card:nth-child(1) { margin-top: 24px; }
+    .stay-card:nth-child(2) { margin-top: 0; }
+    .stay-card:nth-child(3) { margin-top: 48px; }
     .stay-card h3 {
-      font-size: 36px;
-      line-height: 1.1;
-      font-weight: 800;
-      color: var(--card-heading);
+      font-size: 40px;
+      color: var(--violet);
     }
-
     .quote-line {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--card-heading);
+      font-weight: 800;
+      color: var(--violet);
+      margin: 4px 0;
     }
 
-    /* First-time path */
-    .rope-line {
-      height: 4px;
-      width: 100%;
-      background: var(--pink);
-      margin-bottom: 32px;
+    /* First-time path band */
+    .path-band {
+      background: var(--yellow);
+      color: var(--violet);
+      padding: 80px 0 120px;
+      border-top: 2px solid var(--violet);
     }
-
-    .path-grid {
+    .path-steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 24px;
+      position: relative;
+      margin-top: 48px;
     }
-
-    .step-num {
-      font-size: 64px;
+    .path-rope {
+      position: absolute;
+      top: 38px;
+      left: 32px;
+      right: 120px;
+      height: 4px;
+      background: var(--pink);
+      z-index: 1;
+    }
+    .path-step {
+      position: relative;
+      z-index: 2;
+    }
+    .path-num-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .path-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 72px;
       line-height: 1;
-      font-weight: 800;
-      color: var(--stage-heading);
-      margin-bottom: 12px;
-    }
-
-    .step-title {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    /* Day Timeline */
-    .timeline-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-bottom: 36px;
-    }
-
-    .timeline-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 16px;
+      color: var(--violet);
       background: var(--yellow);
-      border-radius: 8px;
-      cursor: pointer;
+      padding-right: 12px;
     }
+    .path-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--yellow);
+      border: 4px solid var(--pink);
+      flex-shrink: 0;
+    }
+    .path-step h3 { font-size: 28px; margin-bottom: 8px; }
 
-    .timeline-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
+    /* A day at the lodge (violet band) */
+    .violet-band {
+      background: var(--violet);
+      color: var(--white);
+      padding: 120px 0;
+    }
+    .timeline-wrap {
+      margin-top: 32px;
+      margin-bottom: 48px;
+    }
+    .timeline-slider {
+      width: 100%;
       appearance: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--yellow);
+      cursor: pointer;
+      outline: none;
+    }
+    .timeline-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
       background: var(--white);
-      border: 3px solid var(--violet);
+      border: 4px solid var(--violet);
       cursor: grab;
     }
-
-    .timeline-range::-moz-range-thumb {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    .timeline-slider::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
       background: var(--white);
-      border: 3px solid var(--violet);
+      border: 4px solid var(--violet);
       cursor: grab;
     }
-
-    .timeline-pills {
+    .timeline-stops {
       display: flex;
-      gap: 10px;
+      justify-content: space-between;
+      margin-top: 14px;
+      gap: 8px;
       flex-wrap: wrap;
     }
-
-    .timeline-pill {
-      background: transparent;
-      color: var(--white);
+    .stop-btn {
+      background: none;
       border: 2px solid var(--yellow);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 14px;
+      color: var(--yellow);
+      border-radius: 999px;
+      padding: 4px 12px;
       font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
-      transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
     }
-
-    .timeline-pill.active,
-    .timeline-pill:hover {
+    .stop-btn.active {
       background: var(--yellow);
       color: var(--violet);
     }
-
-    .timeline-pill:active {
-      transform: scale(0.96);
-    }
-
     .timeline-readout {
-      font-size: 64px;
-      line-height: 1.08;
+      font-family: var(--font-display);
       font-weight: 800;
+      font-size: 72px;
+      line-height: 1.05;
       color: var(--white);
-      margin-bottom: 40px;
+      margin-top: 28px;
     }
-
-    .prep-overlap {
+    .timeline-desc {
+      font-size: 18px;
+      max-width: 640px;
+      margin-top: 12px;
+    }
+    /* Prep photo flush left 3:2 + packing card overlapping right 64px */
+    .prep-stage {
+      margin-top: 56px;
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: 1fr 480px;
       align-items: center;
       position: relative;
     }
-
     .prep-photo-wrap {
-      grid-column: 1 / 8;
+      width: calc(100% + (100vw - 100%) / 2);
+      margin-left: calc(-1 * (100vw - 100%) / 2);
       aspect-ratio: 3 / 2;
       overflow: hidden;
-      border-radius: 0;
-      margin-left: calc(-1 * max(24px, 50vw - 616px));
-      width: calc(100% + max(24px, 50vw - 616px));
     }
-
-    .prep-photo {
+    .prep-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 0% 80%;
       display: block;
     }
-
-    .prep-card {
-      grid-column: 8 / 13;
-      margin-left: -88px;
-      background: var(--card-bg);
-      color: var(--card-text);
+    .packing-card {
+      background: var(--white);
+      color: var(--ink);
       border-top: 4px solid var(--violet);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 32px;
-      z-index: 2;
+      margin-left: -64px;
+      position: relative;
+      z-index: 3;
+    }
+    .packing-card h3 {
+      font-size: 32px;
+      color: var(--violet);
+      margin-bottom: 18px;
+    }
+    .pack-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-
-    [data-theme="dark"] .prep-card {
-      border-top-color: var(--yellow);
-    }
-
-    .prep-card h3 {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--card-heading);
-    }
-
-    .prep-list {
-      padding-left: 20px;
+    .pack-item {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pack-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--yellow);
+      border: 2px solid var(--violet);
+      flex-shrink: 0;
+      margin-top: 3px;
     }
 
-    /* Boarding Suites */
-    .suite-grid {
+    /* Suites band: copy left cols 1-4, photo flush right cols 5-12 */
+    .suites-band {
+      background: var(--yellow);
+      color: var(--violet);
+      padding: 120px 0;
+      overflow: hidden;
+    }
+    .suites-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 24px;
       align-items: start;
     }
-
-    .suite-copy {
+    .suites-copy {
       grid-column: 1 / 5;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
       padding-top: 24px;
     }
-
-    .suite-photo-wrap {
+    .suites-copy h2 {
+      font-size: 48px;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    .suites-copy p { color: var(--ink); }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .chip {
+      background: var(--white);
+      color: var(--violet);
+      border: 2px solid var(--violet);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .chip:hover { background: var(--yellow); }
+    .chip.selected {
+      background: var(--violet);
+      color: var(--white);
+    }
+    .suite-illustration {
+      background: var(--white);
+      border: 2px solid var(--violet);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .suite-bed {
+      background: var(--yellow);
+      border: 2px solid var(--violet);
+      border-radius: 10px;
+      height: 64px;
+      transition: width 250ms ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--violet);
+    }
+    .suites-photo-wrap {
       grid-column: 5 / 13;
+      width: calc(100% + (100vw - 1280px) / 2);
+      max-width: none;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      border-radius: 0;
-      width: calc(100% + max(24px, 50vw - 616px));
     }
-
-    .suite-photo {
+    .suites-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -803,1421 +587,1408 @@
       display: block;
     }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .chip {
-      background: var(--chip-bg);
-      color: var(--chip-text);
-      border: 2px solid var(--chip-border);
-      border-radius: 8px;
-      padding: 9px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
-    }
-
-    .chip:hover {
-      transform: translateY(-1px);
-    }
-
-    .chip:active {
-      transform: scale(0.96);
-    }
-
-    .chip.selected,
-    .chip[aria-pressed="true"] {
-      background: var(--violet);
-      color: var(--white);
-      border-color: var(--violet);
-    }
-
-    .band-violet .chip.selected,
-    .band-violet .chip[aria-pressed="true"],
-    [data-theme="dark"] .chip.selected,
-    [data-theme="dark"] .chip[aria-pressed="true"] {
-      background: var(--yellow);
-      color: var(--violet);
-      border-color: var(--yellow);
-    }
-
-    .suite-diagram-box {
-      background: var(--card-bg);
-      color: var(--card-text);
-      border: 2px solid var(--violet);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    [data-theme="dark"] .suite-diagram-box {
-      border-color: var(--yellow);
-    }
-
-    .suite-visual {
-      background: var(--violet);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 110px;
-    }
-
-    .suite-bed-rect {
-      background: var(--yellow);
-      color: var(--violet);
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: width 240ms ease, height 240ms ease;
-    }
-
-    /* Booking & Profile Builder */
-    .booking-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 40px;
-      align-items: start;
-    }
-
-    .booking-form {
-      grid-column: 1 / 8;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .sticky-tag-col {
-      grid-column: 8 / 13;
-      position: sticky;
-      top: 96px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .field-label {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--white-band-heading);
-    }
-
-    .band-violet .field-label {
-      color: var(--white);
-    }
-
-    .band-violet .vax-box .field-label {
-      color: var(--card-heading);
-    }
-
-    .text-input,
-    .textarea-input {
-      width: 100%;
+    /* Book & Profile Band */
+    .white-band {
       background: var(--white);
       color: var(--ink);
+      padding: 120px 0;
+    }
+    .book-layout {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 40px;
+      align-items: start;
+      margin-top: 40px;
+    }
+    .profile-form {
+      border: 2px solid var(--violet);
+      border-radius: 20px;
+      padding: 32px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .field-group label {
+      display: block;
+      font-weight: 800;
+      color: var(--violet);
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .text-input {
+      width: 100%;
       border: 2px solid var(--violet);
       border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 16px;
-      font-weight: 500;
+      padding: 12px 14px;
+      background: var(--white);
+      color: var(--ink);
     }
-
-    .two-col-inputs {
+    .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
-
-    .breed-suggestions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .stay-type-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .radio-card {
-      background: var(--card-bg);
-      color: var(--card-text);
-      border: 2px solid var(--chip-border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 16px;
-      transition: transform 140ms ease;
-    }
-
-    .radio-card:hover {
-      transform: translateY(-1px);
-    }
-
-    .radio-card:active {
-      transform: scale(0.98);
-    }
-
-    .radio-card.selected {
-      background: var(--violet);
-      color: var(--white);
-      border-color: var(--violet);
-    }
-
-    .band-violet .radio-card.selected,
-    [data-theme="dark"] .radio-card.selected {
-      background: var(--yellow);
-      color: var(--violet);
-      border-color: var(--yellow);
-    }
-
-    .trial-notice {
-      background: var(--yellow);
-      color: var(--ink);
+    .breed-wrap { position: relative; }
+    .breed-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
       border: 2px solid var(--violet);
       border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 14px;
-      font-weight: 700;
+      margin-top: 4px;
+      z-index: 20;
+      display: none;
+      max-height: 200px;
+      overflow-y: auto;
     }
+    .breed-list.open { display: block; }
+    .breed-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 10px 14px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .breed-opt:hover { background: var(--yellow); color: var(--violet); }
 
-    /* Two-month Calendar */
-    .calendar-wrap {
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .cal-months {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
-
-    .cal-month {
-      background: var(--card-bg);
-      color: var(--card-text);
-      border: 2px solid var(--chip-border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .cal-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      color: var(--card-heading);
-    }
-
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
     }
-
     .cal-day {
       border: 2px solid var(--violet);
       border-radius: 8px;
-      padding: 8px 0;
-      font-size: 14px;
+      padding: 8px 4px;
+      text-align: center;
       font-weight: 700;
+      font-size: 14px;
       background: var(--white);
       color: var(--ink);
       cursor: pointer;
-      text-align: center;
-      transition: transform 120ms ease;
+      transition: background 180ms ease;
     }
-
-    .cal-day.few-left {
+    .cal-day.few {
       background: repeating-linear-gradient(
         -45deg,
         #FFFFFF,
         #FFFFFF 5px,
         #FF4F79 5px,
-        #FF4F79 8px
+        #FF4F79 9px
       );
       color: var(--ink);
     }
-
     .cal-day.full {
       background: var(--violet);
       color: var(--white);
       cursor: not-allowed;
     }
-
-    .cal-day.picked {
-      background: var(--orange);
-      color: var(--ink);
-      border-color: var(--ink);
-      transform: scale(1.04);
+    .cal-day.selected {
+      background: var(--yellow);
+      color: var(--violet);
+      border-width: 3px;
     }
-
     .cal-legend {
       display: flex;
       gap: 16px;
-      flex-wrap: wrap;
+      margin-top: 12px;
       font-size: 14px;
       font-weight: 700;
-      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 2px solid var(--violet);
+      vertical-align: middle;
+      margin-right: 6px;
     }
 
-    .vax-box {
-      background: var(--card-bg);
-      color: var(--card-text);
-      border: 2px solid var(--chip-border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    /* Add-on cards */
     .addons-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 12px;
     }
-
     .addon-card {
-      background: var(--card-bg);
-      color: var(--card-text);
-      border: 1px solid var(--chip-border);
-      border-top: 4px solid var(--violet);
-      border-radius: 14px;
-      padding: 18px;
+      border: 2px solid var(--violet);
+      border-top-width: 4px;
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--white);
+      text-align: left;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: transform 140ms ease;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .addon-card.selected {
+      background: var(--yellow);
+      color: var(--violet);
     }
 
-    .addon-card:hover {
-      transform: translateY(-1px);
+    /* Sticky Live Tag */
+    .sticky-tag-col {
+      position: sticky;
+      top: 96px;
+    }
+    .live-tag {
+      background: var(--yellow);
+      color: var(--violet);
+      border: 2px solid var(--violet);
+      border-radius: 28px;
+      padding: 48px 32px 32px;
+      position: relative;
+    }
+    .live-tag-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 64px;
+      line-height: 1.0;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+    .tag-row {
+      border-top: 2px solid var(--violet);
+      padding: 12px 0;
+      font-size: 16px;
     }
 
-    .addon-card:active {
-      transform: scale(0.99);
-    }
-
-    [data-theme="dark"] .addon-card {
-      border-top-color: var(--yellow);
-    }
-
-    /* Confirmation Wow Moment */
-    .confirmation-panel {
+    /* Confirmation wow moment */
+    .confirm-stage {
       display: none;
-      background: var(--stage-bg);
-      color: var(--stage-text);
-      border-top: 4px solid var(--violet);
-      padding: 88px 0;
+      margin-top: 48px;
+      background: var(--yellow);
+      border: 2px solid var(--violet);
+      border-radius: 24px;
+      padding: 48px 32px;
     }
-
-    .confirmation-panel.visible {
-      display: block;
-    }
-
-    .swing-tag {
-      max-width: 540px;
-      margin: 0 auto 40px;
+    .confirm-stage.visible { display: block; }
+    .confirm-tag-swing {
+      background: var(--white);
+      border: 2px solid var(--violet);
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 520px;
+      margin: 0 auto 32px;
       transform-origin: top center;
       animation: tagSwing 600ms ease-out forwards;
     }
-
     @keyframes tagSwing {
-      0% { transform: translateY(-24px); opacity: 0; }
-      60% { transform: translateY(4px); opacity: 1; }
-      100% { transform: translateY(0); opacity: 1; }
+      0% { transform: translateY(-24px) rotate(8deg); opacity: 0; }
+      60% { transform: translateY(0) rotate(-3deg); opacity: 1; }
+      100% { transform: translateY(0) rotate(0deg); opacity: 1; }
     }
-
-    .packing-deal-grid {
+    .deal-cards {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
-
-    .pack-card {
+    .deal-card {
       background: var(--white);
-      color: var(--ink);
       border-top: 4px solid var(--violet);
-      border-radius: 14px;
-      padding: 20px 16px;
+      border-radius: 12px;
+      padding: 16px;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
-      font-size: 16px;
       opacity: 0;
-      animation: cardDeal 280ms ease-out forwards;
-      transition: transform 140ms ease;
+      animation: dealIn 320ms ease-out forwards;
     }
-
-    .pack-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .pack-card:active {
-      transform: scale(0.97);
-    }
-
-    .pack-card:nth-child(1) { animation-delay: 100ms; }
-    .pack-card:nth-child(2) { animation-delay: 200ms; }
-    .pack-card:nth-child(3) { animation-delay: 300ms; }
-    .pack-card:nth-child(4) { animation-delay: 400ms; }
-    .pack-card:nth-child(5) { animation-delay: 500ms; }
-
-    @keyframes cardDeal {
+    .deal-card:nth-child(1) { animation-delay: 100ms; }
+    .deal-card:nth-child(2) { animation-delay: 200ms; }
+    .deal-card:nth-child(3) { animation-delay: 300ms; }
+    .deal-card:nth-child(4) { animation-delay: 400ms; }
+    .deal-card:nth-child(5) { animation-delay: 500ms; }
+    @keyframes dealIn {
       from { transform: translateY(16px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
-
-    .pack-card.ticked {
+    .deal-card.done {
       background: var(--violet);
       color: var(--white);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .swing-tag, .pack-card,
-      .theme-toggle, .btn-primary, .stay-card, .timeline-pill, .chip, .radio-card, .addon-card, .ops-card {
-        animation: none;
-        transition: none !important;
-        opacity: 1;
-        transform: none !important;
-      }
+      .confirm-tag-swing, .deal-card { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
 
     /* FAQ */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .faq-row {
+      border-top: 2px solid var(--violet);
+      padding: 20px 0;
     }
-
-    .faq-item {
-      background: var(--card-bg);
-      color: var(--card-text);
-      border-radius: 16px;
-      padding: 20px 24px;
-    }
-
     .faq-btn {
       width: 100%;
-      background: transparent;
-      border: 0;
-      color: inherit;
+      background: none;
+      border: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      font-size: 24px;
-      font-weight: 700;
       text-align: left;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--ink);
       cursor: pointer;
       padding: 0;
+      gap: 16px;
     }
-
-    .plus-tag {
-      background: var(--yellow);
-      color: var(--violet);
-      border: 2px solid var(--violet);
+    .faq-plus {
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
-      padding: 4px 12px;
-      font-weight: 800;
+      background: var(--yellow);
+      border: 2px solid var(--violet);
+      color: var(--violet);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
-
-    .faq-answer {
+    .faq-ans {
+      display: none;
       margin-top: 12px;
-      font-size: 18px;
-      display: none;
-      max-width: 68ch;
+      max-width: 780px;
     }
+    .faq-row.open .faq-ans { display: block; }
 
-    .faq-item.open .faq-answer {
-      display: block;
-    }
-
-    /* Secondary Views (Stay Updates & Staff Board) */
-    .view-panel {
-      display: none;
-    }
-
-    .view-panel.active {
-      display: block;
-    }
-
-    .ops-grid {
+    /* Staff & Stay Updates Views */
+    .staff-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
+      margin-top: 32px;
     }
-
-    .ops-card {
-      background: var(--white);
-      color: var(--ink);
+    .kennel-card {
+      background: var(--yellow);
+      color: var(--violet);
       border-radius: 16px;
       padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: transform 150ms ease;
+      border: 2px solid var(--yellow);
+    }
+    .kennel-card h3 { font-size: 32px; margin-bottom: 8px; }
+
+    /* Potential Frame A */
+    .pot-a-stage {
+      background: var(--violet);
+      min-height: 828px;
+      padding: 48px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pot-a-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      height: 760px;
+    }
+    .pot-a-photo {
+      width: 100%;
+      height: 760px;
+      border-top-left-radius: 32px;
+      border-bottom-left-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .pot-a-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 100% 70%;
+    }
+    .pot-back-tag {
+      position: absolute;
+      border-radius: 20px;
+      padding: 24px;
+      z-index: 1;
+      width: 280px;
+    }
+    .pot-front-tag {
+      position: absolute;
+      top: 160px;
+      left: 40px;
+      width: 560px;
+      background: var(--yellow);
+      color: var(--violet);
+      border: 3px solid var(--violet);
+      border-radius: 28px;
+      padding: 48px 36px 36px;
+      z-index: 4;
+      transform: rotate(-4deg);
+      transition: transform 150ms ease-out;
     }
 
-    .ops-card:hover {
-      transform: translateY(-2px);
+    /* Potential Frame B (Stay updates 3-col) */
+    .pot-b-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr 380px;
+      min-height: 920px;
     }
-
-    .ops-card:active {
-      transform: scale(0.99);
+    .pot-b-left {
+      background: var(--violet);
+      padding: 40px 30px;
+      color: var(--white);
+      position: relative;
     }
-
-    [data-theme="dark"] .ops-card {
+    .pot-b-centre {
+      background: var(--yellow);
+      padding: 36px;
+      color: var(--violet);
+    }
+    .pot-b-right {
+      background: var(--white);
+      padding: 36px 28px;
+      color: var(--ink);
+    }
+    .today-chip {
       background: var(--magenta);
       color: var(--white);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-weight: 700;
+      font-size: 18px;
+      display: inline-block;
+    }
+    .log-timeline {
+      border-left: 4px solid var(--pink);
+      padding-left: 24px;
+      margin: 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .log-entry {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .log-time {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--violet);
+      min-width: 72px;
+    }
+    .photo-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 28px;
+    }
+    .photo-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* Footer */
     .site-footer {
       background: var(--violet);
       color: var(--white);
-      border-top: 2px solid var(--yellow);
-      padding: 56px 0;
+      padding: 72px 0 56px;
     }
-
     .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
       display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
+      justify-content: space-between;
+      align-items: flex-start;
       flex-wrap: wrap;
-      font-size: 16px;
-      font-weight: 600;
+      gap: 32px;
     }
 
-    .closing-line {
-      color: var(--yellow);
-      font-size: 14px;
-      font-weight: 700;
+    /* DARK THEME */
+    html[data-theme="dark"] body {
+      background: var(--violet);
+      color: var(--white);
+    }
+    html[data-theme="dark"] .yellow-band,
+    html[data-theme="dark"] .path-band,
+    html[data-theme="dark"] .suites-band,
+    html[data-theme="dark"] .white-band,
+    html[data-theme="dark"] .pot-b-centre,
+    html[data-theme="dark"] .pot-b-right {
+      background: var(--violet);
+      color: var(--white);
+      border-top: 2px solid var(--yellow);
+    }
+    html[data-theme="dark"] .band-title,
+    html[data-theme="dark"] .suites-copy h2,
+    html[data-theme="dark"] .suites-copy p,
+    html[data-theme="dark"] .path-num,
+    html[data-theme="dark"] .faq-btn,
+    html[data-theme="dark"] .field-group label,
+    html[data-theme="dark"] .quote-line {
+      color: var(--white);
+    }
+    html[data-theme="dark"] .path-num { background: var(--violet); }
+    html[data-theme="dark"] .stay-card,
+    html[data-theme="dark"] .packing-card,
+    html[data-theme="dark"] .profile-form,
+    html[data-theme="dark"] .suite-illustration,
+    html[data-theme="dark"] .log-entry,
+    html[data-theme="dark"] .addon-card {
+      background: var(--magenta);
+      color: var(--white);
+      border-color: var(--yellow);
+    }
+    html[data-theme="dark"] .stay-card h3,
+    html[data-theme="dark"] .packing-card h3,
+    html[data-theme="dark"] .log-time {
+      color: var(--white);
+    }
+    html[data-theme="dark"] .hero-tag,
+    html[data-theme="dark"] .live-tag,
+    html[data-theme="dark"] .kennel-card {
+      background: var(--yellow);
+      color: var(--violet);
+    }
+    html[data-theme="dark"] .chip.selected {
+      background: var(--yellow);
+      color: var(--violet);
+      border-color: var(--yellow);
     }
 
-    /* Responsive: 1024px */
-    @media (max-width: 1100px) {
+    /* 1024px breakpoint */
+    @media (max-width: 1099px) {
       .hero-h1 { font-size: 64px; }
-      .hero-copy { padding-right: 144px; }
-      .hero-tag-anchor { left: -128px; width: 256px; }
-      .packing-deal-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 10px; }
+      .nav-link { font-size: 14px; padding: 6px; }
+      .book-layout { grid-template-columns: 1fr; }
+      .pot-b-grid { grid-template-columns: 1fr; }
+      .deal-cards { grid-template-columns: 1fr 1fr; }
     }
 
-    /* Responsive: 390px mobile */
-    @media (max-width: 780px) {
+    /* 390px phone breakpoint */
+    @media (max-width: 760px) {
       body { font-size: 17px; }
-      .nav-inner { flex-wrap: nowrap; padding: 16px; gap: 8px; }
-      .wordmark { font-size: 16px; overflow: hidden; text-overflow: ellipsis; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--violet);
-        border-bottom: 2px solid var(--yellow);
-        padding: 16px 24px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        z-index: 49;
-      }
-      .nav-links.open { display: flex; }
-      .nav-actions .btn-primary { display: none; }
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-      .band { padding: 64px 0; }
-      .hero-band,
-      .hero-grid { min-height: 0; }
-      .hero-grid {
-        padding: 0 0 40px;
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-      .hero-photo-wrap {
-        display: contents;
-      }
-      .hero-photo {
-        grid-column: 1;
-        grid-row: 1;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 4 / 3;
-        border-radius: 0;
-      }
-      .hero-tag-anchor {
-        grid-column: 1;
-        grid-row: 3;
-        position: static;
-        left: auto;
-        top: auto;
-        width: calc(100% - 40px);
-        margin: 24px auto 0;
-        pointer-events: auto;
-      }
-      .pink-rope { height: 28px; }
-      .hero-copy {
-        grid-column: 1;
-        grid-row: 2;
-        padding: 24px 20px 0;
-      }
-      .hero-h1 {
-        font-size: 44px;
-        line-height: 1.05;
-      }
-      .section-h2 { font-size: 36px; }
-      .stays-grid,
-      .path-grid,
-      .suite-grid,
-      .booking-grid,
-      .two-col-inputs,
-      .stay-type-grid,
-      .calendar-wrap,
-      .addons-grid,
-      .ops-grid,
-      .packing-deal-grid {
-        grid-template-columns: 1fr;
-      }
-      .stay-col-1, .stay-col-2, .stay-col-3 { margin-top: 0; }
-      .prep-overlap { grid-template-columns: 1fr; gap: 20px; }
-      .prep-photo-wrap { grid-column: 1; margin-left: 0; width: 100%; }
-      .prep-card { grid-column: 1; margin-left: 0; }
-      .suite-copy, .suite-photo-wrap, .booking-form, .sticky-tag-col { grid-column: 1; }
-      .suite-photo-wrap { grid-row: 1; width: 100%; }
-      .suite-copy { grid-row: 2; padding-top: 0; }
-      .sticky-tag-col { position: static; }
+      .site-nav { height: 56px; }
+      .brand { font-size: 18px; }
+      .nav-links, .nav-book-desktop { display: none; }
+      .menu-btn { display: inline-flex; }
+
+      /* Hero: photo FIRST 4:3, tag hangs below photo, headline under it */
+      .hero-band { min-height: auto; padding-bottom: 48px; }
+      .hero-grid { display: flex; flex-direction: column; padding: 0; min-height: auto; gap: 0; }
+      .hero-photo-wrap { position: relative; left: auto; right: auto; width: 100%; aspect-ratio: 4 / 3; border-radius: 0; order: 1; }
+      .hero-rope { position: relative; left: auto; margin: 0 auto; width: 4px; height: 28px; order: 2; }
+      .hero-tag { position: relative; top: auto; left: auto; width: calc(100% - 32px); margin: -6px auto 24px; order: 3; }
+      .hero-copy { order: 4; padding: 8px 20px 0; }
+      .hero-h1 { font-size: 52px; line-height: 1.0; }
+      .tag-name-input { font-size: 44px; }
+
+      .yellow-band, .violet-band, .suites-band, .white-band { padding: 64px 0; }
+      .band-title, .suites-copy h2 { font-size: 36px; }
+      .stays-grid, .path-steps, .staff-grid, .addons-grid, .two-col, .cal-months, .deal-cards { grid-template-columns: 1fr; }
+      .stay-card:nth-child(n) { margin-top: 0; }
+      .path-rope { display: none; }
+
+      .prep-stage { grid-template-columns: 1fr; gap: 20px; }
+      .prep-photo-wrap { width: 100%; margin-left: 0; }
+      .packing-card { margin-left: 0; }
+
+      .suites-grid { display: flex; flex-direction: column; }
+      .suites-photo-wrap { width: 100%; order: 1; }
+      .suites-copy { order: 2; }
+
       .timeline-readout { font-size: 40px; }
-      .cal-month.second-month { display: none; }
+      .pot-front-tag { width: calc(100% - 32px); left: 16px; top: 80px; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-nav">
     <div class="nav-inner">
-      <a href="#top" class="wordmark" data-view-target="home">Wagtail Hollow Pet Lodge</a>
-      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
-        <a href="#stays" class="nav-link" data-view-target="home">Stays</a>
-        <a href="#day-lodge" class="nav-link" data-view-target="home">A day here</a>
-        <a href="#suites" class="nav-link" data-view-target="home">Boarding</a>
-        <a href="#book" class="nav-link" data-view-target="home">Book</a>
+      <a href="#home" class="brand" data-view-target="home">Wagtail Hollow Pet Lodge</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#stays" class="nav-link" data-view-target="home" data-scroll="stays">Stays</a>
+        <a href="#day" class="nav-link" data-view-target="home" data-scroll="day">A day here</a>
+        <a href="#suites" class="nav-link" data-view-target="home" data-scroll="suites">Suites</a>
+        <a href="#book" class="nav-link" data-view-target="home" data-scroll="book">Book</a>
         <button type="button" class="nav-link" data-view-target="updates">Stay updates</button>
         <button type="button" class="nav-link" data-view-target="staff">Staff</button>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">
-          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark theme" title="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
           </svg>
         </button>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">Menu</button>
-        <a href="#book" class="btn-primary" data-view-target="home">Book a stay</a>
+        <a href="#book" class="btn-primary nav-book-desktop" data-view-target="home" data-scroll="book">Book a stay</a>
+        <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
       </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#stays" class="nav-link" data-view-target="home" data-scroll="stays">Stays</a>
+      <a href="#day" class="nav-link" data-view-target="home" data-scroll="day">A day here</a>
+      <a href="#suites" class="nav-link" data-view-target="home" data-scroll="suites">Suites</a>
+      <a href="#book" class="nav-link" data-view-target="home" data-scroll="book">Book</a>
+      <button type="button" class="nav-link" data-view-target="updates">Stay updates</button>
+      <button type="button" class="nav-link" data-view-target="staff">Staff</button>
+      <button type="button" class="nav-link" data-view-target="potA">Potential: Tag stack</button>
+      <button type="button" class="nav-link" data-view-target="potB">Potential: Owner updates</button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- HOME & BOOKING VIEW -->
+  <main>
+    <!-- VIEW 1: HOME -->
     <div id="view-home" class="view-panel active">
-      <section class="hero-band">
+      <section class="hero-band on-violet">
+        <div class="hero-photo-wrap">
+          <img src="images/pet-hero.jpg" alt="Black and white border collie standing in a fenced yard with a yellow paddling pool and a rope toy">
+        </div>
+        <div class="hero-rope" aria-hidden="true"></div>
         <div class="hero-grid">
           <div class="hero-copy">
             <h1 class="hero-h1">Known by name, from the first hello.</h1>
-            <p class="hero-sub">Dog boarding, daycare and grooming in Australia. Tell us your dog's quirks, pick your dates, and know they will be looked after by people who know them.</p>
+            <p class="hero-lead">Leaving your dog for the first time takes trust. Tell us their name, their quirks, and how they take their meals so we know them before drop-off.</p>
           </div>
-
-          <div class="hero-photo-wrap">
-            <img class="hero-photo" src="images/pet-hero.jpg" alt="Black and white border collie standing in a fenced yard with a yellow paddling pool and a rope toy" />
-            <div class="hero-tag-anchor">
-              <div class="pink-rope" aria-hidden="true"></div>
-              <div class="luggage-tag">
-                <div class="tag-hole" aria-hidden="true"></div>
-                <label class="tag-kicker" for="heroDogName">TELL US YOUR DOG'S NAME</label>
-                <input id="heroDogName" class="tag-name-input" type="text" value="Barnaby" aria-label="Tell us your dog's name" placeholder="Tell us your dog's name" />
-                <span class="tag-meta" id="heroTagMeta">10 to 25 kg · Boarding</span>
-                <a href="#book" class="btn-primary btn-square" style="width: 100%; margin-top: 8px;">Start profile</a>
-              </div>
-            </div>
+          <div class="hero-tag">
+            <span class="tag-hole" aria-hidden="true"></span>
+            <label for="heroDogName">Tell us your dog's name</label>
+            <input id="heroDogName" class="tag-name-input" type="text" value="Pip" maxlength="16" aria-label="Tell us your dog's name">
+            <a href="#book" class="btn-primary" style="width:100%;" data-scroll="book">Start their profile</a>
           </div>
         </div>
       </section>
 
-      <!-- Three Stays -->
-      <section id="stays" class="band band-yellow">
+      <section id="stays" class="yellow-band">
         <div class="container">
-          <h2 class="section-h2">Three ways to stay</h2>
+          <h2 class="band-title">Stays built around one dog</h2>
           <div class="stays-grid">
-            <article class="stay-card stay-col-1">
-              <h3>Boarding in a suite</h3>
-              <p>Individual violet-slat suites with a raised yellow bed, folded blanket, and quiet routines. First-time stays begin with a trial day.</p>
-              <p class="quote-line">Get a quote · Fees on request</p>
-              <button type="button" class="btn-primary btn-square select-stay-btn" data-stay="Boarding in a suite">Choose boarding</button>
+            <article class="stay-card">
+              <h3>Boarding</h3>
+              <p>Quiet suites with raised beds, your own food routine, and a trial day before the first night.</p>
+              <p class="quote-line">Get a quote</p>
+              <button type="button" class="btn-primary pick-stay-btn" data-stay="Boarding">Choose Boarding</button>
             </article>
-            <article class="stay-card stay-col-2">
+            <article class="stay-card">
               <h3>Daycare</h3>
-              <p>Structured small-group play, shaded lawn time, and midday rest for dogs who love company without an overnight stay.</p>
-              <p class="quote-line">Get a quote · Fees on request</p>
-              <button type="button" class="btn-primary btn-square select-stay-btn" data-stay="Daycare">Choose daycare</button>
+              <p>Small-group yard play matched by temperament, with shaded rest breaks in the afternoon.</p>
+              <p class="quote-line">Get a quote</p>
+              <button type="button" class="btn-primary pick-stay-btn" data-stay="Daycare">Choose Daycare</button>
             </article>
-            <article class="stay-card stay-col-3">
-              <h3>Grooming slot</h3>
-              <p>Unhurried warm bath, brush-out and nail trim in a calm room, available on its own or before pick-up.</p>
-              <p class="quote-line">Get a quote · Fees on request</p>
-              <button type="button" class="btn-primary btn-square select-stay-btn" data-stay="Grooming slot">Choose grooming</button>
+            <article class="stay-card">
+              <h3>Grooming</h3>
+              <p>Warm wash, brush-out and nail trim in a calm single-dog room, or a bath before pick-up.</p>
+              <p class="quote-line">Get a quote</p>
+              <button type="button" class="btn-primary pick-stay-btn" data-stay="Grooming">Choose Grooming</button>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- First-Time Path -->
-      <section class="band band-yellow">
+      <section class="path-band">
         <div class="container">
-          <h2 class="section-h2">First time staying with us?</h2>
-          <div class="rope-line" aria-hidden="true"></div>
-          <div class="path-grid">
-            <div>
-              <div class="step-num">1</div>
-              <h3 class="step-title">Tell us about your dog</h3>
-              <p>Share weight band, food routine, tablets, and any nervous triggers so our team knows them before arrival.</p>
+          <h2 class="band-title">First time staying with us?</h2>
+          <div class="path-steps">
+            <div class="path-rope" aria-hidden="true"></div>
+            <div class="path-step">
+              <div class="path-num-row"><span class="path-num">1</span><span class="path-dot" aria-hidden="true"></span></div>
+              <h3>Tell us</h3>
+              <p>Share their habits, food, tablets and what makes them nervous.</p>
             </div>
-            <div>
-              <div class="step-num">2</div>
-              <h3 class="step-title">Book a trial day first</h3>
-              <p>First-time boarders spend a calm daytime visit getting to know the yard, the team, and their suite.</p>
+            <div class="path-step">
+              <div class="path-num-row"><span class="path-num">2</span><span class="path-dot" aria-hidden="true"></span></div>
+              <h3>Trial day</h3>
+              <p>A short daytime visit so they know the yard and carers before an overnight stay.</p>
             </div>
-            <div>
-              <div class="step-num">3</div>
-              <h3 class="step-title">Enjoy your stay</h3>
-              <p>Drop off in your chosen window and follow timestamped stay updates from breakfast through to bedtime.</p>
+            <div class="path-step">
+              <div class="path-num-row"><span class="path-num">3</span><span class="path-dot" aria-hidden="true"></span></div>
+              <h3>Your stay</h3>
+              <p>Drop off in your chosen window and follow their day with stay updates.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- A Day at the Lodge -->
-      <section id="day-lodge" class="band band-violet">
+      <section id="day" class="violet-band on-violet">
         <div class="container">
-          <h2 class="section-h2">A day at the lodge</h2>
-          <div class="timeline-controls">
-            <input id="dayRange" class="timeline-range" type="range" min="0" max="4" value="0" aria-label="Scrub through a day at the lodge" />
-            <div class="timeline-pills" id="timelinePills">
-              <button type="button" class="timeline-pill active" data-step="0">7:30 am Breakfast</button>
-              <button type="button" class="timeline-pill" data-step="1">9:30 am Yard play</button>
-              <button type="button" class="timeline-pill" data-step="2">12:30 pm Quiet rest</button>
-              <button type="button" class="timeline-pill" data-step="3">3:30 pm Sniff &amp; walk</button>
-              <button type="button" class="timeline-pill" data-step="4">5:30 pm Dinner &amp; settle</button>
-            </div>
+          <h2 class="band-title">A day at the lodge</h2>
+          <div class="timeline-wrap">
+            <input type="range" id="daySlider" class="timeline-slider" min="0" max="7" value="1" aria-label="A day at the lodge timeline">
+            <div class="timeline-stops" id="timelineStops"></div>
+            <div class="timeline-readout" id="timelineReadout">07:30 — Breakfast</div>
+            <p class="timeline-desc" id="timelineDesc">Measured kibble and any morning tablets from your dog’s own tub.</p>
           </div>
-          <div class="timeline-readout" id="timelineReadout">7:30 am — Breakfast &amp; tablets</div>
 
-          <div class="prep-overlap">
+          <div class="prep-stage">
             <div class="prep-photo-wrap">
-              <img class="prep-photo" src="images/pet-prep.jpg" alt="Food tubs, a ladle and a clipboard on a steel prep bench" />
+              <img src="images/pet-prep.jpg" alt="Food tubs, a ladle and a clipboard on a steel prep bench">
             </div>
-            <div class="prep-card">
-              <h3>Before your first stay</h3>
-              <p id="timelineDetail">Portioned meals, labelled tubs, and morning tablets are checked against your dog's laminated feed chart before bowls go out.</p>
-              <ul class="prep-list">
-                <li>Current vaccination record checked against stay dates</li>
-                <li>Own food portioned in labelled tubs</li>
-                <li>Tablets in original pack with clear dose notes</li>
-                <li>Familiar blanket or small toy from home</li>
-                <li>Emergency contact and vet details confirmed</li>
+            <div class="packing-card">
+              <h3>Before you arrive</h3>
+              <ul class="pack-list">
+                <li class="pack-item"><span class="pack-box" aria-hidden="true"></span><span>Current vaccination record checked against stay dates</span></li>
+                <li class="pack-item"><span class="pack-box" aria-hidden="true"></span><span>Measured food in labelled tubs for each meal</span></li>
+                <li class="pack-item"><span class="pack-box" aria-hidden="true"></span><span>Tablets in original pack with written dose times</span></li>
+                <li class="pack-item"><span class="pack-box" aria-hidden="true"></span><span>One unwashed blanket or tee that smells like home</span></li>
+                <li class="pack-item"><span class="pack-box" aria-hidden="true"></span><span>Emergency contact who can collect in Australia</span></li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Boarding Suites -->
-      <section id="suites" class="band band-yellow">
-        <div class="container">
-          <div class="suite-grid">
-            <div class="suite-copy">
-              <h2 class="section-h2">What is in a suite</h2>
-              <p>Every dog gets a raised yellow bed, a folded blanket, fresh water, and solid violet timber slats so neighbours stay calm.</p>
-              <div class="chip-row" id="suiteWeightChips">
-                <button type="button" class="chip" data-weight="Under 10 kg">Under 10 kg</button>
-                <button type="button" class="chip selected" data-weight="10 to 25 kg" aria-pressed="true">10 to 25 kg</button>
-                <button type="button" class="chip" data-weight="25 to 40 kg">25 to 40 kg</button>
-                <button type="button" class="chip" data-weight="Over 40 kg">Over 40 kg</button>
-              </div>
-              <div class="suite-diagram-box">
-                <strong id="suiteTitle">Standard Suite (10 to 25 kg)</strong>
-                <span id="suiteDesc">Raised bed 90 x 70 cm · Shaded private run · Quiet neighbour screen</span>
-                <div class="suite-visual">
-                  <div class="suite-bed-rect" id="suiteBedRect" style="width: 160px; height: 74px;">90 x 70 cm</div>
-                </div>
+      <section id="suites" class="suites-band">
+        <div class="suites-grid">
+          <div class="suites-copy">
+            <h2>What is in a suite</h2>
+            <p>A raised bed sized to your dog, folded blanket, enamel water bowl, and their own hanging tag on the door.</p>
+            <div class="chip-row" id="suiteWeightChips">
+              <button type="button" class="chip" data-weight="Under 10 kg" data-width="140" data-suite="Small suite">Under 10 kg</button>
+              <button type="button" class="chip selected" data-weight="10 to 25 kg" data-width="210" data-suite="Standard suite">10 to 25 kg</button>
+              <button type="button" class="chip" data-weight="25 to 40 kg" data-width="280" data-suite="Large suite">25 to 40 kg</button>
+              <button type="button" class="chip" data-weight="Over 40 kg" data-width="340" data-suite="Large suite">Over 40 kg</button>
+            </div>
+            <div class="suite-illustration">
+              <strong id="suiteTitleLabel">Standard suite · 10 to 25 kg</strong>
+              <div style="margin-top:12px;">
+                <div class="suite-bed" id="suiteBedBox" style="width:210px;">Raised bed</div>
               </div>
             </div>
-            <div class="suite-photo-wrap">
-              <img class="suite-photo" src="images/pet-suite.jpg" alt="Dog suite with a raised yellow bed, folded blanket, enamel bowl and a hanging tag on the door" />
-            </div>
+            <p class="quote-line" style="margin-top:16px;">Get a quote · Final cost confirmed once we have seen your dog’s profile.</p>
+          </div>
+          <div class="suites-photo-wrap">
+            <img src="images/pet-suite.jpg" alt="Dog suite with a raised yellow bed, folded blanket, enamel bowl and a hanging tag on the door">
           </div>
         </div>
       </section>
 
-      <!-- Book & Dog Profile Builder -->
-      <section id="book" class="band band-violet">
+      <section id="book" class="white-band">
         <div class="container">
-          <div class="booking-grid">
-            <form class="booking-form" id="bookingForm">
-              <h2 class="section-h2">Tell us about your dog</h2>
+          <h2 class="band-title" style="color:var(--violet);">Tell us about your dog, then pick your dates</h2>
+          <p>We need a current record before the first stay. First-time overnight stays start with a trial day.</p>
 
-              <div class="field-group">
-                <span class="field-label">How many dogs are staying?</span>
-                <div class="chip-row">
-                  <button type="button" class="chip selected" id="dogCount1" data-dogs="1" aria-pressed="true">1 dog</button>
-                  <button type="button" class="chip" id="dogCount2" data-dogs="2" aria-pressed="false">2 dogs</button>
-                </div>
-              </div>
-
-              <div class="two-col-inputs">
+          <div class="book-layout">
+            <form class="profile-form" id="bookingForm">
+              <div class="two-col">
                 <div class="field-group">
-                  <label class="field-label" for="formDogName">Dog 1 name</label>
-                  <input id="formDogName" class="text-input" type="text" value="Barnaby" required />
+                  <label for="dogName">Dog's name</label>
+                  <input id="dogName" class="text-input" type="text" value="Pip">
                 </div>
-                <div class="field-group">
-                  <label class="field-label" for="breedInput">Breed</label>
-                  <input id="breedInput" class="text-input" type="text" value="Border Collie" placeholder="Type breed..." />
-                </div>
-              </div>
-
-              <div class="breed-suggestions" id="breedChips">
-                <button type="button" class="chip" data-breed="Border Collie">Border Collie</button>
-                <button type="button" class="chip" data-breed="Labrador">Labrador</button>
-                <button type="button" class="chip" data-breed="Kelpie">Kelpie</button>
-                <button type="button" class="chip" data-breed="Cavoodle">Cavoodle</button>
-                <button type="button" class="chip" data-breed="Mixed or not sure">Mixed or not sure</button>
-              </div>
-
-              <div id="secondDogPanel" class="vax-box" style="display: none;">
-                <span class="field-label">Second dog details</span>
-                <div class="two-col-inputs">
-                  <input id="dog2Name" class="text-input" type="text" placeholder="Dog 2 name" />
-                  <input id="dog2Breed" class="text-input" type="text" placeholder="Dog 2 breed or mixed" />
+                <div class="field-group breed-wrap">
+                  <label for="breedInput">Breed</label>
+                  <input id="breedInput" class="text-input" type="text" value="Border Collie" autocomplete="off">
+                  <div class="breed-list" id="breedList" role="listbox"></div>
                 </div>
               </div>
 
-              <div class="field-group">
-                <span class="field-label">Weight band</span>
-                <div class="chip-row" data-group="weight">
-                  <button type="button" class="chip" data-val="Under 10 kg">Under 10 kg</button>
-                  <button type="button" class="chip selected" data-val="10 to 25 kg" aria-pressed="true">10 to 25 kg</button>
-                  <button type="button" class="chip" data-val="25 to 40 kg">25 to 40 kg</button>
-                  <button type="button" class="chip" data-val="Over 40 kg">Over 40 kg</button>
-                </div>
+              <div class="chip-row">
+                <button type="button" class="chip" id="mixedBreedBtn">Mixed or not sure</button>
+                <button type="button" class="chip" id="secondDogBtn">+ Add second dog</button>
               </div>
 
-              <div class="two-col-inputs">
-                <div class="field-group">
-                  <span class="field-label">Age band</span>
-                  <div class="chip-row" data-group="age">
-                    <button type="button" class="chip" data-val="Puppy under 1 yr">Puppy</button>
-                    <button type="button" class="chip selected" data-val="Adult 1–7 yrs" aria-pressed="true">Adult</button>
-                    <button type="button" class="chip" data-val="Senior 8+ yrs">Senior</button>
+              <div id="secondDogPanel" style="display:none; border-top:2px solid var(--violet); padding-top:16px;">
+                <div class="two-col">
+                  <div class="field-group">
+                    <label for="dog2Name">Second dog's name</label>
+                    <input id="dog2Name" class="text-input" type="text" placeholder="e.g. Milo">
                   </div>
-                </div>
-                <div class="field-group">
-                  <span class="field-label">Desexed</span>
-                  <div class="chip-row" data-group="desexed">
-                    <button type="button" class="chip selected" data-val="Yes" aria-pressed="true">Yes</button>
-                    <button type="button" class="chip" data-val="No">No</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="two-col-inputs">
-                <div class="field-group">
-                  <span class="field-label">With other dogs</span>
-                  <div class="chip-row" data-group="withDogs">
-                    <button type="button" class="chip selected" data-val="Relaxed" aria-pressed="true">Relaxed</button>
-                    <button type="button" class="chip" data-val="Selective">Selective</button>
-                    <button type="button" class="chip" data-val="Prefers solo">Prefers solo</button>
-                  </div>
-                </div>
-                <div class="field-group">
-                  <span class="field-label">With strangers</span>
-                  <div class="chip-row" data-group="withStrangers">
-                    <button type="button" class="chip selected" data-val="Friendly" aria-pressed="true">Friendly</button>
-                    <button type="button" class="chip" data-val="Shy at first">Shy at first</button>
-                    <button type="button" class="chip" data-val="Needs slow intro">Needs slow intro</button>
+                  <div class="field-group">
+                    <label for="dog2Note">How they share</label>
+                    <input id="dog2Note" class="text-input" type="text" value="Same suite, separate bowls">
                   </div>
                 </div>
               </div>
 
               <div class="field-group">
-                <span class="field-label">Nervous triggers (pick any that apply)</span>
-                <div class="chip-row" id="triggerChips">
-                  <button type="button" class="chip selected" data-trigger="Doorbells &amp; gates" aria-pressed="true">Doorbells &amp; gates</button>
-                  <button type="button" class="chip" data-trigger="Storms &amp; loud noises">Storms &amp; loud noises</button>
-                  <button type="button" class="chip" data-trigger="Handling paws">Handling paws</button>
-                  <button type="button" class="chip" data-trigger="Being left alone">Being left alone</button>
+                <label>Weight band</label>
+                <div class="chip-row" id="formWeightChips">
+                  <button type="button" class="chip" data-weight="Under 10 kg">Under 10 kg</button>
+                  <button type="button" class="chip selected" data-weight="10 to 25 kg">10 to 25 kg</button>
+                  <button type="button" class="chip" data-weight="25 to 40 kg">25 to 40 kg</button>
+                  <button type="button" class="chip" data-weight="Over 40 kg">Over 40 kg</button>
                 </div>
               </div>
 
-              <div class="two-col-inputs">
+              <div class="two-col">
                 <div class="field-group">
-                  <label class="field-label" for="foodNotes">Food &amp; feeding routine</label>
-                  <input id="foodNotes" class="text-input" type="text" value="2 scoops kibble morning &amp; evening" />
+                  <label>Age band</label>
+                  <div class="chip-row" id="ageChips">
+                    <button type="button" class="chip" data-age="Puppy">Puppy</button>
+                    <button type="button" class="chip selected" data-age="Adult">Adult</button>
+                    <button type="button" class="chip" data-age="Senior">Senior</button>
+                  </div>
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="tabletNotes">Tablets or medication</label>
-                  <input id="tabletNotes" class="text-input" type="text" value="1 joint tablet twice daily with meals" />
+                  <label>Desexed</label>
+                  <div class="chip-row" id="desexChips">
+                    <button type="button" class="chip selected" data-desex="Desexed">Yes</button>
+                    <button type="button" class="chip" data-desex="Entire">No</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label>With other dogs</label>
+                  <div class="chip-row" id="withDogsChips">
+                    <button type="button" class="chip selected" data-dogs="Social">Social</button>
+                    <button type="button" class="chip" data-dogs="Selective">Selective</button>
+                    <button type="button" class="chip" data-dogs="Prefers solo">Solo</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label>With strangers</label>
+                  <div class="chip-row" id="withPeopleChips">
+                    <button type="button" class="chip selected" data-people="Friendly">Friendly</button>
+                    <button type="button" class="chip" data-people="Needs slow hello">Slow hello</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="foodInput">Food routine</label>
+                  <input id="foodInput" class="text-input" type="text" value="Own kibble, 1 cup morning and evening">
+                </div>
+                <div class="field-group">
+                  <label for="tabletsInput">Tablets or care notes</label>
+                  <input id="tabletsInput" class="text-input" type="text" value="Half tablet with breakfast and dinner">
                 </div>
               </div>
 
               <div class="field-group">
-                <label class="field-label" for="extraNotes">The thing we should know</label>
-                <textarea id="extraNotes" class="textarea-input" rows="2">Takes a minute to warm up at the gate, then loves a calm sniff.</textarea>
+                <label for="quirkInput">The thing we should know</label>
+                <textarea id="quirkInput" class="text-input" rows="2">A little shy at front doors, loves a quiet corner after lunch.</textarea>
               </div>
 
-              <!-- Vaccination Check -->
-              <div class="vax-box">
-                <span class="field-label">Vaccination record</span>
-                <p>We need a current record before the first stay.</p>
-                <div class="two-col-inputs">
-                  <input id="vaxFile" class="text-input" type="file" aria-label="Upload vaccination record" />
-                  <input id="vaxExpiry" class="text-input" type="date" value="2027-06-30" aria-label="Vaccination expiry date" />
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="vaccDate">Vaccination record valid until</label>
+                  <input id="vaccDate" class="text-input" type="date" value="2027-08-15">
                 </div>
-                <strong id="vaxStatusText">Vaccination status: Current for selected stay dates</strong>
+                <div class="field-group">
+                  <label for="vaccFile">Upload vaccination record</label>
+                  <input id="vaccFile" class="text-input" type="file" accept=".pdf,.jpg,.png">
+                </div>
               </div>
+              <p id="vaccStatus" style="margin:0; font-weight:700; color:var(--violet);">Current vaccination record verified against selected stay dates.</p>
 
-              <!-- Stay Type -->
               <div class="field-group">
-                <span class="field-label">Stay type</span>
-                <div class="stay-type-grid" id="stayTypeGrid">
-                  <button type="button" class="radio-card selected" data-stay="Boarding in a suite">
-                    <strong>Boarding in a suite</strong>
-                    <span>Get a quote</span>
-                  </button>
-                  <button type="button" class="radio-card" data-stay="Daycare">
-                    <strong>Daycare</strong>
-                    <span>Get a quote</span>
-                  </button>
-                  <button type="button" class="radio-card" data-stay="Grooming slot">
-                    <strong>Grooming slot</strong>
-                    <span>Get a quote</span>
-                  </button>
-                  <button type="button" class="radio-card" data-stay="Trial day">
-                    <strong>Trial day</strong>
-                    <span>Get a quote</span>
-                  </button>
-                </div>
-                <div class="trial-notice" id="trialForkNotice">
-                  First-time boarding starts with a trial day first so your dog knows the yard before an overnight stay.
+                <label>Stay type (first-time boarding books a trial day first)</label>
+                <div class="chip-row" id="stayTypeChips">
+                  <button type="button" class="chip selected" data-stay="Boarding">Boarding in a suite</button>
+                  <button type="button" class="chip" data-stay="Daycare">Daycare</button>
+                  <button type="button" class="chip" data-stay="Grooming">Grooming slot</button>
+                  <button type="button" class="chip" data-stay="Trial day">Trial day</button>
                 </div>
               </div>
 
-              <!-- Two-Month Calendar -->
               <div class="field-group">
-                <span class="field-label">Pick your dates (<span id="calSuiteLabel">Standard suites</span>)</span>
-                <div class="calendar-wrap" id="calendarWrap"></div>
+                <div class="cal-header">
+                  <label style="margin:0;">Availability</label>
+                  <div>
+                    <button type="button" class="chip" id="prevMonthBtn">Prev</button>
+                    <button type="button" class="chip" id="nextMonthBtn">Next</button>
+                  </div>
+                </div>
+                <div class="cal-months" id="calMonths"></div>
                 <div class="cal-legend">
-                  <span>Open = White</span>
-                  <span>Few left = Pink hatch</span>
-                  <span>Full = Violet</span>
+                  <span><span class="legend-dot" style="background:var(--white);"></span>Open</span>
+                  <span><span class="legend-dot" style="background:repeating-linear-gradient(-45deg,#fff,#fff 4px,#FF4F79 4px,#FF4F79 7px);"></span>Few left</span>
+                  <span><span class="legend-dot" style="background:var(--violet);"></span>Full</span>
                 </div>
               </div>
 
-              <!-- Drop-off & Pick-up -->
-              <div class="two-col-inputs">
+              <div class="two-col">
                 <div class="field-group">
-                  <span class="field-label">Drop-off window</span>
-                  <div class="chip-row" data-group="dropoff">
-                    <button type="button" class="chip selected" data-val="Morning" aria-pressed="true">Morning</button>
-                    <button type="button" class="chip" data-val="Midday">Midday</button>
-                    <button type="button" class="chip" data-val="Late afternoon">Late afternoon</button>
+                  <label>Drop-off window</label>
+                  <div class="chip-row" id="dropoffChips">
+                    <button type="button" class="chip selected" data-win="Morning">Morning</button>
+                    <button type="button" class="chip" data-win="Midday">Midday</button>
+                    <button type="button" class="chip" data-win="Late afternoon">Late afternoon</button>
                   </div>
                 </div>
                 <div class="field-group">
-                  <span class="field-label">Pick-up window</span>
-                  <div class="chip-row" data-group="pickup">
-                    <button type="button" class="chip" data-val="Morning">Morning</button>
-                    <button type="button" class="chip" data-val="Midday">Midday</button>
-                    <button type="button" class="chip selected" data-val="Late afternoon" aria-pressed="true">Late afternoon</button>
+                  <label>Pick-up window</label>
+                  <div class="chip-row" id="pickupChips">
+                    <button type="button" class="chip" data-win="Morning">Morning</button>
+                    <button type="button" class="chip" data-win="Midday">Midday</button>
+                    <button type="button" class="chip selected" data-win="Late afternoon">Late afternoon</button>
                   </div>
                 </div>
               </div>
 
-              <!-- Add-ons -->
               <div class="field-group">
-                <span class="field-label">Optional add-ons</span>
+                <label>Optional add-ons (Fees on request)</label>
                 <div class="addons-grid" id="addonsGrid">
-                  <div class="addon-card">
-                    <strong>A daily walk</strong>
-                    <span>Fees on request</span>
-                    <button type="button" class="btn-primary btn-square addon-btn" data-addon="A daily walk">Add</button>
-                  </div>
-                  <div class="addon-card">
-                    <strong>An extra play session</strong>
-                    <span>Fees on request</span>
-                    <button type="button" class="btn-primary btn-square addon-btn" data-addon="An extra play session">Add</button>
-                  </div>
-                  <div class="addon-card">
-                    <strong>A bath before pick-up</strong>
-                    <span>Fees on request</span>
-                    <button type="button" class="btn-primary btn-square addon-btn" data-addon="A bath before pick-up">Add</button>
-                  </div>
-                  <div class="addon-card">
-                    <strong>Cuddle time</strong>
-                    <span>Fees on request</span>
-                    <button type="button" class="btn-primary btn-square addon-btn" data-addon="Cuddle time">Add</button>
-                  </div>
+                  <button type="button" class="addon-card" data-addon="A daily walk"><span><strong>A daily walk</strong><br>Fees on request</span><span>+</span></button>
+                  <button type="button" class="addon-card" data-addon="Extra play session"><span><strong>Extra play session</strong><br>Fees on request</span><span>+</span></button>
+                  <button type="button" class="addon-card" data-addon="Bath before pick-up"><span><strong>Bath before pick-up</strong><br>Fees on request</span><span>+</span></button>
+                  <button type="button" class="addon-card" data-addon="Cuddle time"><span><strong>Cuddle time</strong><br>Fees on request</span><span>+</span></button>
                 </div>
               </div>
 
-              <p><strong>Final cost confirmed once we have seen your dog's profile.</strong></p>
-              <button type="submit" class="btn-primary btn-square">Request booking</button>
+              <button type="submit" class="btn-primary" style="padding:14px 28px; font-size:18px;">Confirm booking request</button>
             </form>
 
-            <!-- Sticky Live Tag -->
             <aside class="sticky-tag-col">
-              <div class="luggage-tag">
-                <div class="tag-hole" aria-hidden="true"></div>
-                <span class="tag-kicker">LIVE DOG TAG</span>
-                <h3 class="tag-dog-name" id="stickyDogName">Barnaby</h3>
-                <span class="tag-meta" id="stickyBreedWeight">Border Collie · 10 to 25 kg · Adult 1–7 yrs</span>
-                <hr style="border: 0; border-top: 2px solid #5A189A; width: 100%;" />
-                <span class="tag-meta" id="stickyTriggers">Triggers: Doorbells &amp; gates</span>
-                <span class="tag-meta" id="stickyStay">Stay: Boarding in a suite (Trial day first)</span>
-                <span class="tag-meta" id="stickyDates">Dates: Select a date</span>
-                <span class="tag-meta" id="stickyWindows">Drop-off: Morning · Pick-up: Late afternoon</span>
-                <span class="tag-meta" id="stickyAddons">Add-ons: None</span>
+              <div class="live-tag">
+                <span class="tag-hole" aria-hidden="true"></span>
+                <div class="live-tag-name" id="tagPreviewName">Pip</div>
+                <div class="tag-row" id="tagPreviewBreed">Border Collie · 10 to 25 kg · Adult · Desexed</div>
+                <div class="tag-row" id="tagPreviewStay">Boarding · Trial day booked first</div>
+                <div class="tag-row" id="tagPreviewDates">Dates: 18–21 (4 nights) · Morning drop-off</div>
+                <div class="tag-row" id="tagPreviewQuirk">“A little shy at front doors, loves a quiet corner after lunch.”</div>
+                <div class="tag-row" id="tagPreviewAddons">Add-ons: None selected</div>
+                <div class="tag-row" style="font-weight:800;">Final cost confirmed once we have seen your dog’s profile.</div>
               </div>
             </aside>
           </div>
-        </div>
-      </section>
 
-      <!-- Confirmation Wow Moment -->
-      <section id="confirmationPanel" class="confirmation-panel" aria-live="polite">
-        <div class="container">
-          <div class="swing-tag">
-            <div class="pink-rope" style="margin: 0 auto; height: 48px;" aria-hidden="true"></div>
-            <div class="luggage-tag" style="padding: 28px 32px;">
-              <div class="tag-hole" aria-hidden="true"></div>
-              <span class="tag-kicker">BOOKING REFERENCE · WH-4082</span>
-              <span class="tag-dog-name" style="font-size: 64px;" id="confirmDogName">Barnaby</span>
-              <span class="tag-meta" id="confirmSummary">Boarding in a suite · Trial day first · Morning drop-off</span>
+          <div class="confirm-stage" id="confirmStage" aria-live="polite">
+            <div class="confirm-tag-swing">
+              <p style="margin:0 0 6px; font-weight:800; color:var(--violet);">Booking reference <span id="confirmRef">WH-4821</span></p>
+              <div style="font-family:var(--font-display); font-weight:800; font-size:64px; line-height:1; color:var(--violet);" id="confirmDogName">Pip</div>
+              <p id="confirmSummary" style="margin:12px 0 0; font-weight:700; color:var(--ink);"></p>
             </div>
-          </div>
-          <h2 class="section-h2" style="text-align: center;">Before you arrive checklist</h2>
-          <div class="packing-deal-grid" id="packingCards">
-            <button type="button" class="pack-card"><strong>1. Vaccination record</strong><span>Bring or upload current record</span></button>
-            <button type="button" class="pack-card"><strong>2. Labelled food tubs</strong><span>Portion meals for each day</span></button>
-            <button type="button" class="pack-card"><strong>3. Original tablet pack</strong><span>Include dose times clearly</span></button>
-            <button type="button" class="pack-card"><strong>4. Familiar blanket</strong><span>Helps settle first night</span></button>
-            <button type="button" class="pack-card"><strong>5. Drop-off window</strong><span>Morning arrival confirmed</span></button>
+            <h3 style="color:var(--violet); font-size:28px; margin-bottom:16px;">Before you arrive — tap each card as you pack</h3>
+            <div class="deal-cards" id="dealCards">
+              <button type="button" class="deal-card"><strong>1. Vaccination</strong><br>Current certificate checked</button>
+              <button type="button" class="deal-card"><strong>2. Food tubs</strong><br>Labelled per meal</button>
+              <button type="button" class="deal-card"><strong>3. Tablets</strong><br>Original pack + dose times</button>
+              <button type="button" class="deal-card"><strong>4. Home blanket</strong><br>Unwashed familiar scent</button>
+              <button type="button" class="deal-card"><strong>5. Emergency contact</strong><br>Local Australian number</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section class="band band-violet">
+      <section class="white-band" style="padding-top:0;">
         <div class="container">
-          <h2 class="section-h2">Questions before you book</h2>
-          <div class="faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-btn"><span>Why does first-time boarding start with a trial day?</span><span class="plus-tag">+</span></button>
-              <div class="faq-answer">A calm daytime visit lets your dog meet the carers, sniff the yard, and see their suite before ever spending a night away from home.</div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-btn"><span>Can you give tablets twice a day and follow a special diet?</span><span class="plus-tag">+</span></button>
-              <div class="faq-answer">Yes. Bring food in labelled tubs and tablets in their original packaging. We log every meal and dose on your dog's laminated feed chart.</div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-btn"><span>What if my dog is nervous around doorbells or gates?</span><span class="plus-tag">+</span></button>
-              <div class="faq-answer">We note every trigger on your dog's profile so staff meet you outside the gate for a quiet handover instead of ringing bells.</div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-btn"><span>When do you confirm the final quote?</span><span class="plus-tag">+</span></button>
-              <div class="faq-answer">Final cost is confirmed once we have seen your dog's profile, dates, and any optional add-ons.</div>
-            </div>
+          <h2 class="band-title" style="color:var(--violet);">Before you book</h2>
+          <div class="faq-row open">
+            <button type="button" class="faq-btn">Why do overnight stays start with a trial day?<span class="faq-plus" aria-hidden="true">+</span></button>
+            <p class="faq-ans">A short daytime visit lets your dog meet their carer, sniff the yard, and learn the routine without sleeping somewhere new on day one.</p>
+          </div>
+          <div class="faq-row">
+            <button type="button" class="faq-btn">Can you give twice-daily tablets and our own food?<span class="faq-plus" aria-hidden="true">+</span></button>
+            <p class="faq-ans">Yes. We store your dog’s labelled food tubs and tablets on the prep bench and log each meal and dose.</p>
+          </div>
+          <div class="faq-row">
+            <button type="button" class="faq-btn">What vaccination record do you check?<span class="faq-plus" aria-hidden="true">+</span></button>
+            <p class="faq-ans">We need a current record before the first stay, and check its expiry date against your stay dates.</p>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- STAY UPDATES VIEW -->
-    <div id="view-updates" class="view-panel band band-violet">
-      <div class="container">
-        <h2 class="section-h2">Stay updates — <span id="updatesDogName">Barnaby</span></h2>
-        <div class="ops-grid">
-          <article class="ops-card">
-            <strong>7:40 am · Breakfast &amp; tablet</strong>
-            <p>Finished all two scoops of kibble and took morning joint tablet cleanly.</p>
-          </article>
-          <article class="ops-card">
-            <strong>10:15 am · Yard sniff</strong>
-            <p>Spent twenty minutes in the shaded lawn yard with two calm medium dogs.</p>
-          </article>
-          <article class="ops-card">
-            <strong>4:10 pm · Afternoon walk</strong>
-            <p>Quiet lead walk along the fence line followed by cuddle time before dinner.</p>
-          </article>
+    <!-- VIEW 2: STAY UPDATES -->
+    <div id="view-updates" class="view-panel">
+      <div class="pot-b-grid">
+        <div class="pot-b-left">
+          <div class="live-tag" style="margin-top:16px;">
+            <span class="tag-hole" aria-hidden="true"></span>
+            <div class="live-tag-name updates-dog-name">Pip</div>
+            <p style="font-weight:700;">Boarding · Standard Suite</p>
+            <div class="chip-row">
+              <span class="chip selected">Morning drop-off</span>
+              <span class="chip">Late afternoon pick-up</span>
+            </div>
+          </div>
+        </div>
+        <div class="pot-b-centre">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <h2 style="font-size:40px;">Today at the lodge</h2>
+            <span class="today-chip">Today</span>
+          </div>
+          <div class="log-timeline">
+            <div class="log-entry"><span class="log-time">07:00</span><span>Settle in</span></div>
+            <div class="log-entry"><span class="log-time">07:30</span><span>Breakfast — finished full tub and morning tablet</span></div>
+            <div class="log-entry"><span class="log-time">09:30</span><span>Quiet time</span></div>
+            <div class="log-entry"><span class="log-time">10:30</span><span>Play yard session</span></div>
+            <div class="log-entry"><span class="log-time">12:30</span><span>Lunch</span></div>
+            <div class="log-entry"><span class="log-time">14:00</span><span>Rest</span></div>
+            <div class="log-entry"><span class="log-time">16:00</span><span>Walk</span></div>
+            <div class="log-entry"><span class="log-time">17:30</span><span>Evening feed</span></div>
+          </div>
+          <div class="packing-card" style="margin-left:0;">
+            <h3>Note from your carer</h3>
+            <p style="margin:0;">Settled in and had a good rest after lunch.</p>
+          </div>
+        </div>
+        <div class="pot-b-right">
+          <h3 style="font-size:28px; color:var(--violet);">Today’s photos</h3>
+          <div class="photo-tiles">
+            <div class="photo-tile"><img src="images/pet-hero.jpg" alt="Black and white border collie standing in a fenced yard with a yellow paddling pool and a rope toy" style="object-position:75% 70%;"></div>
+            <div class="photo-tile"><img src="images/pet-suite.jpg" alt="Dog suite with a raised yellow bed, folded blanket, enamel bowl and a hanging tag on the door" style="object-position:100% 70%;"></div>
+            <div class="photo-tile"><img src="images/pet-prep.jpg" alt="Food tubs, a ladle and a clipboard on a steel prep bench" style="object-position:0% 80%;"></div>
+          </div>
+          <h3 style="font-size:24px; color:var(--violet); margin-bottom:10px;">Send a message to the lodge</h3>
+          <textarea id="ownerMsgBox" class="text-input" rows="4" placeholder="Write a note for the carer..."></textarea>
+          <button type="button" id="sendOwnerMsgBtn" class="btn-primary" style="margin-top:12px;">Send</button>
+          <p id="ownerMsgSent" style="font-weight:700; color:var(--violet); margin-top:10px;"></p>
         </div>
       </div>
     </div>
 
-    <!-- STAFF KENNEL BOARD VIEW -->
-    <div id="view-staff" class="view-panel band band-violet">
-      <div class="container">
-        <h2 class="section-h2">Staff kennel board</h2>
-        <div class="chip-row" style="margin-bottom: 24px;" id="staffFilterChips">
-          <button type="button" class="chip selected" data-filter="all">All weights</button>
-          <button type="button" class="chip" data-filter="Under 10 kg">Under 10 kg</button>
-          <button type="button" class="chip" data-filter="10 to 25 kg">10 to 25 kg</button>
-          <button type="button" class="chip" data-filter="25 to 40 kg">25 to 40 kg</button>
+    <!-- VIEW 3: STAFF BOARD -->
+    <div id="view-staff" class="view-panel">
+      <section class="violet-band on-violet">
+        <div class="container">
+          <h1 style="font-size:48px;">Staff kennel board</h1>
+          <p>Active suites, meal tubs, and tablet schedules for today.</p>
+          <div class="staff-grid">
+            <article class="kennel-card">
+              <h3>Suite 1 · Small</h3>
+              <p><strong>Coco</strong> (Under 10 kg)</p>
+              <p>Wet pouch + dry kibble · Quiet doorway entry</p>
+            </article>
+            <article class="kennel-card">
+              <h3>Suite 4 · Standard</h3>
+              <p><strong class="updates-dog-name">Pip</strong> (10 to 25 kg)</p>
+              <p>1 cup kibble AM/PM · Half tablet 07:30 &amp; 17:30</p>
+            </article>
+            <article class="kennel-card">
+              <h3>Suite 7 · Large</h3>
+              <p><strong>Banjo</strong> (25 to 40 kg)</p>
+              <p>Own tub · Extra walk booked before pick-up</p>
+            </article>
+          </div>
         </div>
-        <div class="ops-grid" id="staffBoardGrid">
-          <article class="ops-card" data-weight="10 to 25 kg">
-            <strong>Suite S-04 · Barnaby</strong>
-            <span>10 to 25 kg · Border Collie</span>
-            <span>Tablets: 7:30 am &amp; 5:30 pm</span>
-            <span>Trigger: Doorbells &amp; gates</span>
-            <span>Drop-off: Morning</span>
-          </article>
-          <article class="ops-card" data-weight="25 to 40 kg">
-            <strong>Suite L-02 · Banjo</strong>
-            <span>25 to 40 kg · Kelpie</span>
-            <span>Diet: Own kibble 2 scoops</span>
-            <span>With dogs: Relaxed</span>
-            <span>Pick-up: Late afternoon</span>
-          </article>
-          <article class="ops-card" data-weight="Under 10 kg">
-            <strong>Suite S-01 · Pippa</strong>
-            <span>Under 10 kg · Cavoodle</span>
-            <span>Trial day · Slow gate intro</span>
-            <span>Bath before pick-up</span>
-            <span>Drop-off: Midday</span>
-          </article>
+      </section>
+    </div>
+
+    <!-- VIEW 4: POTENTIAL FRAME A -->
+    <div id="view-potA" class="view-panel">
+      <section class="pot-a-stage">
+        <div class="pot-a-inner" id="potAStage">
+          <div class="pot-back-tag" style="top:40px; left:-20px; background:var(--yellow); color:var(--violet); transform:rotate(6deg);">
+            <h3 style="font-size:40px;">Boarding</h3>
+            <p style="font-weight:700;">Get a quote</p>
+          </div>
+          <div class="pot-back-tag" style="top:360px; left:-30px; background:var(--yellow); color:var(--violet); transform:rotate(-8deg);">
+            <h3 style="font-size:40px;">Daycare</h3>
+            <p style="font-weight:700;">Get a quote</p>
+          </div>
+          <div class="pot-back-tag" style="top:16px; right:-20px; background:var(--orange); color:var(--ink); transform:rotate(5deg);">
+            <h3 style="font-size:40px;">Grooming</h3>
+            <p style="font-weight:700;">Get a quote</p>
+          </div>
+          <div class="pot-back-tag" style="top:210px; right:-24px; background:var(--magenta); color:var(--white); transform:rotate(-4deg);">
+            <h3 style="font-size:40px;">Trial day</h3>
+            <p style="font-weight:700;">Get a quote</p>
+          </div>
+          <div class="pot-a-photo">
+            <img src="images/pet-hero.jpg" alt="Black and white border collie standing in a fenced yard with a yellow paddling pool and a rope toy">
+          </div>
+          <div class="pot-front-tag" id="potAFrontTag">
+            <span class="tag-hole" aria-hidden="true"></span>
+            <h2 style="font-size:88px; line-height:1.0; color:var(--violet);">Known by name, from the first hello.</h2>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 5: POTENTIAL FRAME B -->
+    <div id="view-potB" class="view-panel">
+      <div class="pot-b-grid">
+        <div class="pot-b-left">
+          <div class="live-tag" style="margin-top:16px;">
+            <span class="tag-hole" aria-hidden="true"></span>
+            <div class="live-tag-name updates-dog-name">Pip</div>
+            <p style="font-weight:700;">Boarding · Standard Suite</p>
+            <div class="chip-row">
+              <span class="chip selected">Morning</span>
+              <span class="chip">Midday</span>
+              <span class="chip">Late afternoon</span>
+            </div>
+          </div>
+        </div>
+        <div class="pot-b-centre">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="font-size:40px;">Stay log</h2>
+            <span class="today-chip">Today</span>
+          </div>
+          <div class="log-timeline">
+            <div class="log-entry"><span class="log-time">07:00</span><span>Settle in</span></div>
+            <div class="log-entry"><span class="log-time">07:30</span><span>Breakfast</span></div>
+            <div class="log-entry"><span class="log-time">09:30</span><span>Quiet time</span></div>
+            <div class="log-entry"><span class="log-time">10:30</span><span>Play yard session</span></div>
+            <div class="log-entry"><span class="log-time">12:30</span><span>Lunch</span></div>
+            <div class="log-entry"><span class="log-time">14:00</span><span>Rest</span></div>
+          </div>
+          <div class="packing-card" style="margin-left:0;">
+            <h3>Carer message</h3>
+            <p style="margin:0;">Settled in and had a good rest after lunch.</p>
+          </div>
+        </div>
+        <div class="pot-b-right">
+          <h3 style="font-size:28px; color:var(--violet);">Today’s photos</h3>
+          <div class="photo-tiles">
+            <div class="photo-tile"><img src="images/pet-hero.jpg" alt="Black and white border collie standing in a fenced yard with a yellow paddling pool and a rope toy" style="object-position:75% 70%;"></div>
+            <div class="photo-tile"><img src="images/pet-suite.jpg" alt="Dog suite with a raised yellow bed, folded blanket, enamel bowl and a hanging tag on the door" style="object-position:100% 70%;"></div>
+            <div class="photo-tile"><img src="images/pet-prep.jpg" alt="Food tubs, a ladle and a clipboard on a steel prep bench" style="object-position:0% 80%;"></div>
+          </div>
+          <h3 style="font-size:24px; color:var(--violet); margin-bottom:10px;">Send a message to the lodge</h3>
+          <textarea class="text-input" rows="4" placeholder="Message the carer..."></textarea>
+          <button type="button" class="btn-primary" style="margin-top:12px;">Send</button>
         </div>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <strong class="wordmark">Wagtail Hollow Pet Lodge</strong>
-      <div class="footer-links">
-        <a href="#stays" data-view-target="home">Stays</a>
-        <a href="#suites" data-view-target="home">Boarding</a>
-        <a href="#book" data-view-target="home">Book</a>
-        <button type="button" class="nav-link" data-view-target="updates">Stay updates</button>
-        <button type="button" class="nav-link" data-view-target="staff">Staff kennel board</button>
-        <span>Australia</span>
+    <div class="footer-inner">
+      <div>
+        <div class="brand" style="font-size:26px; display:block; margin-bottom:8px;">Wagtail Hollow Pet Lodge</div>
+        <p style="margin:0;">Australia · Dog boarding, daycare and grooming</p>
+        <p style="margin:18px 0 0; color:var(--yellow); font-size:16px;">The look and the features can all change to suit you.</p>
       </div>
-      <p class="closing-line">The look and the features can all change to suit you.</p>
+      <div class="nav-links" style="flex-wrap:wrap;">
+        <button type="button" class="nav-link" data-view-target="home">Home</button>
+        <button type="button" class="nav-link" data-view-target="updates">Stay updates</button>
+        <button type="button" class="nav-link" data-view-target="staff">Staff</button>
+        <button type="button" class="nav-link" data-view-target="potA">Potential: Tag stack</button>
+        <button type="button" class="nav-link" data-view-target="potB">Potential: Owner updates</button>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      const savedTheme = localStorage.getItem('wh_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        root.setAttribute('data-theme', savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.setAttribute('data-theme', 'dark');
+      }
 
       document.getElementById('themeToggle').addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
+        localStorage.setItem('wh_theme', next);
       });
 
-      // Mobile menu
-      const menuToggle = document.getElementById('menuToggle');
-      const mainNav = document.getElementById('mainNav');
-      if (menuToggle && mainNav) {
-        menuToggle.addEventListener('click', () => {
-          const open = mainNav.classList.toggle('open');
-          menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        mainNav.querySelectorAll('.nav-link').forEach(link => {
-          link.addEventListener('click', () => {
-            mainNav.classList.remove('open');
-            menuToggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
+      const menuBtn = document.getElementById('menuToggle');
+      const drawer = document.getElementById('mobileDrawer');
+      menuBtn.addEventListener('click', () => {
+        const open = drawer.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
 
-      // View switcher
-      const views = {
-        home: document.getElementById('view-home'),
-        updates: document.getElementById('view-updates'),
-        staff: document.getElementById('view-staff')
+      const switchView = (viewName, scrollId) => {
+        document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active');
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        if (scrollId) {
+          setTimeout(() => {
+            const el = document.getElementById(scrollId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       };
-      document.querySelectorAll('[data-view-target]').forEach(el => {
-        el.addEventListener('click', () => {
-          const target = el.getAttribute('data-view-target');
-          Object.keys(views).forEach(k => views[k].classList.toggle('active', k === target));
-          if (target !== 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.querySelectorAll('[data-view-target]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView(el.getAttribute('data-view-target'), el.getAttribute('data-scroll'));
         });
       });
 
-      // State
+      // Dog name sync
+      const heroName = document.getElementById('heroDogName');
+      const formName = document.getElementById('dogName');
+      const tagName = document.getElementById('tagPreviewName');
+      const syncName = (val) => {
+        const clean = val.trim() || 'Your dog';
+        heroName.value = val;
+        formName.value = val;
+        tagName.textContent = clean;
+        document.querySelectorAll('.updates-dog-name').forEach((n) => { n.textContent = clean; });
+      };
+      heroName.addEventListener('input', () => syncName(heroName.value));
+      formName.addEventListener('input', () => syncName(formName.value));
+
+      // Timeline scrubber
+      const routine = [
+        ['07:00', 'Settle in', 'Morning check-in, fresh water, and a calm hello in the yard.'],
+        ['07:30', 'Breakfast', 'Measured kibble and any morning tablets from your dog’s own tub.'],
+        ['09:30', 'Quiet time', 'Doors closed, shaded rest on raised beds while meals digest.'],
+        ['10:30', 'Play yard session', 'Small-group yard play matched by temperament and energy.'],
+        ['12:30', 'Lunch', 'Midday snack or puppy meal as noted on your dog’s tag.'],
+        ['14:00', 'Rest', 'Afternoon nap in the suite with soft light and fresh water.'],
+        ['16:00', 'Walk', 'One-on-one lead walk or brush-out before the evening cool.'],
+        ['17:30', 'Evening feed', 'Dinner from labelled tubs, evening tablets, and lights down.'],
+      ];
+      const slider = document.getElementById('daySlider');
+      const stopsEl = document.getElementById('timelineStops');
+      const readoutEl = document.getElementById('timelineReadout');
+      const descEl = document.getElementById('timelineDesc');
+
+      const setStop = (idx) => {
+        slider.value = idx;
+        const [tm, act, desc] = routine[idx];
+        readoutEl.textContent = tm + ' — ' + act;
+        descEl.textContent = desc;
+        stopsEl.querySelectorAll('.stop-btn').forEach((b, i) => b.classList.toggle('active', i === Number(idx)));
+      };
+      routine.forEach(([tm], idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'stop-btn' + (idx === 1 ? ' active' : '');
+        b.textContent = tm;
+        b.addEventListener('click', () => setStop(idx));
+        stopsEl.appendChild(b);
+      });
+      slider.addEventListener('input', () => setStop(slider.value));
+
+      // Suite weight resize
       const state = {
-        name: 'Barnaby',
-        breed: 'Border Collie',
         weight: '10 to 25 kg',
-        age: 'Adult 1–7 yrs',
-        triggers: ['Doorbells & gates'],
-        stay: 'Boarding in a suite',
-        dates: [],
+        age: 'Adult',
+        desex: 'Desexed',
+        stay: 'Boarding',
         dropoff: 'Morning',
         pickup: 'Late afternoon',
-        addons: []
+        addons: new Set(),
+        selectedDays: [18, 19, 20, 21],
       };
 
-      const heroInput = document.getElementById('heroDogName');
-      const formInput = document.getElementById('formDogName');
-
-      function syncUI() {
-        const displayName = state.name.trim() || 'Your dog';
-        document.getElementById('stickyDogName').textContent = displayName;
-        document.getElementById('confirmDogName').textContent = displayName;
-        document.getElementById('updatesDogName').textContent = displayName;
-        document.getElementById('heroTagMeta').textContent = state.weight + ' · ' + state.stay;
-        document.getElementById('stickyBreedWeight').textContent = state.breed + ' · ' + state.weight + ' · ' + state.age;
-        document.getElementById('stickyTriggers').textContent = 'Triggers: ' + (state.triggers.length ? state.triggers.join(', ') : 'None noted');
-        document.getElementById('stickyStay').textContent = 'Stay: ' + state.stay + (state.stay === 'Boarding in a suite' ? ' (Trial day first)' : '');
-        document.getElementById('stickyDates').textContent = 'Dates: ' + (state.dates.length ? state.dates.join(', ') : 'Select a date');
-        document.getElementById('stickyWindows').textContent = 'Drop-off: ' + state.dropoff + ' · Pick-up: ' + state.pickup;
-        document.getElementById('stickyAddons').textContent = 'Add-ons: ' + (state.addons.length ? state.addons.join(', ') : 'None');
-      }
-
-      heroInput.addEventListener('input', e => { state.name = e.target.value; formInput.value = state.name; syncUI(); });
-      formInput.addEventListener('input', e => { state.name = e.target.value; heroInput.value = state.name; syncUI(); });
-
-      // Day timeline
-      const daySteps = [
-        { label: '7:30 am — Breakfast & tablets', detail: 'Portioned meals, labelled tubs, and morning tablets are checked against your dog\'s laminated feed chart before bowls go out.' },
-        { label: '9:30 am — Yard play & sniff', detail: 'Small matched groups explore the fenced lawn with shaded rest spots and fresh water bowls.' },
-        { label: '12:30 pm — Quiet rest', detail: 'Curtained quiet time in individual violet-slat suites so every dog gets real midday sleep.' },
-        { label: '3:30 pm — Afternoon walk', detail: 'One-on-one sniff walks and extra play sessions for dogs who want individual company.' },
-        { label: '5:30 pm — Dinner & settle', detail: 'Evening meal, second tablet round if needed, and bedtime check before lights down.' }
-      ];
-      const dayRange = document.getElementById('dayRange');
-      const pills = document.querySelectorAll('.timeline-pill');
-      function setDayStep(idx) {
-        dayRange.value = idx;
-        document.getElementById('timelineReadout').textContent = daySteps[idx].label;
-        document.getElementById('timelineDetail').textContent = daySteps[idx].detail;
-        pills.forEach(p => p.classList.toggle('active', Number(p.dataset.step) === Number(idx)));
-      }
-      dayRange.addEventListener('input', e => setDayStep(e.target.value));
-      pills.forEach(p => p.addEventListener('click', () => setDayStep(p.dataset.step)));
-
-      // Suite resizer
-      const suiteSpecs = {
-        'Under 10 kg': { title: 'Small Suite (Under 10 kg)', desc: 'Raised bed 65 x 50 cm · Low step-in height · Quiet corner run', w: '120px', h: '56px', txt: '65 x 50 cm' },
-        '10 to 25 kg': { title: 'Standard Suite (10 to 25 kg)', desc: 'Raised bed 90 x 70 cm · Shaded private run · Quiet neighbour screen', w: '160px', h: '74px', txt: '90 x 70 cm' },
-        '25 to 40 kg': { title: 'Large Suite (25 to 40 kg)', desc: 'Raised bed 115 x 85 cm · Extra stretch room · Double water station', w: '200px', h: '90px', txt: '115 x 85 cm' },
-        'Over 40 kg': { title: 'Extra Large Suite (Over 40 kg)', desc: 'Raised bed 135 x 100 cm · Wide gate entry · Deep timber slat screen', w: '235px', h: '102px', txt: '135 x 100 cm' }
+      const updateTagMeta = () => {
+        const breed = document.getElementById('breedInput').value || 'Mixed or not sure';
+        document.getElementById('tagPreviewBreed').textContent = `${breed} · ${state.weight} · ${state.age} · ${state.desex}`;
+        document.getElementById('tagPreviewStay').textContent = state.stay === 'Boarding' ? 'Boarding · Trial day booked first' : state.stay;
+        const daysTxt = state.selectedDays.length ? `${state.selectedDays[0]}–${state.selectedDays[state.selectedDays.length - 1]} (${state.selectedDays.length} days)` : 'Pick dates';
+        document.getElementById('tagPreviewDates').textContent = `Dates: ${daysTxt} · ${state.dropoff} drop-off`;
+        document.getElementById('tagPreviewQuirk').textContent = '“' + (document.getElementById('quirkInput').value || 'No extra notes') + '”';
+        document.getElementById('tagPreviewAddons').textContent = 'Add-ons: ' + (state.addons.size ? Array.from(state.addons).join(', ') : 'None selected');
       };
-      document.querySelectorAll('#suiteWeightChips .chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#suiteWeightChips .chip').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
-          btn.classList.add('selected');
-          btn.setAttribute('aria-pressed', 'true');
-          const sp = suiteSpecs[btn.dataset.weight];
-          document.getElementById('suiteTitle').textContent = sp.title;
-          document.getElementById('suiteDesc').textContent = sp.desc;
-          const rect = document.getElementById('suiteBedRect');
-          rect.style.width = sp.w;
-          rect.style.height = sp.h;
-          rect.textContent = sp.txt;
-          state.weight = btn.dataset.weight;
-          renderCalendars();
-          syncUI();
-        });
-      });
 
-      // Dog stepper
-      document.getElementById('dogCount1').addEventListener('click', () => {
-        document.getElementById('dogCount1').classList.add('selected');
-        document.getElementById('dogCount2').classList.remove('selected');
-        document.getElementById('secondDogPanel').style.display = 'none';
-      });
-      document.getElementById('dogCount2').addEventListener('click', () => {
-        document.getElementById('dogCount2').classList.add('selected');
-        document.getElementById('dogCount1').classList.remove('selected');
-        document.getElementById('secondDogPanel').style.display = 'flex';
-      });
-
-      // Breed chips
-      const breedInput = document.getElementById('breedInput');
-      breedInput.addEventListener('input', e => { state.breed = e.target.value || 'Mixed or not sure'; syncUI(); });
-      document.querySelectorAll('#breedChips .chip').forEach(c => {
+      document.querySelectorAll('#suiteWeightChips .chip').forEach((c) => {
         c.addEventListener('click', () => {
-          breedInput.value = c.dataset.breed;
-          state.breed = c.dataset.breed;
-          syncUI();
+          document.querySelectorAll('#suiteWeightChips .chip').forEach((x) => x.classList.remove('selected'));
+          c.classList.add('selected');
+          document.getElementById('suiteBedBox').style.width = c.dataset.width + 'px';
+          document.getElementById('suiteTitleLabel').textContent = `${c.dataset.suite} · ${c.dataset.weight}`;
+          state.weight = c.dataset.weight;
+          document.querySelectorAll('#formWeightChips .chip').forEach((fc) => fc.classList.toggle('selected', fc.dataset.weight === state.weight));
+          updateTagMeta();
         });
       });
 
-      // Single-select chip groups
-      document.querySelectorAll('.chip-row[data-group]').forEach(group => {
-        const key = group.dataset.group;
-        group.querySelectorAll('.chip').forEach(btn => {
-          btn.addEventListener('click', () => {
-            group.querySelectorAll('.chip').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
-            btn.classList.add('selected');
-            btn.setAttribute('aria-pressed', 'true');
-            state[key] = btn.dataset.val;
-            if (key === 'weight') renderCalendars();
-            syncUI();
+      const wireChipGroup = (sel, key) => {
+        document.querySelectorAll(sel + ' .chip').forEach((c) => {
+          c.addEventListener('click', () => {
+            document.querySelectorAll(sel + ' .chip').forEach((x) => x.classList.remove('selected'));
+            c.classList.add('selected');
+            state[key] = c.dataset[key] || c.dataset.win || c.dataset.weight || c.dataset.stay || c.textContent;
+            updateTagMeta();
           });
         });
-      });
+      };
+      wireChipGroup('#formWeightChips', 'weight');
+      wireChipGroup('#ageChips', 'age');
+      wireChipGroup('#desexChips', 'desex');
+      wireChipGroup('#withDogsChips', 'dogs');
+      wireChipGroup('#withPeopleChips', 'people');
+      wireChipGroup('#stayTypeChips', 'stay');
+      wireChipGroup('#dropoffChips', 'dropoff');
+      wireChipGroup('#pickupChips', 'pickup');
 
-      // Nervous triggers multi-select
-      document.querySelectorAll('#triggerChips .chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          btn.classList.toggle('selected');
-          const t = btn.dataset.trigger;
-          state.triggers = state.triggers.includes(t) ? state.triggers.filter(x => x !== t) : [...state.triggers, t];
-          syncUI();
+      document.querySelectorAll('.pick-stay-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.stay = b.dataset.stay;
+          document.querySelectorAll('#stayTypeChips .chip').forEach((c) => c.classList.toggle('selected', c.dataset.stay === state.stay));
+          updateTagMeta();
+          document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
         });
       });
 
-      // Stay type
-      function selectStay(val) {
-        state.stay = val;
-        document.querySelectorAll('#stayTypeGrid .radio-card').forEach(c => c.classList.toggle('selected', c.dataset.stay === val));
-        document.getElementById('trialForkNotice').style.display = val === 'Boarding in a suite' ? 'block' : 'none';
-        syncUI();
-      }
-      document.querySelectorAll('#stayTypeGrid .radio-card').forEach(c => c.addEventListener('click', () => selectStay(c.dataset.stay)));
-      document.querySelectorAll('.select-stay-btn').forEach(b => b.addEventListener('click', () => {
-        selectStay(b.dataset.stay);
-        document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
-      }));
-
-      // Two-month calendar
-      function renderCalendars() {
-        const wrap = document.getElementById('calendarWrap');
-        wrap.innerHTML = '';
-        const suiteMap = { 'Under 10 kg': 'Small suites', '10 to 25 kg': 'Standard suites', '25 to 40 kg': 'Large suites', 'Over 40 kg': 'Extra large suites' };
-        document.getElementById('calSuiteLabel').textContent = suiteMap[state.weight];
-        const months = [
-          { name: 'January', days: 31, full: [4, 5, 18, 19], few: [10, 11, 24, 25] },
-          { name: 'February', days: 28, full: [1, 2, 14], few: [7, 8, 21] }
-        ];
-        months.forEach((m, mi) => {
-          const box = document.createElement('div');
-          box.className = 'cal-month' + (mi === 1 ? ' second-month' : '');
-          box.innerHTML = '<div class="cal-title">' + m.name + '</div>';
-          const grid = document.createElement('div');
-          grid.className = 'cal-grid';
-          for (let d = 1; d <= m.days; d++) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            const label = m.name.slice(0, 3) + ' ' + d;
-            btn.textContent = d;
-            btn.className = 'cal-day';
-            if (m.full.includes(d)) {
-              btn.classList.add('full');
-              btn.disabled = true;
-            } else {
-              if (m.few.includes(d)) btn.classList.add('few-left');
-              if (state.dates.includes(label)) btn.classList.add('picked');
-              btn.addEventListener('click', () => {
-                state.dates = state.dates.includes(label) ? state.dates.filter(x => x !== label) : [...state.dates, label];
-                renderCalendars();
-                syncUI();
-              });
-            }
-            grid.appendChild(btn);
-          }
-          box.appendChild(grid);
-          wrap.appendChild(box);
+      // Breed type-ahead
+      const breeds = ['Border Collie', 'Labrador Retriever', 'Golden Retriever', 'Kelpie', 'Staffordshire Bull Terrier', 'Cavoodle', 'Greyhound', 'Jack Russell Terrier', 'Australian Shepherd', 'Groodle'];
+      const breedInput = document.getElementById('breedInput');
+      const breedList = document.getElementById('breedList');
+      const renderBreeds = (q) => {
+        breedList.innerHTML = '';
+        const matches = breeds.filter((b) => b.toLowerCase().includes(q.toLowerCase()));
+        matches.forEach((m) => {
+          const opt = document.createElement('button');
+          opt.type = 'button';
+          opt.className = 'breed-opt';
+          opt.textContent = m;
+          opt.addEventListener('click', () => {
+            breedInput.value = m;
+            breedList.classList.remove('open');
+            updateTagMeta();
+          });
+          breedList.appendChild(opt);
         });
-      }
-      renderCalendars();
-
-      // Add-ons
-      document.querySelectorAll('.addon-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const a = btn.dataset.addon;
-          if (state.addons.includes(a)) {
-            state.addons = state.addons.filter(x => x !== a);
-            btn.textContent = 'Add';
-          } else {
-            state.addons.push(a);
-            btn.textContent = 'Added';
-          }
-          syncUI();
-        });
+        breedList.classList.toggle('open', matches.length > 0);
+      };
+      breedInput.addEventListener('focus', () => renderBreeds(breedInput.value));
+      breedInput.addEventListener('input', () => { renderBreeds(breedInput.value); updateTagMeta(); });
+      document.getElementById('mixedBreedBtn').addEventListener('click', () => {
+        breedInput.value = 'Mixed or not sure';
+        breedList.classList.remove('open');
+        updateTagMeta();
       });
+      document.getElementById('secondDogBtn').addEventListener('click', () => {
+        const p = document.getElementById('secondDogPanel');
+        p.style.display = p.style.display === 'none' ? 'block' : 'none';
+      });
+      document.getElementById('quirkInput').addEventListener('input', updateTagMeta);
 
       // Vaccination check
-      document.getElementById('vaxExpiry').addEventListener('change', e => {
-        const exp = new Date(e.target.value);
-        const ok = exp > new Date();
-        document.getElementById('vaxStatusText').textContent = ok
-          ? 'Vaccination status: Current for selected stay dates'
-          : 'Vaccination status: Expired — please upload an updated record before the first stay.';
+      document.getElementById('vaccDate').addEventListener('change', (e) => {
+        const val = new Date(e.target.value);
+        const stayEnd = new Date('2027-01-25');
+        const msg = document.getElementById('vaccStatus');
+        if (val < stayEnd) {
+          msg.textContent = 'Record expires before stay dates — we need a current record before the first stay.';
+          msg.style.color = 'var(--magenta)';
+        } else {
+          msg.textContent = 'Current vaccination record verified against selected stay dates.';
+          msg.style.color = 'var(--violet)';
+        }
       });
 
-      // Form submit -> Confirmation wow moment
-      document.getElementById('bookingForm').addEventListener('submit', e => {
+      // Seeded two-month calendar
+      let monthOffset = 0;
+      const calEl = document.getElementById('calMonths');
+      const monthNames = ['January', 'February', 'March', 'April'];
+      const fullDays = new Set([4, 5, 12, 13, 25]);
+      const fewDays = new Set([6, 7, 14, 15, 22, 23]);
+      const renderCal = () => {
+        calEl.innerHTML = '';
+        for (let m = 0; m < 2; m++) {
+          const wrap = document.createElement('div');
+          const title = document.createElement('div');
+          title.style.fontWeight = '800';
+          title.style.marginBottom = '8px';
+          title.textContent = monthNames[(monthOffset + m) % monthNames.length];
+          wrap.appendChild(title);
+          const grid = document.createElement('div');
+          grid.className = 'cal-grid';
+          for (let d = 1; d <= 28; d++) {
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'cal-day';
+            cell.textContent = d;
+            if (fullDays.has(d)) {
+              cell.classList.add('full');
+              cell.disabled = true;
+            } else if (fewDays.has(d)) {
+              cell.classList.add('few');
+            }
+            if (m === 0 && state.selectedDays.includes(d)) cell.classList.add('selected');
+            cell.addEventListener('click', () => {
+              if (state.selectedDays.includes(d)) {
+                state.selectedDays = state.selectedDays.filter((x) => x !== d);
+              } else {
+                state.selectedDays.push(d);
+                state.selectedDays.sort((a, b) => a - b);
+              }
+              renderCal();
+              updateTagMeta();
+            });
+            grid.appendChild(cell);
+          }
+          wrap.appendChild(grid);
+          calEl.appendChild(wrap);
+        }
+      };
+      renderCal();
+      document.getElementById('prevMonthBtn').addEventListener('click', () => { monthOffset = (monthOffset + 3) % 4; renderCal(); });
+      document.getElementById('nextMonthBtn').addEventListener('click', () => { monthOffset = (monthOffset + 1) % 4; renderCal(); });
+
+      // Add-ons
+      document.querySelectorAll('#addonsGrid .addon-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const name = card.dataset.addon;
+          if (state.addons.has(name)) {
+            state.addons.delete(name);
+            card.classList.remove('selected');
+          } else {
+            state.addons.add(name);
+            card.classList.add('selected');
+          }
+          updateTagMeta();
+        });
+      });
+
+      // Confirmation wow moment
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const panel = document.getElementById('confirmationPanel');
-        document.getElementById('confirmSummary').textContent = state.stay + ' · ' + state.dropoff + ' drop-off · ' + (state.dates.length ? state.dates.join(', ') : 'Dates flexible');
-        panel.classList.add('visible');
-        panel.scrollIntoView({ behavior: 'smooth' });
+        const dog = (formName.value || 'Your dog').trim();
+        document.getElementById('confirmDogName').textContent = dog;
+        document.getElementById('confirmSummary').textContent = `${state.stay} · ${state.dropoff} drop-off · ${state.pickup} pick-up`;
+        const stage = document.getElementById('confirmStage');
+        stage.classList.remove('visible');
+        void stage.offsetWidth;
+        stage.classList.add('visible');
+        stage.scrollIntoView({ behavior: 'smooth' });
       });
 
-      document.querySelectorAll('.pack-card').forEach(c => {
-        c.addEventListener('click', () => c.classList.toggle('ticked'));
+      document.querySelectorAll('#dealCards .deal-card').forEach((card) => {
+        card.addEventListener('click', () => card.classList.toggle('done'));
       });
 
-      // FAQ
-      document.querySelectorAll('.faq-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          const item = b.parentElement;
-          item.classList.toggle('open');
-          b.querySelector('.plus-tag').textContent = item.classList.contains('open') ? '−' : '+';
+      // FAQ accordion
+      document.querySelectorAll('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => btn.closest('.faq-row').classList.toggle('open'));
+      });
+
+      // Stay updates message
+      document.getElementById('sendOwnerMsgBtn').addEventListener('click', () => {
+        const box = document.getElementById('ownerMsgBox');
+        if (box.value.trim()) {
+          document.getElementById('ownerMsgSent').textContent = 'Sent to your dog’s carer.';
+          box.value = '';
+        }
+      });
+
+      // Potential Frame A subtle pointer parallax
+      const potAStage = document.getElementById('potAStage');
+      const potAFront = document.getElementById('potAFrontTag');
+      if (potAStage && potAFront && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        potAStage.addEventListener('mousemove', (e) => {
+          const r = potAStage.getBoundingClientRect();
+          const dx = ((e.clientX - r.left) / r.width - 0.5) * 14;
+          const dy = ((e.clientY - r.top) / r.height - 0.5) * 10;
+          potAFront.style.transform = `translate(${dx}px, ${dy}px) rotate(-4deg)`;
         });
-      });
-
-      // Staff board filter
-      document.querySelectorAll('#staffFilterChips .chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#staffFilterChips .chip').forEach(b => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          const f = btn.dataset.filter;
-          document.querySelectorAll('#staffBoardGrid .ops-card').forEach(card => {
-            card.style.display = (f === 'all' || card.dataset.weight === f) ? 'flex' : 'none';
-          });
-        });
-      });
-
-      syncUI();
+      }
     })();
   </script>
 </body>
