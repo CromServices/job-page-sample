@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-slot="doc-title">Alderbrook Dairy (sample)</title>
+  <link rel="stylesheet" href="skeleton.css">
+</head>
+<body data-layout="split-hero" data-active-view="home">
+  <header class="site-nav" role="navigation">
+    <div data-slot="brand">
+      <a class="brand-link" href="?view=home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 3C7 7 5 9.5 5 12.2a5 5 0 0 0 10 0C15 9.5 13 7 10 3Z"/>
+          </svg>
+        </span>
+        <span>Alderbrook Dairy</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <nav data-slot="links" aria-label="Sections">
+        <a href="?view=home" data-view-link="home">Shop</a>
+        <a href="?view=services" data-view-link="services">Checkout &amp; Shipping</a>
+        <a href="?view=contact" data-view-link="contact">Account &amp; Orders</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme" aria-pressed="false">
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <!-- HOME VIEW: Shop & Delivery Estimator -->
+    <article class="view-panel" data-view-panel="home">
+      <section class="hero">
+        <div class="hero-media" data-slot="hero-media">
+          <figure class="image-slot">
+            <div class="image-slot-frame">
+              <figcaption>Image slot: Two unlabelled glass bottles of cold milk with condensation, a block of cultured butter on parchment, and a wedge of farmhouse cheddar with green herbs on a sunlit oak table</figcaption>
+            </div>
+          </figure>
+        </div>
+        <div class="hero-copy">
+          <h1 data-slot="headline">Fresh milk and cultured butter, still cold when you lift the lid.</h1>
+          <p data-slot="lede">Order pasture-raised milk, cultured butter, thick pot-set yoghurt, and farmhouse cheddar packed in wool-lined chilled boxes for doorstep shipping. Work out delivery for your area and box size, pay online or in cash at handover, and follow every parcel from your account.</p>
+          <div class="cta-row">
+            <span data-slot="primary"><a class="btn btn-primary" href="?view=services">Checkout &amp; shipping</a></span>
+            <span data-slot="secondary"><a class="btn btn-secondary" href="?view=contact">Account &amp; tracking</a></span>
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-highlight-item">
+              <strong>Insulated packing</strong>
+              <span>Wool liners and gel cold packs matched to box size</span>
+            </div>
+            <div class="hero-highlight-item">
+              <strong>Three ways to pay</strong>
+              <span>Card, digital wallet, or cash on delivery</span>
+            </div>
+            <div class="hero-highlight-item">
+              <strong>Account tracking</strong>
+              <span>Saved delivery area and step-by-step updates</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block split-columns" data-columns="2">
+        <div data-slot="column-a" class="card">
+          <h2>Farm dairy packed to travel cold</h2>
+          <p class="card-intro">Choose the dairy staples for your box. Each selection updates the recommended package size in the delivery estimator alongside.</p>
+          <div class="product-grid" id="product-grid">
+            <article class="product-item" data-product="milk" data-in-box="true">
+              <div>
+                <div class="product-meta">
+                  <h3>Whole Pasture Milk</h3>
+                  <span class="product-pack">Glass bottle</span>
+                </div>
+                <p class="product-desc">Non-homogenised whole milk with a natural cream top, bottled cold and packed upright in cushioned chilled sleeves.</p>
+              </div>
+              <button type="button" class="product-toggle" aria-pressed="true">In your box</button>
+            </article>
+
+            <article class="product-item" data-product="butter" data-in-box="true">
+              <div>
+                <div class="product-meta">
+                  <h3>Cultured Table Butter</h3>
+                  <span class="product-pack">Parchment block</span>
+                </div>
+                <p class="product-desc">Slow-fermented cream churned in small batches with sea salt, wrapped tightly in waxed parchment for chilled transit.</p>
+              </div>
+              <button type="button" class="product-toggle" aria-pressed="true">In your box</button>
+            </article>
+
+            <article class="product-item" data-product="yoghurt" data-in-box="false">
+              <div>
+                <div class="product-meta">
+                  <h3>Pot-Set Natural Yoghurt</h3>
+                  <span class="product-pack">Chilled tub</span>
+                </div>
+                <p class="product-desc">Unstrained whole-milk yoghurt cultured right in the tub for a mild, clean finish and firm spoonable body.</p>
+              </div>
+              <button type="button" class="product-toggle" aria-pressed="false">Add to box</button>
+            </article>
+
+            <article class="product-item" data-product="cheddar" data-in-box="false">
+              <div>
+                <div class="product-meta">
+                  <h3>Farmhouse Aged Cheddar</h3>
+                  <span class="product-pack">Sealed wedge</span>
+                </div>
+                <p class="product-desc">Cloth-bound pasture cheddar matured in cool cellars and vacuum-sealed so its savoury bite arrives intact.</p>
+              </div>
+              <button type="button" class="product-toggle" aria-pressed="false">Add to box</button>
+            </article>
+          </div>
+          <div class="box-note">
+            <span id="box-summary">2 dairy staples selected — fits comfortably in a Small cooler.</span>
+            <a href="?view=services">Continue to checkout</a>
+          </div>
+        </div>
+
+        <div data-slot="column-b" class="card">
+          <h2>Delivery cost estimator</h2>
+          <p class="card-intro">Shipping is worked out dynamically from your delivery location and package size. Enter your town or postcode and pick a cooler box below.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="home-location">Delivery location</label>
+            <input id="home-location" type="text" class="text-input" placeholder="Enter postcode or town" autocomplete="postal-code">
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="home-zone-label">Delivery area</span>
+            <div class="chip-group chip-row-compact" role="radiogroup" aria-labelledby="home-zone-label" data-estimator-group="home-zone">
+              <button type="button" class="chip-btn" role="radio" aria-checked="true" data-value="Metro &amp; inner suburbs">Metro &amp; inner suburbs</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Regional town">Regional town</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Outer rural route">Outer rural route</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="home-size-label">Package size</span>
+            <div class="chip-group" role="radiogroup" aria-labelledby="home-size-label" data-estimator-group="home-size">
+              <button type="button" class="chip-btn" role="radio" aria-checked="true" data-size="small" data-value="Small cooler">
+                <span>Small cooler</span>
+                <span class="chip-sub">Up to 2 chilled items</span>
+              </button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-size="standard" data-value="Standard cooler">
+                <span>Standard cooler</span>
+                <span class="chip-sub">3 to 5 chilled items</span>
+              </button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-size="family" data-value="Family crate">
+                <span>Family crate</span>
+                <span class="chip-sub">6 or more items</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="estimate-result" aria-live="polite" id="home-estimate-result">
+            <dl class="estimate-grid">
+              <div class="estimate-cell">
+                <dt>Destination</dt>
+                <dd id="home-res-location">Metro &amp; inner suburbs</dd>
+              </div>
+              <div class="estimate-cell">
+                <dt>Package size</dt>
+                <dd id="home-res-size">Small cooler</dd>
+              </div>
+              <div class="estimate-cell">
+                <dt>Insulation pack</dt>
+                <dd id="home-res-pack">Single wool liner + dual gel packs</dd>
+              </div>
+              <div class="estimate-cell">
+                <dt>Shipping cost</dt>
+                <dd id="home-res-rate">Calculated live at checkout</dd>
+              </div>
+            </dl>
+            <p class="estimate-policy" id="home-res-policy">Exact shipping cost is calculated automatically from your street address and selected cooler size before payment is taken.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <div>
+              <h3>Customer account &amp; order tracking</h3>
+              <p>Create an account once to store your delivery area, preferred box size, and follow each parcel from morning packing to handover.</p>
+            </div>
+            <a class="pillar-link" href="?view=contact">Open account &amp; tracking</a>
+          </div>
+          <div class="pillar-card">
+            <div>
+              <h3>Card, digital wallet, or cash</h3>
+              <p>Pay securely online by debit or credit card or express digital wallet, or pay the chilled courier in cash when your box arrives.</p>
+            </div>
+            <a class="pillar-link" href="?view=services">View payment choices</a>
+          </div>
+          <div class="pillar-card">
+            <div>
+              <h3>Dynamic chilled shipping</h3>
+              <p>Every order is matched to the right insulated cooler and chilled courier zone so dairy arrives cold without paying for unused space.</p>
+            </div>
+            <a class="pillar-link" href="?view=services#shipping-calculator">Check shipping calculator</a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- SERVICES VIEW: Payment Choices & Dynamic Shipping Calculator -->
+    <article class="view-panel" data-view-panel="services">
+      <section class="hero">
+        <div class="hero-media" data-slot="services-media">
+          <figure class="image-slot">
+            <div class="image-slot-frame">
+              <figcaption>Image slot: Open kraft insulated delivery box lined with wool padding and frosted gel packs holding glass milk bottles, a ceramic crock of thick yoghurt, and parchment-wrapped butter on a stone counter</figcaption>
+            </div>
+          </figure>
+        </div>
+        <div class="hero-copy">
+          <h1 data-slot="services-headline">Pay online or at your doorstep, with chilled shipping worked out first.</h1>
+          <p data-slot="services-lede">Complete your dairy order by debit or credit card, digital wallet, or cash on delivery once your insulated box reaches your door. Shipping is calculated live from your destination and package size before you confirm.</p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 data-slot="services-title">Payment choices and shipping calculation</h2>
+        <div data-slot="services-body">
+          <div class="checkout-grid">
+            <!-- Payment Choices Screen -->
+            <div class="card">
+              <h3>Choose your payment method</h3>
+              <p class="card-intro">Select how you would like to pay for your chilled dairy delivery, online or at your doorstep.</p>
+
+              <div class="payment-options" role="radiogroup" aria-label="Payment method" id="payment-method-group">
+                <button type="button" class="chip-btn" role="radio" aria-checked="true" data-payment="card">
+                  <span>Card</span>
+                  <span class="chip-sub">Debit or credit</span>
+                </button>
+                <button type="button" class="chip-btn" role="radio" aria-checked="false" data-payment="wallet">
+                  <span>Digital wallet</span>
+                  <span class="chip-sub">Express tap</span>
+                </button>
+                <button type="button" class="chip-btn" role="radio" aria-checked="false" data-payment="cod">
+                  <span>Cash on delivery</span>
+                  <span class="chip-sub">Pay at door</span>
+                </button>
+              </div>
+
+              <div class="payment-panel" data-pay-panel="card" data-active="true">
+                <div class="field-group">
+                  <label class="field-label" for="card-name">Cardholder name</label>
+                  <input id="card-name" type="text" class="text-input" placeholder="Name on card" autocomplete="cc-name">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="card-number">Card number</label>
+                  <input id="card-number" type="text" class="text-input" inputmode="numeric" placeholder="Enter card number" autocomplete="cc-number">
+                </div>
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="card-exp">Expiry</label>
+                    <input id="card-exp" type="text" class="text-input" inputmode="numeric" placeholder="MM / YY" autocomplete="cc-exp">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="card-cvc">Security code</label>
+                    <input id="card-cvc" type="text" class="text-input" inputmode="numeric" placeholder="CVC" autocomplete="cc-csc">
+                  </div>
+                </div>
+                <p class="field-hint">Card payments are authorised through an encrypted payment gateway only after your exact shipping total is shown.</p>
+              </div>
+
+              <div class="payment-panel" data-pay-panel="wallet" data-active="false">
+                <p>Pay quickly with a saved digital wallet on your phone or computer. Your shipping total is shown inside the wallet sheet before you approve.</p>
+                <div class="wallet-choices chip-row-compact" role="radiogroup" aria-label="Digital wallet provider" id="wallet-provider-group">
+                  <button type="button" class="chip-btn" role="radio" aria-checked="true" data-wallet="Apple Pay">Apple Pay</button>
+                  <button type="button" class="chip-btn" role="radio" aria-checked="false" data-wallet="Google Pay">Google Pay</button>
+                </div>
+              </div>
+
+              <div class="payment-panel" data-pay-panel="cod" data-active="false">
+                <p>Confirm your chilled box now and pay the courier in cash when your order is handed over at the door.</p>
+                <ul class="cod-list">
+                  <li>No card or digital wallet details are required online.</li>
+                  <li>The courier checks the insulated box seal with you at handover.</li>
+                  <li>Full order tracking stays active inside your customer account.</li>
+                </ul>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-full" id="checkout-confirm-btn">Confirm payment &amp; shipping choices</button>
+              <div class="status-banner" id="checkout-status" role="status" aria-live="polite" data-visible="false"></div>
+            </div>
+
+            <!-- Dynamic Shipping Estimator Screen -->
+            <div class="card" id="shipping-calculator">
+              <h3>Chilled shipping calculator</h3>
+              <p class="card-intro">Enter your destination and choose a cooler box size to prepare your dynamic shipping quote before checkout completes.</p>
+
+              <div class="field-group">
+                <label class="field-label" for="services-location">Delivery postcode or town</label>
+                <input id="services-location" type="text" class="text-input" placeholder="Enter postcode or town" autocomplete="postal-code">
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="services-zone-label">Delivery area</span>
+                <div class="chip-group chip-row-compact" role="radiogroup" aria-labelledby="services-zone-label" data-estimator-group="services-zone">
+                  <button type="button" class="chip-btn" role="radio" aria-checked="true" data-value="Metro &amp; inner suburbs">Metro &amp; inner suburbs</button>
+                  <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Regional town">Regional town</button>
+                  <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Outer rural route">Outer rural route</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="services-size-label">Package size</span>
+                <div class="chip-group" role="radiogroup" aria-labelledby="services-size-label" data-estimator-group="services-size">
+                  <button type="button" class="chip-btn" role="radio" aria-checked="false" data-size="small" data-value="Small cooler">
+                    <span>Small cooler</span>
+                    <span class="chip-sub">Up to 2 items</span>
+                  </button>
+                  <button type="button" class="chip-btn" role="radio" aria-checked="true" data-size="standard" data-value="Standard cooler">
+                    <span>Standard cooler</span>
+                    <span class="chip-sub">3 to 5 items</span>
+                  </button>
+                  <button type="button" class="chip-btn" role="radio" aria-checked="false" data-size="family" data-value="Family crate">
+                    <span>Family crate</span>
+                    <span class="chip-sub">6 or more items</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="services-speed-label">Chilled courier tier</span>
+                <div class="chip-group chip-row-compact" role="radiogroup" aria-labelledby="services-speed-label" data-estimator-group="services-speed">
+                  <button type="button" class="chip-btn" role="radio" aria-checked="true" data-value="Standard chilled van">Standard chilled van</button>
+                  <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Priority morning chill">Priority morning chill</button>
+                </div>
+              </div>
+
+              <div class="estimate-result" aria-live="polite">
+                <dl class="estimate-grid">
+                  <div class="estimate-cell">
+                    <dt>Destination</dt>
+                    <dd id="services-res-location">Metro &amp; inner suburbs</dd>
+                  </div>
+                  <div class="estimate-cell">
+                    <dt>Package size</dt>
+                    <dd id="services-res-size">Standard cooler</dd>
+                  </div>
+                  <div class="estimate-cell">
+                    <dt>Courier &amp; packing</dt>
+                    <dd id="services-res-pack">Standard chilled van · thick wool liner</dd>
+                  </div>
+                  <div class="estimate-cell">
+                    <dt>Shipping cost</dt>
+                    <dd id="services-res-rate">Calculated live from destination &amp; size</dd>
+                  </div>
+                </dl>
+                <p class="estimate-policy" id="services-res-policy">Your exact delivery fee is calculated from your confirmed street address, courier route, and chosen cooler box size before you pay.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- CONTACT VIEW: Customer Account & Order Tracking -->
+    <article class="view-panel" data-view-panel="contact">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1 data-slot="contact-headline">Follow every chilled box from morning packing to your door.</h1>
+          <p data-slot="contact-lede">Create an account to keep your delivery location, preferred package size, and payment choice on file, and check live order progress from the dairy packing room to handover.</p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div data-slot="contact-body">
+          <div class="account-grid">
+            <!-- Account Creation & Sign-In Screen -->
+            <div class="card">
+              <div class="tab-bar chip-row-compact" role="tablist" aria-label="Account access" id="account-tabs">
+                <button type="button" class="chip-btn" role="tab" aria-selected="true" aria-pressed="true" data-tab="register">Create account</button>
+                <button type="button" class="chip-btn" role="tab" aria-selected="false" aria-pressed="false" data-tab="signin">Sign in</button>
+              </div>
+
+              <form class="tab-panel" id="register-panel" data-tab-panel="register" data-active="true" novalidate>
+                <div class="field-group">
+                  <label class="field-label" for="acct-name">Full name</label>
+                  <input id="acct-name" type="text" class="text-input" placeholder="Enter your full name" autocomplete="name">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="acct-email">Email address</label>
+                  <input id="acct-email" type="email" class="text-input" placeholder="Enter your email address" autocomplete="email">
+                </div>
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="acct-password">Password</label>
+                    <input id="acct-password" type="password" class="text-input" placeholder="Create a password" autocomplete="new-password">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="acct-location">Default delivery area</label>
+                    <input id="acct-location" type="text" class="text-input" placeholder="Postcode or town" autocomplete="postal-code">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label" id="acct-size-label">Preferred package size</span>
+                  <div class="chip-group chip-row-compact" role="radiogroup" aria-labelledby="acct-size-label" id="acct-size-group">
+                    <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Small cooler">Small cooler</button>
+                    <button type="button" class="chip-btn" role="radio" aria-checked="true" data-value="Standard cooler">Standard cooler</button>
+                    <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Family crate">Family crate</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label" id="acct-pay-label">Preferred payment method</span>
+                  <div class="chip-group chip-row-compact" role="radiogroup" aria-labelledby="acct-pay-label" id="acct-pay-group">
+                    <button type="button" class="chip-btn" role="radio" aria-checked="true" data-value="Card">Card</button>
+                    <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Digital wallet">Digital wallet</button>
+                    <button type="button" class="chip-btn" role="radio" aria-checked="false" data-value="Cash on delivery">Cash on delivery</button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Create account</button>
+              </form>
+
+              <form class="tab-panel" id="signin-panel" data-tab-panel="signin" data-active="false" novalidate>
+                <div class="field-group">
+                  <label class="field-label" for="signin-email">Email address</label>
+                  <input id="signin-email" type="email" class="text-input" placeholder="Enter your email address" autocomplete="email">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="signin-password">Password</label>
+                  <input id="signin-password" type="password" class="text-input" placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign in to track orders</button>
+              </form>
+
+              <div class="status-banner" id="account-status" role="status" aria-live="polite" data-visible="false"></div>
+            </div>
+
+            <!-- Live Order Tracking Screen -->
+            <div class="card">
+              <h3>Order tracking</h3>
+              <p class="card-intro">Enter your order reference to check chilled packing and courier progress, or filter by delivery stage below.</p>
+
+              <form class="tracker-toolbar" id="tracker-form" novalidate>
+                <label class="field-label" for="order-lookup" hidden>Order reference</label>
+                <input id="order-lookup" type="text" class="text-input" placeholder="Enter your order reference">
+                <button type="submit" class="btn btn-secondary">Check order</button>
+              </form>
+
+              <div class="field-group">
+                <span class="field-label" id="tracker-stage-label">Delivery stage</span>
+                <div class="chip-group chip-row-compact" role="radiogroup" aria-labelledby="tracker-stage-label" id="tracker-stage-group">
+                  <button type="button" class="chip-btn" role="radio" aria-checked="false" data-stage="2">Packing at dairy</button>
+                  <button type="button" class="chip-btn" role="radio" aria-checked="true" data-stage="3">With chilled courier</button>
+                  <button type="button" class="chip-btn" role="radio" aria-checked="false" data-stage="4">Delivered to door</button>
+                </div>
+              </div>
+
+              <ol class="tracker-steps" id="tracker-steps" aria-live="polite">
+                <li class="tracker-step" data-step="1" data-state="done">
+                  <span class="step-dot" aria-hidden="true">1</span>
+                  <div>
+                    <div class="tracker-step-title">Order received</div>
+                    <p class="tracker-step-desc">Dairy items allocated from the morning batch and payment choice recorded.</p>
+                  </div>
+                </li>
+                <li class="tracker-step" data-step="2" data-state="done">
+                  <span class="step-dot" aria-hidden="true">2</span>
+                  <div>
+                    <div class="tracker-step-title">Chilled pack sealed</div>
+                    <p class="tracker-step-desc">Packed in wool-lined insulation with gel cold packs matched to your box size.</p>
+                  </div>
+                </li>
+                <li class="tracker-step" data-step="3" data-state="current">
+                  <span class="step-dot" aria-hidden="true">3</span>
+                  <div>
+                    <div class="tracker-step-title">With chilled courier</div>
+                    <p class="tracker-step-desc">Travelling in a temperature-controlled van bound for your saved delivery area.</p>
+                  </div>
+                </li>
+                <li class="tracker-step" data-step="4" data-state="upcoming">
+                  <span class="step-dot" aria-hidden="true">4</span>
+                  <div>
+                    <div class="tracker-step-title">Delivered to door</div>
+                    <p class="tracker-step-desc">Handed over cold at your doorstep, with cash on delivery collected if chosen.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <dl class="tracker-summary">
+                <div>
+                  <dt>Current stage</dt>
+                  <dd id="track-res-stage">With chilled courier</dd>
+                </div>
+                <div>
+                  <dt>Package size</dt>
+                  <dd id="track-res-size">Standard cooler</dd>
+                </div>
+                <div>
+                  <dt>Payment choice</dt>
+                  <dd id="track-res-pay">Card</dd>
+                </div>
+                <div>
+                  <dt>Cold-chain status</dt>
+                  <dd id="track-res-cold">Sealed with gel cold packs</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Alderbrook Dairy — Pasture milk, butter, yoghurt, and cheddar packed to travel cold.</span>
+    <div class="footer-links">
+      <a href="?view=home">Shop</a>
+      <a href="?view=services">Checkout &amp; Shipping</a>
+      <a href="?view=contact">Account &amp; Orders</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 1. Active view routing via ?view= */
+      var params = new URLSearchParams(window.location.search);
+      var allowed = { home: true, services: true, contact: true };
+      var view = params.get("view") || "home";
+      if (!allowed[view]) { view = "home"; }
+      document.body.setAttribute("data-active-view", view);
+
+      var navLinks = document.querySelectorAll("[data-view-link]");
+      navLinks.forEach(function (link) {
+        if (link.getAttribute("data-view-link") === view) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      /* 2. Theme toggle (follows prefers-color-scheme by default; sun/moon icon only) */
+      var root = document.documentElement;
+      var toggleBtn = document.getElementById("theme-toggle");
+      var sunIcon = document.getElementById("theme-icon-sun");
+      var moonIcon = document.getElementById("theme-icon-moon");
+      var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function getEffectiveTheme() {
+        var explicit = root.getAttribute("data-theme");
+        if (explicit === "dark" || explicit === "light") { return explicit; }
+        return (mq && mq.matches) ? "dark" : "light";
+      }
+
+      function syncThemeUI() {
+        var current = getEffectiveTheme();
+        var isDark = current === "dark";
+        toggleBtn.setAttribute("aria-pressed", String(isDark));
+        toggleBtn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        sunIcon.hidden = !isDark;
+        moonIcon.hidden = isDark;
+      }
+
+      try {
+        var stored = window.localStorage.getItem("alderbrook-theme");
+        if (stored === "dark" || stored === "light") {
+          root.setAttribute("data-theme", stored);
+        }
+      } catch (e) {}
+      syncThemeUI();
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener("change", function () {
+          if (!root.getAttribute("data-theme")) { syncThemeUI(); }
+        });
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        var next = getEffectiveTheme() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { window.localStorage.setItem("alderbrook-theme", next); } catch (e) {}
+        syncThemeUI();
+      });
+
+      /* 3. Helper for custom radio chip groups (no native <select>) */
+      function initRadioGroup(container, onChange) {
+        if (!container) { return; }
+        var buttons = container.querySelectorAll('[role="radio"]');
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            buttons.forEach(function (b) { b.setAttribute("aria-checked", "false"); });
+            btn.setAttribute("aria-checked", "true");
+            if (onChange) { onChange(btn); }
+          });
+        });
+      }
+
+      function getSelectedChip(container) {
+        if (!container) { return null; }
+        return container.querySelector('[role="radio"][aria-checked="true"]');
+      }
+
+      /* 4. Packing descriptions by package size (never invents prices) */
+      var packDetails = {
+        small: {
+          home: "Single wool liner + dual gel packs",
+          services: "single wool liner + dual gel packs"
+        },
+        standard: {
+          home: "Thick wool liner + triple gel packs",
+          services: "thick wool liner + triple gel packs"
+        },
+        family: {
+          home: "Heavy insulated crate + quad gel packs",
+          services: "heavy insulated crate + quad gel packs"
+        }
+      };
+
+      /* 5. Home delivery estimator + interactive dairy box picker */
+      var homeLoc = document.getElementById("home-location");
+      var homeZoneGroup = document.querySelector('[data-estimator-group="home-zone"]');
+      var homeSizeGroup = document.querySelector('[data-estimator-group="home-size"]');
+
+      function updateHomeEstimate() {
+        var zoneChip = getSelectedChip(homeZoneGroup);
+        var sizeChip = getSelectedChip(homeSizeGroup);
+        if (!zoneChip || !sizeChip) { return; }
+
+        var locVal = homeLoc && homeLoc.value.trim();
+        var zoneVal = zoneChip.getAttribute("data-value");
+        var sizeKey = sizeChip.getAttribute("data-size") || "small";
+        var sizeVal = sizeChip.getAttribute("data-value");
+
+        document.getElementById("home-res-location").textContent = locVal ? locVal + " (" + zoneVal + ")" : zoneVal;
+        document.getElementById("home-res-size").textContent = sizeVal;
+        document.getElementById("home-res-pack").textContent = packDetails[sizeKey].home;
+        document.getElementById("home-res-rate").textContent = "Calculated live at checkout";
+        document.getElementById("home-res-policy").textContent =
+          "Exact shipping cost for " + (locVal ? locVal : zoneVal.toLowerCase()) +
+          " using a " + sizeVal.toLowerCase() +
+          " is calculated automatically before payment is taken.";
+      }
+
+      initRadioGroup(homeZoneGroup, updateHomeEstimate);
+      initRadioGroup(homeSizeGroup, updateHomeEstimate);
+      if (homeLoc) { homeLoc.addEventListener("input", updateHomeEstimate); }
+
+      var productItems = document.querySelectorAll("#product-grid .product-item");
+      var boxSummary = document.getElementById("box-summary");
+      function syncBoxSelection() {
+        var count = 0;
+        productItems.forEach(function (item) {
+          if (item.getAttribute("data-in-box") === "true") { count += 1; }
+        });
+        var recKey = count <= 2 ? "small" : (count <= 4 ? "standard" : "family");
+        var recLabel = recKey === "small" ? "Small cooler" : (recKey === "standard" ? "Standard cooler" : "Family crate");
+        if (boxSummary) {
+          boxSummary.textContent = count === 0
+            ? "Select dairy staples above to match a cooler size."
+            : count + " dairy " + (count === 1 ? "staple" : "staples") + " selected — fits comfortably in a " + recLabel + ".";
+        }
+        if (homeSizeGroup && count > 0) {
+          var targetBtn = homeSizeGroup.querySelector('[data-size="' + recKey + '"]');
+          if (targetBtn) {
+            homeSizeGroup.querySelectorAll('[role="radio"]').forEach(function (b) { b.setAttribute("aria-checked", "false"); });
+            targetBtn.setAttribute("aria-checked", "true");
+            updateHomeEstimate();
+          }
+        }
+      }
+
+      productItems.forEach(function (item) {
+        var btn = item.querySelector(".product-toggle");
+        if (!btn) { return; }
+        btn.addEventListener("click", function () {
+          var active = item.getAttribute("data-in-box") === "true";
+          item.setAttribute("data-in-box", String(!active));
+          btn.setAttribute("aria-pressed", String(!active));
+          btn.textContent = !active ? "In your box" : "Add to box";
+          syncBoxSelection();
+        });
+      });
+
+      /* 6. Services view: Payment choices + Shipping calculator */
+      var payGroup = document.getElementById("payment-method-group");
+      var walletGroup = document.getElementById("wallet-provider-group");
+      var payPanels = document.querySelectorAll("[data-pay-panel]");
+      var servicesLoc = document.getElementById("services-location");
+      var servicesZoneGroup = document.querySelector('[data-estimator-group="services-zone"]');
+      var servicesSizeGroup = document.querySelector('[data-estimator-group="services-size"]');
+      var servicesSpeedGroup = document.querySelector('[data-estimator-group="services-speed"]');
+
+      initRadioGroup(payGroup, function (selected) {
+        var method = selected.getAttribute("data-payment");
+        payPanels.forEach(function (panel) {
+          panel.setAttribute("data-active", String(panel.getAttribute("data-pay-panel") === method));
+        });
+      });
+      initRadioGroup(walletGroup);
+
+      function updateServicesEstimate() {
+        var zoneChip = getSelectedChip(servicesZoneGroup);
+        var sizeChip = getSelectedChip(servicesSizeGroup);
+        var speedChip = getSelectedChip(servicesSpeedGroup);
+        if (!zoneChip || !sizeChip || !speedChip) { return; }
+
+        var locVal = servicesLoc && servicesLoc.value.trim();
+        var zoneVal = zoneChip.getAttribute("data-value");
+        var sizeKey = sizeChip.getAttribute("data-size") || "standard";
+        var sizeVal = sizeChip.getAttribute("data-value");
+        var speedVal = speedChip.getAttribute("data-value");
+
+        document.getElementById("services-res-location").textContent = locVal ? locVal + " (" + zoneVal + ")" : zoneVal;
+        document.getElementById("services-res-size").textContent = sizeVal;
+        document.getElementById("services-res-pack").textContent = speedVal + " · " + packDetails[sizeKey].services;
+        document.getElementById("services-res-rate").textContent = "Calculated live from destination & size";
+        document.getElementById("services-res-policy").textContent =
+          "Shipping for " + (locVal ? locVal : zoneVal.toLowerCase()) + " (" + sizeVal + ", " + speedVal.toLowerCase() +
+          ") is calculated live once your street address is confirmed.";
+      }
+
+      initRadioGroup(servicesZoneGroup, updateServicesEstimate);
+      initRadioGroup(servicesSizeGroup, updateServicesEstimate);
+      initRadioGroup(servicesSpeedGroup, updateServicesEstimate);
+      if (servicesLoc) { servicesLoc.addEventListener("input", updateServicesEstimate); }
+
+      var checkoutBtn = document.getElementById("checkout-confirm-btn");
+      var checkoutStatus = document.getElementById("checkout-status");
+      if (checkoutBtn && checkoutStatus) {
+        checkoutBtn.addEventListener("click", function () {
+          var payChip = getSelectedChip(payGroup);
+          var sizeChip = getSelectedChip(servicesSizeGroup);
+          var method = payChip ? payChip.getAttribute("data-payment") : "card";
+          var methodText = method === "card"
+            ? "Card"
+            : method === "wallet"
+              ? (getSelectedChip(walletGroup) ? getSelectedChip(walletGroup).getAttribute("data-wallet") : "Digital wallet")
+              : "Cash on delivery";
+          var sizeText = sizeChip ? sizeChip.getAttribute("data-value") : "Standard cooler";
+          var locText = (servicesLoc && servicesLoc.value.trim()) || "your selected delivery area";
+          checkoutStatus.textContent =
+            "Ready to finalise with " + methodText + " and a " + sizeText + " to " + locText +
+            ". Live shipping cost is confirmed before payment completes.";
+          checkoutStatus.setAttribute("data-visible", "true");
+        });
+      }
+
+      /* 7. Contact view: Account tabs + Order tracking */
+      var accountTabs = document.getElementById("account-tabs");
+      var tabPanels = document.querySelectorAll("[data-tab-panel]");
+      var accountStatus = document.getElementById("account-status");
+      var acctSizeGroup = document.getElementById("acct-size-group");
+      var acctPayGroup = document.getElementById("acct-pay-group");
+
+      if (accountTabs) {
+        var tabs = accountTabs.querySelectorAll('[role="tab"]');
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            var target = tab.getAttribute("data-tab");
+            tabs.forEach(function (t) {
+              var active = t === tab;
+              t.setAttribute("aria-selected", String(active));
+              t.setAttribute("aria-pressed", String(active));
+            });
+            tabPanels.forEach(function (p) {
+              p.setAttribute("data-active", String(p.getAttribute("data-tab-panel") === target));
+            });
+            if (accountStatus) { accountStatus.setAttribute("data-visible", "false"); }
+          });
+        });
+      }
+
+      initRadioGroup(acctSizeGroup, function (btn) {
+        var el = document.getElementById("track-res-size");
+        if (el) { el.textContent = btn.getAttribute("data-value"); }
+      });
+      initRadioGroup(acctPayGroup, function (btn) {
+        var el = document.getElementById("track-res-pay");
+        if (el) { el.textContent = btn.getAttribute("data-value"); }
+      });
+
+      var regForm = document.getElementById("register-panel");
+      if (regForm && accountStatus) {
+        regForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = (document.getElementById("acct-name").value || "").trim();
+          var sizeChip = getSelectedChip(acctSizeGroup);
+          var payChip = getSelectedChip(acctPayGroup);
+          accountStatus.textContent =
+            (name ? "Account preferences saved for " + name : "Account preferences saved") +
+            " — " + (sizeChip ? sizeChip.getAttribute("data-value") : "Standard cooler") +
+            " and " + (payChip ? payChip.getAttribute("data-value") : "Card") + " ready for order tracking.";
+          accountStatus.setAttribute("data-visible", "true");
+        });
+      }
+
+      var signForm = document.getElementById("signin-panel");
+      if (signForm && accountStatus) {
+        signForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          accountStatus.textContent = "Signed in. Your active chilled order stages are shown in the tracker alongside.";
+          accountStatus.setAttribute("data-visible", "true");
+        });
+      }
+
+      var stageGroup = document.getElementById("tracker-stage-group");
+      var trackerSteps = document.querySelectorAll("#tracker-steps .tracker-step");
+      var stageMeta = {
+        2: { label: "Chilled pack sealed", cold: "Wool-lined and chilling in dairy room" },
+        3: { label: "With chilled courier", cold: "Sealed with gel cold packs in transit" },
+        4: { label: "Delivered to door", cold: "Handed over chilled at doorstep" }
+      };
+
+      function setTrackingStage(stageNum) {
+        trackerSteps.forEach(function (step) {
+          var n = Number(step.getAttribute("data-step"));
+          var state = n < stageNum ? "done" : (n === stageNum ? "current" : "upcoming");
+          if (stageNum === 4 && n === 4) { state = "done"; }
+          step.setAttribute("data-state", state);
+        });
+        var info = stageMeta[stageNum] || stageMeta[3];
+        document.getElementById("track-res-stage").textContent = info.label;
+        document.getElementById("track-res-cold").textContent = info.cold;
+      }
+
+      initRadioGroup(stageGroup, function (btn) {
+        setTrackingStage(Number(btn.getAttribute("data-stage")));
+      });
+
+      var trackerForm = document.getElementById("tracker-form");
+      if (trackerForm) {
+        trackerForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var ref = (document.getElementById("order-lookup").value || "").trim();
+          var stageChip = getSelectedChip(stageGroup);
+          var stageNum = stageChip ? Number(stageChip.getAttribute("data-stage")) : 3;
+          setTrackingStage(stageNum);
+          if (ref) {
+            document.getElementById("track-res-stage").textContent = stageMeta[stageNum].label + " · " + ref;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
