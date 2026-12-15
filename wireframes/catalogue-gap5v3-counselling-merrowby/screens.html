@@ -1,2036 +1,1532 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="lilac-haze" data-library-palette="lilac-haze" data-theme="light">
+<html lang="en" data-palette="lilac-haze" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Merrowby Counselling — Australia</title>
-  <link rel="stylesheet" href="fonts/fonts.css">
-  <style>
-    /* Crom wireframe motion + texture module */
-    :root {
-      --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
-      --crom-btn-pad: 14px 28px;
-      --crom-btn-radius: 6px;
-      --crom-btn-radius-outer: calc(var(--crom-btn-radius) + 4px);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9998;
-      opacity: 0.11;
-      mix-blend-mode: soft-light;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-    }
-
-    body[data-surface="light"]::before {
-      opacity: 0.07;
-      mix-blend-mode: multiply;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9997;
-      opacity: 0.04;
-      background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
-    }
-
-    .btn,
-    button.btn,
-    a.btn,
-    a.cta,
-    .cta.primary,
-    .cta.secondary {
-      display: inline-block;
-      padding: var(--crom-btn-pad);
-      border-radius: var(--crom-btn-radius);
-      text-decoration: none;
-      font-weight: 650;
-      border: none;
-      cursor: pointer;
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.12) inset,
-        0 2px 4px rgba(0, 0, 0, 0.18),
-        0 8px 20px rgba(0, 0, 0, 0.12);
-      transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out), opacity 150ms var(--crom-ease-out);
-    }
-
-    .btn:hover,
-    a.cta:hover,
-    .cta.primary:hover,
-    .cta.secondary:hover {
-      transform: translateY(-1px);
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.14) inset,
-        0 4px 8px rgba(0, 0, 0, 0.2),
-        0 12px 28px rgba(0, 0, 0, 0.16);
-    }
-
-    .btn:active,
-    a.cta:active,
-    .cta.primary:active,
-    .cta.secondary:active {
-      transform: scale(0.96);
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.08) inset,
-        0 1px 2px rgba(0, 0, 0, 0.22);
-    }
-
-    .crom-reveal {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-
-    .crom-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 500ms var(--crom-ease-out), transform 500ms var(--crom-ease-out);
-    }
-
-    .hero-depth {
-      perspective: 900px;
-      transform-style: preserve-3d;
-    }
-
-    .hero-depth .hero-media-layer {
-      transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-depth .hero-media-back {
-      position: absolute;
-      inset: 8% 6% auto 6%;
-      height: 70%;
-      transform: rotateY(-2deg) translateZ(-12px);
-      opacity: 0.45;
-      filter: blur(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn,
-      a.cta,
-      .cta.primary,
-      .cta.secondary,
-      .crom-reveal,
-      .crom-reveal.is-visible,
-      .hero-depth .hero-media-layer,
-      .hero-depth .hero-media-back {
-        transition: none !important;
-        transform: none !important;
-      }
-
-      .btn:hover,
-      .btn:active,
-      a.cta:hover,
-      a.cta:active {
-        transform: none !important;
-      }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merrowby Counselling — Psychology &amp; Counselling</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
   <style>
     :root {
-      --lh-light: #F6F0FF;
-      --lh-lilac: #DCC8FF;
-      --lh-accent: #B49CFF;
-      --lh-graphic: #7C6CF2;
-      --lh-indigo: #3B2E9E;
+      --lilac-light: #F6F0FF;
+      --lilac-soft: #DCC8FF;
+      --lilac-mid: #B49CFF;
+      --violet: #7C6CF2;
+      --indigo: #3B2E9E;
 
-      --ground-hero: var(--lh-indigo);
-      --ground-reading: var(--lh-light);
-      --ground-practitioners: var(--lh-lilac);
-      --ground-services: var(--lh-indigo);
-      --ground-booking: var(--lh-indigo);
-      --ground-faq: var(--lh-light);
-      --ground-footer: var(--lh-indigo);
-
-      --text-on-indigo: var(--lh-light);
-      --text-sec-on-indigo: var(--lh-lilac);
-      --text-on-light: var(--lh-indigo);
-      --card-bg: var(--lh-light);
-      --card-lilac: var(--lh-lilac);
-      --offset-block: var(--lh-accent);
+      --bg-hero: var(--indigo);
+      --fg-hero: var(--lilac-light);
+      --bg-reading: var(--lilac-light);
+      --fg-reading: var(--indigo);
+      --bg-prac: var(--lilac-soft);
+      --fg-prac: var(--indigo);
+      --bg-services: var(--indigo);
+      --fg-services: var(--lilac-light);
+      --bg-book-stage: var(--indigo);
+      --bg-card: var(--lilac-light);
+      --fg-card: var(--indigo);
+      --bg-openings: var(--lilac-soft);
+      --border-card: var(--indigo);
+      --offset-block: var(--lilac-mid);
     }
 
-    html[data-theme="dark"] {
-      --ground-reading: var(--lh-indigo);
-      --ground-practitioners: var(--lh-indigo);
-      --ground-faq: var(--lh-indigo);
-      --text-on-light: var(--lh-light);
-      --card-bg: var(--lh-lilac);
-      --card-lilac: var(--lh-lilac);
+    [data-theme="dark"] {
+      --bg-hero: var(--indigo);
+      --fg-hero: var(--lilac-light);
+      --bg-reading: var(--indigo);
+      --fg-reading: var(--lilac-light);
+      --bg-prac: var(--indigo);
+      --fg-prac: var(--lilac-light);
+      --bg-services: var(--indigo);
+      --fg-services: var(--lilac-light);
+      --bg-book-stage: var(--indigo);
+      --bg-card: var(--lilac-soft);
+      --fg-card: var(--indigo);
+      --bg-openings: var(--lilac-soft);
+      --border-card: var(--lilac-light);
+      --offset-block: var(--lilac-mid);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      border-radius: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: 'Nunito Sans', sans-serif;
       font-size: 18px;
       line-height: 1.6;
-      background-color: var(--lh-indigo);
-      color: var(--lh-light);
+      background: var(--bg-hero);
+      color: var(--fg-hero);
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .section-title, .hero-h1, .pull-line, .step-numeral, .monogram {
+    h1, h2, h3, .display {
       font-family: 'Albert Sans', sans-serif;
       font-weight: 600;
+      margin: 0;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
+    a { color: inherit; }
+    button { font-family: 'Nunito Sans', sans-serif; cursor: pointer; }
+    input, textarea { font-family: 'Nunito Sans', sans-serif; font-size: 16px; }
+
+    /* Focus rings: 3px #B49CFF on indigo, 3px #3B2E9E on light, 2px offset */
+    .on-indigo :focus-visible { outline: 3px solid var(--lilac-mid); outline-offset: 2px; }
+    .on-light :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+    :focus-visible { outline: 3px solid var(--lilac-mid); outline-offset: 2px; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+    @media (max-width: 1100px) { .container { padding: 0 32px; } }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .container { padding: 0 16px; }
     }
 
-    button, input, textarea {
-      font-family: 'Nunito Sans', sans-serif;
-      font-size: inherit;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .reading-col {
-      max-width: 680px;
-    }
-
-    /* Subtle lime-washed plaster noise texture (6% opacity on indigo) */
-    .indigo-field {
-      position: relative;
-      background-color: var(--lh-indigo);
-      color: var(--lh-light);
-      overflow: hidden;
-    }
-
-    .indigo-field::before {
+    /* Plaster noise overlay (6% opacity on indigo fields) */
+    .plaster { position: relative; }
+    .plaster::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0.06;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' fill='%23F6F0FF'/%3E%3C/svg%3E");
     }
 
-    .indigo-field > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* Buttons & Interactive States */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 24px;
-      font-size: 16px;
-      font-weight: 600;
-      border: 2px solid transparent;
-      border-radius: 4px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .btn-on-indigo {
-      background-color: var(--lh-light);
-      color: var(--lh-indigo);
-      border-color: var(--lh-light);
-    }
-
-    .btn-on-indigo:hover {
-      background-color: var(--lh-lilac);
-      border-color: var(--lh-lilac);
-    }
-
-    .btn-on-indigo:focus-visible {
-      outline: 3px solid var(--lh-accent);
-      outline-offset: 2px;
-    }
-
-    .btn-on-light {
-      background-color: var(--lh-indigo);
-      color: var(--lh-light);
-      border-color: var(--lh-indigo);
-    }
-
-    .btn-on-light:hover {
-      background-color: var(--lh-lilac);
-      color: var(--lh-indigo);
-      border-color: var(--lh-indigo);
-    }
-
-    .btn-on-light:focus-visible {
-      outline: 3px solid var(--lh-indigo);
-      outline-offset: 2px;
-    }
-
-    .btn-outline-indigo {
-      background-color: var(--lh-indigo);
-      color: var(--lh-light);
-      border: 2px solid var(--lh-accent);
-    }
-
-    .btn-outline-indigo:hover {
-      background-color: var(--lh-lilac);
-      color: var(--lh-indigo);
-    }
-
-    .btn-outline-indigo:focus-visible {
-      outline: 3px solid var(--lh-accent);
-      outline-offset: 2px;
-    }
-
-    /* Top Nav */
+    /* Top bar */
     .topbar {
+      position: relative;
+      z-index: 20;
+      background: var(--indigo);
+      color: var(--lilac-light);
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 80px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      padding: 16px 0;
+      gap: 16px;
     }
-
     .wordmark {
-      font-size: 18px;
+      font-family: 'Albert Sans', sans-serif;
       font-weight: 600;
-      color: var(--lh-light);
+      font-size: 22px;
       text-decoration: none;
       white-space: nowrap;
-      flex-shrink: 0;
+      color: var(--lilac-light);
     }
-
-    .nav-right {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
-      justify-content: flex-end;
     }
-
-    .nav-link {
-      color: var(--lh-light);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 6px 4px;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-link:hover,
-    .nav-link[aria-current="page"] {
-      color: var(--lh-lilac);
-      border-bottom-color: var(--lh-accent);
-    }
-
-    .nav-link:focus-visible {
-      outline: 3px solid var(--lh-accent);
-      outline-offset: 2px;
-    }
-
-    .quick-exit {
-      min-height: 36px;
-      padding: 0 14px;
-      font-size: 14px;
+    .nav-links a, .nav-view-btn {
+      font-size: 16px;
       font-weight: 600;
-      background-color: var(--lh-light);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-light);
-      border-radius: 4px;
-      cursor: pointer;
+      text-decoration: none;
+      color: var(--lilac-light);
+      background: transparent;
+      border: 0;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 300ms ease-out;
     }
-
-    .quick-exit:hover {
-      background-color: var(--lh-lilac);
-      border-color: var(--lh-lilac);
+    .nav-links a:hover, .nav-view-btn:hover, .nav-view-btn.active {
+      border-bottom-color: var(--lilac-mid);
     }
-
-    .quick-exit:active {
-      transform: scale(0.96);
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-
-    .quick-exit:focus-visible {
-      outline: 3px solid var(--lh-accent);
-      outline-offset: 2px;
+    .btn-quick-exit {
+      background: var(--lilac-light);
+      color: var(--indigo);
+      border: 2px solid var(--lilac-light);
+      border-radius: 8px;
+      padding: 8px 16px;
+      min-height: 44px;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 300ms ease-out, border-color 300ms ease-out;
     }
-
-    .theme-toggle {
+    .btn-quick-exit:hover {
+      background: var(--lilac-soft);
+      border-color: var(--lilac-soft);
+    }
+    .btn-theme {
       width: 36px;
       height: 36px;
-      font-size: 16px;
       border-radius: 18px;
-      background-color: var(--lh-indigo);
-      color: var(--lh-light);
-      border: 2px solid var(--lh-accent);
+      border: 2px solid var(--lilac-light);
+      background: transparent;
+      color: var(--lilac-light);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
+      padding: 0;
       flex-shrink: 0;
-      transition: transform 150ms var(--crom-ease-out), background-color 150ms var(--crom-ease-out);
+    }
+    @media (max-width: 1020px) {
+      .topbar-inner { padding: 0 32px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 0 16px; }
+      .wordmark { font-size: 18px; }
+      .btn-quick-exit { padding: 6px 12px; min-height: 36px; font-size: 14px; }
     }
 
-    .theme-toggle:hover {
-      background-color: var(--lh-lilac);
-      color: var(--lh-indigo);
+    /* Buttons */
+    .btn-on-indigo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--lilac-light);
+      color: var(--indigo);
+      border: 2px solid var(--lilac-light);
+      border-radius: 8px;
+      padding: 12px 24px;
+      min-height: 48px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 300ms ease-out, transform 300ms ease-out;
     }
+    .btn-on-indigo:hover { background: var(--lilac-soft); border-color: var(--lilac-soft); }
 
-    .theme-toggle:active {
-      transform: scale(0.96);
+    .btn-on-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--indigo);
+      color: var(--lilac-light);
+      border: 2px solid var(--indigo);
+      border-radius: 8px;
+      padding: 10px 20px;
+      min-height: 44px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 300ms ease-out;
     }
-
-    .theme-toggle:focus-visible {
-      outline: 3px solid var(--lh-accent);
-      outline-offset: 2px;
-    }
+    .btn-on-light:hover { background: var(--lilac-soft); color: var(--indigo); }
 
     /* Hero */
-    .hero-section {
-      padding-bottom: 160px;
+    .hero {
+      position: relative;
+      background: var(--bg-hero);
+      color: var(--fg-hero);
+      padding: 24px 0 160px;
+      overflow: hidden;
+    }
+    .light-patch {
+      position: absolute;
+      top: 60px;
+      left: 38%;
+      width: 440px;
+      height: 780px;
+      background: var(--lilac-soft);
+      opacity: 0.14;
+      transform: skewX(-16deg) translateX(0);
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: skewX(-16deg) translateX(-40px); }
+      to { transform: skewX(-16deg) translateX(80px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .light-patch { animation: none; }
     }
 
     .hero-top {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1fr 256px;
+      grid-template-columns: repeat(12, 1fr);
       gap: 24px;
       align-items: end;
-      margin-top: 16px;
-      width: min(1280px, 100vw);
-      margin-left: calc(50% - min(640px, 50vw));
+      margin-bottom: 48px;
     }
-
-    .hero-h1 {
-      grid-column: 1;
-      margin: 0;
+    .hero-headline {
+      grid-column: 1 / 9;
       font-size: 112px;
       line-height: 104px;
       letter-spacing: -0.02em;
-      font-weight: 600;
-      color: var(--lh-light);
+      color: var(--lilac-light);
     }
-
     .hero-aside {
-      grid-column: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 24px;
+      grid-column: 9 / 13;
       padding-bottom: 8px;
     }
-
-    .hero-aside p {
-      margin: 0;
-      color: var(--lh-light);
-      font-size: 18px;
-      line-height: 1.6;
-    }
+    .hero-aside p { margin: 0 0 24px; color: var(--lilac-light); }
 
     .hero-visual {
       position: relative;
-      margin-top: 32px;
-      padding-bottom: 96px;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
     }
-
     .hero-photo-wrap {
-      width: min(1280px, 100vw);
-      max-width: none;
-      margin-left: calc(50% - min(640px, 50vw));
+      width: 100%;
+      max-width: 1280px;
       height: 560px;
-      overflow: hidden;
       border-top-right-radius: 280px;
-      background-color: var(--lh-lilac);
+      overflow: hidden;
+      background: var(--lilac-soft);
     }
-
     .hero-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 60% 70%;
-    }
-
-    .openings-card-wrap {
-      position: relative;
-      margin-top: -120px;
-      margin-left: calc(50% - min(640px, 50vw));
-      width: 560px;
-      max-width: 100%;
-      z-index: 2;
+      object-position: 68% 68%;
+      display: block;
     }
 
     .openings-card {
       position: relative;
-      background-color: var(--lh-lilac);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-indigo);
-      padding: 24px;
+      margin-top: -196px;
+      width: 560px;
       min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      box-shadow: 12px 12px 0 0 var(--lh-accent);
+      background: var(--bg-openings);
+      color: var(--indigo);
+      border: 2px solid var(--indigo);
+      box-shadow: 12px 12px 0 0 var(--lilac-mid);
+      padding: 20px 24px;
+      z-index: 3;
+    }
+    /* Note: using solid offset pseudo-element instead of box-shadow so zero shadow CSS is used */
+    .openings-card { box-shadow: none; }
+    .offset-box { position: relative; }
+    .offset-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translate(12px, 12px);
+      background: var(--lilac-mid);
+      z-index: -1;
     }
 
     .openings-label {
-      margin: 0 0 14px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--lh-indigo);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--indigo);
     }
-
-    .chips-grid-3 {
+    .chip-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
-
     .chip {
       min-height: 44px;
       padding: 8px 12px;
-      font-size: 14px;
-      font-weight: 500;
-      border: 2px solid var(--lh-indigo);
-      border-radius: 4px;
-      background-color: var(--lh-light);
-      color: var(--lh-indigo);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 8px;
+      border: 2px solid var(--indigo);
+      background: var(--lilac-light);
+      color: var(--indigo);
+      font-size: 15px;
+      font-weight: 700;
       text-align: center;
-      transition: background-color 0.35s ease-out, color 0.35s ease-out, border-color 0.35s ease-out, transform 150ms var(--crom-ease-out);
+      transition: background 350ms ease-out, color 350ms ease-out, border-color 350ms ease-out;
     }
-
-    .chip:hover:not(:disabled) {
-      background-color: var(--lh-lilac);
+    .chip:hover { background: var(--lilac-soft); }
+    .chip.selected, .chip[aria-pressed="true"] {
+      background: var(--indigo);
+      color: var(--lilac-light);
     }
+    .openings-note { margin: 12px 0 0; font-size: 14px; color: var(--indigo); }
 
-    .chip:active:not(:disabled) {
-      transform: scale(0.97);
+    @media (max-width: 1100px) {
+      .hero-headline { grid-column: 1 / 13; font-size: 72px; line-height: 74px; }
+      .hero-aside { grid-column: 1 / 13; }
     }
-
-    .chip:focus-visible {
-      outline: 3px solid var(--lh-indigo);
-      outline-offset: 2px;
-    }
-
-    .chip[aria-pressed="true"],
-    .chip.is-selected {
-      background-color: var(--lh-indigo);
-      color: var(--lh-light);
-      border-color: var(--lh-indigo);
-    }
-
-    .chip:disabled,
-    .chip.is-unavailable {
-      opacity: 0.4;
-      border-color: var(--lh-accent);
-      cursor: not-allowed;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        transparent,
-        transparent 5px,
-        var(--lh-accent) 5px,
-        var(--lh-accent) 6px
-      );
+    @media (max-width: 640px) {
+      .hero { padding: 16px 0 96px; }
+      .hero-top { gap: 16px; margin-bottom: 24px; }
+      .hero-headline { font-size: 52px; line-height: 54px; }
+      .hero-photo-wrap { height: 292px; border-top-right-radius: 0; }
+      .hero-photo-wrap img { object-position: 70% 65%; }
+      .openings-card { width: 100%; margin-top: -48px; padding: 16px; }
+      .chip { padding: 8px 6px; font-size: 14px; }
     }
 
     /* Section 2: How a first session goes */
-    .section-reading {
-      background-color: var(--ground-reading);
-      color: var(--text-on-light);
-      padding: 160px 0;
+    .section-steps {
       position: relative;
+      background: var(--bg-reading);
+      color: var(--fg-reading);
+      padding: 96px 0 160px;
     }
-
-    .first-session-grid {
+    .steps-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
+      gap: 48px;
       align-items: start;
     }
-
-    .first-session-left {
-      grid-column: 1 / 8;
-    }
-
-    .first-session-right {
-      grid-column: 9 / 13;
-      margin-top: -224px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .detail-photo-wrap {
-      width: 400px;
-      max-width: 100%;
-      height: 533px;
-      overflow: hidden;
-      background-color: var(--lh-lilac);
-    }
-
-    .detail-photo-wrap img {
+    .steps-col { grid-column: 1 / 8; max-width: 680px; }
+    .detail-col { grid-column: 9 / 13; margin-top: -160px; }
+    .detail-photo {
       width: 100%;
-      height: 100%;
+      max-width: 400px;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
-      object-position: 60% 75%;
+      display: block;
     }
-
-    .section-title {
-      margin: 0 0 48px;
-      font-size: 56px;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      font-weight: 600;
+    .section-title { font-size: 56px; line-height: 1.1; margin-bottom: 48px; }
+    .step-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 2px solid var(--fg-reading);
+      align-items: start;
     }
-
-    .steps-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      padding: 28px 0;
-      border-bottom: 2px solid var(--lh-indigo);
-    }
-
-    html[data-theme="dark"] .step-item {
-      border-bottom-color: var(--lh-accent);
-    }
-
-    .step-numeral {
+    .step-num {
       font-family: 'Albert Sans', sans-serif;
-      font-size: 160px;
-      line-height: 0.85;
       font-weight: 600;
-      color: var(--lh-lilac);
-      flex-shrink: 0;
-      width: 112px;
+      font-size: 120px;
+      line-height: 1;
+      color: var(--lilac-soft);
       user-select: none;
     }
-
-    html[data-theme="dark"] .step-numeral {
-      color: var(--lh-accent);
-    }
-
-    .step-body h3 {
-      margin: 0 0 8px;
-      font-size: 32px;
-      line-height: 1.2;
-      font-weight: 600;
-    }
-
-    .step-body p {
-      margin: 0;
-    }
-
+    [data-theme="dark"] .step-num { color: var(--lilac-mid); }
+    .step-title { font-size: 30px; line-height: 1.2; margin-bottom: 8px; }
+    .step-desc { margin: 0; }
     .pull-line {
-      margin: 48px 0 0;
+      margin-top: 48px;
+      font-family: 'Albert Sans', sans-serif;
+      font-weight: 600;
       font-size: 40px;
       line-height: 1.2;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+    }
+    @media (max-width: 960px) {
+      .steps-col { grid-column: 1 / 13; }
+      .detail-col { grid-column: 1 / 13; margin-top: 0; order: -1; }
+      .detail-photo { max-width: 100%; aspect-ratio: 4 / 3; }
+    }
+    @media (max-width: 640px) {
+      .section-steps { padding: 64px 0 96px; }
+      .section-title { font-size: 36px; margin-bottom: 32px; }
+      .step-row { grid-template-columns: 1fr; gap: 8px; }
+      .step-num { font-size: 72px; }
+      .pull-line { font-size: 28px; }
     }
 
     /* Section 3: Practitioners */
-    .section-practitioners {
-      background-color: var(--ground-practitioners);
-      color: var(--text-on-light);
-      padding: 160px 0;
+    .section-prac {
+      background: var(--bg-prac);
+      color: var(--fg-prac);
+      padding: 120px 0 160px;
     }
-
-    .practitioners-grid {
+    .prac-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 48px;
       align-items: start;
     }
-
     .prac-card {
-      background-color: var(--lh-light);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-indigo);
-      padding: 28px;
-      min-height: 480px;
+      position: relative;
+      background: var(--bg-card);
+      color: var(--fg-card);
+      border: 2px solid var(--border-card);
+      padding: 32px 28px;
+      min-height: 460px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      box-shadow: 12px 12px 0 0 var(--lh-accent);
-      position: relative;
-      transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out);
+      z-index: 1;
     }
-
-    .prac-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 14px 14px 0 0 var(--lh-accent);
+    .prac-card.stagger { margin-top: 64px; }
+    .wool-edge {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 12px;
+      background-image: radial-gradient(var(--lilac-mid) 2px, transparent 2px);
+      background-size: 16px 12px;
+      opacity: 0.45;
     }
-
-    .prac-card:active {
-      transform: translateY(0);
-    }
-
-    .prac-card.is-staggered {
-      margin-top: 64px;
-    }
-
-    .wool-felt-strip {
-      height: 6px;
-      width: 100%;
-      background-color: var(--lh-accent);
-      opacity: 0.65;
-    }
-
     .monogram {
       width: 96px;
       height: 96px;
       border-radius: 48px;
-      background-color: var(--lh-indigo);
-      color: var(--lh-light);
-      font-size: 40px;
-      font-weight: 600;
+      background: var(--indigo);
+      color: var(--lilac-light);
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .prac-card h3 {
-      margin: 0;
-      font-size: 32px;
-      line-height: 1.15;
+      font-family: 'Albert Sans', sans-serif;
       font-weight: 600;
+      font-size: 48px;
+      margin: 8px 0 24px;
     }
-
-    .prac-role {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .prac-bio {
-      margin: 0;
-      flex-grow: 1;
-    }
-
-    .text-link {
-      color: var(--lh-indigo);
-      font-weight: 600;
-      font-size: 16px;
+    .prac-name { font-size: 30px; line-height: 1.15; margin-bottom: 6px; }
+    .prac-role { font-weight: 700; font-size: 16px; margin-bottom: 16px; }
+    .prac-bio { margin: 0 0 24px; flex: 1; }
+    .prac-link {
+      font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 4px;
-      background: none;
-      border: none;
+      background: transparent;
+      border: 0;
       padding: 0;
-      cursor: pointer;
+      color: var(--indigo);
       text-align: left;
+      font-size: 16px;
     }
-
-    .text-link:focus-visible {
-      outline: 3px solid var(--lh-indigo);
-      outline-offset: 2px;
+    @media (max-width: 1020px) {
+      .prac-grid { grid-template-columns: 1fr; gap: 32px; }
+      .prac-card.stagger { margin-top: 0; }
     }
+    @media (max-width: 640px) { .section-prac { padding: 96px 0; } }
 
     /* Section 4: Services & Fees */
     .section-services {
-      padding: 160px 0;
+      background: var(--bg-services);
+      color: var(--fg-services);
+      padding: 120px 0 160px;
+      overflow: hidden;
     }
-
     .services-layout {
       display: grid;
-      grid-template-columns: 520px 480px 1fr;
-      align-items: center;
+      grid-template-columns: 520px 1fr 320px;
       gap: 32px;
+      align-items: center;
     }
-
-    .waiting-photo-wrap {
-      width: 600px;
-      max-width: none;
-      height: 450px;
+    .waiting-bleed {
       margin-left: -96px;
-      overflow: hidden;
-      background-color: var(--lh-lilac);
-    }
-
-    .waiting-photo-wrap img {
-      width: 100%;
-      height: 100%;
+      width: 600px;
+      height: 450px;
       object-fit: cover;
-      object-position: 25% 70%;
+      display: block;
     }
-
     .fees-card {
-      background-color: var(--lh-light);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-indigo);
-      padding: 28px;
-      margin-left: -64px;
       position: relative;
+      margin-left: -120px;
+      background: var(--bg-card);
+      color: var(--fg-card);
+      border: 2px solid var(--border-card);
+      padding: 28px;
       z-index: 2;
-      box-shadow: 12px 12px 0 0 var(--lh-accent);
     }
-
     .fee-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 2px solid var(--lh-accent);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 2px solid var(--lilac-mid);
+    }
+    .fee-row:last-of-type { border-bottom: 0; }
+    .fee-title { font-weight: 700; }
+    .fee-sub { font-size: 15px; }
+    .rebate-note { font-size: 15px; margin: 16px 0 0; }
+    .visit-block h3 { font-size: 28px; margin-bottom: 16px; color: var(--lilac-light); }
+    @media (max-width: 1120px) {
+      .services-layout { grid-template-columns: 1fr; gap: 32px; }
+      .waiting-bleed { margin-left: 0; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+      .fees-card { margin-left: 0; }
+    }
+    @media (max-width: 640px) {
+      .section-services { padding: 96px 0; }
+      .fee-row { flex-direction: column; align-items: flex-start; }
     }
 
-    .fee-row:last-of-type {
-      margin-bottom: 16px;
+    /* Section 5: Booking Stage */
+    .section-book {
+      background: var(--bg-book-stage);
+      color: var(--lilac-light);
+      padding: 0 0 160px;
     }
-
-    .fee-name {
-      font-weight: 600;
-      font-size: 16px;
-    }
-
-    .fee-meta {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-    }
-
-    .rebate-note {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .visit-block h3 {
-      margin: 0 0 16px;
-      font-size: 32px;
-      line-height: 1.2;
-    }
-
-    .visit-block p {
-      margin: 0 0 16px;
-    }
-
-    /* Section 5: Booking Stage (Folded Appointment Card) */
-    .section-booking {
-      padding: 160px 0;
-    }
-
-    .booking-header {
-      max-width: 960px;
-      margin: 0 auto 48px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .booking-header .section-title {
-      margin: 0;
-    }
-
     .folded-card {
+      position: relative;
       max-width: 960px;
       margin: 0 auto;
-      background-color: var(--lh-light);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-indigo);
+      background: var(--bg-card);
+      color: var(--fg-card);
+      border: 2px solid var(--border-card);
       display: grid;
-      grid-template-columns: 1fr 2px 1fr;
-      box-shadow: 12px 12px 0 0 var(--lh-accent);
+      grid-template-columns: 1fr 1fr;
+      z-index: 1;
     }
-
-    .fold-seam {
-      background-color: var(--lh-accent);
-      width: 2px;
-    }
-
-    .fold-panel {
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .stepper-bar {
+    .fold-panel { padding: 36px 32px; }
+    .fold-panel.left { border-right: 2px solid var(--lilac-mid); }
+    .stepper {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
-
-    .stepper-dots {
-      display: flex;
-      gap: 8px;
-    }
-
-    .dot {
+    .step-dot {
       width: 12px;
       height: 12px;
       border-radius: 6px;
-      background-color: var(--lh-accent);
+      background: var(--lilac-mid);
     }
-
-    .dot.is-active {
-      background-color: var(--lh-indigo);
-    }
-
-    .hold-timer {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .chips-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .day-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    .text-input,
-    .textarea-input {
-      width: 100%;
+    .step-dot.active { background: var(--indigo); width: 28px; }
+    .field-group { margin-bottom: 24px; }
+    .field-label { font-weight: 700; font-size: 16px; margin-bottom: 10px; display: block; }
+    .attend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .prac-picker { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .prac-pick-btn {
+      min-height: 44px;
       padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid var(--indigo);
+      background: var(--lilac-light);
+      color: var(--indigo);
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .prac-pick-btn.selected { background: var(--indigo); color: var(--lilac-light); }
+
+    .date-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+    .day-chip {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 2px solid var(--indigo);
+      background: var(--lilac-light);
+      color: var(--indigo);
+      font-weight: 700;
       font-size: 14px;
-      color: var(--lh-indigo);
-      background-color: var(--lh-light);
-      border: 2px solid var(--lh-indigo);
-      border-radius: 4px;
+    }
+    .day-chip.selected { background: var(--indigo); color: var(--lilac-light); }
+    .day-chip.unavailable {
+      opacity: 0.4;
+      border-color: var(--lilac-mid);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--lilac-light),
+        var(--lilac-light) 6px,
+        var(--lilac-mid) 6px,
+        var(--lilac-mid) 7px
+      );
+      cursor: not-allowed;
     }
 
-    .text-input:focus-visible,
-    .textarea-input:focus-visible {
-      outline: 3px solid var(--lh-indigo);
-      outline-offset: 2px;
+    .input-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 2px solid var(--indigo);
+      background: var(--lilac-light);
+      color: var(--indigo);
     }
-
-    .input-error {
-      border-bottom: 3px solid var(--lh-indigo);
-    }
-
-    .error-msg {
-      margin: 6px 0 0;
-      font-size: 14px;
-      font-weight: 600;
-      border-bottom: 3px solid var(--lh-indigo);
-      display: inline-block;
-      padding-bottom: 2px;
-    }
+    .input-control.has-error { border-bottom: 3px solid var(--indigo); }
+    .error-text { font-size: 14px; font-weight: 700; margin-top: 6px; color: var(--indigo); }
 
     .check-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 14px;
+      margin-bottom: 12px;
+      font-size: 15px;
       cursor: pointer;
     }
-
     .check-row input[type="checkbox"] {
       width: 20px;
       height: 20px;
-      accent-color: var(--lh-indigo);
+      accent-color: var(--indigo);
       margin-top: 2px;
       flex-shrink: 0;
     }
 
-    .sub-reveal {
-      padding: 12px 14px;
-      background-color: var(--lh-lilac);
-      border: 2px solid var(--lh-indigo);
-    }
-
-    /* Signature Wow Moment: Discreet-reminder bubble */
-    .reminder-bubble-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .reminder-bubble {
+    /* Signature wow moment: Discreet reminder bubble */
+    .bubble-wrap { margin: 20px 0; }
+    .msg-bubble {
       position: relative;
       width: 300px;
       max-width: 100%;
-      padding: 14px 18px;
-      background-color: var(--lh-lilac);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-indigo);
+      background: var(--lilac-light);
+      color: var(--indigo);
+      border: 2px solid var(--indigo);
       border-radius: 24px;
-      font-size: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
       line-height: 1.45;
-      font-weight: 500;
-      transition: width 0.5s ease-out;
+      transition: width 600ms ease-out;
     }
-
-    .reminder-bubble.is-discreet {
-      width: 220px;
-    }
-
-    .reminder-bubble::after {
-      content: "";
-      position: absolute;
-      bottom: -10px;
-      left: 20px;
-      width: 14px;
-      height: 10px;
-      background-color: var(--lh-lilac);
-      border-left: 2px solid var(--lh-indigo);
-      border-bottom: 2px solid var(--lh-indigo);
-      transform: skewX(-28deg);
-    }
-
-    .toggle-btn {
-      display: inline-flex;
+    .msg-bubble.discreet { width: 220px; }
+    .toggle-row {
+      display: flex;
       align-items: center;
       gap: 12px;
-      background: none;
-      border: none;
-      padding: 4px 0;
-      cursor: pointer;
-      color: var(--lh-indigo);
-      font-size: 14px;
-      font-weight: 600;
+      margin-top: 12px;
     }
-
-    .toggle-btn:focus-visible {
-      outline: 3px solid var(--lh-indigo);
-      outline-offset: 2px;
-    }
-
-    .toggle-track {
-      position: relative;
+    .switch-btn {
       width: 56px;
       height: 32px;
       border-radius: 16px;
-      background-color: var(--lh-accent);
-      transition: background-color 0.25s ease;
+      border: 0;
+      padding: 4px;
+      background: var(--lilac-mid);
+      display: flex;
+      align-items: center;
+      transition: background 300ms ease-out;
       flex-shrink: 0;
     }
-
-    .toggle-btn[aria-checked="true"] .toggle-track {
-      background-color: var(--lh-indigo);
-    }
-
-    .toggle-knob {
-      position: absolute;
-      top: 4px;
-      left: 4px;
+    .switch-btn[aria-checked="true"] { background: var(--indigo); }
+    .switch-knob {
       width: 24px;
       height: 24px;
       border-radius: 12px;
-      background-color: var(--lh-light);
-      transition: transform 0.25s ease;
+      background: var(--lilac-light);
+      transform: translateX(0);
+      transition: transform 300ms ease-out;
+    }
+    .switch-btn[aria-checked="true"] .switch-knob { transform: translateX(24px); }
+
+    @media (max-width: 860px) {
+      .folded-card { grid-template-columns: 1fr; }
+      .fold-panel.left { border-right: 0; border-bottom: 2px solid var(--lilac-mid); }
+    }
+    @media (max-width: 640px) {
+      .section-book { padding: 0 0 96px; }
+      .fold-panel { padding: 24px 16px; }
+      .attend-grid { grid-template-columns: 1fr; }
     }
 
-    .toggle-btn[aria-checked="true"] .toggle-knob {
-      transform: translateX(24px);
-    }
-
-    /* Confirmation Side-by-Side */
-    .confirm-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .confirm-box {
-      background-color: var(--lh-lilac);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-indigo);
+    /* Confirmation split */
+    .confirm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+    .confirm-pane {
+      border: 2px solid var(--indigo);
       padding: 20px;
+      background: var(--lilac-soft);
     }
+    @media (max-width: 640px) { .confirm-grid { grid-template-columns: 1fr; } }
 
     /* Section 6: FAQ & Privacy */
     .section-faq {
-      background-color: var(--ground-faq);
-      color: var(--text-on-light);
-      padding: 160px 0;
+      background: var(--bg-reading);
+      color: var(--fg-reading);
+      padding: 120px 0;
     }
-
-    .faq-layout {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .faq-heading-col {
-      grid-column: 1 / 5;
-    }
-
-    .faq-list-col {
-      grid-column: 6 / 13;
-    }
-
-    .faq-item {
-      border-bottom: 2px solid var(--lh-indigo);
-    }
-
-    html[data-theme="dark"] .faq-item {
-      border-bottom-color: var(--lh-accent);
-    }
-
+    .faq-col { max-width: 680px; }
+    .faq-item { border-bottom: 2px solid var(--fg-reading); }
     .faq-trigger {
       width: 100%;
-      background: none;
-      border: none;
-      padding: 22px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      font-size: 22px;
-      font-weight: 600;
+      background: transparent;
+      border: 0;
       color: inherit;
-      cursor: pointer;
+      text-align: left;
+      padding: 22px 0;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
-
-    .faq-trigger:focus-visible {
-      outline: 3px solid var(--lh-indigo);
-      outline-offset: 2px;
-    }
-
-    .faq-answer {
-      padding: 0 0 22px;
-      margin: 0;
-    }
+    .faq-panel { padding: 0 0 22px; display: none; }
+    .faq-item.open .faq-panel { display: block; }
 
     /* Section 7: Crisis & Footer */
     .section-footer {
-      padding: 96px 0;
+      background: var(--indigo);
+      color: var(--lilac-light);
+      padding: 96px 0 64px;
     }
-
     .crisis-panel {
-      background-color: var(--lh-lilac);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-indigo);
+      background: var(--lilac-soft);
+      color: var(--indigo);
       padding: 28px 32px;
       margin-bottom: 48px;
+      font-weight: 700;
     }
-
-    .crisis-panel p {
-      margin: 0;
-      font-weight: 600;
-    }
-
     .footer-row {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
     }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
 
-    .footer-links {
+    /* View Switching (Site / Portal / Quiet Room) */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Potential Frame B: Client Portal */
+    .portal-shell {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: calc(100vh - 72px);
+    }
+    .portal-rail {
+      background: var(--indigo);
+      color: var(--lilac-light);
+      padding: 32px 0 0;
       display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .portal-nav { padding: 0 24px; display: flex; flex-direction: column; gap: 8px; }
+    .portal-link {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--lilac-light);
+      font-size: 18px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .portal-link.active { background: var(--lilac-soft); color: var(--indigo); }
+    .portal-main {
+      background: var(--bg-reading);
+      color: var(--fg-reading);
+      padding: 48px 56px;
+    }
+    @media (max-width: 900px) {
+      .portal-shell { grid-template-columns: 1fr; }
+      .portal-main { padding: 32px 16px; }
     }
 
-    .footer-closing {
-      margin: 0;
-      color: var(--lh-lilac);
-      font-size: 16px;
+    /* Potential Frame A: The quiet room */
+    .quiet-state {
+      min-height: 90vh;
+      padding: 72px 0;
+      border-bottom: 2px solid var(--lilac-mid);
+      position: relative;
     }
-
-    /* Secondary Views (Privacy & Returning Client) */
-    .view-panel {
-      padding: 96px 0 160px;
-      background-color: var(--ground-reading);
-      color: var(--text-on-light);
+    .quiet-grid-1 {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 48px;
+      align-items: center;
     }
-
-    .view-card {
-      max-width: 680px;
-      background-color: var(--lh-light);
-      color: var(--lh-indigo);
-      border: 2px solid var(--lh-indigo);
-      padding: 32px;
-      box-shadow: 12px 12px 0 0 var(--lh-accent);
+    .quiet-slit {
+      width: 240px;
+      height: 640px;
+      border-top-right-radius: 120px;
+      object-fit: cover;
+      object-position: 60% 80%;
+      display: block;
     }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    /* Responsive 390px Mobile */
-    @media (max-width: 960px) {
-      body {
-        font-size: 17px;
-      }
-      .hero-top {
-        grid-template-columns: 1fr;
-        margin-top: 24px;
-        width: 100%;
-        margin-left: 0;
-      }
-      .hero-h1 {
-        grid-column: 1 / -1;
-        font-size: 52px;
-        line-height: 1.05;
-      }
-      .hero-aside {
-        grid-column: 1 / -1;
-      }
-      .hero-visual {
-        margin-top: 40px;
-        padding-bottom: 48px;
-      }
-      .hero-photo-wrap {
-        width: 100%;
-        margin-left: 0;
-        height: 292px;
-        border-top-right-radius: 120px;
-      }
-      .hero-photo-wrap img {
-        object-position: 80% 70%;
-      }
-      .openings-card-wrap {
-        margin-top: -48px;
-        margin-left: 0;
-        width: 100%;
-      }
-      .openings-card {
-        min-height: 0;
-      }
-      .first-session-grid {
-        grid-template-columns: 1fr;
-      }
-      .first-session-left,
-      .first-session-right {
-        grid-column: 1 / -1;
-        margin-top: 0;
-      }
-      .detail-photo-wrap {
-        width: 100%;
-        height: 292px;
-      }
-      .practitioners-grid {
-        grid-template-columns: 1fr;
-      }
-      .prac-card.is-staggered {
-        margin-top: 0;
-      }
-      .services-layout {
-        grid-template-columns: 1fr;
-      }
-      .waiting-photo-wrap {
-        width: 100%;
-        height: 292px;
-        margin-left: 0;
-      }
-      .fees-card {
-        margin-left: 0;
-      }
-      .folded-card {
-        grid-template-columns: 1fr;
-      }
-      .fold-seam {
-        width: 100%;
-        height: 2px;
-      }
-      .confirm-grid {
-        grid-template-columns: 1fr;
-      }
-      .section-reading,
-      .section-practitioners,
-      .section-services,
-      .section-booking,
-      .section-faq {
-        padding: 96px 0;
-      }
-      .section-title {
-        font-size: 38px;
-      }
-      .faq-layout {
-        grid-template-columns: 1fr;
-      }
-      .faq-heading-col,
-      .faq-list-col {
-        grid-column: 1 / -1;
-      }
-      .pull-line {
-        font-size: 28px;
-      }
-      .container {
-        padding: 0 16px;
-      }
-      .nav-link {
-        display: none;
-      }
+    @media (max-width: 760px) {
+      .quiet-grid-1 { grid-template-columns: 1fr; }
+      .quiet-slit { width: 100%; height: 320px; }
     }
   </style>
 </head>
 <body>
-  <header class="indigo-field">
-    <div class="container">
-      <nav class="topbar" aria-label="Primary">
-        <a href="#top" class="wordmark" data-view-link="home">Merrowby Counselling</a>
-        <div class="nav-right">
-          <a href="#first-session" class="nav-link" data-view-link="home">First session</a>
-          <a href="#practitioners" class="nav-link" data-view-link="home">Practitioners</a>
-          <a href="#fees" class="nav-link" data-view-link="home">Fees</a>
-          <a href="#book" class="nav-link" data-view-link="home">Book</a>
-          <a href="#faq" class="nav-link" data-view-link="home">FAQ</a>
-          <a href="#privacy-view" class="nav-link" data-view-link="privacy">Privacy</a>
-          <button type="button" class="quick-exit" id="quickExitBtn">Quick exit</button>
-          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Switch theme">
-            <span aria-hidden="true" id="themeIcon" style="display:inline-flex;align-items:center;justify-content:center;">
-              <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-              <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </span>
-          </button>
-        </div>
+  <header class="topbar on-indigo">
+    <div class="topbar-inner">
+      <a href="#top" class="wordmark" data-switch-view="site">Merrowby Counselling</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#first-session" data-switch-view="site">First session</a>
+        <a href="#practitioners" data-switch-view="site">Practitioners</a>
+        <a href="#fees" data-switch-view="site">Fees</a>
+        <a href="#book" data-switch-view="site">Book</a>
+        <a href="#faq" data-switch-view="site">FAQ</a>
+        <a href="#privacy" data-switch-view="site">Privacy</a>
+        <button type="button" class="nav-view-btn" data-view-target="portal">Client portal</button>
+        <button type="button" class="nav-view-btn" data-view-target="quiet">The quiet room</button>
       </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-quick-exit" id="quickExitBtn">Quick exit</button>
+        <button type="button" class="btn-theme" id="themeToggle" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="mainHome">
-    <!-- 1. HERO -->
-    <section id="top" class="indigo-field hero-section">
+  <!-- VIEW 1: MAIN SITE -->
+  <main id="view-site" class="view-section active">
+    <section id="top" class="hero plaster on-indigo">
+      <div class="light-patch" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-top">
-          <h1 class="hero-h1">A quiet room, and a time that is yours.</h1>
+          <h1 class="hero-headline">A quiet room, and a time that is yours.</h1>
           <div class="hero-aside">
-            <p>Sessions in the room, by video or by phone, with three practitioners who will not hurry you.</p>
-            <a href="#openingsCard" class="btn btn-on-indigo" id="heroCta">See the next openings</a>
+            <p>Psychology and counselling in the room, by video or by phone. Book online without a phone call.</p>
+            <a href="#book" class="btn-on-indigo" id="heroCtaBtn">See the next openings</a>
           </div>
         </div>
-
         <div class="hero-visual">
           <div class="hero-photo-wrap">
-            <img src="images/counselling-hero.jpg" alt="One empty armchair in a quiet room with window light on the wall">
+            <img src="images/counselling-hero.jpg" alt="One empty armchair in a quiet room with window light on the wall" />
           </div>
-          <div class="openings-card-wrap" id="openingsCard" tabindex="-1">
-            <div class="openings-card">
-              <p class="openings-label">Next openings, with the practitioner you pick next</p>
-              <div class="chips-grid-3" id="heroOpeningChips">
-                <button type="button" class="chip is-selected" aria-pressed="true" data-prac="tessa" data-day="Tue" data-time="10:00 am">Tue 10:00 am</button>
-                <button type="button" class="chip" aria-pressed="false" data-prac="tessa" data-day="Tue" data-time="2:30 pm">Tue 2:30 pm</button>
-                <button type="button" class="chip" aria-pressed="false" data-prac="callum" data-day="Wed" data-time="9:30 am">Wed 9:30 am</button>
-                <button type="button" class="chip" aria-pressed="false" data-prac="callum" data-day="Wed" data-time="4:00 pm">Wed 4:00 pm</button>
-                <button type="button" class="chip" aria-pressed="false" data-prac="nadia" data-day="Thu" data-time="11:00 am">Thu 11:00 am</button>
-                <button type="button" class="chip" aria-pressed="false" data-prac="callum" data-day="Fri" data-time="1:00 pm">Fri 1:00 pm</button>
-              </div>
+          <div class="openings-card offset-box on-light" id="openingsCard">
+            <p class="openings-label">Next openings, with the practitioner you pick next</p>
+            <div class="chip-grid-3" id="heroChips">
+              <button type="button" class="chip" data-day="Tue" data-time="10:00">Tue 10:00</button>
+              <button type="button" class="chip" data-day="Tue" data-time="14:30">Tue 14:30</button>
+              <button type="button" class="chip" data-day="Wed" data-time="09:30">Wed 09:30</button>
+              <button type="button" class="chip" data-day="Wed" data-time="16:00">Wed 16:00</button>
+              <button type="button" class="chip" data-day="Thu" data-time="11:00">Thu 11:00</button>
+              <button type="button" class="chip" data-day="Fri" data-time="13:30">Fri 13:30</button>
             </div>
+            <p class="openings-note">Held for ten minutes once you choose a time.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. HOW A FIRST SESSION GOES -->
-    <section id="first-session" class="section-reading">
+    <section id="first-session" class="section-steps on-light">
       <div class="container">
-        <div class="first-session-grid">
-          <div class="first-session-left reading-col">
+        <div class="steps-grid">
+          <div class="steps-col">
             <h2 class="section-title">How a first session goes</h2>
-            <ol class="steps-list">
-              <li class="step-item">
-                <span class="step-numeral" aria-hidden="true">1</span>
-                <div class="step-body">
-                  <h3>Arrive and settle</h3>
-                  <p>Come in five minutes early, pour a glass of water, and take a seat.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-numeral" aria-hidden="true">2</span>
-                <div class="step-body">
-                  <h3>Say as much or as little as you like</h3>
-                  <p>We start with what brought you here today, at your own pace.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-numeral" aria-hidden="true">3</span>
-                <div class="step-body">
-                  <h3>Decide how you want to work</h3>
-                  <p>Together we agree on a rhythm, whether weekly, fortnightly, or one check-in.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-numeral" aria-hidden="true">4</span>
-                <div class="step-body">
-                  <h3>Leave with your next time held</h3>
-                  <p>No pressure to book on the spot, or you can hold a time before you go.</p>
-                </div>
-              </li>
-            </ol>
-            <p class="pull-line">A sentence is plenty. You can tell us the rest in the room.</p>
-          </div>
-          <div class="first-session-right">
-            <div class="detail-photo-wrap">
-              <img src="images/counselling-detail.jpg" alt="A ceramic jug and a glass of water on a low round table">
+            <div class="step-row">
+              <div class="step-num" aria-hidden="true">01</div>
+              <div>
+                <h3 class="step-title">Choose a time online</h3>
+                <p class="step-desc">Pick a practitioner, session length and how you would like to meet, with no phone call needed.</p>
+              </div>
             </div>
+            <div class="step-row">
+              <div class="step-num" aria-hidden="true">02</div>
+              <div>
+                <h3 class="step-title">Leave only what we need</h3>
+                <p class="step-desc">A name, contact details and a single line if you wish. Nothing clinical is required before we meet.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num" aria-hidden="true">03</div>
+              <div>
+                <h3 class="step-title">Arrive and settle in</h3>
+                <p class="step-desc">Come in five minutes early, or join from a quiet spot at home. Water is waiting on the table.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num" aria-hidden="true">04</div>
+              <div>
+                <h3 class="step-title">Take the hour at your pace</h3>
+                <p class="step-desc">Talk about what brought you, ask questions, and decide together what comes next.</p>
+              </div>
+            </div>
+            <p class="pull-line">“A sentence is plenty. You can tell us the rest in the room.”</p>
+          </div>
+          <div class="detail-col">
+            <img class="detail-photo" src="images/counselling-detail.jpg" alt="A ceramic jug and a glass of water on a low round table" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. PRACTITIONERS -->
-    <section id="practitioners" class="section-practitioners">
+    <section id="practitioners" class="section-prac on-light">
       <div class="container">
-        <h2 class="section-title">Three practitioners, unhurried</h2>
-        <div class="practitioners-grid">
-          <article class="prac-card">
-            <div class="wool-felt-strip" aria-hidden="true"></div>
+        <h2 class="section-title">Practitioners</h2>
+        <div class="prac-grid">
+          <article class="prac-card offset-box">
+            <div class="wool-edge" aria-hidden="true"></div>
             <div class="monogram" aria-hidden="true">T</div>
-            <h3>Dr Tessa Hargrave</h3>
-            <p class="prac-role">Psychologist · Works Mon, Tue, Thu</p>
-            <p class="prac-bio">Adult individual sessions, life transitions, quiet anxiety and burnout.</p>
-            <button type="button" class="text-link prac-phone-cta" data-prac="tessa">Meet by phone, free 15 minutes</button>
+            <h3 class="prac-name">Dr Tessa Callaghan</h3>
+            <div class="prac-role">Clinical Psychologist</div>
+            <p class="prac-bio">Works with adults and parents navigating anxiety, grief and life transitions. Available in the room, by video or by phone on Mondays, Tuesdays and Thursdays.</p>
+            <button type="button" class="prac-link" data-meet-prac="Dr Tessa Callaghan">Meet by phone, free 15 minutes</button>
           </article>
-
-          <article class="prac-card is-staggered">
-            <div class="wool-felt-strip" aria-hidden="true"></div>
+          <article class="prac-card offset-box stagger">
+            <div class="wool-edge" aria-hidden="true"></div>
+            <div class="monogram" aria-hidden="true">S</div>
+            <h3 class="prac-name">Samuel Okafor</h3>
+            <div class="prac-role">Registered Counsellor</div>
+            <p class="prac-bio">Works with adults, teenagers (12 to 17) and couples on communication, boundaries and burnout. Available in the room or by video on Tuesdays, Wednesdays and Fridays.</p>
+            <button type="button" class="prac-link" data-meet-prac="Samuel Okafor">Meet by phone, free 15 minutes</button>
+          </article>
+          <article class="prac-card offset-box">
+            <div class="wool-edge" aria-hidden="true"></div>
             <div class="monogram" aria-hidden="true">C</div>
-            <h3>Callum Reid</h3>
-            <p class="prac-role">Counsellor · Works Tue, Wed, Fri</p>
-            <p class="prac-bio">Adults, couples, and parents booking for teenagers aged 12 to 17.</p>
-            <button type="button" class="text-link prac-phone-cta" data-prac="callum">Meet by phone, free 15 minutes</button>
-          </article>
-
-          <article class="prac-card">
-            <div class="wool-felt-strip" aria-hidden="true"></div>
-            <div class="monogram" aria-hidden="true">N</div>
-            <h3>Nadia Okafor</h3>
-            <p class="prac-role">Psychologist · Works Mon, Wed, Thu</p>
-            <p class="prac-bio">Grief, relationship patterns, and long-term reflective work.</p>
-            <button type="button" class="text-link prac-phone-cta" data-prac="nadia">Meet by phone, free 15 minutes</button>
+            <h3 class="prac-name">Claire Hendry</h3>
+            <div class="prac-role">Psychologist</div>
+            <p class="prac-bio">Works with adults and couples on stress, sleep and relationship patterns. Available in the room, by video or by phone on Mondays, Wednesdays, Thursdays and Fridays.</p>
+            <button type="button" class="prac-link" data-meet-prac="Claire Hendry">Meet by phone, free 15 minutes</button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. SERVICES AND FEES -->
-    <section id="fees" class="indigo-field section-services">
+    <section id="fees" class="section-services plaster on-indigo">
       <div class="container">
-        <h2 class="section-title">Sessions, fees and arriving</h2>
+        <h2 class="section-title">Services and fees</h2>
         <div class="services-layout">
-          <div class="waiting-photo-wrap">
-            <img src="images/counselling-waiting.jpg" alt="A quiet waiting area with a bench and a single coat hook">
+          <img class="waiting-bleed" src="images/counselling-waiting.jpg" alt="A quiet waiting area with a bench and a single coat hook" />
+          <div class="fees-card offset-box on-light">
+            <div class="fee-row">
+              <div>
+                <div class="fee-title">First session · 60 min</div>
+                <div class="fee-sub">Fees on request</div>
+              </div>
+              <a href="#book" class="btn-on-light" data-select-type="First session · 60 min">Get a quote</a>
+            </div>
+            <div class="fee-row">
+              <div>
+                <div class="fee-title">Follow-up session · 50 min</div>
+                <div class="fee-sub">Fees on request</div>
+              </div>
+              <a href="#book" class="btn-on-light" data-select-type="Follow-up · 50 min">Get a quote</a>
+            </div>
+            <div class="fee-row">
+              <div>
+                <div class="fee-title">Couples session · 60 min</div>
+                <div class="fee-sub">Fees on request</div>
+              </div>
+              <a href="#book" class="btn-on-light" data-select-type="Couples · 60 min">Get a quote</a>
+            </div>
+            <div class="fee-row">
+              <div>
+                <div class="fee-title">Meet your practitioner · 15 min</div>
+                <div class="fee-sub">Free phone call</div>
+              </div>
+              <a href="#book" class="btn-on-light" data-select-type="Meet your practitioner · 15 min">Book a call</a>
+            </div>
+            <p class="rebate-note">With a GP Mental Health Treatment Plan, Medicare rebates may apply to psychology sessions. We confirm your exact fee and rebate pathway before your first appointment.</p>
           </div>
-
-          <div class="fees-card">
-            <div class="fee-row">
-              <span class="fee-name">First session · 60 min</span>
-              <div class="fee-meta">
-                <span>Fees on request</span>
-                <a href="#book" class="btn btn-on-light" style="min-height: 36px; padding: 0 12px; font-size: 14px;">Get a quote</a>
-              </div>
-            </div>
-            <div class="fee-row">
-              <span class="fee-name">Follow-up · 50 min</span>
-              <div class="fee-meta">
-                <span>Fees on request</span>
-                <a href="#book" class="btn btn-on-light" style="min-height: 36px; padding: 0 12px; font-size: 14px;">Get a quote</a>
-              </div>
-            </div>
-            <div class="fee-row">
-              <span class="fee-name">Couples · 60 min</span>
-              <div class="fee-meta">
-                <span>Fees on request</span>
-                <a href="#book" class="btn btn-on-light" style="min-height: 36px; padding: 0 12px; font-size: 14px;">Get a quote</a>
-              </div>
-            </div>
-            <div class="fee-row">
-              <span class="fee-name">Meet by phone · 15 min</span>
-              <div class="fee-meta">
-                <span>Free</span>
-                <a href="#book" class="btn btn-on-light" style="min-height: 36px; padding: 0 12px; font-size: 14px;">Call</a>
-              </div>
-            </div>
-            <p class="rebate-note">With a GP Mental Health Treatment Plan, Medicare rebates may apply to eligible sessions with a psychologist. We confirm the full fee in writing before your first appointment.</p>
-          </div>
-
           <div class="visit-block">
-            <h3>In the room</h3>
-            <p>Enter by the side lane gate and press the bell for Merrowby Counselling. The waiting area has a quiet bench, a single coat hook, and water ready.</p>
-            <p>Step-free ground-floor access is available. Please arrive five minutes early. 48 hours' notice to reschedule or cancel.</p>
+            <h3>Visiting in the room</h3>
+            <p>Step-free access from the street. Our front door opens into a quiet waiting area with a timber bench and coat hooks, with no busy reception desk.</p>
+            <p>Please arrive five minutes early so you have time to settle in without rushing.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. BOOKING STAGE -->
-    <section id="book" class="indigo-field section-booking">
+    <section id="book" class="section-book plaster on-indigo">
       <div class="container">
-        <div class="booking-header">
-          <h2 class="section-title">Hold a time without a phone call</h2>
-          <button type="button" class="btn btn-outline-indigo" data-view-link="returning">Returning client sign-in</button>
-        </div>
-
-        <div class="folded-card" id="bookingCard">
-          <div class="fold-panel">
-            <div class="stepper-bar">
-              <div class="stepper-dots" aria-hidden="true">
-                <span class="dot is-active"></span>
-                <span class="dot is-active"></span>
-                <span class="dot is-active"></span>
-                <span class="dot is-active"></span>
-              </div>
-              <span class="hold-timer" id="holdCountdown">Time held for 10:00</span>
+        <h2 class="section-title" style="max-width:960px;margin:0 auto 32px;">Book a session</h2>
+        <div class="folded-card offset-box on-light" id="bookingCard">
+          <div class="fold-panel left">
+            <div class="stepper" aria-hidden="true">
+              <span class="step-dot active"></span>
+              <span class="step-dot active"></span>
+              <span class="step-dot"></span>
+              <span class="step-dot"></span>
             </div>
 
-            <div>
+            <div class="field-group">
               <span class="field-label">1. Session type</span>
-              <div class="chips-grid-2" id="sessionTypeGroup">
-                <button type="button" class="chip is-selected" aria-pressed="true" data-session="First session (60 min)">First session · 60 min</button>
-                <button type="button" class="chip" aria-pressed="false" data-session="Follow-up (50 min)">Follow-up · 50 min</button>
-                <button type="button" class="chip" aria-pressed="false" data-session="Couples session (60 min)">Couples · 60 min</button>
-                <button type="button" class="chip" aria-pressed="false" data-session="Meet by phone (15 min, free)">Meet by phone · 15 min</button>
+              <div class="chip-grid-3" id="typeChips" style="grid-template-columns:1fr 1fr;">
+                <button type="button" class="chip selected" data-val="First session · 60 min">First · 60 min</button>
+                <button type="button" class="chip" data-val="Follow-up · 50 min">Follow-up · 50 min</button>
+                <button type="button" class="chip" data-val="Couples · 60 min">Couples · 60 min</button>
+                <button type="button" class="chip" data-val="Meet your practitioner · 15 min">Meet · 15 min phone</button>
               </div>
             </div>
 
-            <div>
+            <div class="field-group">
               <span class="field-label">2. How you attend</span>
-              <div class="chips-grid-3" id="attendGroup">
-                <button type="button" class="chip is-selected" aria-pressed="true" data-attend="In the room">In the room</button>
-                <button type="button" class="chip" aria-pressed="false" data-attend="Video">Video</button>
-                <button type="button" class="chip" aria-pressed="false" data-attend="Phone">Phone</button>
+              <div class="attend-grid" id="attendChips">
+                <button type="button" class="chip selected" data-val="In the room">In the room</button>
+                <button type="button" class="chip" data-val="Video">Video</button>
+                <button type="button" class="chip" data-val="Phone">Phone</button>
               </div>
-              <p id="attendNote" style="margin: 8px 0 0; font-size: 14px;">Quiet room with step-free access; arrive five minutes early.</p>
             </div>
 
-            <div>
+            <div class="field-group">
               <span class="field-label">3. Practitioner</span>
-              <div class="chips-grid-3" id="pracGroup">
-                <button type="button" class="chip is-selected" aria-pressed="true" data-prac="tessa">Dr T. Hargrave</button>
-                <button type="button" class="chip" aria-pressed="false" data-prac="callum">Callum Reid</button>
-                <button type="button" class="chip" aria-pressed="false" data-prac="nadia">Nadia Okafor</button>
-              </div>
-            </div>
-
-            <div>
-              <span class="field-label">4. Day and time</span>
-              <div class="day-strip" id="dayStrip" style="margin-bottom: 10px;"></div>
-              <div class="chips-grid-3" id="timeStrip"></div>
-            </div>
-          </div>
-
-          <div class="fold-seam" aria-hidden="true"></div>
-
-          <form class="fold-panel" id="bookingForm" novalidate>
-            <div id="formFieldsWrap" style="display: flex; flex-direction: column; gap: 16px;">
-              <div>
-                <label class="field-label" for="clientName">Your name</label>
-                <input class="text-input" id="clientName" type="text" autocomplete="name" placeholder="Name you prefer us to use">
-                <p class="error-msg" id="nameError" hidden>Please enter your name to hold this time.</p>
-              </div>
-
-              <div>
-                <label class="field-label" for="clientEmail">Email for your confirmation</label>
-                <input class="text-input" id="clientEmail" type="email" autocomplete="email" placeholder="you@example.com">
-                <p class="error-msg" id="emailError" hidden>Enter an email address to send your confirmation.</p>
-              </div>
-
-              <div>
-                <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                  <label class="field-label" for="reasonText">What brings you in (optional)</label>
-                  <span style="font-size: 14px; font-weight: 600;" id="charCount">0 / 240</span>
-                </div>
-                <textarea class="textarea-input" id="reasonText" rows="3" maxlength="240" placeholder="A sentence is plenty. You can tell us the rest in the room."></textarea>
-              </div>
-
-              <label class="check-row">
-                <input type="checkbox" id="someoneElseChk">
-                <span>Booking for someone else</span>
-              </label>
-
-              <div class="sub-reveal" id="ageBandWrap" hidden>
-                <span class="field-label" style="font-size: 14px;">Age band</span>
-                <div class="chips-grid-3" id="ageBandGroup">
-                  <button type="button" class="chip" aria-pressed="false" data-age="Under 12">Under 12</button>
-                  <button type="button" class="chip" aria-pressed="false" data-age="12 to 15">12 to 15</button>
-                  <button type="button" class="chip" aria-pressed="false" data-age="16 to 17">16 to 17</button>
-                </div>
-              </div>
-
-              <label class="check-row">
-                <input type="checkbox" id="mhtpChk">
-                <span>I have a GP Mental Health Treatment Plan</span>
-              </label>
-
-              <div class="sub-reveal" id="mhtpDateWrap" hidden>
-                <label class="field-label" for="mhtpDate" style="font-size: 14px;">Plan issue date (optional)</label>
-                <input class="text-input" id="mhtpDate" type="text" placeholder="DD / MM / YYYY">
-              </div>
-
-              <label class="check-row">
-                <input type="checkbox" id="consentContactChk">
-                <span>You may contact me about this booking</span>
-              </label>
-
-              <label class="check-row">
-                <input type="checkbox" id="consentReminderChk">
-                <span>Send a reminder 24 hours before</span>
-              </label>
-
-              <div class="reminder-bubble-wrap">
-                <div class="reminder-bubble" id="reminderBubble" aria-live="polite">
-                  Merrowby Counselling: your session with Dr Tessa Hargrave is Tue at 10:00 am.
-                </div>
-                <button type="button" class="toggle-btn" id="discreetToggle" role="switch" aria-checked="false">
-                  <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
-                  <span>Keep my reminders discreet</span>
+              <div class="prac-picker" id="pracPicker">
+                <button type="button" class="prac-pick-btn selected" data-prac="Dr Tessa Callaghan" data-days="Mon,Tue,Thu">
+                  <span>Dr Tessa Callaghan</span><span>Clinical Psychologist</span>
+                </button>
+                <button type="button" class="prac-pick-btn" data-prac="Samuel Okafor" data-days="Tue,Wed,Fri">
+                  <span>Samuel Okafor</span><span>Registered Counsellor</span>
+                </button>
+                <button type="button" class="prac-pick-btn" data-prac="Claire Hendry" data-days="Mon,Wed,Thu,Fri">
+                  <span>Claire Hendry</span><span>Psychologist</span>
                 </button>
               </div>
-
-              <button type="submit" class="btn btn-on-light">Hold this time</button>
             </div>
 
-            <div id="confirmationWrap" hidden>
-              <h3 style="margin: 0 0 12px; font-size: 28px;">Time held</h3>
-              <p style="margin: 0 0 16px;">Nothing is charged today. 48 hours' notice to reschedule or cancel.</p>
-              <div class="confirm-grid">
-                <div class="confirm-box">
-                  <strong style="display: block; margin-bottom: 8px;">Email confirmation</strong>
-                  <p id="confirmEmailBody" style="margin: 0; font-size: 14px;"></p>
-                </div>
-                <div class="confirm-box">
-                  <strong style="display: block; margin-bottom: 8px;">24-hour text reminder</strong>
-                  <p id="confirmSmsBody" style="margin: 0; font-size: 14px;"></p>
+            <div class="field-group" style="margin-bottom:12px;">
+              <span class="field-label">4. Day and time</span>
+              <div class="date-strip" id="dateStrip">
+                <button type="button" class="day-chip" data-day="Mon">Mon</button>
+                <button type="button" class="day-chip selected" data-day="Tue">Tue</button>
+                <button type="button" class="day-chip unavailable" data-day="Wed" disabled>Wed</button>
+                <button type="button" class="day-chip" data-day="Thu">Thu</button>
+                <button type="button" class="day-chip unavailable" data-day="Fri" disabled>Fri</button>
+              </div>
+              <div class="chip-grid-3" id="timeStrip">
+                <button type="button" class="chip selected" data-time="10:00">10:00</button>
+                <button type="button" class="chip" data-time="11:30">11:30</button>
+                <button type="button" class="chip" data-time="14:30">14:30</button>
+              </div>
+              <p id="holdCountdown" style="font-size:15px;font-weight:700;margin:12px 0 4px;">Holding Tue 10:00 for 09:59 · Fees on request</p>
+              <button type="button" class="prac-link" id="openSignInBtn" style="margin-top:8px;">Returning client? Sign in with email + 6-digit code</button>
+            </div>
+          </div>
+
+          <div class="fold-panel right">
+            <form id="bookingForm" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="clientName">Your name</label>
+                <input class="input-control" id="clientName" type="text" placeholder="Full name" required />
+                <div class="error-text" id="errName" hidden>Please enter your name.</div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="clientEmail">Email for confirmation</label>
+                <input class="input-control" id="clientEmail" type="email" placeholder="you@example.com" required />
+                <div class="error-text" id="errEmail" hidden>Please enter a valid email address.</div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="clientPhone">Mobile for reminders</label>
+                <input class="input-control" id="clientPhone" type="tel" placeholder="Mobile number" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="clientReason">What brings you (optional)</label>
+                <textarea class="input-control" id="clientReason" rows="2" maxlength="240" placeholder="A sentence is plenty. You can tell us the rest in the room."></textarea>
+                <div style="font-size:13px;margin-top:4px;"><span id="reasonCount">0</span> / 240 · A sentence is plenty. You can tell us the rest in the room.</div>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="forSomeoneElse" />
+                <span>I am booking for someone else (parent or carer)</span>
+              </label>
+              <div id="ageBandWrap" class="field-group" hidden>
+                <span class="field-label">Age band</span>
+                <div class="chip-grid-3" id="ageChips">
+                  <button type="button" class="chip" data-age="Under 12">Under 12</button>
+                  <button type="button" class="chip" data-age="12 to 15">12 to 15</button>
+                  <button type="button" class="chip" data-age="16 to 17">16 to 17</button>
                 </div>
               </div>
-              <button type="button" class="btn btn-on-light" id="editBookingBtn" style="margin-top: 20px;">Change details</button>
+
+              <label class="check-row">
+                <input type="checkbox" id="hasMhtp" />
+                <span>I have a GP Mental Health Treatment Plan</span>
+              </label>
+              <div id="mhtpWrap" class="field-group" hidden>
+                <label class="field-label" for="mhtpDate">Plan issue date</label>
+                <input class="input-control" id="mhtpDate" type="text" placeholder="DD / MM / YYYY" />
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="consentContact" />
+                <span>I agree to Merrowby Counselling contacting me about this booking.</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="consentReminder" />
+                <span>Send me a reminder 24 hours before my session.</span>
+              </label>
+              <div class="error-text" id="errConsent" hidden>Please tick the contact consent box to continue.</div>
+
+              <div class="bubble-wrap">
+                <div class="msg-bubble" id="reminderBubble" aria-live="polite">
+                  Merrowby Counselling: your session with Dr Tessa Callaghan is tomorrow at 10:00.
+                </div>
+                <div class="toggle-row">
+                  <button type="button" class="switch-btn" id="discreetToggle" role="switch" aria-checked="false" aria-labelledby="discreetLabel">
+                    <span class="switch-knob"></span>
+                  </button>
+                  <span id="discreetLabel" style="font-weight:700;font-size:15px;">Keep my reminders discreet</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-on-light" style="width:100%;">Confirm booking</button>
+            </form>
+
+            <div id="confirmView" hidden>
+              <h3 style="font-size:28px;margin-bottom:8px;">Time held for you</h3>
+              <p style="margin:0 0 12px;">Changes or cancellations need 48 hours’ notice. Fees on request.</p>
+              <div class="confirm-grid">
+                <div class="confirm-pane">
+                  <strong>Confirmation email</strong>
+                  <p id="confirmEmailBody" style="font-size:15px;margin:8px 0 0;"></p>
+                </div>
+                <div class="confirm-pane">
+                  <strong>24-hour reminder text</strong>
+                  <p id="confirmSmsBody" style="font-size:15px;margin:8px 0 0;"></p>
+                </div>
+              </div>
+              <button type="button" class="btn-on-light" id="resetBookingBtn" style="margin-top:16px;">Book another time</button>
             </div>
-          </form>
+          </div>
+        </div>
+
+        <!-- Returning client sign-in panel -->
+        <div class="folded-card offset-box on-light" id="signInPanel" hidden style="margin-top:32px;grid-template-columns:1fr;">
+          <div class="fold-panel">
+            <h3 style="font-size:24px;margin-bottom:8px;">Returning client sign-in</h3>
+            <p style="margin:0 0 16px;">Enter your email and the six-digit code we send you. Sessions time out after 10 minutes of inactivity.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <input class="input-control" style="max-width:280px;" type="email" placeholder="you@example.com" aria-label="Returning client email" />
+              <input class="input-control" style="max-width:160px;" type="text" maxlength="6" placeholder="6-digit code" aria-label="Six digit code" />
+              <button type="button" class="btn-on-light" data-view-target="portal">Sign in to portal</button>
+              <button type="button" class="chip" id="closeSignInBtn">Close</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. FAQ & PRIVACY -->
-    <section id="faq" class="section-faq">
+    <section id="faq" class="section-faq on-light">
       <div class="container">
-        <div class="faq-layout">
-          <div class="faq-heading-col">
-            <h2 class="section-title">Questions and privacy</h2>
+        <div class="faq-col">
+          <h2 class="section-title">Questions &amp; privacy</h2>
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Do I need a referral or GP Mental Health Treatment Plan?</span><span>−</span>
+            </button>
+            <div class="faq-panel">No referral is needed to book. With a GP Mental Health Treatment Plan, Medicare rebates may apply to psychology sessions.</div>
           </div>
-          <div class="faq-list-col">
-            <div class="faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="true">
-                <span>Do I need a referral or Mental Health Treatment Plan?</span>
-                <span aria-hidden="true">−</span>
-              </button>
-              <p class="faq-answer">No. You can book directly without a referral. If you have a GP Mental Health Treatment Plan, tick the box when booking and bring it along.</p>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>What happens if I need to cancel or move a session?</span>
-                <span aria-hidden="true">+</span>
-              </button>
-              <p class="faq-answer" hidden>Please give 48 hours' notice so we can offer the time to someone else.</p>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>How does the free 15-minute phone call work?</span>
-                <span aria-hidden="true">+</span>
-              </button>
-              <p class="faq-answer" hidden>Pick a practitioner and a 15-minute slot above. They call you at that time to answer questions before you decide.</p>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>How are my notes and contact details kept private?</span>
-                <span aria-hidden="true">+</span>
-              </button>
-              <p class="faq-answer" hidden>We collect only what is needed to hold your time and contact you. You can read the full <a href="#privacy-view" data-view-link="privacy" style="color: inherit; font-weight: 600;">privacy page</a>.</p>
-            </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What is your cancellation policy?</span><span>+</span>
+            </button>
+            <div class="faq-panel">Please give 48 hours’ notice if you need to move or cancel an appointment so another person can use the room.</div>
           </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I book for my teenager without them on the call?</span><span>+</span>
+            </button>
+            <div class="faq-panel">Yes. Tick “I am booking for someone else” on the booking card and choose the age band (under 12, 12 to 15, or 16 to 17).</div>
+          </div>
+          <div id="privacy" class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How are my intake details and reminders kept private?</span><span>+</span>
+            </button>
+            <div class="faq-panel">We collect only the details needed to confirm your appointment and contact you. You can turn on discreet reminders so messages read only “Appointment reminder”.</div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- PRIVACY VIEW -->
-  <section id="privacyView" class="view-panel" hidden>
-    <div class="container">
-      <div class="view-card">
-        <h1 style="margin: 0 0 16px; font-size: 40px;">Privacy at Merrowby Counselling</h1>
-        <p>We ask only for your name, an email address, and any optional note you choose to share before your first session.</p>
-        <p>Session notes are kept confidentially by your practitioner in accordance with Australian privacy principles and are never shared without your consent, except where required by law if there is an immediate risk to life.</p>
-        <p>You can choose discreet appointment reminders that show only “Appointment reminder” without the practice or practitioner name.</p>
-        <button type="button" class="btn btn-on-light" data-view-link="home">Back to booking</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- RETURNING CLIENT SIGN-IN VIEW -->
-  <section id="returningView" class="view-panel" hidden>
-    <div class="container">
-      <div class="view-card">
-        <h1 style="margin: 0 0 12px; font-size: 40px;">Returning client sign-in</h1>
-        <p style="margin: 0 0 20px;">Enter your email and the 6-digit code sent to you. Session times out after <strong id="idleTimer">10:00</strong> of inactivity.</p>
-        <div style="display: flex; flex-direction: column; gap: 14px;">
-          <div>
-            <label class="field-label" for="retEmail">Email address</label>
-            <input class="text-input" id="retEmail" type="email" placeholder="you@example.com">
+  <!-- VIEW 2: POTENTIAL FRAME B — CLIENT PORTAL -->
+  <section id="view-portal" class="view-section">
+    <div class="portal-shell">
+      <aside class="portal-rail on-indigo">
+        <nav class="portal-nav" aria-label="Portal navigation">
+          <button type="button" class="portal-link active">Your next booking</button>
+          <button type="button" class="portal-link">Past sessions</button>
+          <button type="button" class="portal-link">Forms</button>
+          <button type="button" class="portal-link">Reminders</button>
+          <button type="button" class="portal-link">Privacy</button>
+        </nav>
+        <img src="images/counselling-waiting.jpg" alt="A quiet waiting area with a bench and a single coat hook" style="width:100%;height:240px;object-fit:cover;object-position:20% 70%;display:block;" />
+      </aside>
+      <div class="portal-main on-light">
+        <h2 class="section-title" style="margin-bottom:32px;">Your next booking</h2>
+        <div class="folded-card offset-box" style="margin:0 0 40px;">
+          <div class="fold-panel left">
+            <div class="display" style="font-size:64px;line-height:1;margin-bottom:16px;">Tue 10:00</div>
+            <p style="margin:0 0 8px;font-weight:700;">Dr Tessa Callaghan · Clinical Psychologist</p>
+            <p style="margin:0;">Follow-up · 50 min · In the room</p>
           </div>
-          <div>
-            <label class="field-label" for="retCode">6-digit code</label>
-            <input class="text-input" id="retCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000">
+          <div class="fold-panel right">
+            <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+              <button type="button" class="btn-on-light" id="portalMoveBtn">Move</button>
+              <button type="button" class="chip" id="portalCancelBtn">Cancel</button>
+            </div>
+            <p style="margin:0 0 8px;">Changes or cancellations need 48 hours’ notice.</p>
+            <p style="margin:0;font-size:15px;">Signed in · 10-minute idle time-out active.</p>
           </div>
-          <p id="retStatus" style="margin: 0; font-weight: 600;" hidden></p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-on-light" id="retSubmit">Sign in</button>
-            <button type="button" class="btn btn-on-indigo" style="border-color: var(--lh-indigo);" data-view-link="home">Back to booking</button>
-          </div>
+        </div>
+        <div style="background:var(--lilac-soft);color:var(--indigo);padding:28px 32px;">
+          <h3 style="font-size:28px;margin-bottom:12px;">Past sessions</h3>
+          <p style="margin:0 0 8px;">14 November · 50 min · In the room</p>
+          <p style="margin:0 0 16px;">31 October · 60 min · In the room</p>
+          <p style="margin:0;font-weight:700;">Forms to complete: None outstanding</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. CRISIS PANEL & FOOTER -->
-  <footer class="indigo-field section-footer">
+  <!-- VIEW 3: POTENTIAL FRAME A — THE QUIET ROOM -->
+  <section id="view-quiet" class="view-section plaster on-indigo" style="background:var(--indigo);color:var(--lilac-light);">
     <div class="container">
-      <div class="crisis-panel" role="region" aria-label="Crisis support">
-        <p>This practice is not an emergency or crisis service. If life is in danger, call Triple Zero (000). For crisis support at any hour, call Lifeline on 13 11 14, available 24/7.</p>
+      <div class="quiet-state quiet-grid-1">
+        <div>
+          <h2 class="display" style="font-size:96px;line-height:96px;letter-spacing:-0.02em;">A quiet room,<br/>and a time<br/>that is yours.</h2>
+        </div>
+        <img class="quiet-slit" src="images/counselling-detail.jpg" alt="A ceramic jug and a glass of water on a low round table" />
+      </div>
+      <div class="quiet-state">
+        <h2 class="display" style="font-size:80px;line-height:84px;letter-spacing:-0.02em;margin-bottom:24px;">A quiet room,</h2>
+        <div class="hero-photo-wrap" style="border:2px solid var(--violet);">
+          <img src="images/counselling-hero.jpg" alt="One empty armchair in a quiet room with window light on the wall" />
+        </div>
+        <p class="display" style="font-size:56px;margin-top:24px;">and a time that is yours.</p>
+      </div>
+      <div class="quiet-state" style="border-bottom:0;">
+        <div class="hero-photo-wrap">
+          <img src="images/counselling-hero.jpg" alt="One empty armchair in a quiet room with window light on the wall" />
+        </div>
+        <div class="openings-card offset-box on-light">
+          <p class="openings-label">Next openings, with the practitioner you pick next</p>
+          <button type="button" class="btn-on-light" data-switch-view="site">See the next openings</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="section-footer plaster on-indigo">
+    <div class="container">
+      <div class="crisis-panel" role="note" aria-label="Crisis support">
+        This practice is not an emergency or crisis service. If life is in danger, call Triple Zero (000). For crisis support at any hour, call Lifeline on 13 11 14, available 24/7.
       </div>
       <div class="footer-row">
-        <span class="wordmark">Merrowby Counselling · Australia</span>
+        <div>
+          <div class="wordmark" style="margin-bottom:6px;">Merrowby Counselling</div>
+          <div style="font-size:15px;color:var(--lilac-soft);">Australia · In the room, by video or by phone</div>
+        </div>
         <div class="footer-links">
-          <a href="#first-session" class="nav-link" data-view-link="home">First session</a>
-          <a href="#practitioners" class="nav-link" data-view-link="home">Practitioners</a>
-          <a href="#fees" class="nav-link" data-view-link="home">Fees</a>
-          <a href="#book" class="nav-link" data-view-link="home">Book</a>
-          <a href="#faq" class="nav-link" data-view-link="home">FAQ</a>
-          <a href="#privacy-view" class="nav-link" data-view-link="privacy">Privacy</a>
+          <a href="#first-session" data-switch-view="site">First session</a>
+          <a href="#practitioners" data-switch-view="site">Practitioners</a>
+          <a href="#fees" data-switch-view="site">Fees</a>
+          <a href="#book" data-switch-view="site">Book</a>
+          <a href="#privacy" data-switch-view="site">Privacy</a>
         </div>
       </div>
-      <p class="footer-closing">The look and the features can all change to suit you.</p>
+      <p style="margin:24px 0 0;font-size:15px;color:var(--lilac-soft);">The look and the features can all change to suit you.</p>
     </div>
   </footer>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const themeToggle = document.getElementById("themeToggle");
-      const iconSun = document.getElementById("iconSun");
-      const iconMoon = document.getElementById("iconMoon");
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      let currentTheme = prefersDark ? "dark" : "light";
-      const applyTheme = (t) => {
-        currentTheme = t;
-        root.setAttribute("data-theme", t);
-        iconSun.hidden = t === "dark";
-        iconMoon.hidden = t !== "dark";
-      };
-      applyTheme(currentTheme);
-      themeToggle.addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
+      const themeBtn = document.getElementById('themeToggle');
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+      });
 
       // Quick exit
-      document.getElementById("quickExitBtn").addEventListener("click", () => {
-        window.location.replace("https://www.bom.gov.au/");
+      document.getElementById('quickExitBtn').addEventListener('click', () => {
+        window.location.replace('about:blank');
       });
 
       // In-page view switcher
-      const mainHome = document.getElementById("mainHome");
-      const privacyView = document.getElementById("privacyView");
-      const returningView = document.getElementById("returningView");
-      const showView = (view) => {
-        mainHome.hidden = view !== "home";
-        privacyView.hidden = view !== "privacy";
-        returningView.hidden = view !== "returning";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-      document.querySelectorAll("[data-view-link]").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          const targetView = el.getAttribute("data-view-link");
-          if (targetView !== "home") {
-            e.preventDefault();
-            showView(targetView);
-          } else if (mainHome.hidden) {
-            showView("home");
-          }
+      function showView(name) {
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById('view-' + name);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('.nav-view-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-view-target') === name);
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('[data-view-target]').forEach(btn => {
+        btn.addEventListener('click', () => showView(btn.getAttribute('data-view-target')));
+      });
+      document.querySelectorAll('[data-switch-view="site"]').forEach(el => {
+        el.addEventListener('click', () => showView('site'));
       });
 
-      // Practitioner schedules
-      const PRACS = {
-        tessa: { name: "Dr Tessa Hargrave", days: ["Mon", "Tue", "Thu"], times: ["10:00 am", "11:30 am", "2:30 pm"] },
-        callum: { name: "Callum Reid", days: ["Tue", "Wed", "Fri"], times: ["9:30 am", "1:00 pm", "4:00 pm"] },
-        nadia: { name: "Nadia Okafor", days: ["Mon", "Wed", "Thu"], times: ["11:00 am", "2:00 pm", "5:00 pm"] },
-      };
-      const ALL_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-
-      let state = {
-        session: "First session (60 min)",
-        attend: "In the room",
-        prac: "tessa",
-        day: "Tue",
-        time: "10:00 am",
+      // Booking state
+      const state = {
+        type: 'First session · 60 min',
+        attend: 'In the room',
+        prac: 'Dr Tessa Callaghan',
+        days: ['Mon', 'Tue', 'Thu'],
+        day: 'Tue',
+        time: '10:00',
         discreet: false,
+        secondsLeft: 599
       };
 
-      const dayStrip = document.getElementById("dayStrip");
-      const timeStrip = document.getElementById("timeStrip");
-      const reminderBubble = document.getElementById("reminderBubble");
-
-      const fullReminderText = () =>
-        `Merrowby Counselling: your session with ${PRACS[state.prac].name} is ${state.day} at ${state.time}.`;
-
-      let animTimer = null;
-      const updateBubbleText = (animate) => {
-        const targetText = state.discreet ? "Appointment reminder" : fullReminderText();
-        reminderBubble.classList.toggle("is-discreet", state.discreet);
-        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!animate || reduced) {
-          reminderBubble.textContent = targetText;
-          return;
-        }
-        if (animTimer) clearInterval(animTimer);
-        const chars = targetText.split("");
-        let step = 0;
-        animTimer = setInterval(() => {
-          step++;
-          reminderBubble.textContent = chars
-            .map((ch, idx) => (idx < step ? ch : (ch === " " ? " " : "·")))
-            .join("");
-          if (step >= chars.length) {
-            clearInterval(animTimer);
-            reminderBubble.textContent = targetText;
-          }
-        }, 20);
-      };
-
-      const renderSchedule = () => {
-        const p = PRACS[state.prac];
-        if (!p.days.includes(state.day)) state.day = p.days[0];
-        if (!p.times.includes(state.time)) state.time = p.times[0];
-
-        dayStrip.innerHTML = "";
-        ALL_DAYS.forEach((d) => {
-          const works = p.days.includes(d);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (d === state.day ? " is-selected" : "") + (!works ? " is-unavailable" : "");
-          btn.textContent = d;
-          btn.disabled = !works;
-          btn.setAttribute("aria-pressed", d === state.day ? "true" : "false");
-          if (works) {
-            btn.addEventListener("click", () => {
-              state.day = d;
-              renderSchedule();
-              updateBubbleText(false);
-            });
-          }
-          dayStrip.appendChild(btn);
-        });
-
-        timeStrip.innerHTML = "";
-        p.times.forEach((t) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (t === state.time ? " is-selected" : "");
-          btn.textContent = t;
-          btn.setAttribute("aria-pressed", t === state.time ? "true" : "false");
-          btn.addEventListener("click", () => {
-            state.time = t;
-            renderSchedule();
-            updateBubbleText(false);
-          });
-          timeStrip.appendChild(btn);
-        });
-      };
-
-      renderSchedule();
-
-      // Wire Hero Openings chips
-      document.querySelectorAll("#heroOpeningChips .chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          document.querySelectorAll("#heroOpeningChips .chip").forEach((c) => {
-            c.classList.remove("is-selected");
-            c.setAttribute("aria-pressed", "false");
-          });
-          chip.classList.add("is-selected");
-          chip.setAttribute("aria-pressed", "true");
-          state.prac = chip.dataset.prac;
-          state.day = chip.dataset.day;
-          state.time = chip.dataset.time;
-          document.querySelectorAll("#pracGroup .chip").forEach((pBtn) => {
-            const match = pBtn.dataset.prac === state.prac;
-            pBtn.classList.toggle("is-selected", match);
-            pBtn.setAttribute("aria-pressed", match ? "true" : "false");
-          });
-          renderSchedule();
-          updateBubbleText(false);
-          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      // Wire Session type, Attend, Practitioner, Age band
-      const wireGroup = (selector, key, onChange) => {
-        document.querySelectorAll(selector + " .chip").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll(selector + " .chip").forEach((b) => {
-              b.classList.remove("is-selected");
-              b.setAttribute("aria-pressed", "false");
-            });
-            btn.classList.add("is-selected");
-            btn.setAttribute("aria-pressed", "true");
-            state[key] = btn.dataset[key];
-            if (onChange) onChange(state[key]);
-          });
-        });
-      };
-
-      wireGroup("#sessionTypeGroup", "session");
-      wireGroup("#attendGroup", "attend", (val) => {
-        const note = document.getElementById("attendNote");
-        if (val === "In the room") note.textContent = "Quiet room with step-free access; arrive five minutes early.";
-        else if (val === "Video") note.textContent = "A private video link arrives in your confirmation email.";
-        else note.textContent = "Your practitioner calls your nominated number at the session time.";
-      });
-      wireGroup("#pracGroup", "prac", () => {
-        renderSchedule();
-        updateBubbleText(false);
-      });
-      wireGroup("#ageBandGroup", "age");
-
-      document.querySelectorAll(".prac-phone-cta").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.prac = btn.dataset.prac;
-          state.session = "Meet by phone (15 min, free)";
-          state.attend = "Phone";
-          document.querySelectorAll("#pracGroup .chip").forEach((b) => {
-            const m = b.dataset.prac === state.prac;
-            b.classList.toggle("is-selected", m);
-            b.setAttribute("aria-pressed", m ? "true" : "false");
-          });
-          renderSchedule();
-          updateBubbleText(false);
-          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      // Discreet toggle
-      const discreetToggle = document.getElementById("discreetToggle");
-      discreetToggle.addEventListener("click", () => {
-        state.discreet = !state.discreet;
-        discreetToggle.setAttribute("aria-checked", state.discreet ? "true" : "false");
-        updateBubbleText(true);
-      });
-
-      // Form toggles & char count
-      const reasonText = document.getElementById("reasonText");
-      const charCount = document.getElementById("charCount");
-      reasonText.addEventListener("input", () => {
-        charCount.textContent = `${reasonText.value.length} / 240`;
-      });
-
-      document.getElementById("someoneElseChk").addEventListener("change", (e) => {
-        document.getElementById("ageBandWrap").hidden = !e.target.checked;
-      });
-      document.getElementById("mhtpChk").addEventListener("change", (e) => {
-        document.getElementById("mhtpDateWrap").hidden = !e.target.checked;
-      });
-
-      // 10-minute slot hold countdown
-      let holdSeconds = 600;
-      const holdEl = document.getElementById("holdCountdown");
+      const holdEl = document.getElementById('holdCountdown');
+      function updateHoldText() {
+        const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
+        const s = String(state.secondsLeft % 60).padStart(2, '0');
+        holdEl.textContent = `Holding ${state.day} ${state.time} for ${m}:${s} · Fees on request`;
+      }
       setInterval(() => {
-        if (holdSeconds > 0) holdSeconds--;
-        const m = String(Math.floor(holdSeconds / 60)).padStart(2, "0");
-        const s = String(holdSeconds % 60).padStart(2, "0");
-        holdEl.textContent = `Time held for ${m}:${s}`;
+        if (state.secondsLeft > 0) {
+          state.secondsLeft -= 1;
+          updateHoldText();
+        }
       }, 1000);
 
-      // Form submit & confirmation
-      document.getElementById("bookingForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nameEl = document.getElementById("clientName");
-        const emailEl = document.getElementById("clientEmail");
-        const nameErr = document.getElementById("nameError");
-        const emailErr = document.getElementById("emailError");
-        let ok = true;
-        if (!nameEl.value.trim()) {
-          nameErr.hidden = false;
-          nameEl.classList.add("input-error");
-          ok = false;
-        } else {
-          nameErr.hidden = true;
-          nameEl.classList.remove("input-error");
+      // Discreet reminder scramble-fade over 600ms
+      const bubble = document.getElementById('reminderBubble');
+      const toggle = document.getElementById('discreetToggle');
+      function getFullReminder() {
+        return `Merrowby Counselling: your session with ${state.prac} is tomorrow at ${state.time}.`;
+      }
+      function setBubbleText(isDiscreet, animate) {
+        const nextText = isDiscreet ? 'Appointment reminder' : getFullReminder();
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!animate || reduced) {
+          bubble.textContent = nextText;
+          bubble.classList.toggle('discreet', isDiscreet);
+          return;
         }
-        if (!emailEl.value.includes("@")) {
-          emailErr.hidden = false;
-          emailEl.classList.add("input-error");
-          ok = false;
-        } else {
-          emailErr.hidden = true;
-          emailEl.classList.remove("input-error");
-        }
-        if (!ok) return;
+        bubble.classList.toggle('discreet', isDiscreet);
+        const chars = bubble.textContent.split('');
+        bubble.innerHTML = chars.map((ch, i) =>
+          `<span style="display:inline-block;transition:opacity 240ms ease ${Math.min(i * 10, 320)}ms;opacity:1;">${ch === ' ' ? '&nbsp;' : ch}</span>`
+        ).join('');
+        requestAnimationFrame(() => {
+          bubble.querySelectorAll('span').forEach(sp => { sp.style.opacity = '0'; });
+        });
+        setTimeout(() => {
+          bubble.style.opacity = '0';
+          bubble.textContent = nextText;
+          requestAnimationFrame(() => {
+            bubble.style.transition = 'opacity 280ms ease-out';
+            bubble.style.opacity = '1';
+          });
+        }, 340);
+      }
 
-        document.getElementById("confirmEmailBody").textContent =
-          `Held for ${nameEl.value.trim()} (${emailEl.value.trim()}): ${state.session}, ${state.attend}, with ${PRACS[state.prac].name} on ${state.day} at ${state.time}. Fees confirmed in writing before your first appointment.`;
-        document.getElementById("confirmSmsBody").textContent =
-          state.discreet ? "Appointment reminder" : fullReminderText();
-        document.getElementById("formFieldsWrap").hidden = true;
-        document.getElementById("confirmationWrap").hidden = false;
+      toggle.addEventListener('click', () => {
+        state.discreet = !state.discreet;
+        toggle.setAttribute('aria-checked', String(state.discreet));
+        setBubbleText(state.discreet, true);
       });
 
-      document.getElementById("editBookingBtn").addEventListener("click", () => {
-        document.getElementById("confirmationWrap").hidden = true;
-        document.getElementById("formFieldsWrap").hidden = false;
+      // Chip helpers
+      function bindChipGroup(containerId, key, cb) {
+        const wrap = document.getElementById(containerId);
+        wrap.addEventListener('click', e => {
+          const btn = e.target.closest('button');
+          if (!btn || btn.disabled) return;
+          wrap.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state[key] = btn.getAttribute('data-val') || btn.getAttribute('data-time') || btn.getAttribute('data-day');
+          if (cb) cb(btn);
+        });
+      }
+
+      bindChipGroup('typeChips', 'type');
+      bindChipGroup('attendChips', 'attend');
+      bindChipGroup('timeStrip', 'time', () => {
+        state.secondsLeft = 600;
+        updateHoldText();
+        if (!state.discreet) setBubbleText(false, false);
+      });
+      bindChipGroup('dateStrip', 'day', () => {
+        state.secondsLeft = 600;
+        updateHoldText();
+      });
+
+      // Practitioner picker redraws date strip
+      const pracPicker = document.getElementById('pracPicker');
+      const dateStrip = document.getElementById('dateStrip');
+      function selectPractitioner(pracName) {
+        pracPicker.querySelectorAll('.prac-pick-btn').forEach(btn => {
+          const match = btn.getAttribute('data-prac') === pracName;
+          btn.classList.toggle('selected', match);
+          if (match) {
+            state.prac = pracName;
+            state.days = btn.getAttribute('data-days').split(',');
+          }
+        });
+        let firstAvail = null;
+        dateStrip.querySelectorAll('.day-chip').forEach(dayBtn => {
+          const d = dayBtn.getAttribute('data-day');
+          const avail = state.days.includes(d);
+          dayBtn.disabled = !avail;
+          dayBtn.classList.toggle('unavailable', !avail);
+          dayBtn.classList.remove('selected');
+          if (avail && !firstAvail) firstAvail = dayBtn;
+        });
+        if (firstAvail) {
+          firstAvail.classList.add('selected');
+          state.day = firstAvail.getAttribute('data-day');
+        }
+        updateHoldText();
+        if (!state.discreet) setBubbleText(false, false);
+      }
+
+      pracPicker.addEventListener('click', e => {
+        const btn = e.target.closest('.prac-pick-btn');
+        if (btn) selectPractitioner(btn.getAttribute('data-prac'));
+      });
+
+      // Hero chips scroll to booking & select
+      document.getElementById('heroChips').addEventListener('click', e => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        document.querySelectorAll('#heroChips .chip').forEach(c => c.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.day = btn.getAttribute('data-day');
+        state.time = btn.getAttribute('data-time');
+        updateHoldText();
+        if (!state.discreet) setBubbleText(false, false);
+        document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('[data-meet-prac]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectPractitioner(btn.getAttribute('data-meet-prac'));
+          document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Conditional intake fields
+      const reasonEl = document.getElementById('clientReason');
+      reasonEl.addEventListener('input', () => {
+        document.getElementById('reasonCount').textContent = String(reasonEl.value.length);
+      });
+      document.getElementById('forSomeoneElse').addEventListener('change', e => {
+        document.getElementById('ageBandWrap').hidden = !e.target.checked;
+      });
+      document.getElementById('hasMhtp').addEventListener('change', e => {
+        document.getElementById('mhtpWrap').hidden = !e.target.checked;
+      });
+      document.getElementById('ageChips').addEventListener('click', e => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        document.querySelectorAll('#ageChips .chip').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+      });
+
+      // Form validation & confirmation
+      const form = document.getElementById('bookingForm');
+      const confirmView = document.getElementById('confirmView');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('clientName');
+        const email = document.getElementById('clientEmail');
+        const consent = document.getElementById('consentContact');
+        const okName = name.value.trim().length > 0;
+        const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+        const okConsent = consent.checked;
+
+        document.getElementById('errName').hidden = okName;
+        name.classList.toggle('has-error', !okName);
+        document.getElementById('errEmail').hidden = okEmail;
+        email.classList.toggle('has-error', !okEmail);
+        document.getElementById('errConsent').hidden = okConsent;
+
+        if (!okName || !okEmail || !okConsent) return;
+
+        document.getElementById('confirmEmailBody').textContent =
+          `Hi ${name.value.trim()}, your ${state.type} with ${state.prac} (${state.attend}) is held for ${state.day} at ${state.time}. Fees on request. Please give 48 hours' notice for changes.`;
+        document.getElementById('confirmSmsBody').textContent =
+          state.discreet ? 'Appointment reminder' : getFullReminder();
+
+        form.hidden = true;
+        confirmView.hidden = false;
+      });
+
+      document.getElementById('resetBookingBtn').addEventListener('click', () => {
+        confirmView.hidden = true;
+        form.hidden = false;
+      });
+
+      // Returning client sign-in toggle
+      document.getElementById('openSignInBtn').addEventListener('click', () => {
+        document.getElementById('signInPanel').hidden = false;
+      });
+      document.getElementById('closeSignInBtn').addEventListener('click', () => {
+        document.getElementById('signInPanel').hidden = true;
       });
 
       // FAQ accordion
-      document.querySelectorAll(".faq-trigger").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const expanded = btn.getAttribute("aria-expanded") === "true";
-          btn.setAttribute("aria-expanded", expanded ? "false" : "true");
-          btn.lastElementChild.textContent = expanded ? "+" : "−";
-          btn.nextElementSibling.hidden = expanded;
+      document.querySelectorAll('.faq-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+          btn.lastElementChild.textContent = isOpen ? '−' : '+';
         });
-      });
-
-      // Returning client sign-in
-      document.getElementById("retSubmit").addEventListener("click", () => {
-        const em = document.getElementById("retEmail").value.trim();
-        const code = document.getElementById("retCode").value.trim();
-        const st = document.getElementById("retStatus");
-        st.hidden = false;
-        if (!em.includes("@") || code.length !== 6) {
-          st.textContent = "Enter your email and the 6-digit code to continue.";
-          return;
-        }
-        st.textContent = `Signed in as ${em}. Your next held time is shown on the booking card.`;
       });
     })();
   </script>

@@ -1,631 +1,516 @@
-// Wagtail Hollow Pet Lodge — Figma Plugin API payload
-// Palette: Tropical Punch (#FFE14D, #FF9F1C, #FF4F79, #B5179E, #5A189A) + #0A0A0A, #FFFFFF
-// Font: Inter only
+// Wagtail Hollow Pet Lodge (v2) — Figma Plugin API payload
+// Palette: Tropical Punch (#FFE14D, #FF9F1C, #FF4F79, #B5179E, #5A189A)
+// Text references: #0A0A0A and #FFFFFF only
+
+const hexToRgb = (hex) => {
+  const h = hex.replace('#', '');
+  return {
+    r: parseInt(h.slice(0, 2), 16) / 255,
+    g: parseInt(h.slice(2, 4), 16) / 255,
+    b: parseInt(h.slice(4, 6), 16) / 255,
+  };
+};
+
+const solid = (hex) => [{ type: 'SOLID', color: hexToRgb(hex) }];
 
 const C = {
-  violet: { r: 90 / 255, g: 24 / 255, b: 154 / 255 },   // #5A189A
-  yellow: { r: 255 / 255, g: 225 / 255, b: 77 / 255 },  // #FFE14D
-  orange: { r: 255 / 255, g: 159 / 255, b: 28 / 255 },  // #FF9F1C
-  pink:   { r: 255 / 255, g: 79 / 255, b: 121 / 255 },  // #FF4F79
-  magenta:{ r: 181 / 255, g: 23 / 255, b: 158 / 255 },  // #B5179E
-  ink:    { r: 10 / 255, g: 10 / 255, b: 10 / 255 },    // #0A0A0A
-  white:  { r: 1, g: 1, b: 1 }                          // #FFFFFF
+  yellow: '#FFE14D',
+  orange: '#FF9F1C',
+  pink: '#FF4F79',
+  magenta: '#B5179E',
+  violet: '#5A189A',
+  ink: '#0A0A0A',
+  white: '#FFFFFF',
 };
 
-function solid(color) {
-  return [{ type: "SOLID", color }];
-}
+const availableFonts = await figma.listAvailableFontsAsync();
+const hasFamily = (fam) => availableFonts.some((f) => f.fontName.family === fam);
 
-async function loadFonts() {
-  const styles = ["Regular", "Medium", "Semi Bold", "Bold", "Extra Bold"];
-  for (const style of styles) {
-    await figma.loadFontAsync({ family: "Inter", style });
+const pickFont = (preferred, fallbacks) => {
+  for (const fam of [preferred, ...fallbacks]) {
+    if (hasFamily(fam)) return fam;
   }
-}
+  return 'Inter';
+};
 
-function makeText(chars, size, weight, color, width, lineHeightPx) {
-  const t = figma.createText();
-  t.fontName = { family: "Inter", style: weight };
-  t.fontSize = size;
-  t.fills = solid(color);
-  t.characters = chars;
-  if (lineHeightPx) {
-    t.lineHeight = { value: lineHeightPx, unit: "PIXELS" };
+const DISPLAY_FAM = pickFont('Rethink Sans', ['Plus Jakarta Sans', 'DM Sans', 'Inter']);
+const BODY_FAM = pickFont('Mulish', ['DM Sans', 'Inter']);
+
+const pickStyle = (fam, wanted) => {
+  const styles = availableFonts.filter((f) => f.fontName.family === fam).map((f) => f.fontName.style);
+  for (const w of wanted) {
+    if (styles.includes(w)) return w;
   }
-  if (width) {
-    t.resize(width, 20);
-    t.textAutoResize = "HEIGHT";
-  } else {
-    t.textAutoResize = "WIDTH_AND_HEIGHT";
-  }
-  return t;
-}
+  return styles[0] || 'Regular';
+};
 
-function makeAutoFrame(name, dir, width, bgColor, padV = 0, padH = 0, gap = 0) {
-  const f = figma.createFrame();
-  f.name = name;
-  f.layoutMode = dir;
-  f.primaryAxisSizingMode = "AUTO";
-  f.counterAxisSizingMode = width ? "FIXED" : "AUTO";
-  if (width) f.resize(width, 100);
-  f.fills = bgColor ? solid(bgColor) : [];
-  f.paddingTop = padV;
-  f.paddingBottom = padV;
-  f.paddingLeft = padH;
-  f.paddingRight = padH;
-  f.itemSpacing = gap;
-  return f;
-}
+const F = {
+  display800: { family: DISPLAY_FAM, style: pickStyle(DISPLAY_FAM, ['ExtraBold', 'Extra Bold', 'Bold', 'Regular']) },
+  display700: { family: DISPLAY_FAM, style: pickStyle(DISPLAY_FAM, ['Bold', 'SemiBold', 'Regular']) },
+  body400: { family: BODY_FAM, style: pickStyle(BODY_FAM, ['Regular', 'Medium']) },
+  body700: { family: BODY_FAM, style: pickStyle(BODY_FAM, ['Bold', 'SemiBold', 'Regular']) },
+};
 
-function makeButton(label, bgColor = C.orange, textColor = C.ink, radius = 999, padV = 14, padH = 28) {
-  const b = makeAutoFrame("Btn/" + label, "HORIZONTAL", null, bgColor, padV, padH, 8);
-  b.cornerRadius = radius;
-  b.primaryAxisAlignItems = "CENTER";
-  b.counterAxisAlignItems = "CENTER";
-  b.appendChild(makeText(label, 16, "Bold", textColor));
-  return b;
-}
-
-function makeChip(label, selected = false) {
-  const bg = selected ? C.violet : C.white;
-  const fg = selected ? C.white : C.violet;
-  const c = makeAutoFrame("Chip/" + label, "HORIZONTAL", null, bg, 10, 18, 8);
-  c.cornerRadius = 999;
-  c.strokes = solid(C.violet);
-  c.strokeWeight = 2;
-  c.appendChild(makeText(label, 14, "Bold", fg));
-  return c;
-}
-
-function makeRule(width, height, color) {
-  const r = figma.createRectangle();
-  r.resize(width, height);
-  r.fills = solid(color);
-  return r;
-}
-
-function makeImageSlot(name, width, height, radius = 16, label = "") {
-  const f = figma.createFrame();
-  f.name = name;
-  f.resize(width, height);
-  f.fills = solid(C.violet);
-  f.strokes = solid(C.yellow);
-  f.strokeWeight = 2;
-  f.cornerRadius = radius;
-  if (label) {
-    const t = makeText(label, 14, "Semi Bold", C.yellow, width - 32);
-    t.x = 16;
-    t.y = height - 40;
-    f.appendChild(t);
-  }
-  return f;
-}
-
-await loadFonts();
+await figma.loadFontAsync(F.display800);
+await figma.loadFontAsync(F.display700);
+await figma.loadFontAsync(F.body400);
+await figma.loadFontAsync(F.body700);
 
 const page = figma.currentPage;
-page.name = "Wagtail Hollow Pet Lodge";
+page.name = 'Wagtail Hollow Pet Lodge (v2)';
+page.backgrounds = solid('#F5F5F5');
 
-const slotIds = {};
-const frameIds = {};
-
-// ============================================================
-// 1. DESKTOP - 1440
-// ============================================================
-const desktop = makeAutoFrame("Desktop - 1440", "VERTICAL", 1440, C.white, 0, 0, 0);
-desktop.x = 0;
-desktop.y = 0;
-frameIds.desktop = desktop.id;
-
-// Nav
-const nav = makeAutoFrame("Nav", "HORIZONTAL", 1440, C.violet, 20, 80, 24);
-nav.primaryAxisAlignItems = "SPACE_BETWEEN";
-nav.counterAxisAlignItems = "CENTER";
-nav.appendChild(makeText("Wagtail Hollow Pet Lodge", 20, "Extra Bold", C.white));
-
-const navLinks = makeAutoFrame("NavLinks", "HORIZONTAL", null, null, 0, 0, 24);
-navLinks.counterAxisAlignItems = "CENTER";
-for (const l of ["Stays", "A day here", "Boarding", "Book", "Stay updates", "Staff"]) {
-  navLinks.appendChild(makeText(l, 15, "Semi Bold", C.white));
-}
-const themeBtn = figma.createFrame();
-themeBtn.name = "ThemeToggle";
-themeBtn.resize(36, 36);
-themeBtn.cornerRadius = 18;
-themeBtn.fills = solid(C.violet);
-themeBtn.strokes = solid(C.yellow);
-themeBtn.strokeWeight = 2;
-const sunDot = figma.createEllipse();
-sunDot.resize(14, 14);
-sunDot.x = 11;
-sunDot.y = 11;
-sunDot.fills = solid(C.yellow);
-themeBtn.appendChild(sunDot);
-navLinks.appendChild(themeBtn);
-navLinks.appendChild(makeButton("Book a stay", C.orange, C.ink, 999, 10, 22));
-nav.appendChild(navLinks);
-desktop.appendChild(nav);
-
-// Hero Band (fixed frame for deliberate tag seam overlap)
-const hero = figma.createFrame();
-hero.name = "Hero Band";
-hero.resize(1440, 680);
-hero.fills = solid(C.violet);
-hero.clipsContent = true;
-
-const heroLeft = makeAutoFrame("Hero Left", "VERTICAL", 500, null, 0, 0, 24);
-heroLeft.x = 80;
-heroLeft.y = 84;
-heroLeft.appendChild(makeText("Known by name, from the first hello.", 72, "Extra Bold", C.white, 500, 74));
-heroLeft.appendChild(makeText("Dog boarding, daycare and grooming in Australia. Tell us your dog's quirks, pick your dates, and know they will be looked after by people who know them.", 18, "Regular", C.white, 480, 28));
-
-const nameRow = makeAutoFrame("Name Input Row", "HORIZONTAL", 480, C.white, 8, 12, 12);
-nameRow.cornerRadius = 14;
-nameRow.strokes = solid(C.yellow);
-nameRow.strokeWeight = 2;
-nameRow.counterAxisAlignItems = "CENTER";
-nameRow.primaryAxisAlignItems = "SPACE_BETWEEN";
-nameRow.appendChild(makeText("Tell us your dog's name...", 16, "Medium", C.violet));
-nameRow.appendChild(makeButton("Start profile", C.orange, C.ink, 10, 12, 20));
-heroLeft.appendChild(nameRow);
-hero.appendChild(heroLeft);
-
-const heroPhoto = makeImageSlot("slot-pet-hero", 744, 600, 0, "pet-hero.jpg — Border collie in fenced yard");
-heroPhoto.topLeftRadius = 32;
-heroPhoto.bottomLeftRadius = 32;
-heroPhoto.x = 616;
-heroPhoto.y = 40;
-hero.appendChild(heroPhoto);
-slotIds["pet-hero-desktop"] = heroPhoto.id;
-
-// Hanging luggage tag on seam
-const pinkRope = makeRule(4, 110, C.pink);
-pinkRope.x = 614;
-pinkRope.y = 0;
-hero.appendChild(pinkRope);
-
-const heroTag = makeAutoFrame("Hero Luggage Tag", "VERTICAL", 220, C.yellow, 20, 20, 10);
-heroTag.x = 506;
-heroTag.y = 96;
-heroTag.cornerRadius = 18;
-heroTag.strokes = solid(C.violet);
-heroTag.strokeWeight = 2;
-const hole = figma.createEllipse();
-hole.resize(18, 18);
-hole.fills = solid(C.violet);
-heroTag.appendChild(hole);
-heroTag.appendChild(makeText("GUEST TAG", 12, "Extra Bold", C.violet));
-heroTag.appendChild(makeText("Barnaby", 40, "Extra Bold", C.violet));
-heroTag.appendChild(makeText("10 to 25 kg · Boarding", 14, "Bold", C.ink));
-hero.appendChild(heroTag);
-
-desktop.appendChild(hero);
-
-// Three Stays Band (Yellow)
-const staysBand = makeAutoFrame("Three Stays Band", "VERTICAL", 1440, C.yellow, 96, 80, 40);
-staysBand.appendChild(makeText("Three ways to stay", 52, "Extra Bold", C.violet, 1280, 58));
-
-const staysRow = makeAutoFrame("Stays Row", "HORIZONTAL", 1280, null, 0, 0, 24);
-staysRow.counterAxisAlignItems = "MIN";
-const stayCards = [
-  { title: "Boarding in a suite", desc: "Individual violet-slat suites with a raised yellow bed, folded blanket, and quiet routines. First-time stays begin with a trial day.", offset: 24 },
-  { title: "Daycare", desc: "Structured small-group play, shaded lawn time, and midday rest for dogs who love company without an overnight stay.", offset: 0 },
-  { title: "Grooming slot", desc: "Unhurried warm bath, brush-out and nail trim in a calm room, available on its own or before pick-up.", offset: 48 }
-];
-for (const sc of stayCards) {
-  const wrap = makeAutoFrame("StayWrap/" + sc.title, "VERTICAL", 410, null, 0, 0, 0);
-  wrap.paddingTop = sc.offset;
-  const card = makeAutoFrame("StayCard/" + sc.title, "VERTICAL", 410, C.white, 32, 32, 16);
-  card.cornerRadius = 16;
-  card.strokes = solid(C.violet);
-  card.strokeTopWeight = 4;
-  card.strokeBottomWeight = 0;
-  card.strokeLeftWeight = 0;
-  card.strokeRightWeight = 0;
-  card.appendChild(makeText(sc.title, 36, "Extra Bold", C.violet, 346, 42));
-  card.appendChild(makeText(sc.desc, 17, "Regular", C.ink, 346, 26));
-  card.appendChild(makeText("Get a quote · Fees on request", 15, "Bold", C.violet, 346));
-  card.appendChild(makeButton("Choose stay", C.orange, C.ink, 10, 12, 22));
-  wrap.appendChild(card);
-  staysRow.appendChild(wrap);
-}
-staysBand.appendChild(staysRow);
-desktop.appendChild(staysBand);
-
-// First-Time Path Band (White)
-const pathBand = makeAutoFrame("First-Time Path Band", "VERTICAL", 1440, C.white, 96, 80, 36);
-pathBand.appendChild(makeText("First time staying with us?", 48, "Extra Bold", C.violet, 1280, 54));
-pathBand.appendChild(makeRule(1280, 4, C.pink));
-const pathRow = makeAutoFrame("Path Steps", "HORIZONTAL", 1280, null, 0, 0, 32);
-const steps = [
-  { num: "1", title: "Tell us about your dog", body: "Share weight band, food routine, tablets, and any nervous triggers so our team knows them before arrival." },
-  { num: "2", title: "Book a trial day first", body: "First-time boarders spend a calm daytime visit getting to know the yard, the team, and their suite." },
-  { num: "3", title: "Enjoy your stay", body: "Drop off in your chosen window and follow timestamped stay updates from breakfast through to bedtime." }
-];
-for (const st of steps) {
-  const col = makeAutoFrame("Step/" + st.num, "VERTICAL", 405, null, 0, 0, 12);
-  col.appendChild(makeText(st.num, 64, "Extra Bold", C.violet));
-  col.appendChild(makeText(st.title, 24, "Bold", C.ink, 405, 30));
-  col.appendChild(makeText(st.body, 17, "Regular", C.ink, 405, 26));
-  pathRow.appendChild(col);
-}
-pathBand.appendChild(pathRow);
-desktop.appendChild(pathBand);
-
-// A Day at the Lodge Band (Violet)
-const dayBand = makeAutoFrame("Day Timeline Band", "VERTICAL", 1440, C.violet, 96, 80, 36);
-dayBand.appendChild(makeText("A day at the lodge", 48, "Extra Bold", C.white, 1280, 54));
-
-const barWrap = figma.createFrame();
-barWrap.name = "Timeline Scrubber";
-barWrap.resize(1280, 40);
-barWrap.fills = [];
-const track = makeRule(1280, 16, C.yellow);
-track.y = 12;
-track.cornerRadius = 8;
-barWrap.appendChild(track);
-const handle = figma.createEllipse();
-handle.resize(36, 36);
-handle.x = 180;
-handle.y = 2;
-handle.fills = solid(C.white);
-handle.strokes = solid(C.violet);
-handle.strokeWeight = 3;
-barWrap.appendChild(handle);
-dayBand.appendChild(barWrap);
-
-dayBand.appendChild(makeText("7:30 am — Breakfast & tablets", 60, "Extra Bold", C.white, 1280, 68));
-
-const prepWrap = figma.createFrame();
-prepWrap.name = "Prep Overlap Frame";
-prepWrap.resize(1280, 440);
-prepWrap.fills = [];
-const prepPhoto = makeImageSlot("slot-pet-prep", 720, 440, 16, "pet-prep.jpg — Food tubs and clipboard on prep bench");
-prepPhoto.x = 0;
-prepPhoto.y = 0;
-prepWrap.appendChild(prepPhoto);
-slotIds["pet-prep-desktop"] = prepPhoto.id;
-
-const prepCard = makeAutoFrame("Before You Arrive Card", "VERTICAL", 580, C.white, 32, 32, 14);
-prepCard.x = 656; // 64px overlap over empty bench
-prepCard.y = 40;
-prepCard.cornerRadius = 16;
-prepCard.strokes = solid(C.violet);
-prepCard.strokeTopWeight = 4;
-prepCard.strokeBottomWeight = 0;
-prepCard.strokeLeftWeight = 0;
-prepCard.strokeRightWeight = 0;
-prepCard.appendChild(makeText("Before your first stay", 28, "Extra Bold", C.violet, 516));
-for (const item of [
-  "Current vaccination record checked against stay dates",
-  "Own food portioned in labelled tubs",
-  "Tablets in original pack with clear dose notes",
-  "Familiar blanket or small toy from home",
-  "Emergency contact and vet details confirmed"
-]) {
-  prepCard.appendChild(makeText("• " + item, 16, "Regular", C.ink, 516, 24));
-}
-prepWrap.appendChild(prepCard);
-dayBand.appendChild(prepWrap);
-desktop.appendChild(dayBand);
-
-// Boarding Suites Band (Yellow)
-const suiteBand = makeAutoFrame("Boarding Suites Band", "HORIZONTAL", 1440, C.yellow, 96, 80, 48);
-suiteBand.counterAxisAlignItems = "CENTER";
-const suiteLeft = makeAutoFrame("Suite Left", "VERTICAL", 480, null, 0, 0, 20);
-suiteLeft.appendChild(makeText("What is in a suite", 48, "Extra Bold", C.violet, 480, 54));
-suiteLeft.appendChild(makeText("Every dog gets a raised yellow bed, a folded blanket, fresh water, and solid violet timber slats so neighbours stay calm.", 18, "Regular", C.ink, 480, 28));
-const weightRow = makeAutoFrame("Weight Chips", "HORIZONTAL", 480, null, 0, 0, 10);
-weightRow.layoutWrap = "WRAP";
-weightRow.appendChild(makeChip("Under 10 kg", false));
-weightRow.appendChild(makeChip("10 to 25 kg", true));
-weightRow.appendChild(makeChip("25 to 40 kg", false));
-weightRow.appendChild(makeChip("Over 40 kg", false));
-suiteLeft.appendChild(weightRow);
-
-const suiteSpec = makeAutoFrame("Suite Spec Box", "VERTICAL", 480, C.white, 20, 24, 6);
-suiteSpec.cornerRadius = 12;
-suiteSpec.strokes = solid(C.violet);
-suiteSpec.strokeWeight = 2;
-suiteSpec.appendChild(makeText("Standard Suite (10 to 25 kg)", 18, "Bold", C.violet));
-suiteSpec.appendChild(makeText("Raised bed 90 x 70 cm · Shaded private run · Quiet neighbour screen", 15, "Regular", C.ink, 432));
-suiteLeft.appendChild(suiteSpec);
-suiteBand.appendChild(suiteLeft);
-
-const suitePhoto = makeImageSlot("slot-pet-suite", 752, 520, 16, "pet-suite.jpg — Raised yellow bed and hanging tag");
-suiteBand.appendChild(suitePhoto);
-slotIds["pet-suite-desktop"] = suitePhoto.id;
-desktop.appendChild(suiteBand);
-
-// Book & Profile Builder Band (White)
-const bookBand = makeAutoFrame("Book & Profile Band", "HORIZONTAL", 1440, C.white, 96, 80, 48);
-bookBand.counterAxisAlignItems = "MIN";
-
-const formCol = makeAutoFrame("Profile Builder Form", "VERTICAL", 760, null, 0, 0, 24);
-formCol.appendChild(makeText("Tell us about your dog", 48, "Extra Bold", C.violet, 760, 54));
-
-const dogStepper = makeAutoFrame("Dog Stepper", "HORIZONTAL", 760, null, 0, 0, 12);
-dogStepper.appendChild(makeChip("1 dog", true));
-dogStepper.appendChild(makeChip("2 dogs", false));
-formCol.appendChild(dogStepper);
-
-const breedRow = makeAutoFrame("Breed Row", "HORIZONTAL", 760, null, 0, 0, 12);
-const breedInput = makeAutoFrame("Breed Input", "HORIZONTAL", 480, C.white, 14, 16, 8);
-breedInput.cornerRadius = 10;
-breedInput.strokes = solid(C.violet);
-breedInput.strokeWeight = 2;
-breedInput.appendChild(makeText("Border Collie", 16, "Medium", C.ink));
-breedRow.appendChild(breedInput);
-breedRow.appendChild(makeChip("Mixed or not sure", false));
-formCol.appendChild(breedRow);
-
-const trigRow = makeAutoFrame("Nervous Triggers", "HORIZONTAL", 760, null, 0, 0, 10);
-trigRow.layoutWrap = "WRAP";
-trigRow.appendChild(makeChip("Doorbells & gates", true));
-trigRow.appendChild(makeChip("Storms & loud noises", false));
-trigRow.appendChild(makeChip("Handling paws", false));
-trigRow.appendChild(makeChip("Being left alone", false));
-formCol.appendChild(trigRow);
-
-const vaxBox = makeAutoFrame("Vaccination Check", "VERTICAL", 760, C.white, 20, 24, 8);
-vaxBox.cornerRadius = 12;
-vaxBox.strokes = solid(C.violet);
-vaxBox.strokeWeight = 2;
-vaxBox.appendChild(makeText("Vaccination record", 18, "Bold", C.violet));
-vaxBox.appendChild(makeText("We need a current record before the first stay. Expiry checked automatically against your stay dates.", 15, "Regular", C.ink, 712));
-formCol.appendChild(vaxBox);
-
-const addonsRow = makeAutoFrame("Add-ons Row", "HORIZONTAL", 760, null, 0, 0, 16);
-addonsRow.layoutWrap = "WRAP";
-for (const ao of ["A daily walk", "Extra play session", "Bath before pick-up", "Cuddle time"]) {
-  const ac = makeAutoFrame("Addon/" + ao, "VERTICAL", 372, C.white, 20, 20, 10);
-  ac.cornerRadius = 12;
-  ac.strokes = solid(C.violet);
-  ac.strokeTopWeight = 4;
-  ac.strokeBottomWeight = 1;
-  ac.strokeLeftWeight = 1;
-  ac.strokeRightWeight = 1;
-  ac.appendChild(makeText(ao, 18, "Bold", C.violet));
-  ac.appendChild(makeText("Fees on request", 14, "Medium", C.ink));
-  ac.appendChild(makeButton("Add", C.orange, C.ink, 8, 8, 16));
-  addonsRow.appendChild(ac);
-}
-formCol.appendChild(addonsRow);
-formCol.appendChild(makeText("Final cost confirmed once we have seen your dog's profile.", 15, "Semi Bold", C.violet));
-formCol.appendChild(makeButton("Request booking", C.orange, C.ink, 12, 16, 32));
-bookBand.appendChild(formCol);
-
-// Sticky Tag Summary
-const stickyTag = makeAutoFrame("Sticky Profile Tag", "VERTICAL", 472, C.yellow, 32, 32, 14);
-stickyTag.cornerRadius = 24;
-stickyTag.strokes = solid(C.violet);
-stickyTag.strokeWeight = 2;
-stickyTag.appendChild(makeText("LIVE DOG TAG", 13, "Extra Bold", C.violet));
-stickyTag.appendChild(makeText("Barnaby", 48, "Extra Bold", C.violet));
-stickyTag.appendChild(makeText("Border Collie · 10 to 25 kg · Adult", 16, "Bold", C.ink, 408));
-stickyTag.appendChild(makeRule(408, 2, C.violet));
-stickyTag.appendChild(makeText("Triggers: Doorbells & gates", 15, "Medium", C.ink, 408));
-stickyTag.appendChild(makeText("Stay: Boarding (Trial day first)", 15, "Medium", C.ink, 408));
-stickyTag.appendChild(makeText("Drop-off: Morning · Pick-up: Afternoon", 15, "Medium", C.ink, 408));
-stickyTag.appendChild(makeText("Vaccination: Current for stay dates", 15, "Bold", C.violet, 408));
-bookBand.appendChild(stickyTag);
-desktop.appendChild(bookBand);
-
-// FAQ Band (White)
-const faqBand = makeAutoFrame("FAQ Band", "VERTICAL", 1440, C.white, 72, 80, 20);
-faqBand.appendChild(makeText("Questions before you book", 44, "Extra Bold", C.violet, 1280, 50));
-for (const q of [
-  "Why does first-time boarding start with a trial day?",
-  "Can you give tablets twice a day and follow a special diet?",
-  "What if my dog is nervous around doorbells or gates?",
-  "When do you confirm the final quote?"
-]) {
-  const row = makeAutoFrame("FAQ/" + q, "HORIZONTAL", 1280, C.white, 20, 0, 16);
-  row.primaryAxisAlignItems = "SPACE_BETWEEN";
-  row.counterAxisAlignItems = "CENTER";
-  row.strokes = solid(C.violet);
-  row.strokeTopWeight = 2;
-  row.strokeBottomWeight = 0;
-  row.strokeLeftWeight = 0;
-  row.strokeRightWeight = 0;
-  row.appendChild(makeText(q, 20, "Bold", C.ink));
-  const plus = makeAutoFrame("PlusTag", "HORIZONTAL", null, C.yellow, 6, 12, 0);
-  plus.cornerRadius = 8;
-  plus.strokes = solid(C.violet);
-  plus.strokeWeight = 2;
-  plus.appendChild(makeText("+", 18, "Extra Bold", C.violet));
-  row.appendChild(plus);
-  faqBand.appendChild(row);
-}
-desktop.appendChild(faqBand);
-
-// Footer (Violet)
-const footer = makeAutoFrame("Footer", "VERTICAL", 1440, C.violet, 64, 80, 20);
-footer.appendChild(makeText("Wagtail Hollow Pet Lodge", 24, "Extra Bold", C.white));
-footer.appendChild(makeText("Stays · Boarding · Book · Stay updates · Staff kennel board · Australia", 16, "Medium", C.white));
-footer.appendChild(makeText("The look and the features can all change to suit you.", 15, "Bold", C.yellow));
-desktop.appendChild(footer);
-
-
-// ============================================================
-// 2. MOBILE - 390
-// ============================================================
-const mobile = makeAutoFrame("Mobile - 390", "VERTICAL", 390, C.violet, 0, 0, 0);
-mobile.x = 1560;
-mobile.y = 0;
-frameIds.mobile = mobile.id;
-
-const mNav = makeAutoFrame("Mobile Nav", "HORIZONTAL", 390, C.violet, 14, 16, 8);
-mNav.primaryAxisAlignItems = "SPACE_BETWEEN";
-mNav.counterAxisAlignItems = "CENTER";
-mNav.appendChild(makeText("Wagtail Hollow Pet Lodge", 15, "Extra Bold", C.white));
-const mNavRight = makeAutoFrame("Mobile Nav Right", "HORIZONTAL", null, null, 0, 0, 8);
-mNavRight.counterAxisAlignItems = "CENTER";
-mNavRight.appendChild(makeButton("Book", C.orange, C.ink, 999, 8, 14));
-mNav.appendChild(mNavRight);
-mobile.appendChild(mNav);
-
-const mHeroPhoto = makeImageSlot("slot-pet-hero-mobile", 390, 292, 0, "pet-hero.jpg — 4:3 uncropped");
-mobile.appendChild(mHeroPhoto);
-slotIds["pet-hero-mobile"] = mHeroPhoto.id;
-
-const mHeroBody = makeAutoFrame("Mobile Hero Body", "VERTICAL", 390, C.violet, 24, 20, 20);
-const mTag = makeAutoFrame("Mobile Hero Tag", "VERTICAL", 350, C.yellow, 18, 18, 8);
-mTag.cornerRadius = 16;
-mTag.strokes = solid(C.violet);
-mTag.strokeWeight = 2;
-mTag.appendChild(makeText("GUEST TAG", 11, "Extra Bold", C.violet));
-mTag.appendChild(makeText("Barnaby", 36, "Extra Bold", C.violet));
-mTag.appendChild(makeText("Tell us your dog's name", 14, "Bold", C.ink));
-mHeroBody.appendChild(mTag);
-mHeroBody.appendChild(makeText("Known by name, from the first hello.", 48, "Extra Bold", C.white, 350, 50));
-mHeroBody.appendChild(makeText("Dog boarding, daycare and grooming in Australia.", 17, "Regular", C.white, 350, 25));
-mHeroBody.appendChild(makeButton("Start dog profile", C.orange, C.ink, 10, 14, 24));
-mobile.appendChild(mHeroBody);
-
-const mStays = makeAutoFrame("Mobile Stays", "VERTICAL", 390, C.yellow, 48, 20, 20);
-mStays.appendChild(makeText("Three ways to stay", 36, "Extra Bold", C.violet, 350, 40));
-for (const title of ["Boarding in a suite", "Daycare", "Grooming slot"]) {
-  const mc = makeAutoFrame("MStay/" + title, "VERTICAL", 350, C.white, 20, 20, 10);
-  mc.cornerRadius = 12;
-  mc.strokes = solid(C.violet);
-  mc.strokeTopWeight = 4;
-  mc.strokeBottomWeight = 0;
-  mc.strokeLeftWeight = 0;
-  mc.strokeRightWeight = 0;
-  mc.appendChild(makeText(title, 26, "Extra Bold", C.violet, 310));
-  mc.appendChild(makeText("Get a quote · Fees on request", 14, "Bold", C.ink));
-  mStays.appendChild(mc);
-}
-mobile.appendChild(mStays);
-
-const mFooter = makeAutoFrame("Mobile Footer", "VERTICAL", 390, C.violet, 36, 20, 12);
-mFooter.appendChild(makeText("Wagtail Hollow Pet Lodge", 18, "Extra Bold", C.white));
-mFooter.appendChild(makeText("Australia · Staff · Stay updates", 14, "Medium", C.white));
-mFooter.appendChild(makeText("The look and the features can all change to suit you.", 14, "Bold", C.yellow, 350));
-mobile.appendChild(mFooter);
-
-
-// ============================================================
-// 3. CONFIRMATION & PACKING
-// ============================================================
-const confirmFrame = makeAutoFrame("Confirmation & Packing", "VERTICAL", 1280, C.yellow, 72, 80, 36);
-confirmFrame.x = 2070;
-confirmFrame.y = 0;
-frameIds.confirmation = confirmFrame.id;
-
-confirmFrame.appendChild(makeText("Barnaby's stay is requested", 48, "Extra Bold", C.violet, 1120));
-const cTag = makeAutoFrame("Confirmation Tag", "VERTICAL", 520, C.yellow, 28, 32, 10);
-cTag.cornerRadius = 20;
-cTag.strokes = solid(C.violet);
-cTag.strokeWeight = 3;
-cTag.appendChild(makeText("BOOKING REFERENCE · WH-4082", 13, "Extra Bold", C.violet));
-cTag.appendChild(makeText("Barnaby", 64, "Extra Bold", C.violet));
-cTag.appendChild(makeText("Trial day + Boarding · Morning drop-off · Current vaccination", 16, "Bold", C.ink, 456));
-confirmFrame.appendChild(cTag);
-
-const packRow = makeAutoFrame("Packing Cards Row", "HORIZONTAL", 1120, null, 0, 0, 16);
-packRow.layoutWrap = "WRAP";
-for (const p of [
-  "1. Vaccination record ready",
-  "2. Portion food in tubs",
-  "3. Tablets in original pack",
-  "4. Familiar blanket",
-  "5. Confirm morning drop-off"
-]) {
-  const pc = makeAutoFrame("Pack/" + p, "VERTICAL", 210, C.white, 20, 18, 8);
-  pc.cornerRadius = 12;
-  pc.strokes = solid(C.violet);
-  pc.strokeTopWeight = 4;
-  pc.strokeBottomWeight = 1;
-  pc.strokeLeftWeight = 1;
-  pc.strokeRightWeight = 1;
-  pc.appendChild(makeText(p, 16, "Bold", C.violet, 174));
-  pc.appendChild(makeText("Ticked off", 13, "Semi Bold", C.ink));
-  packRow.appendChild(pc);
-}
-confirmFrame.appendChild(packRow);
-
-
-// ============================================================
-// 4. STAY UPDATES & STAFF KENNEL BOARD
-// ============================================================
-const opsFrame = makeAutoFrame("Stay Updates & Staff Board", "VERTICAL", 1280, C.violet, 72, 80, 48);
-opsFrame.x = 3470;
-opsFrame.y = 0;
-frameIds.updatesAndStaff = opsFrame.id;
-
-opsFrame.appendChild(makeText("Stay updates — Barnaby", 44, "Extra Bold", C.white, 1120));
-const updRow = makeAutoFrame("Updates Row", "HORIZONTAL", 1120, null, 0, 0, 20);
-for (const u of [
-  { time: "7:40 am", note: "Ate all breakfast and took morning tablet without fuss." },
-  { time: "10:15 am", note: "Calm lawn sniff with two other medium dogs; rested in shade." },
-  { time: "4:10 pm", note: "Afternoon walk and quiet cuddle time before dinner." }
-]) {
-  const uc = makeAutoFrame("Update/" + u.time, "VERTICAL", 360, C.white, 24, 24, 10);
-  uc.cornerRadius = 14;
-  uc.appendChild(makeText(u.time, 18, "Extra Bold", C.violet));
-  uc.appendChild(makeText(u.note, 16, "Regular", C.ink, 312, 24));
-  updRow.appendChild(uc);
-}
-opsFrame.appendChild(updRow);
-
-opsFrame.appendChild(makeText("Staff kennel board", 44, "Extra Bold", C.yellow, 1120));
-const staffRow = makeAutoFrame("Staff Row", "HORIZONTAL", 1120, null, 0, 0, 20);
-for (const k of [
-  { suite: "Suite S-04 · Barnaby", meta: "10–25 kg · Tablets 7:30 am & 5:30 pm · Nervous: doorbells" },
-  { suite: "Suite L-02 · Banjo", meta: "25–40 kg · Own kibble 2 scoops · Calm with dogs" },
-  { suite: "Suite S-01 · Pippa", meta: "Under 10 kg · Trial day · Morning drop-off" }
-]) {
-  const kc = makeAutoFrame("Staff/" + k.suite, "VERTICAL", 360, C.yellow, 24, 24, 10);
-  kc.cornerRadius = 14;
-  kc.appendChild(makeText(k.suite, 20, "Extra Bold", C.violet, 312));
-  kc.appendChild(makeText(k.meta, 15, "Bold", C.ink, 312, 22));
-  staffRow.appendChild(kc);
-}
-opsFrame.appendChild(staffRow);
-
-
-// ============================================================
-// 5. INTERACTIVE STATES STRIP
-// ============================================================
-const statesFrame = makeAutoFrame("Interactive States Strip", "VERTICAL", 1280, C.white, 48, 60, 28);
-statesFrame.x = 0;
-statesFrame.y = desktop.y + 4200;
-frameIds.statesStrip = statesFrame.id;
-
-statesFrame.appendChild(makeText("Interactive States Strip (Light & Dark Theme)", 32, "Extra Bold", C.violet, 1160));
-
-const lightStates = makeAutoFrame("Light States", "HORIZONTAL", 1160, C.white, 20, 20, 20);
-lightStates.strokes = solid(C.violet);
-lightStates.strokeWeight = 2;
-lightStates.cornerRadius = 12;
-lightStates.counterAxisAlignItems = "CENTER";
-lightStates.appendChild(makeButton("Default CTA", C.orange, C.ink));
-const focusBtn = makeButton("Focus CTA", C.orange, C.ink);
-focusBtn.strokes = solid(C.violet);
-focusBtn.strokeWeight = 3;
-lightStates.appendChild(focusBtn);
-lightStates.appendChild(makeChip("Unselected Chip", false));
-lightStates.appendChild(makeChip("Selected Chip", true));
-statesFrame.appendChild(lightStates);
-
-const darkStates = makeAutoFrame("Dark States", "HORIZONTAL", 1160, C.violet, 20, 20, 20);
-darkStates.cornerRadius = 12;
-darkStates.counterAxisAlignItems = "CENTER";
-darkStates.appendChild(makeButton("Dark CTA", C.orange, C.ink));
-const darkFocusBtn = makeButton("Dark Focus CTA", C.orange, C.ink);
-darkFocusBtn.strokes = solid(C.yellow);
-darkFocusBtn.strokeWeight = 3;
-darkStates.appendChild(darkFocusBtn);
-const darkCard = makeAutoFrame("Dark Card", "HORIZONTAL", null, C.magenta, 12, 20, 8);
-darkCard.cornerRadius = 10;
-darkCard.appendChild(makeText("Dark Card Panel (18px+)", 18, "Bold", C.white));
-darkStates.appendChild(darkCard);
-statesFrame.appendChild(darkStates);
-
-return {
-  pageId: page.id,
-  frameIds,
-  slotIds
+const rect = (parent, name, x, y, w, h, fillHex, opts = {}) => {
+  const r = figma.createRectangle();
+  r.name = name;
+  r.resize(w, h);
+  r.x = x;
+  r.y = y;
+  r.fills = fillHex ? solid(fillHex) : [];
+  if (opts.radius !== undefined) r.cornerRadius = opts.radius;
+  if (opts.tl !== undefined) r.topLeftRadius = opts.tl;
+  if (opts.tr !== undefined) r.topRightRadius = opts.tr;
+  if (opts.bl !== undefined) r.bottomLeftRadius = opts.bl;
+  if (opts.br !== undefined) r.bottomRightRadius = opts.br;
+  if (opts.stroke) {
+    r.strokes = solid(opts.stroke);
+    r.strokeWeight = opts.strokeWeight || 2;
+  }
+  if (opts.rotation) r.rotation = opts.rotation;
+  parent.appendChild(r);
+  return r;
 };
+
+const ellipse = (parent, name, x, y, w, h, fillHex, strokeHex, strokeWeight = 2) => {
+  const e = figma.createEllipse();
+  e.name = name;
+  e.resize(w, h);
+  e.x = x;
+  e.y = y;
+  e.fills = fillHex ? solid(fillHex) : [];
+  if (strokeHex) {
+    e.strokes = solid(strokeHex);
+    e.strokeWeight = strokeWeight;
+  }
+  parent.appendChild(e);
+  return e;
+};
+
+const txt = (parent, name, characters, x, y, width, size, font, colorHex, opts = {}) => {
+  const t = figma.createText();
+  t.name = name;
+  t.fontName = font;
+  t.fontSize = size;
+  t.characters = characters;
+  t.fills = solid(colorHex);
+  if (opts.lineHeight) t.lineHeight = { value: opts.lineHeight, unit: 'PERCENT' };
+  if (opts.align) t.textAlignHorizontal = opts.align;
+  if (width) {
+    t.resize(width, 40);
+    t.textAutoResize = 'HEIGHT';
+  } else {
+    t.textAutoResize = 'WIDTH_AND_HEIGHT';
+  }
+  t.x = x;
+  t.y = y;
+  parent.appendChild(t);
+  return t;
+};
+
+const btn = (parent, name, label, x, y, fillHex, textHex, strokeHex, padX = 22, padY = 12, fontSize = 16) => {
+  const f = figma.createFrame();
+  f.name = name;
+  f.layoutMode = 'HORIZONTAL';
+  f.primaryAxisSizingMode = 'AUTO';
+  f.counterAxisSizingMode = 'AUTO';
+  f.primaryAxisAlignItems = 'CENTER';
+  f.counterAxisAlignItems = 'CENTER';
+  f.paddingLeft = padX;
+  f.paddingRight = padX;
+  f.paddingTop = padY;
+  f.paddingBottom = padY;
+  f.cornerRadius = 999;
+  f.fills = solid(fillHex);
+  if (strokeHex) {
+    f.strokes = solid(strokeHex);
+    f.strokeWeight = 2;
+  }
+  f.x = x;
+  f.y = y;
+  const labelNode = txt(f, 'Label', label, 0, 0, null, fontSize, F.body700, textHex);
+  labelNode.textAutoResize = 'WIDTH_AND_HEIGHT';
+  parent.appendChild(f);
+  return f;
+};
+
+const frameBox = (parent, name, x, y, w, h, fillHex, opts = {}) => {
+  const f = figma.createFrame();
+  f.name = name;
+  f.resize(w, h);
+  f.x = x;
+  f.y = y;
+  f.fills = fillHex ? solid(fillHex) : [];
+  f.clipsContent = opts.clip !== undefined ? opts.clip : true;
+  if (opts.radius !== undefined) f.cornerRadius = opts.radius;
+  if (opts.stroke) {
+    f.strokes = solid(opts.stroke);
+    f.strokeWeight = opts.strokeWeight || 2;
+  }
+  if (opts.rotation) f.rotation = opts.rotation;
+  parent.appendChild(f);
+  return f;
+};
+
+// ============================================================================
+// 1. DESKTOP FRAME (1440px wide)
+// ============================================================================
+const desktop = frameBox(page, 'Desktop — Wagtail Hollow Pet Lodge', 0, 0, 1440, 5200, C.white, { clip: true });
+let curY = 0;
+
+// 1A. Nav (72px, #5A189A)
+const nav = frameBox(desktop, 'Nav', 0, curY, 1440, 72, C.violet);
+txt(nav, 'Wordmark', 'Wagtail Hollow Pet Lodge', 80, 22, null, 22, F.display800, C.white);
+const navLinks = ['Stays', 'A day here', 'Suites', 'Book', 'Stay updates', 'Staff'];
+let nx = 640;
+for (const l of navLinks) {
+  const lt = txt(nav, `Nav ${l}`, l, nx, 25, null, 16, F.body700, C.white);
+  nx += lt.width + 28;
+}
+ellipse(nav, 'Theme Toggle', 1200, 18, 36, 36, C.violet, C.yellow, 2);
+txt(nav, 'Theme Icon', '◐', 1210, 23, null, 18, F.body700, C.yellow);
+btn(nav, 'Nav Book CTA', 'Book a stay', 1252, 14, C.orange, C.ink, null, 20, 11, 15);
+curY += 72;
+
+// 1B. Hero Band (828px below 72px nav = 900px total)
+const hero = frameBox(desktop, 'Hero Band', 0, curY, 1440, 828, C.violet);
+// Hero photo cols 6-12 extending to x=1440, left corners rounded 32px, right corners 0
+const heroPhoto = rect(hero, 'hero-photo', 640, 0, 800, 828, C.magenta, { tl: 32, bl: 32, tr: 0, br: 0 });
+// Headline left cols 1-5 (no overlap with photo or tag)
+txt(hero, 'Hero H1', 'Known by name,\nfrom the first hello.', 80, 64, 500, 88, F.display800, C.white, { lineHeight: 100 });
+txt(hero, 'Hero Lead', 'Leaving your dog for the first time takes trust. Tell us their name, their quirks, and how they take their meals so we know them before drop-off.', 80, 310, 460, 18, F.body400, C.white, { lineHeight: 150 });
+// Pink rope from top of band centred on seam (x=640)
+rect(hero, 'Hero Rope', 638, 0, 4, 456, C.pink);
+// Hanging yellow tag overlapping photo left 48px (640..688)
+const heroTag = frameBox(hero, 'Hero Hanging Tag', 348, 430, 340, 340, C.yellow, { radius: 24, stroke: C.violet, strokeWeight: 2 });
+ellipse(heroTag, 'Tag Hole', 158, 16, 24, 24, C.violet);
+txt(heroTag, 'Tag Label', "Tell us your dog's name", 28, 56, 284, 18, F.body700, C.violet);
+const nameBox = frameBox(heroTag, 'Name Input', 28, 92, 284, 92, C.white, { radius: 14, stroke: C.violet, strokeWeight: 2 });
+txt(nameBox, 'Typed Name', 'Pip', 20, 14, 244, 56, F.display800, C.violet);
+btn(heroTag, 'Tag CTA', 'Start their profile', 28, 212, C.orange, C.ink, null, 24, 14, 16);
+txt(heroTag, 'Tag Note', 'No account needed', 28, 276, 284, 16, F.body400, C.violet);
+curY += 828;
+
+// 1C. Three Stays Band (#FFE14D)
+const staysBand = frameBox(desktop, 'Three Stays Band', 0, curY, 1440, 620, C.yellow);
+txt(staysBand, 'Stays Heading', 'Stays built around one dog', 80, 96, 700, 48, F.display800, C.violet);
+const stayCards = [
+  { title: 'Boarding', body: 'Quiet suites with raised beds, your own food routine, and a trial day before the first night.', offset: 24 },
+  { title: 'Daycare', body: 'Small-group yard play matched by temperament, with shaded rest breaks in the afternoon.', offset: 0 },
+  { title: 'Grooming', body: 'Warm wash, brush-out and nail trim in a calm single-dog room, or a bath before pick-up.', offset: 48 },
+];
+stayCards.forEach((sc, i) => {
+  const cx = 80 + i * 434;
+  const cy = 190 + sc.offset;
+  const card = frameBox(staysBand, `Stay Card ${sc.title}`, cx, cy, 410, 320, C.white, { radius: 16 });
+  rect(card, 'Violet Top Rule', 0, 0, 410, 4, C.violet);
+  txt(card, 'Card Title', sc.title, 32, 32, 346, 40, F.display800, C.violet);
+  txt(card, 'Card Body', sc.body, 32, 92, 346, 18, F.body400, C.ink, { lineHeight: 150 });
+  txt(card, 'Quote Line', 'Get a quote', 32, 200, 346, 18, F.body700, C.violet);
+  btn(card, `Choose ${sc.title}`, `Choose ${sc.title}`, 32, 242, C.orange, C.ink, null, 20, 12, 16);
+});
+curY += 620;
+
+// 1D. First-Time Path Band (full-bleed #FFE14D)
+const pathBand = frameBox(desktop, 'First-Time Path Band', 0, curY, 1440, 420, C.yellow);
+rect(pathBand, 'Band Divider', 80, 0, 1280, 2, C.violet);
+txt(pathBand, 'Path Heading', 'First time staying with us?', 80, 64, 720, 48, F.display800, C.violet);
+rect(pathBand, 'Pink Rope Line', 120, 200, 1080, 4, C.pink);
+const steps = [
+  { n: '1', t: 'Tell us', d: 'Share their habits, food, tablets and what makes them nervous.' },
+  { n: '2', t: 'Trial day', d: 'A short daytime visit so they know the yard and carers before an overnight stay.' },
+  { n: '3', t: 'Your stay', d: 'Drop off in your chosen window and follow their day with stay updates.' },
+];
+steps.forEach((st, i) => {
+  const sx = 80 + i * 434;
+  ellipse(pathBand, `Step Dot ${st.n}`, sx, 182, 40, 40, C.yellow, C.pink, 4);
+  txt(pathBand, `Step Num ${st.n}`, st.n, sx, 162, 80, 72, F.display800, C.violet);
+  txt(pathBand, `Step Title ${st.n}`, st.t, sx + 72, 178, 300, 32, F.display800, C.violet);
+  txt(pathBand, `Step Desc ${st.n}`, st.d, sx, 256, 380, 18, F.body400, C.violet, { lineHeight: 150 });
+});
+curY += 420;
+
+// 1E. A Day at the Lodge Band (#5A189A)
+const dayBand = frameBox(desktop, 'A Day at the Lodge Band', 0, curY, 1440, 920, C.violet);
+txt(dayBand, 'Day Heading', 'A day at the lodge', 80, 96, 600, 48, F.display800, C.white);
+// Draggable timeline bar
+rect(dayBand, 'Timeline Track', 80, 186, 1280, 18, C.yellow, { radius: 9 });
+ellipse(dayBand, 'Timeline Handle', 280, 173, 44, 44, C.white, C.violet, 4);
+txt(dayBand, 'Timeline Activity', '07:30 — Breakfast', 80, 240, 1200, 72, F.display800, C.white);
+txt(dayBand, 'Timeline Detail', 'Measured kibble and any morning tablets from your dog’s own tub.', 80, 336, 680, 18, F.body400, C.white);
+// Prep photo flush left, square corners, 3:2 crop (760 x 506), packing-list card overlapping right 64px
+const prepPhoto = rect(dayBand, 'prep-photo', 0, 388, 760, 506, C.magenta, { radius: 0 });
+const packCard = frameBox(dayBand, 'Packing List Card', 696, 424, 520, 420, C.white, { radius: 12 });
+rect(packCard, 'Card Top Rule', 0, 0, 520, 4, C.violet);
+txt(packCard, 'Pack Title', 'Before you arrive', 32, 32, 456, 32, F.display800, C.violet);
+const packItems = [
+  'Current vaccination record checked against stay dates',
+  'Measured food in labelled tubs for each meal',
+  'Tablets in original pack with written dose times',
+  'One unwashed blanket or tee that smells like home',
+  'Emergency contact who can collect in Australia',
+];
+packItems.forEach((pi, idx) => {
+  rect(packCard, `Check ${idx}`, 32, 92 + idx * 58, 22, 22, C.yellow, { radius: 6, stroke: C.violet, strokeWeight: 2 });
+  txt(packCard, `Pack Item ${idx}`, pi, 68, 90 + idx * 58, 420, 18, F.body400, C.ink);
+});
+curY += 920;
+
+// 1F. Boarding Suites Band (#FFE14D)
+const suiteBand = frameBox(desktop, 'Boarding Suites Band', 0, curY, 1440, 760, C.yellow);
+// Suite photo flush right cols 5-12 (x: 580..1440, 860 x 645 = 4:3)
+const suitePhoto = rect(suiteBand, 'suite-photo', 580, 58, 860, 645, C.magenta, { radius: 0 });
+txt(suiteBand, 'Suite Heading', 'What is in a suite', 80, 96, 440, 48, F.display800, C.violet);
+txt(suiteBand, 'Suite Body', 'A raised bed sized to your dog, folded blanket, enamel water bowl, and their own hanging tag on the door.', 80, 174, 440, 18, F.body400, C.ink, { lineHeight: 150 });
+const weights = ['Under 10 kg', '10 to 25 kg', '25 to 40 kg', 'Over 40 kg'];
+weights.forEach((w, idx) => {
+  const wx = 80 + (idx % 2) * 210;
+  const wy = 290 + Math.floor(idx / 2) * 58;
+  const sel = idx === 1;
+  btn(suiteBand, `Weight ${w}`, w, wx, wy, sel ? C.violet : C.white, sel ? C.white : C.violet, sel ? null : C.violet, 18, 10, 16);
+});
+// Resizable suite illustration box
+const suiteDiag = frameBox(suiteBand, 'Suite Size Diagram', 80, 430, 420, 170, C.white, { radius: 12, stroke: C.violet, strokeWeight: 2 });
+txt(suiteDiag, 'Suite Size Label', 'Standard suite · 10 to 25 kg', 24, 24, 372, 22, F.display800, C.violet);
+rect(suiteDiag, 'Bed Illustration', 24, 72, 180, 70, C.yellow, { radius: 8, stroke: C.violet, strokeWeight: 2 });
+ellipse(suiteDiag, 'Bowl Illustration', 228, 96, 44, 44, C.yellow, C.violet, 2);
+txt(suiteBand, 'Suite Quote', 'Get a quote · Final cost confirmed once we have seen your dog’s profile.', 80, 628, 440, 18, F.body700, C.violet);
+curY += 760;
+
+// 1G. Book & Profile Builder Band (#FFFFFF)
+const bookBand = frameBox(desktop, 'Book & Profile Band', 0, curY, 1440, 960, C.white);
+txt(bookBand, 'Book Heading', 'Tell us about your dog, then pick your dates', 80, 80, 740, 48, F.display800, C.violet);
+txt(bookBand, 'Book Sub', 'We need a current record before the first stay. First-time overnight stays start with a trial day.', 80, 152, 720, 18, F.body400, C.ink);
+
+// Left form summary panel
+const formCol = frameBox(bookBand, 'Profile Form', 80, 210, 740, 660, C.white, { radius: 16, stroke: C.violet, strokeWeight: 2 });
+txt(formCol, 'Breed Label', 'Breed (type-ahead or mixed)', 32, 28, 320, 16, F.body700, C.violet);
+const breedInput = frameBox(formCol, 'Breed Input', 32, 58, 320, 48, C.white, { radius: 10, stroke: C.violet, strokeWeight: 2 });
+txt(breedInput, 'Breed Val', 'Border Collie', 16, 12, 200, 18, F.body400, C.ink);
+btn(formCol, 'Mixed Chip', 'Mixed or not sure', 368, 60, C.white, C.violet, C.violet, 16, 10, 15);
+txt(formCol, 'Vacc Label', 'Vaccination record expiry checked against stay dates', 32, 134, 670, 18, F.body700, C.violet);
+// Calendar preview
+txt(formCol, 'Cal Title', 'Availability — Two-month calendar', 32, 186, 400, 22, F.display800, C.violet);
+const calStates = [
+  { l: 'Open', bg: C.white, tx: C.ink, st: C.violet },
+  { l: 'Few left', bg: C.pink, tx: C.ink, st: C.violet },
+  { l: 'Full', bg: C.violet, tx: C.white, st: C.violet },
+];
+calStates.forEach((cs, idx) => {
+  const bx = 32 + idx * 140;
+  rect(formCol, `Cal ${cs.l}`, bx, 230, 120, 44, cs.bg, { radius: 8, stroke: cs.st, strokeWeight: 2 });
+  txt(formCol, `Cal Txt ${cs.l}`, cs.l, bx + 16, 242, 90, 16, F.body700, cs.tx);
+});
+// Windows + Add-ons
+txt(formCol, 'Win Title', 'Drop-off & pick-up windows', 32, 306, 400, 20, F.display800, C.violet);
+['Morning', 'Midday', 'Late afternoon'].forEach((w, idx) => {
+  btn(formCol, `Win ${w}`, w, 32 + idx * 164, 344, idx === 0 ? C.violet : C.white, idx === 0 ? C.white : C.violet, C.violet, 18, 10, 15);
+});
+txt(formCol, 'Addon Title', 'Add-ons (Fees on request)', 32, 418, 400, 20, F.display800, C.violet);
+['A daily walk', 'Extra play session', 'Bath before pick-up', 'Cuddle time'].forEach((a, idx) => {
+  const ax = 32 + (idx % 2) * 340;
+  const ay = 456 + Math.floor(idx / 2) * 64;
+  const ac = frameBox(formCol, `Addon ${a}`, ax, ay, 320, 50, C.white, { radius: 10, stroke: C.violet, strokeWeight: 2 });
+  txt(ac, `Addon Txt ${a}`, `${a} · Fees on request`, 16, 14, 288, 16, F.body400, C.ink);
+});
+btn(formCol, 'Confirm Booking', 'Confirm booking request', 32, 594, C.orange, C.ink, null, 28, 14, 18);
+
+// Right sticky live tag
+const liveTag = frameBox(bookBand, 'Live Profile Tag', 880, 210, 480, 560, C.yellow, { radius: 24, stroke: C.violet, strokeWeight: 2 });
+ellipse(liveTag, 'Tag Hole', 226, 20, 28, 28, C.white, C.violet, 2);
+txt(liveTag, 'Tag Dog Name', 'Pip', 36, 72, 408, 64, F.display800, C.violet);
+txt(liveTag, 'Tag Meta', 'Border Collie · 10 to 25 kg · Adult · Desexed\nBoarding (Trial day booked first)\nMorning drop-off · Late afternoon pick-up', 36, 166, 408, 18, F.body400, C.violet, { lineHeight: 160 });
+txt(liveTag, 'Tag Quirk', '“A little shy at front doors, loves a quiet corner after lunch.”', 36, 290, 408, 18, F.body700, C.ink, { lineHeight: 150 });
+txt(liveTag, 'Tag Cost', 'Final cost confirmed once we have seen your dog’s profile.', 36, 460, 408, 18, F.body700, C.violet);
+curY += 960;
+
+// 1H. Visit & FAQ + Footer (#FFFFFF then #5A189A)
+const faqBand = frameBox(desktop, 'Visit & FAQ Band', 0, curY, 1440, 380, C.white);
+txt(faqBand, 'FAQ Heading', 'Before you book', 80, 40, 500, 40, F.display800, C.violet);
+const faqs = [
+  'Why do overnight stays start with a trial day?',
+  'Can you give twice-daily tablets and our own food?',
+  'What vaccination record do you check?',
+];
+faqs.forEach((q, idx) => {
+  const qy = 112 + idx * 80;
+  rect(faqBand, `FAQ Rule ${idx}`, 80, qy, 1280, 2, C.violet);
+  txt(faqBand, `FAQ Q ${idx}`, q, 80, qy + 22, 1100, 20, F.body700, C.ink);
+  frameBox(faqBand, `FAQ Plus ${idx}`, 1324, qy + 18, 36, 36, C.yellow, { radius: 8, stroke: C.violet, strokeWeight: 2 });
+  txt(faqBand, `FAQ + ${idx}`, '+', 1335, qy + 22, null, 22, F.display800, C.violet);
+});
+curY += 380;
+
+const footer = frameBox(desktop, 'Footer', 0, curY, 1440, 260, C.violet);
+txt(footer, 'Footer Brand', 'Wagtail Hollow Pet Lodge', 80, 64, null, 28, F.display800, C.white);
+txt(footer, 'Footer Loc', 'Australia · Dog boarding, daycare and grooming', 80, 112, 500, 18, F.body400, C.white);
+txt(footer, 'Footer Links', 'Stays    A day here    Suites    Book    Stay updates    Staff', 760, 72, 600, 18, F.body700, C.white);
+txt(footer, 'Footer Closing', 'The look and the features can all change to suit you.', 80, 188, 700, 16, F.body400, C.yellow);
+curY += 260;
+desktop.resize(1440, curY);
+
+// ============================================================================
+// 2. MOBILE FRAME (390px wide)
+// ============================================================================
+const mobile = frameBox(page, 'Mobile — 390px', 1540, 0, 390, 2200, C.violet, { clip: true });
+const mNav = frameBox(mobile, 'Mobile Nav', 0, 0, 390, 56, C.violet);
+txt(mNav, 'Mobile Wordmark', 'Wagtail Hollow', 16, 16, null, 18, F.display800, C.white);
+ellipse(mNav, 'Mobile Theme', 266, 12, 32, 32, C.violet, C.yellow, 2);
+btn(mNav, 'Mobile Menu', 'Menu', 308, 10, C.yellow, C.violet, null, 14, 7, 14);
+
+const mHeroPhoto = rect(mobile, 'mobile-hero-photo', 0, 56, 390, 293, C.magenta);
+rect(mobile, 'Mobile Rope', 193, 349, 4, 36, C.pink);
+const mTag = frameBox(mobile, 'Mobile Tag', 20, 375, 350, 210, C.yellow, { radius: 20, stroke: C.violet, strokeWeight: 2 });
+ellipse(mTag, 'M Tag Hole', 165, 12, 20, 20, C.violet);
+txt(mTag, 'M Tag Label', "Tell us your dog's name", 20, 42, 310, 16, F.body700, C.violet);
+const mInput = frameBox(mTag, 'M Input', 20, 72, 310, 68, C.white, { radius: 12, stroke: C.violet, strokeWeight: 2 });
+txt(mInput, 'M Name', 'Pip', 16, 8, 278, 44, F.display800, C.violet);
+btn(mTag, 'M Tag CTA', 'Start profile', 20, 152, C.orange, C.ink, null, 18, 10, 15);
+txt(mobile, 'Mobile H1', 'Known by name,\nfrom the first hello.', 20, 612, 350, 52, F.display800, C.white, { lineHeight: 100 });
+
+const mStays = frameBox(mobile, 'Mobile Stays', 0, 760, 390, 480, C.yellow);
+txt(mStays, 'M Stays H', 'Stays built around one dog', 20, 32, 350, 32, F.display800, C.violet);
+const mCard = frameBox(mStays, 'M Boarding Card', 20, 96, 350, 190, C.white, { radius: 14 });
+rect(mCard, 'M Rule', 0, 0, 350, 4, C.violet);
+txt(mCard, 'M Card T', 'Boarding', 20, 20, 310, 28, F.display800, C.violet);
+txt(mCard, 'M Card B', 'Quiet suites with raised beds and your own food routine. Get a quote.', 20, 60, 310, 17, F.body400, C.ink);
+btn(mCard, 'M Card CTA', 'Choose Boarding', 20, 124, C.orange, C.ink, null, 18, 10, 15);
+const mSuitePhoto = rect(mStays, 'mobile-suite-photo', 0, 310, 390, 170, C.magenta);
+
+// ============================================================================
+// 3. INTERACTIVE STATES & DARK THEME STRIP
+// ============================================================================
+const statesFrame = frameBox(page, 'Interactive States & Dark Theme', 2030, 0, 1440, 960, C.white);
+txt(statesFrame, 'States Title', 'Interactive States & Dark Theme (Tropical Punch)', 64, 48, 900, 36, F.display800, C.violet);
+btn(statesFrame, 'Btn Default', 'Book a stay', 64, 120, C.orange, C.ink, null, 22, 12, 16);
+btn(statesFrame, 'Btn Focus', 'Book (Focus 3px)', 240, 120, C.orange, C.ink, C.violet, 22, 12, 16);
+btn(statesFrame, 'Chip Unselected', '10 to 25 kg', 460, 120, C.white, C.violet, C.violet, 18, 12, 16);
+btn(statesFrame, 'Chip Selected', '10 to 25 kg (Selected)', 640, 120, C.violet, C.white, null, 18, 12, 16);
+
+const darkPanel = frameBox(statesFrame, 'Dark Theme Preview', 64, 220, 1312, 640, C.violet, { radius: 24 });
+rect(darkPanel, 'Dark Top Rule', 0, 0, 1312, 2, C.yellow);
+txt(darkPanel, 'Dark H', 'Dark Theme — #5A189A Ground & #B5179E Cards', 48, 48, 900, 36, F.display800, C.white);
+const darkCard = frameBox(darkPanel, 'Dark Card', 48, 128, 560, 280, C.magenta, { radius: 16 });
+txt(darkCard, 'Dark Card T', 'Boarding Suite', 32, 32, 496, 32, F.display800, C.white);
+txt(darkCard, 'Dark Card B', 'White text on #B5179E at 18px+ (5.86:1 WCAG AA). Raised bed, folded blanket, and your own food routine.', 32, 84, 496, 18, F.body400, C.white, { lineHeight: 150 });
+btn(darkCard, 'Dark Card CTA', 'Get a quote', 32, 200, C.orange, C.ink, null, 20, 12, 16);
+const darkTag = frameBox(darkPanel, 'Dark Tag', 656, 128, 420, 280, C.yellow, { radius: 20, stroke: C.white, strokeWeight: 2 });
+txt(darkTag, 'Dark Tag T', 'Pip', 32, 32, 356, 56, F.display800, C.violet);
+txt(darkTag, 'Dark Tag B', 'Yellow tag with #5A189A text (7.94:1).', 32, 110, 356, 18, F.body700, C.violet);
+
+// ============================================================================
+// 4. POTENTIAL FRAME A: "Potential: tag stack in depth" (1440 x 900)
+// ============================================================================
+const potA = frameBox(page, 'Potential: tag stack in depth', 3570, 0, 1440, 900, C.violet, { clip: true });
+const potANav = frameBox(potA, 'Pot A Nav', 0, 0, 1440, 72, C.violet);
+txt(potANav, 'Pot A Brand', 'Wagtail Hollow Pet Lodge', 80, 22, null, 22, F.display800, C.white);
+btn(potANav, 'Pot A CTA', 'Book a stay', 1240, 14, C.orange, C.ink, null, 20, 11, 15);
+// Back tags behind photo
+const backT1 = frameBox(potA, 'Back Tag Boarding', 60, 180, 300, 190, C.yellow, { radius: 20, stroke: C.violet, strokeWeight: 2, rotation: 6 });
+txt(backT1, 'BT1 T', 'Boarding', 24, 32, 252, 40, F.display800, C.violet);
+txt(backT1, 'BT1 Q', 'Get a quote', 24, 100, 252, 18, F.body700, C.violet);
+const backT2 = frameBox(potA, 'Back Tag Daycare', 40, 440, 300, 190, C.yellow, { radius: 20, stroke: C.violet, strokeWeight: 2, rotation: -8 });
+txt(backT2, 'BT2 T', 'Daycare', 24, 32, 252, 40, F.display800, C.violet);
+txt(backT2, 'BT2 Q', 'Get a quote', 24, 100, 252, 18, F.body700, C.violet);
+const backT3 = frameBox(potA, 'Back Tag Grooming', 1080, 70, 280, 160, C.orange, { radius: 20, rotation: 5 });
+txt(backT3, 'BT3 T', 'Grooming', 24, 24, 232, 40, F.display800, C.ink);
+txt(backT3, 'BT3 Q', 'Get a quote', 24, 90, 232, 18, F.body700, C.ink);
+const backT4 = frameBox(potA, 'Back Tag Trial', 1140, 220, 260, 160, C.magenta, { radius: 20, rotation: -4 });
+txt(backT4, 'BT4 T', 'Trial day', 24, 24, 212, 40, F.display800, C.white);
+txt(backT4, 'BT4 Q', 'Get a quote', 24, 90, 212, 18, F.body700, C.white);
+// Hero photo panel 1280 x 760 centred, left corners 32px
+const potAPhoto = rect(potA, 'potential-a-hero', 80, 96, 1280, 760, C.magenta, { tl: 32, bl: 32, tr: 0, br: 0 });
+// Pink rope from top
+rect(potA, 'Pot A Rope', 356, 0, 4, 260, C.pink);
+// Front tag 560 x 360 rotated -4 deg
+const frontTag = frameBox(potA, 'Front Tag', 120, 230, 560, 360, C.yellow, { radius: 28, stroke: C.violet, strokeWeight: 3, rotation: -4 });
+ellipse(frontTag, 'FT Hole', 268, 16, 24, 24, C.violet);
+txt(frontTag, 'FT H1', 'Known by name,\nfrom the first hello.', 36, 60, 488, 64, F.display800, C.violet, { lineHeight: 105 });
+txt(frontTag, 'FT Sub', 'Wagtail Hollow Pet Lodge · Australia', 36, 250, 488, 18, F.body700, C.violet);
+
+// ============================================================================
+// 5. POTENTIAL FRAME B: "Potential: owner stay updates" (1440 x 1024)
+// ============================================================================
+const potB = frameBox(page, 'Potential: owner stay updates', 5110, 0, 1440, 1024, C.white, { clip: true });
+const potBNav = frameBox(potB, 'Pot B Header', 0, 0, 1440, 72, C.violet);
+txt(potBNav, 'Pot B Brand', 'Wagtail Hollow Pet Lodge', 40, 22, null, 22, F.display800, C.white);
+txt(potBNav, 'Pot B Title', 'Stay updates', 1240, 24, null, 20, F.display800, C.yellow);
+
+// Left 420px #5A189A
+const potBLeft = frameBox(potB, 'Left Column', 0, 72, 420, 952, C.violet);
+rect(potBLeft, 'Pot B Rope', 208, 0, 4, 60, C.pink);
+const potBTag = frameBox(potBLeft, 'Owner Dog Tag', 30, 50, 360, 440, C.yellow, { radius: 24, stroke: C.violet, strokeWeight: 2 });
+ellipse(potBTag, 'OB Hole', 168, 16, 24, 24, C.violet);
+txt(potBTag, 'OB Name', 'Pip', 28, 64, 304, 64, F.display800, C.violet);
+txt(potBTag, 'OB Stay', 'Boarding · Suite 4', 28, 152, 304, 20, F.body700, C.violet);
+btn(potBTag, 'OB Win 1', 'Morning', 28, 210, C.violet, C.white, null, 14, 8, 15);
+btn(potBTag, 'OB Win 2', 'Midday', 142, 210, C.white, C.violet, C.violet, 14, 8, 15);
+btn(potBTag, 'OB Win 3', 'Late afternoon', 28, 264, C.white, C.violet, C.violet, 14, 8, 15);
+
+// Centre 640px #FFE14D
+const potBCentre = frameBox(potB, 'Centre Log Band', 420, 72, 640, 952, C.yellow);
+txt(potBCentre, 'Centre H', 'Today at the lodge', 36, 36, 400, 40, F.display800, C.violet);
+btn(potBCentre, 'Today Chip', 'Today', 490, 40, C.magenta, C.white, null, 18, 8, 18);
+rect(potBCentre, 'Centre Rope', 64, 110, 4, 640, C.pink);
+const logEntries = [
+  ['07:00', 'Settle in'],
+  ['07:30', 'Breakfast'],
+  ['09:30', 'Quiet time'],
+  ['10:30', 'Play yard session'],
+  ['12:30', 'Lunch'],
+  ['14:00', 'Rest'],
+];
+logEntries.forEach(([tm, act], idx) => {
+  const ly = 116 + idx * 96;
+  ellipse(potBCentre, `Log Dot ${idx}`, 56, ly + 22, 20, 20, C.white, C.pink, 4);
+  const lc = frameBox(potBCentre, `Log Card ${idx}`, 96, ly, 508, 76, C.white, { radius: 12 });
+  txt(lc, `Log Time ${idx}`, tm, 20, 24, 90, 24, F.display800, C.violet);
+  txt(lc, `Log Act ${idx}`, act, 128, 26, 350, 18, F.body700, C.ink);
+});
+const carerCard = frameBox(potBCentre, 'Carer Message Card', 36, 720, 568, 160, C.white, { radius: 12 });
+rect(carerCard, 'Carer Top Rule', 0, 0, 568, 4, C.violet);
+txt(carerCard, 'Carer Label', 'Note from your carer', 24, 24, 520, 18, F.body700, C.violet);
+txt(carerCard, 'Carer Msg', 'Settled in and had a good rest after lunch.', 24, 64, 520, 22, F.body400, C.ink);
+
+// Right 380px #FFFFFF
+const potBRight = frameBox(potB, 'Right Column', 1060, 72, 380, 952, C.white);
+txt(potBRight, 'Photos H', 'Today’s photos', 28, 36, 324, 32, F.display800, C.violet);
+rect(potBRight, 'potential-b-hero', 28, 96, 100, 100, C.magenta, { radius: 12 });
+rect(potBRight, 'potential-b-suite', 140, 96, 100, 100, C.magenta, { radius: 12 });
+rect(potBRight, 'potential-b-prep', 252, 96, 100, 100, C.magenta, { radius: 12 });
+txt(potBRight, 'Msg H', 'Send a message to the lodge', 28, 240, 324, 24, F.display800, C.violet);
+const msgBox = frameBox(potBRight, 'Msg Box', 28, 290, 324, 160, C.white, { radius: 12, stroke: C.violet, strokeWeight: 2 });
+txt(msgBox, 'Msg Txt', 'Could Pip have an extra brush before pick-up tomorrow?', 16, 16, 292, 18, F.body400, C.ink);
+btn(potBRight, 'Send Msg CTA', 'Send', 28, 474, C.orange, C.ink, null, 28, 14, 18);
+
+return JSON.stringify({
+  pageId: page.id,
+  fontUsed: { display: DISPLAY_FAM, body: BODY_FAM },
+  frames: {
+    desktop: desktop.id,
+    mobile: mobile.id,
+    states: statesFrame.id,
+    potentialA: potA.id,
+    potentialB: potB.id,
+  },
+  imageSlots: {
+    'hero-photo': heroPhoto.id,
+    'prep-photo': prepPhoto.id,
+    'suite-photo': suitePhoto.id,
+    'mobile-hero-photo': mHeroPhoto.id,
+    'mobile-suite-photo': mSuitePhoto.id,
+    'potential-a-hero': potAPhoto.id,
+    'potential-b-hero': potBRight.children.find((n) => n.name === 'potential-b-hero').id,
+    'potential-b-suite': potBRight.children.find((n) => n.name === 'potential-b-suite').id,
+    'potential-b-prep': potBRight.children.find((n) => n.name === 'potential-b-prep').id,
+  },
+});
