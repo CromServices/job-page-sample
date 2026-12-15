@@ -1,1203 +1,560 @@
-// Corvane Pest Control — Figma Plugin API Payload (Deep Ocean palette, Inter font)
-// Built for use_figma MCP execution. Returns created frame IDs and image slot node IDs.
-
-const C = {
-  ICE:   { r: 0.878, g: 0.969, b: 1.000 }, // #E0F7FF
-  SKY:   { r: 0.498, g: 0.831, b: 0.961 }, // #7FD4F5
-  MID:   { r: 0.165, g: 0.561, b: 0.847 }, // #2A8FD8
-  ROYAL: { r: 0.078, g: 0.275, b: 0.627 }, // #1446A0
-  NAVY:  { r: 0.039, g: 0.102, b: 0.290 }, // #0A1A4A
-  WHITE: { r: 1.000, g: 1.000, b: 1.000 }, // #FFFFFF
-  DARK:  { r: 0.039, g: 0.039, b: 0.039 }, // #0A0A0A
-};
-
-const solid = (color, opacity = 1) => [{ type: 'SOLID', color, opacity }];
+// Corvane Pest Control (v2, Neon Citrus) — Figma Plugin API payload
+// Palette: #F4FF61, #B8F94A, #4FE08A, #12B5A6, #0A5C7A (no white, black, or grey)
+// Font: Inter only
 
 await Promise.all([
-  figma.loadFontAsync({ family: 'Inter', style: 'Regular' }),
-  figma.loadFontAsync({ family: 'Inter', style: 'Medium' }),
-  figma.loadFontAsync({ family: 'Inter', style: 'Semi Bold' }),
-  figma.loadFontAsync({ family: 'Inter', style: 'Bold' }),
-  figma.loadFontAsync({ family: 'Inter', style: 'Extra Bold' }),
+  figma.loadFontAsync({ family: "Inter", style: "Regular" }),
+  figma.loadFontAsync({ family: "Inter", style: "Medium" }),
+  figma.loadFontAsync({ family: "Inter", style: "Semi Bold" }),
+  figma.loadFontAsync({ family: "Inter", style: "Bold" }),
 ]);
 
 const page = figma.currentPage;
-page.name = 'Corvane Pest Control — Wireframes';
+page.name = "Corvane Pest Control — Neon Citrus";
 
-const createdNodeIds = [];
-const imageSlots = {};
+const C = {
+  yellow: { r: 244 / 255, g: 255 / 255, b: 97 / 255 },  // #F4FF61
+  lime:   { r: 184 / 255, g: 249 / 255, b: 74 / 255 },  // #B8F94A
+  mint:   { r: 79 / 255,  g: 224 / 255, b: 138 / 255 }, // #4FE08A
+  aqua:   { r: 18 / 255,  g: 181 / 255, b: 166 / 255 }, // #12B5A6
+  teal:   { r: 10 / 255,  g: 92 / 255,  b: 122 / 255 }, // #0A5C7A
+};
 
-function makeText(parent, str, opts = {}) {
-  const {
-    size = 18,
-    weight = 'Regular',
-    color = C.NAVY,
-    width = null,
-    lineHeight = null,
-    letterSpacing = null,
-    align = 'LEFT',
-    name = null,
-  } = opts;
-  const t = figma.createText();
-  t.fontName = { family: 'Inter', style: weight };
-  t.fontSize = size;
-  t.characters = str;
-  t.fills = solid(color);
-  t.textAlignHorizontal = align;
-  if (lineHeight) t.lineHeight = { unit: 'PIXELS', value: lineHeight };
-  if (letterSpacing !== null) t.letterSpacing = { unit: 'PIXELS', value: letterSpacing };
-  if (name) t.name = name;
-  if (parent) parent.appendChild(t);
-  if (width) {
-    t.resize(width, 20);
-    t.textAutoResize = 'HEIGHT';
-  } else {
-    t.textAutoResize = 'WIDTH_AND_HEIGHT';
-  }
-  return t;
-}
+const solid = (color, opacity = 1) => [{ type: "SOLID", color, opacity }];
 
-function makeAutoFrame(parent, opts = {}) {
-  const {
-    name = 'Frame',
-    dir = 'VERTICAL',
-    bg = null,
-    padT = 0, padR = 0, padB = 0, padL = 0,
-    gap = 0,
-    width = null,
-    height = null,
-    primaryAlign = 'MIN',
-    counterAlign = 'MIN',
-    stroke = null,
-    strokeWeight = 2,
-    clips = false,
-  } = opts;
-  const f = figma.createFrame();
-  f.name = name;
-  f.layoutMode = dir;
-  f.paddingTop = padT;
-  f.paddingRight = padR;
-  f.paddingBottom = padB;
-  f.paddingLeft = padL;
-  f.itemSpacing = gap;
-  f.primaryAxisAlignItems = primaryAlign;
-  f.counterAxisAlignItems = counterAlign;
-  f.primaryAxisSizingMode = height ? 'FIXED' : 'AUTO';
-  f.counterAxisSizingMode = width ? 'FIXED' : 'AUTO';
-  f.fills = bg ? solid(bg) : [];
-  f.clipsContent = clips;
-  f.cornerRadius = 0;
-  if (stroke) {
-    f.strokes = solid(stroke);
-    f.strokeWeight = strokeWeight;
-    f.strokeAlign = 'INSIDE';
-  }
-  if (width || height) {
-    f.resize(width || 100, height || 100);
-  }
-  if (parent) parent.appendChild(f);
-  return f;
-}
-
-function makeRect(parent, name, w, h, bg, opts = {}) {
+function makeBox(parent, { name, x = 0, y = 0, w, h, fill, stroke, strokeW = 0, radius = 0, rot = 0 }) {
   const r = figma.createRectangle();
-  r.name = name;
+  r.name = name || "Box";
   r.resize(w, h);
-  r.fills = bg ? solid(bg, opts.opacity ?? 1) : [];
-  r.cornerRadius = 0;
-  if (opts.stroke) {
-    r.strokes = solid(opts.stroke);
-    r.strokeWeight = opts.strokeWeight || 2;
-    r.strokeAlign = opts.strokeAlign || 'INSIDE';
+  r.x = x;
+  r.y = y;
+  r.fills = fill ? solid(fill) : [];
+  if (stroke && strokeW > 0) {
+    r.strokes = solid(stroke);
+    r.strokeWeight = strokeW;
+    r.strokeAlign = "INSIDE";
   }
-  if (parent) parent.appendChild(r);
+  if (radius) r.cornerRadius = radius;
+  if (rot) r.rotation = rot;
+  parent.appendChild(r);
   return r;
 }
 
-function makeButton(parent, label, variant = 'primary', width = null) {
-  const isPrimary = variant === 'primary';
-  const isOutlineDark = variant === 'outline-light';
-  const isOutlineNavy = variant === 'outline-navy';
-  const bg = isPrimary ? C.SKY : null;
-  const stroke = isOutlineDark ? C.ICE : (isOutlineNavy ? C.NAVY : null);
-  const textCol = isOutlineDark ? C.ICE : C.NAVY;
-  const btn = makeAutoFrame(parent, {
-    name: `Button / ${label}`,
-    dir: 'HORIZONTAL',
-    bg,
-    padT: 0, padB: 0, padL: 24, padR: 24,
-    height: 56,
-    width,
-    primaryAlign: 'CENTER',
-    counterAlign: 'CENTER',
-    stroke,
-    strokeWeight: 2,
-  });
-  makeText(btn, label, { size: 17, weight: 'Bold', color: textCol });
-  return btn;
-}
-
-function makeCorrugatedEdge(parent, width) {
-  const strip = makeAutoFrame(parent, {
-    name: 'Corrugated Steel Edge',
-    dir: 'HORIZONTAL',
-    bg: C.NAVY,
-    width,
-    height: 6,
-    gap: 4,
-    clips: true,
-  });
-  const count = Math.ceil(width / 8);
-  for (let i = 0; i < count; i++) {
-    makeRect(strip, 'Rib', 4, 6, C.SKY);
-  }
-  return strip;
-}
-
-function makeChalkLine(parent, width, color) {
-  const wrap = makeAutoFrame(parent, {
-    name: 'Chalk Divider',
-    dir: 'HORIZONTAL',
-    width,
-    height: 4,
-    gap: 6,
-    clips: true,
-  });
-  const segs = [120, 48, 220, 32, 180, 64, 240, 28, 160, 80, 190];
-  let used = 0;
-  let idx = 0;
-  while (used < width) {
-    const w = segs[idx % segs.length];
-    makeRect(wrap, 'Chalk', Math.min(w, width - used), 3, color);
-    used += w + 6;
-    idx++;
-  }
-  return wrap;
-}
-
-function addPunchHole(sheetFrame, holeColor) {
-  const hole = figma.createEllipse();
-  hole.name = 'Punched Corner';
-  hole.resize(24, 24);
-  hole.fills = solid(holeColor);
-  sheetFrame.appendChild(hole);
-  hole.layoutPositioning = 'ABSOLUTE';
-  hole.x = 14;
-  hole.y = 14;
-}
-
-function makeHeader(parent, width, isMobile = false) {
-  const headerWrap = makeAutoFrame(parent, {
-    name: 'Header',
-    dir: 'VERTICAL',
-    bg: C.NAVY,
-    width,
-  });
-  const bar = makeAutoFrame(headerWrap, {
-    name: 'Header Bar',
-    dir: 'HORIZONTAL',
-    bg: C.NAVY,
-    width,
-    height: 72,
-    padL: isMobile ? 20 : 48,
-    padR: isMobile ? 20 : 48,
-    primaryAlign: 'SPACE_BETWEEN',
-    counterAlign: 'CENTER',
-  });
-  makeText(bar, 'Corvane Pest Control', { size: isMobile ? 18 : 20, weight: 'Extra Bold', color: C.ICE });
-  if (!isMobile) {
-    const nav = makeAutoFrame(bar, {
-      name: 'Nav Links',
-      dir: 'HORIZONTAL',
-      gap: 28,
-      counterAlign: 'CENTER',
-    });
-    for (const lbl of ['Pests', 'Termite inspection', 'Prepare', 'Where we work']) {
-      makeText(nav, lbl, { size: 15, weight: 'Medium', color: C.ICE });
-    }
-    const themeBtn = makeAutoFrame(nav, {
-      name: 'Theme Toggle',
-      dir: 'HORIZONTAL',
-      width: 40,
-      height: 40,
-      stroke: C.SKY,
-      strokeWeight: 2,
-      primaryAlign: 'CENTER',
-      counterAlign: 'CENTER',
-    });
-    makeText(themeBtn, '◐', { size: 16, weight: 'Bold', color: C.SKY });
+function makeText(parent, { text, x = 0, y = 0, w = null, size = 18, style = "Regular", color = C.yellow, lh = null, ls = 0, align = "LEFT", name = null }) {
+  const t = figma.createText();
+  t.name = name || text.slice(0, 28);
+  t.fontName = { family: "Inter", style };
+  t.fontSize = size;
+  t.fills = solid(color);
+  t.textAlignHorizontal = align;
+  if (lh) t.lineHeight = { unit: "PIXELS", value: lh };
+  if (ls) t.letterSpacing = { unit: "PERCENT", value: ls };
+  t.characters = text;
+  if (w !== null) {
+    t.resize(w, 20);
+    t.textAutoResize = "HEIGHT";
   } else {
-    const right = makeAutoFrame(bar, { dir: 'HORIZONTAL', gap: 8, counterAlign: 'CENTER' });
-    const themeBtn = makeAutoFrame(right, {
-      name: 'Theme Toggle',
-      dir: 'HORIZONTAL',
-      width: 40,
-      height: 40,
-      stroke: C.SKY,
-      strokeWeight: 2,
-      primaryAlign: 'CENTER',
-      counterAlign: 'CENTER',
-    });
-    makeText(themeBtn, '◐', { size: 15, weight: 'Bold', color: C.SKY });
-    const menuBtn = makeAutoFrame(right, {
-      name: 'Menu Button',
-      dir: 'HORIZONTAL',
-      width: 44,
-      height: 40,
-      bg: C.SKY,
-      primaryAlign: 'CENTER',
-      counterAlign: 'CENTER',
-    });
-    makeText(menuBtn, 'Menu', { size: 13, weight: 'Bold', color: C.NAVY });
+    t.textAutoResize = "WIDTH_AND_HEIGHT";
   }
-  makeCorrugatedEdge(headerWrap, width);
-  return headerWrap;
+  t.x = x;
+  t.y = y;
+  parent.appendChild(t);
+  return t;
 }
 
-const PICTOS = {
-  Termites: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 24H28M4 16H28M8 20H24" stroke="#0A1A4A" stroke-width="2.2"/><path d="M6 16V24M26 16V24" stroke="#0A1A4A" stroke-width="2.2"/></svg>`,
-  Rodents: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 10H28M4 22H28M6 10V26M26 10V26" stroke="#0A1A4A" stroke-width="2.2"/><rect x="10" y="14" width="6" height="8" stroke="#0A1A4A" stroke-width="2"/></svg>`,
-  Cockroaches: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M5 16H27V22C27 24 25 26 23 26H9C7 26 5 24 5 22V16Z" stroke="#0A1A4A" stroke-width="2.2"/><path d="M16 16V10C16 8 18 7 20 8" stroke="#0A1A4A" stroke-width="2.2"/></svg>`,
-  Ants: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 24H28M6 24V8H26V24" stroke="#0A1A4A" stroke-width="2.2"/><path d="M10 20H14M18 20H22" stroke="#0A1A4A" stroke-width="2.2"/></svg>`,
-  Spiders: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 6H26V26H6V6Z" stroke="#0A1A4A" stroke-width="2.2"/><path d="M6 14L14 6M6 20L20 6" stroke="#0A1A4A" stroke-width="2"/></svg>`,
-  'Bed bugs': `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 20H28M4 14H14V20M14 16H28V24M6 20V26M26 20V26" stroke="#0A1A4A" stroke-width="2.2"/></svg>`,
-  'Wasps & bees': `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 14L16 6L28 14" stroke="#0A1A4A" stroke-width="2.2"/><path d="M8 14V26M24 14V26M14 12H18" stroke="#0A1A4A" stroke-width="2.2"/></svg>`,
-  Fleas: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="10" width="20" height="14" stroke="#0A1A4A" stroke-width="2.2"/><path d="M4 13H6M4 17H6M4 21H6M26 13H28M26 17H28M26 21H28" stroke="#0A1A4A" stroke-width="2"/></svg>`,
-  'Not sure': `<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#0A1A4A" stroke-width="2.2"/><path d="M13 13C13 11.2 14.3 10 16 10C17.7 10 19 11.2 19 12.8C19 14.3 17.5 15 16 16V18" stroke="#0A1A4A" stroke-width="2.2"/><circle cx="16" cy="21.5" r="1.2" fill="#0A1A4A"/></svg>`,
-};
-
-function makePickerCard(parent, label, isSelected, cardW) {
-  const wrap = makeAutoFrame(parent, {
-    name: `Picker Card / ${label}`,
-    dir: 'VERTICAL',
-    width: cardW,
-    height: 112,
-    clips: false,
-  });
-  if (isSelected) {
-    const offset = makeRect(wrap, 'Offset Block', cardW, 112, C.MID);
-    offset.layoutPositioning = 'ABSOLUTE';
-    offset.x = 8;
-    offset.y = 8;
+function makeFrame(parent, { name, x = 0, y = 0, w, h, fill = null, stroke = null, strokeW = 0, clip = false }) {
+  const f = figma.createFrame();
+  f.name = name;
+  f.resize(w, h);
+  f.x = x;
+  f.y = y;
+  f.fills = fill ? solid(fill) : [];
+  if (stroke && strokeW > 0) {
+    f.strokes = solid(stroke);
+    f.strokeWeight = strokeW;
+    f.strokeAlign = "INSIDE";
   }
-  const card = makeAutoFrame(wrap, {
-    name: 'Card Face',
-    dir: 'VERTICAL',
-    bg: isSelected ? C.SKY : C.ICE,
-    width: cardW,
-    height: 112,
-    padT: 14, padR: 14, padB: 14, padL: 14,
-    gap: 10,
-    primaryAlign: 'SPACE_BETWEEN',
-    stroke: isSelected ? C.NAVY : null,
-    strokeWeight: 2,
-  });
-  const icon = figma.createNodeFromSvg(PICTOS[label]);
-  icon.name = `Icon / ${label}`;
-  card.appendChild(icon);
-  makeText(card, label, { size: 15, weight: 'Bold', color: C.NAVY, width: cardW - 28 });
-  return wrap;
+  f.clipsContent = clip;
+  parent.appendChild(f);
+  return f;
 }
 
-// ============================================================
-// 1. HOME — DESKTOP (1440)
-// ============================================================
-const homeDesk = makeAutoFrame(page, {
-  name: 'Home — Desktop (1440)',
-  dir: 'VERTICAL',
-  bg: C.ROYAL,
-  width: 1440,
-});
-homeDesk.x = 0;
-homeDesk.y = 0;
-createdNodeIds.push(homeDesk.id);
-
-makeHeader(homeDesk, 1440, false);
-
-const midStrip = makeAutoFrame(homeDesk, {
-  name: 'Where We Work Strip',
-  dir: 'HORIZONTAL',
-  bg: C.MID,
-  width: 1440,
-  height: 44,
-  padL: 48, padR: 48,
-  primaryAlign: 'SPACE_BETWEEN',
-  counterAlign: 'CENTER',
-});
-makeText(midStrip, 'Where we work: Perth metropolitan suburbs across Western Australia', { size: 14, weight: 'Bold', color: C.NAVY });
-makeText(midStrip, 'Check your suburb →', { size: 14, weight: 'Bold', color: C.NAVY });
-
-const heroDesk = figma.createFrame();
-heroDesk.name = 'Hero Section';
-heroDesk.resize(1440, 620);
-heroDesk.fills = solid(C.ROYAL);
-heroDesk.cornerRadius = 0;
-heroDesk.clipsContent = false;
-homeDesk.appendChild(heroDesk);
-
-const heroLeft = makeAutoFrame(heroDesk, {
-  name: 'Hero Left',
-  dir: 'VERTICAL',
-  padT: 48, padL: 48, padR: 32, padB: 48,
-  gap: 28,
-  width: 900,
-});
-heroLeft.x = 0;
-heroLeft.y = 0;
-
-makeText(heroLeft, 'Tell us what you found\nand see what happens next.', {
-  size: 52,
-  weight: 'Extra Bold',
-  color: C.ICE,
-  width: 820,
-  lineHeight: 58,
-  letterSpacing: -1,
-});
-
-const pickerGrid = makeAutoFrame(heroLeft, {
-  name: 'Pest Picker Grid',
-  dir: 'VERTICAL',
-  gap: 14,
-});
-const row1 = makeAutoFrame(pickerGrid, { name: 'Picker Row 1', dir: 'HORIZONTAL', gap: 14 });
-for (const p of ['Termites', 'Rodents', 'Cockroaches', 'Ants', 'Spiders']) {
-  makePickerCard(row1, p, p === 'Ants', 152);
-}
-const row2 = makeAutoFrame(pickerGrid, { name: 'Picker Row 2', dir: 'HORIZONTAL', gap: 14 });
-for (const p of ['Bed bugs', 'Wasps & bees', 'Fleas', 'Not sure']) {
-  makePickerCard(row2, p, false, 152);
+function addPunchedCorner(parent, slabColor, x = 0, y = 0) {
+  const e = figma.createEllipse();
+  e.name = "Punched Corner";
+  e.resize(24, 24);
+  e.x = x - 12;
+  e.y = y - 12;
+  e.fills = solid(slabColor);
+  parent.appendChild(e);
+  return e;
 }
 
-const heroCtaRow = makeAutoFrame(heroLeft, {
-  name: 'Hero Lede & Call Row',
-  dir: 'HORIZONTAL',
-  gap: 24,
-  counterAlign: 'CENTER',
-});
-makeText(heroCtaRow, 'Pick what you saw for a calm next step — no scare language, no obligation.', {
-  size: 18,
-  weight: 'Regular',
-  color: C.ICE,
-  width: 560,
-  lineHeight: 26,
-});
-makeButton(heroCtaRow, 'Call now', 'outline-light');
+function addRuleLines(parent, w, h, step = 28) {
+  for (let y = 44; y < h - 16; y += step) {
+    const l = figma.createRectangle();
+    l.name = "Rule";
+    l.resize(w - 48, 1);
+    l.x = 24;
+    l.y = y;
+    l.fills = solid(C.lime, 0.6);
+    parent.appendChild(l);
+  }
+}
 
-const heroPhotoDesk = makeRect(heroDesk, 'Slot: pest-hero.jpg (Desktop)', 480, 620, C.NAVY);
-heroPhotoDesk.x = 960;
-heroPhotoDesk.y = 0;
-imageSlots.heroDesktop = heroPhotoDesk.id;
+function addCorrugatedEdge(parent, w, y) {
+  makeBox(parent, { name: "Corrugated Edge", x: 0, y, w, h: 2, fill: C.lime });
+  for (let x = 0; x < w; x += 8) {
+    makeBox(parent, { name: "Rib", x, y: y + 2, w: 1, h: 3, fill: C.lime });
+  }
+}
 
-const quoteTab = makeAutoFrame(heroDesk, {
-  name: 'Get a Quote Tab',
-  dir: 'HORIZONTAL',
-  bg: C.SKY,
-  height: 56,
-  padL: 28, padR: 28,
-  primaryAlign: 'CENTER',
-  counterAlign: 'CENTER',
-  stroke: C.NAVY,
-  strokeWeight: 2,
-});
-makeText(quoteTab, 'Get a quote →', { size: 17, weight: 'Bold', color: C.NAVY });
-quoteTab.x = 890;
-quoteTab.y = 532;
+function addChalkLine(parent, x, y, w, color) {
+  let cx = x;
+  while (cx < x + w) {
+    const seg = Math.min(28, x + w - cx);
+    makeBox(parent, { name: "Chalk", x: cx, y, w: seg, h: 4, fill: color });
+    cx += 34;
+  }
+}
 
-const howBand = makeAutoFrame(homeDesk, {
-  name: 'How a Visit Works Band',
-  dir: 'VERTICAL',
-  bg: C.SKY,
-  width: 1440,
-  padT: 64, padR: 48, padB: 72, padL: 48,
-  gap: 36,
-});
-makeChalkLine(howBand, 1344, C.NAVY);
-makeText(howBand, 'How a visit works', { size: 36, weight: 'Extra Bold', color: C.NAVY, width: 1344 });
+function addPictogram(parent, type, x, y, color) {
+  const g = makeFrame(parent, { name: `Icon ${type}`, x, y, w: 36, h: 28 });
+  if (type === "termites") {
+    makeBox(g, { x: 2, y: 18, w: 32, h: 3, fill: color });
+    makeBox(g, { x: 2, y: 23, w: 32, h: 2, fill: color });
+    makeBox(g, { x: 8, y: 6, w: 2, h: 12, fill: color });
+  } else if (type === "rodents") {
+    makeBox(g, { x: 2, y: 10, w: 32, h: 3, fill: color });
+    makeBox(g, { x: 2, y: 21, w: 32, h: 3, fill: color });
+    makeBox(g, { x: 6, y: 13, w: 8, h: 8, fill: null, stroke: color, strokeW: 2 });
+  } else if (type === "cockroaches") {
+    makeBox(g, { x: 4, y: 12, w: 28, h: 12, fill: null, stroke: color, strokeW: 2 });
+    makeBox(g, { x: 16, y: 4, w: 4, h: 8, fill: color });
+  } else if (type === "ants") {
+    makeBox(g, { x: 2, y: 20, w: 32, h: 4, fill: color });
+    makeBox(g, { x: 8, y: 16, w: 4, h: 2, fill: color });
+    makeBox(g, { x: 16, y: 16, w: 4, h: 2, fill: color });
+    makeBox(g, { x: 24, y: 16, w: 4, h: 2, fill: color });
+  } else if (type === "spiders") {
+    makeBox(g, { x: 4, y: 4, w: 28, h: 2, fill: color });
+    makeBox(g, { x: 4, y: 4, w: 2, h: 20, fill: color });
+    makeBox(g, { x: 6, y: 12, w: 12, h: 2, fill: color, rot: -45 });
+  } else if (type === "bedbugs") {
+    makeBox(g, { x: 2, y: 14, w: 32, h: 8, fill: null, stroke: color, strokeW: 2 });
+    makeBox(g, { x: 2, y: 8, w: 3, h: 18, fill: color });
+  } else if (type === "wasps") {
+    makeBox(g, { x: 2, y: 6, w: 32, h: 4, fill: color });
+    makeBox(g, { x: 12, y: 10, w: 12, h: 12, fill: null, stroke: color, strokeW: 2, radius: 6 });
+  } else if (type === "fleas") {
+    makeBox(g, { x: 4, y: 10, w: 28, h: 12, fill: null, stroke: color, strokeW: 2 });
+    makeBox(g, { x: 2, y: 13, w: 2, h: 2, fill: color });
+    makeBox(g, { x: 2, y: 17, w: 2, h: 2, fill: color });
+  } else {
+    const e = figma.createEllipse();
+    e.resize(24, 24);
+    e.x = 6; e.y = 2;
+    e.fills = [];
+    e.strokes = solid(color);
+    e.strokeWeight = 2;
+    g.appendChild(e);
+    makeText(g, { text: "?", x: 14, y: 5, size: 14, style: "Bold", color });
+  }
+  return g;
+}
 
-const stepsRow = makeAutoFrame(howBand, {
-  name: '4 Steps Row',
-  dir: 'HORIZONTAL',
-  gap: 32,
-  width: 1344,
-});
-const stepsData = [
-  ['1', 'Tell us what you saw', 'Pick the pest or describe the signs in under a minute.'],
-  ['2', 'Get a clear plan', 'See what it usually means and what to do in the next hour.'],
-  ['3', 'Pick a two-hour window', 'Choose a day and arrival window that suits your schedule.'],
-  ['4', 'Written job report', 'Technician inspects, confirms the fee, and leaves a tidy record.'],
+const PESTS = [
+  { id: "termites", name: "Termites", ref: "CPC-014" },
+  { id: "rodents", name: "Rodents", ref: "CPC-015" },
+  { id: "cockroaches", name: "Cockroaches", ref: "CPC-016" },
+  { id: "ants", name: "Ants", ref: "CPC-017" },
+  { id: "spiders", name: "Spiders", ref: "CPC-018" },
+  { id: "bedbugs", name: "Bed bugs", ref: "CPC-019" },
+  { id: "wasps", name: "Wasps & bees", ref: "CPC-020" },
+  { id: "fleas", name: "Fleas", ref: "CPC-021" },
+  { id: "notsure", name: "Not sure", ref: "CPC-022" },
 ];
-for (const [num, title, desc] of stepsData) {
-  const stepCol = makeAutoFrame(stepsRow, {
-    name: `Step ${num}`,
-    dir: 'VERTICAL',
-    width: 312,
-    gap: 10,
-  });
-  makeText(stepCol, num, { size: 72, weight: 'Extra Bold', color: C.NAVY, lineHeight: 72 });
-  makeText(stepCol, title, { size: 20, weight: 'Bold', color: C.NAVY, width: 312 });
-  makeText(stepCol, desc, { size: 17, weight: 'Regular', color: C.NAVY, width: 312, lineHeight: 25 });
+
+const imageSlots = {};
+
+// =========================================================
+// 1. DESKTOP 1440 — LIGHT THEME
+// =========================================================
+const deskH = 5160;
+const desktop = makeFrame(page, { name: "Desktop 1440 — Light", x: 0, y: 0, w: 1440, h: deskH, fill: C.teal, clip: true });
+
+// Nav (0..80)
+const nav = makeFrame(desktop, { name: "Header Nav", x: 0, y: 0, w: 1440, h: 80, fill: C.teal });
+makeText(nav, { text: "Corvane Pest Control", x: 80, y: 26, size: 22, style: "Bold", color: C.yellow, name: "Wordmark" });
+const navLinks = ["The pests", "Termite inspection", "Get a quote", "Prepare", "Service area"];
+let nx = 540;
+for (const lbl of navLinks) {
+  const t = makeText(nav, { text: lbl, x: nx, y: 30, size: 15, style: "Medium", color: C.yellow });
+  nx += t.width + 28;
 }
+makeText(nav, { text: "Call now", x: 1180, y: 30, size: 15, style: "Bold", color: C.lime });
+const themeBtn = makeFrame(nav, { name: "Theme Toggle", x: 1324, y: 22, w: 36, h: 36, fill: C.teal, stroke: C.lime, strokeW: 2 });
+const moon = figma.createEllipse();
+moon.resize(16, 16); moon.x = 10; moon.y = 10;
+moon.fills = solid(C.yellow);
+themeBtn.appendChild(moon);
+addCorrugatedEdge(nav, 1440, 75);
 
-const pestsBand = makeAutoFrame(homeDesk, {
-  name: 'The Pests Band',
-  dir: 'VERTICAL',
-  bg: C.ROYAL,
-  width: 1440,
-  padT: 64, padR: 48, padB: 72, padL: 48,
-  gap: 20,
-});
-makeChalkLine(pestsBand, 1344, C.SKY);
-makeText(pestsBand, 'The pests', { size: 36, weight: 'Extra Bold', color: C.ICE, width: 1344 });
-makeText(pestsBand, 'Select any row to open the job sheet for what it means, what to do in the next hour, and what our technician checks.', {
-  size: 18, weight: 'Regular', color: C.ICE, width: 820, lineHeight: 26,
+// 1. Hero (80..980)
+const hero = makeFrame(desktop, { name: "Hero Section", x: 0, y: 80, w: 1440, h: 900, fill: C.teal });
+makeText(hero, { text: "Tell us what you found.", x: 80, y: 48, w: 740, size: 96, style: "Bold", color: C.yellow, lh: 92, ls: -2, name: "Hero Headline" });
+makeText(hero, { text: "Calm, tidy local pest control across Perth. Pick what you spotted to see the next hour and book.", x: 80, y: 248, w: 680, size: 18, style: "Regular", color: C.lime, lh: 28 });
+
+// 3x3 Pest Picker (x=80, y=312, 224x144 cards, 24px gap)
+const picker = makeFrame(hero, { name: "Pest Picker Grid", x: 80, y: 312, w: 720, h: 480 });
+PESTS.forEach((p, i) => {
+  const col = i % 3;
+  const row = Math.floor(i / 3);
+  const cx = col * (224 + 24);
+  const cy = row * (144 + 24);
+  const selected = i === 0;
+  if (selected) {
+    makeBox(picker, { name: "Selected Offset", x: cx + 8, y: cy + 8, w: 224, h: 144, fill: C.mint });
+  }
+  const card = makeFrame(picker, {
+    name: `Pest Card — ${p.name}`,
+    x: cx, y: cy, w: 224, h: 144,
+    fill: selected ? C.lime : C.teal,
+    stroke: C.lime, strokeW: 3,
+  });
+  addPictogram(card, p.id, 20, 20, selected ? C.teal : C.lime);
+  makeText(card, { text: p.name, x: 20, y: 86, w: 184, size: 28, style: "Bold", color: selected ? C.teal : C.yellow, lh: 32 });
+  if (selected) {
+    makeBox(card, { name: "Selected Bottom Bar", x: 0, y: 138, w: 224, h: 6, fill: C.yellow });
+  }
 });
 
-const openSheetWrap = makeAutoFrame(pestsBand, {
-  name: 'Open Job Sheet / Ants',
-  dir: 'VERTICAL',
-  width: 1344,
-  clips: false,
-});
-const openSheet = makeAutoFrame(openSheetWrap, {
-  name: 'Job Sheet Card',
-  dir: 'VERTICAL',
-  bg: C.ICE,
-  width: 1344,
-  padT: 28, padR: 36, padB: 32, padL: 52,
-  gap: 20,
-  stroke: C.NAVY,
-  strokeWeight: 2,
-});
-addPunchHole(openSheet, C.ROYAL);
-const sheetHead = makeAutoFrame(openSheet, {
-  name: 'Sheet Header',
-  dir: 'HORIZONTAL',
-  width: 1256,
-  primaryAlign: 'SPACE_BETWEEN',
-  counterAlign: 'CENTER',
-});
-makeText(sheetHead, 'Ants — door sills, benches and pantry trails', { size: 24, weight: 'Extra Bold', color: C.NAVY });
-makeText(sheetHead, 'REF #CPC-104', { size: 14, weight: 'Bold', color: C.NAVY });
+makeText(hero, { text: "Call now — Perth team", x: 80, y: 816, size: 18, style: "Bold", color: C.lime });
+makeBox(hero, { name: "Call Underline", x: 80, y: 840, w: 186, h: 2, fill: C.lime });
 
-const sheetCols = makeAutoFrame(openSheet, {
-  name: 'Sheet 3 Columns',
-  dir: 'HORIZONTAL',
-  width: 1256,
-  gap: 32,
-});
-const colData = [
-  ['What it usually means', 'Scout ants have found moisture or food and laid a scent trail back to a nest in the wall cavity, garden edge or paving.'],
-  ['The next hour (do and do not)', 'Do wipe benches with plain soapy water to break the trail. Do not spray surface aerosol over active trails — it scatters the colony.'],
-  ['What the technician will look at', 'Entry points along door sills and weep holes, moisture near sinks, and outdoor nest activity around paths and garden beds.'],
+// Hero Photo (480x800, flush top and right of 1280 container => x=880, y=0)
+const heroImg = makeBox(hero, { name: "Hero Photo — pest-hero.jpg", x: 880, y: 0, w: 480, h: 800, fill: C.aqua });
+imageSlots.desktopHero = heroImg.id;
+
+// Yellow "Get a quote" tab overlapping hero photo lower-left corner by 48px
+const heroCta = makeFrame(hero, { name: "Hero Get a Quote Tab", x: 688, y: 736, w: 240, h: 64, fill: C.yellow });
+makeText(heroCta, { text: "Get a quote", x: 62, y: 20, size: 20, style: "Bold", color: C.teal });
+
+// 2. How a visit works (Lime slab: 980..1580)
+const visit = makeFrame(desktop, { name: "How a Visit Works", x: 0, y: 980, w: 1440, h: 600, fill: C.lime });
+addChalkLine(visit, 80, 0, 1280, C.teal);
+makeText(visit, { text: "How a visit works", x: 80, y: 64, size: 56, style: "Bold", color: C.teal });
+addChalkLine(visit, 160, 290, 1120, C.mint);
+
+const steps = [
+  ["01", "Say what you found", "Pick the pest or answer three quick questions."],
+  ["02", "See the next hour", "Calm do and do not steps while you wait."],
+  ["03", "Send your request", "Pick a window or request a callback."],
+  ["04", "Technician arrives", "Checks the spot, confirms the plan and fee."],
 ];
-for (const [h, b] of colData) {
-  const c = makeAutoFrame(sheetCols, { name: h, dir: 'VERTICAL', width: 396, gap: 8 });
-  makeText(c, h, { size: 16, weight: 'Bold', color: C.NAVY, width: 396 });
-  makeText(c, b, { size: 16, weight: 'Regular', color: C.NAVY, width: 396, lineHeight: 24 });
-}
-
-for (const rowTitle of ['Termites — skirting boards and mud tubes', 'Rodents — pantry shelves and roof spaces', 'Cockroaches — kitchen sinks and warm appliances', 'Spiders — window corners and eaves', 'Bed bugs — mattress seams and bed frames', 'Wasps & bees — eaves and wall cavities', 'Fleas — rugs, carpets and pet bedding', 'Not sure — 3-question helper']) {
-  const accRow = makeAutoFrame(pestsBand, {
-    name: `Accordion / ${rowTitle}`,
-    dir: 'HORIZONTAL',
-    bg: C.ROYAL,
-    width: 1344,
-    height: 58,
-    padL: 16, padR: 16,
-    primaryAlign: 'SPACE_BETWEEN',
-    counterAlign: 'CENTER',
-  });
-  makeText(accRow, rowTitle, { size: 18, weight: 'Bold', color: C.ICE });
-  makeText(accRow, '+ Open sheet', { size: 14, weight: 'Bold', color: C.SKY });
-  makeRect(pestsBand, 'Rule', 1344, 2, C.SKY);
-}
-
-const termiteBand = makeAutoFrame(homeDesk, {
-  name: 'Termite Inspection Band',
-  dir: 'HORIZONTAL',
-  bg: C.MID,
-  width: 1440,
-  padT: 64, padR: 48, padB: 72, padL: 48,
-  gap: 48,
-  primaryAlign: 'SPACE_BETWEEN',
-});
-const termLeft = makeAutoFrame(termiteBand, {
-  name: 'Termite Left',
-  dir: 'VERTICAL',
-  width: 820,
-  gap: 24,
-});
-makeText(termLeft, 'Termite inspection', { size: 36, weight: 'Extra Bold', color: C.NAVY, width: 820 });
-makeText(termLeft, 'Pick a day and two-hour arrival window. Final price confirmed after the technician sees the property.', {
-  size: 18, weight: 'Medium', color: C.NAVY, width: 820, lineHeight: 26,
+steps.forEach(([num, title, desc], i) => {
+  const sx = 80 + i * 326;
+  makeText(visit, { text: num, x: sx, y: 148, size: 200, style: "Bold", color: C.teal, lh: 200 });
+  makeText(visit, { text: title, x: sx, y: 368, w: 296, size: 28, style: "Bold", color: C.teal, lh: 34 });
+  makeText(visit, { text: desc, x: sx, y: 416, w: 296, size: 18, style: "Regular", color: C.teal, lh: 28 });
 });
 
-const dayStrip = makeAutoFrame(termLeft, { name: 'Day Strip', dir: 'HORIZONTAL', gap: 12 });
-for (const [d, w, st] of [['Tue', '8–10 am', 'open'], ['Wed', '10–12 pm', 'selected'], ['Thu', '12–2 pm', 'full'], ['Fri', '2–4 pm', 'open']]) {
-  const tile = makeAutoFrame(dayStrip, {
-    name: `Window / ${d}`,
-    dir: 'VERTICAL',
-    bg: st === 'selected' ? C.SKY : C.ICE,
-    width: 180,
-    padT: 14, padR: 16, padB: 14, padL: 16,
-    gap: 4,
-    stroke: C.NAVY,
-    strokeWeight: st === 'selected' ? 3 : 1,
-  });
-  makeText(tile, d, { size: 14, weight: 'Bold', color: C.NAVY });
-  makeText(tile, st === 'full' ? `${w} · Full` : w, { size: 16, weight: 'Bold', color: C.NAVY });
-}
+// 3. The pests accordion (Teal slab: 1580..2500)
+const pestsSec = makeFrame(desktop, { name: "The Pests Accordion", x: 0, y: 1580, w: 1440, h: 920, fill: C.teal });
+makeText(pestsSec, { text: "The pests", x: 80, y: 80, size: 56, style: "Bold", color: C.yellow });
 
-const reportSheet = makeAutoFrame(termLeft, {
-  name: 'Written Report Sheet',
-  dir: 'VERTICAL',
-  bg: C.ICE,
-  width: 820,
-  padT: 24, padR: 28, padB: 24, padL: 48,
-  gap: 10,
-  stroke: C.NAVY,
-  strokeWeight: 2,
-});
-addPunchHole(reportSheet, C.MID);
-makeText(reportSheet, 'What the inspector checks & your written report', { size: 18, weight: 'Bold', color: C.NAVY, width: 740 });
-makeText(reportSheet, '• Roof void timbers, subfloor piers, skirting boards, window frames and external weep holes.\n• Clear access to hatches and subfloor doors helps the visit run on time.\n• Fee: Get a quote — final price confirmed after the technician sees the property.', {
-  size: 16, weight: 'Regular', color: C.NAVY, width: 740, lineHeight: 24,
+// Open row 1 (Termites job sheet)
+const openSheet = makeFrame(pestsSec, { name: "Job Sheet — Termites (Open)", x: 80, y: 172, w: 1280, h: 270, fill: C.yellow, clip: true });
+addRuleLines(openSheet, 1280, 270);
+addPunchedCorner(openSheet, C.teal, 0, 0);
+makeText(openSheet, { text: "Termites", x: 40, y: 24, size: 32, style: "Bold", color: C.teal });
+makeText(openSheet, { text: "REF CPC-014", x: 1120, y: 30, size: 16, style: "Semi Bold", color: C.teal });
+makeText(openSheet, { text: "What it usually means", x: 40, y: 84, w: 360, size: 18, style: "Bold", color: C.teal });
+makeText(openSheet, { text: "Mud tubes on brick piers, hollow-sounding skirting or discarded wings near a window sill.", x: 40, y: 114, w: 360, size: 16, style: "Regular", color: C.teal, lh: 25 });
+makeText(openSheet, { text: "The next hour (do and do not)", x: 440, y: 84, w: 380, size: 18, style: "Bold", color: C.teal });
+makeText(openSheet, { text: "Do leave mud tubes intact and photograph the spot. Do not spray surface aerosol or break open the timber.", x: 440, y: 114, w: 380, size: 16, style: "Regular", color: C.teal, lh: 25 });
+makeText(openSheet, { text: "What the technician will look at", x: 860, y: 84, w: 380, size: 18, style: "Bold", color: C.teal });
+makeText(openSheet, { text: "Moisture readings along damp walls, roof void timbers, subfloor piers and exterior weep holes.", x: 860, y: 114, w: 380, size: 16, style: "Regular", color: C.teal, lh: 25 });
+
+// Closed rows 2..9
+PESTS.slice(1).forEach((p, idx) => {
+  const ry = 462 + idx * 52;
+  makeText(pestsSec, { text: p.name, x: 80, y: ry + 10, size: 22, style: "Bold", color: C.yellow });
+  makeText(pestsSec, { text: `REF ${p.ref}`, x: 1180, y: ry + 14, size: 16, style: "Semi Bold", color: C.lime });
+  makeText(pestsSec, { text: "+", x: 1332, y: ry + 8, size: 24, style: "Bold", color: C.lime });
+  makeBox(pestsSec, { name: "Row Rule", x: 80, y: ry + 48, w: 1280, h: 2, fill: C.lime });
 });
 
-const termRight = makeAutoFrame(termiteBand, { name: 'Termite Right', dir: 'VERTICAL', width: 476, gap: 12 });
-const inspPhoto = makeRect(termRight, 'Slot: pest-inspection.jpg (Home)', 476, 420, C.NAVY);
-imageSlots.inspectionHome = inspPhoto.id;
-const inspCaption = makeAutoFrame(termRight, {
-  name: 'Inspector Label',
-  dir: 'HORIZONTAL',
-  bg: C.NAVY,
-  padT: 10, padR: 16, padB: 10, padL: 16,
-});
-makeText(inspCaption, 'What the inspector checks', { size: 14, weight: 'Bold', color: C.ICE });
+// 4. Termite inspection (Lime slab: 2500..3140)
+const inspect = makeFrame(desktop, { name: "Termite Inspection", x: 0, y: 2500, w: 1440, h: 640, fill: C.lime, clip: false });
+makeText(inspect, { text: "Termite inspection", x: 80, y: 64, size: 56, style: "Bold", color: C.teal });
 
-const quoteBand = makeAutoFrame(homeDesk, {
-  name: 'Quote Builder Band',
-  dir: 'VERTICAL',
-  bg: C.ROYAL,
-  width: 1440,
-  padT: 64, padR: 48, padB: 72, padL: 48,
-  gap: 28,
-});
-makeChalkLine(quoteBand, 1344, C.SKY);
-makeText(quoteBand, 'Build your quote request', { size: 36, weight: 'Extra Bold', color: C.ICE, width: 1344 });
-
-const quoteContainer = makeAutoFrame(quoteBand, {
-  name: 'Quote Sheet + Summary',
-  dir: 'HORIZONTAL',
-  width: 1344,
-  gap: 0,
-});
-const quoteSheet = makeAutoFrame(quoteContainer, {
-  name: 'Quote Sheet',
-  dir: 'VERTICAL',
-  bg: C.ICE,
-  width: 944,
-  padT: 32, padR: 36, padB: 36, padL: 52,
-  gap: 24,
-  stroke: C.NAVY,
-  strokeWeight: 2,
-});
-addPunchHole(quoteSheet, C.ROYAL);
-makeText(quoteSheet, 'Step 1 of 3 — What did you find & where?', { size: 22, weight: 'Extra Bold', color: C.NAVY, width: 856 });
-const chipRow = makeAutoFrame(quoteSheet, { name: 'Urgency Chips', dir: 'HORIZONTAL', gap: 12 });
-for (const [lbl, sel] of [['Today if possible', true], ['This week', false], ['Just planning', false]]) {
-  const ch = makeAutoFrame(chipRow, {
-    name: `Chip / ${lbl}`,
-    dir: 'HORIZONTAL',
-    bg: sel ? C.SKY : C.ICE,
-    height: 44,
-    padL: 18, padR: 18,
-    primaryAlign: 'CENTER',
-    counterAlign: 'CENTER',
-    stroke: C.NAVY,
-    strokeWeight: 2,
-  });
-  makeText(ch, lbl, { size: 15, weight: 'Bold', color: C.NAVY });
-}
-const inputBox = makeAutoFrame(quoteSheet, {
-  name: 'Suburb Input',
-  dir: 'HORIZONTAL',
-  bg: C.WHITE,
-  width: 856,
-  height: 52,
-  padL: 16, padR: 16,
-  counterAlign: 'CENTER',
-  stroke: C.NAVY,
-  strokeWeight: 2,
-});
-makeText(inputBox, 'Suburb or 4-digit postcode (e.g. Subiaco 6008)', { size: 16, weight: 'Regular', color: C.NAVY });
-makeButton(quoteSheet, 'Get a quote', 'primary');
-
-const quoteSummary = makeAutoFrame(quoteContainer, {
-  name: 'Step Summary Column',
-  dir: 'VERTICAL',
-  bg: C.NAVY,
-  width: 400,
-  padT: 32, padR: 28, padB: 36, padL: 28,
-  gap: 16,
-  stroke: C.SKY,
-  strokeWeight: 3,
-});
-makeText(quoteSummary, 'JOB SUMMARY', { size: 14, weight: 'Bold', color: C.SKY });
-makeText(quoteSummary, '• Pest: Ants (door sill & bench)\n• Urgency: Today if possible\n• Fee: Get a quote\n\nFinal price confirmed after the technician sees the property.', {
-  size: 16, weight: 'Regular', color: C.ICE, width: 344, lineHeight: 24,
-});
-
-const prepBand = makeAutoFrame(homeDesk, {
-  name: 'Prepare for Your Visit Band',
-  dir: 'VERTICAL',
-  bg: C.MID,
-  width: 1440,
-  padT: 64, padR: 48, padB: 72, padL: 48,
-  gap: 32,
-});
-makeText(prepBand, 'Prepare for your visit', { size: 36, weight: 'Extra Bold', color: C.NAVY, width: 1344 });
-const prepTop = makeAutoFrame(prepBand, { name: 'Prepare Top', dir: 'HORIZONTAL', gap: 36, width: 1344 });
-const kitchenPhoto = makeRect(prepTop, 'Slot: pest-kitchen.jpg (Home)', 620, 360, C.NAVY);
-imageSlots.kitchenHome = kitchenPhoto.id;
-
-const prepCard = makeAutoFrame(prepTop, {
-  name: 'Cockroach Checklist Card',
-  dir: 'VERTICAL',
-  bg: C.ICE,
-  width: 688,
-  padT: 28, padR: 28, padB: 28, padL: 48,
-  gap: 12,
-  stroke: C.NAVY,
-  strokeWeight: 2,
-});
-addPunchHole(prepCard, C.MID);
-makeText(prepCard, 'Kitchen & cockroach preparation checklist', { size: 20, weight: 'Bold', color: C.NAVY, width: 612 });
-makeText(prepCard, '1. Clear benchtops and put open food in sealed containers.\n2. Pull small appliances slightly forward from the wall.\n3. Keep pets away from treated skirting until dry.', {
-  size: 16, weight: 'Regular', color: C.NAVY, width: 612, lineHeight: 26,
-});
-
-const areaBand = makeAutoFrame(homeDesk, {
-  name: 'Service Area & Contact Band',
-  dir: 'VERTICAL',
-  bg: C.ROYAL,
-  width: 1440,
-  padT: 64, padR: 48, padB: 72, padL: 48,
-  gap: 24,
-});
-makeChalkLine(areaBand, 1344, C.SKY);
-makeText(areaBand, 'Service area & contact', { size: 36, weight: 'Extra Bold', color: C.ICE, width: 1344 });
-makeText(areaBand, 'Subiaco · Fremantle · Joondalup · Scarborough · Perth · Victoria Park · Cottesloe · Midland', {
-  size: 17, weight: 'Medium', color: C.ICE, width: 1344,
-});
-
-const footerDesk = makeAutoFrame(homeDesk, {
-  name: 'Footer',
-  dir: 'VERTICAL',
-  bg: C.NAVY,
-  width: 1440,
-});
-makeCorrugatedEdge(footerDesk, 1440);
-const footInner = makeAutoFrame(footerDesk, {
-  name: 'Footer Inner',
-  dir: 'HORIZONTAL',
-  bg: C.NAVY,
-  width: 1440,
-  padT: 36, padR: 48, padB: 36, padL: 48,
-  primaryAlign: 'SPACE_BETWEEN',
-  counterAlign: 'CENTER',
-});
-const footLeft = makeAutoFrame(footInner, { dir: 'VERTICAL', gap: 6 });
-makeText(footLeft, 'Corvane Pest Control · Australia', { size: 18, weight: 'Extra Bold', color: C.ICE });
-makeText(footLeft, 'Mon–Sat 7:00 am – 6:00 pm · The look and the features can all change to suit you.', { size: 14, weight: 'Regular', color: C.ICE });
-const officePill = makeAutoFrame(footInner, {
-  name: 'Office Drawer Trigger',
-  dir: 'HORIZONTAL',
-  bg: C.NAVY,
-  height: 48,
-  padL: 20, padR: 20,
-  primaryAlign: 'CENTER',
-  counterAlign: 'CENTER',
-  stroke: C.SKY,
-  strokeWeight: 2,
-});
-makeText(officePill, 'OFFICE · LIVE INBOX (6)', { size: 14, weight: 'Bold', color: C.SKY });
-
-// ============================================================
-// 2. HOME — MOBILE (390)
-// ============================================================
-const homeMob = makeAutoFrame(page, {
-  name: 'Home — Mobile (390)',
-  dir: 'VERTICAL',
-  bg: C.ROYAL,
-  width: 390,
-});
-homeMob.x = 1520;
-homeMob.y = 0;
-createdNodeIds.push(homeMob.id);
-
-makeHeader(homeMob, 390, true);
-const mobStrip = makeAutoFrame(homeMob, {
-  name: 'Mobile Where We Work',
-  dir: 'HORIZONTAL',
-  bg: C.MID,
-  width: 390,
-  padT: 10, padB: 10, padL: 20, padR: 20,
-});
-makeText(mobStrip, 'Where we work: Perth suburbs · Check suburb →', { size: 13, weight: 'Bold', color: C.NAVY, width: 350 });
-
-const mobHero = makeAutoFrame(homeMob, {
-  name: 'Mobile Hero',
-  dir: 'VERTICAL',
-  bg: C.ROYAL,
-  width: 390,
-  padT: 28, padR: 20, padB: 28, padL: 20,
-  gap: 20,
-});
-makeText(mobHero, 'Tell us what you found and see what happens next.', {
-  size: 32, weight: 'Extra Bold', color: C.ICE, width: 350, lineHeight: 38,
-});
-
-const mobGrid = makeAutoFrame(mobHero, { name: 'Mobile Picker 2-Col', dir: 'VERTICAL', gap: 10 });
-const mobPairs = [
-  ['Termites', 'Rodents'],
-  ['Cockroaches', 'Ants'],
-  ['Spiders', 'Bed bugs'],
-  ['Wasps & bees', 'Fleas'],
+// Day strip (styled chips)
+const days = [
+  ["Mon 16", "Open"], ["Tue 17", "Full"], ["Wed 18", "Open"], ["Thu 19", "Open"], ["Fri 20", "Full"], ["Sat 21", "Open"]
 ];
-for (const [a, b] of mobPairs) {
-  const r = makeAutoFrame(mobGrid, { dir: 'HORIZONTAL', gap: 10 });
-  makePickerCard(r, a, false, 170);
-  makePickerCard(r, b, b === 'Ants', 170);
-}
-makePickerCard(mobGrid, 'Not sure', false, 350);
-
-const heroPhotoMob = makeRect(homeMob, 'Slot: pest-hero.jpg (Mobile)', 390, 220, C.NAVY);
-imageSlots.heroMobile = heroPhotoMob.id;
-
-const mobHow = makeAutoFrame(homeMob, {
-  name: 'Mobile How a Visit Works',
-  dir: 'VERTICAL',
-  bg: C.SKY,
-  width: 390,
-  padT: 36, padR: 20, padB: 36, padL: 20,
-  gap: 20,
-});
-makeText(mobHow, 'How a visit works', { size: 28, weight: 'Extra Bold', color: C.NAVY, width: 350 });
-for (const [num, title, desc] of stepsData) {
-  const s = makeAutoFrame(mobHow, { dir: 'VERTICAL', gap: 4, width: 350 });
-  makeText(s, `${num} · ${title}`, { size: 20, weight: 'Extra Bold', color: C.NAVY, width: 350 });
-  makeText(s, desc, { size: 17, weight: 'Regular', color: C.NAVY, width: 350, lineHeight: 24 });
-}
-
-const mobSticky = makeAutoFrame(homeMob, {
-  name: 'Mobile Sticky Bottom Bar',
-  dir: 'HORIZONTAL',
-  bg: C.NAVY,
-  width: 390,
-  height: 68,
-  padL: 16, padR: 16,
-  gap: 12,
-  counterAlign: 'CENTER',
-  stroke: C.SKY,
-  strokeWeight: 2,
-});
-makeButton(mobSticky, 'Call now', 'outline-light', 173);
-makeButton(mobSticky, 'Get a quote', 'primary', 173);
-
-// ============================================================
-// 3. OFFICE VIEW — DESKTOP (1440) & MOBILE (390)
-// ============================================================
-const officeDesk = makeAutoFrame(page, {
-  name: 'Office — Desktop (1440)',
-  dir: 'VERTICAL',
-  bg: C.NAVY,
-  width: 1440,
-});
-officeDesk.x = 2000;
-officeDesk.y = 0;
-createdNodeIds.push(officeDesk.id);
-
-const offHeader = makeAutoFrame(officeDesk, {
-  name: 'Office Header',
-  dir: 'HORIZONTAL',
-  bg: C.NAVY,
-  width: 1440,
-  height: 72,
-  padL: 48, padR: 48,
-  primaryAlign: 'SPACE_BETWEEN',
-  counterAlign: 'CENTER',
-});
-makeText(offHeader, 'Corvane Pest Control · OFFICE', { size: 20, weight: 'Extra Bold', color: C.SKY });
-makeText(offHeader, 'Back to public site →', { size: 15, weight: 'Bold', color: C.ICE });
-makeCorrugatedEdge(officeDesk, 1440);
-
-const offBody = makeAutoFrame(officeDesk, {
-  name: 'Office Body',
-  dir: 'HORIZONTAL',
-  bg: C.ROYAL,
-  width: 1440,
-  padT: 40, padR: 48, padB: 48, padL: 48,
-  gap: 32,
-});
-const offLeft = makeAutoFrame(offBody, { name: 'Enquiries Inbox', dir: 'VERTICAL', width: 880, gap: 16 });
-makeText(offLeft, 'Enquiries inbox', { size: 32, weight: 'Extra Bold', color: C.ICE, width: 880 });
-const filterRow = makeAutoFrame(offLeft, { dir: 'HORIZONTAL', gap: 10 });
-for (const [f, active] of [['All (6)', true], ['New (2)', false], ['Called (2)', false], ['Booked (1)', false], ['Lost (1)', false]]) {
-  const chip = makeAutoFrame(filterRow, {
-    name: `Filter / ${f}`,
-    dir: 'HORIZONTAL',
-    bg: active ? C.SKY : C.ICE,
-    height: 40,
-    padL: 16, padR: 16,
-    primaryAlign: 'CENTER',
-    counterAlign: 'CENTER',
-    stroke: C.NAVY,
-    strokeWeight: 2,
+days.forEach(([d, st], i) => {
+  const dx = 80 + i * 124;
+  const sel = i === 0;
+  const full = st === "Full";
+  const chip = makeFrame(inspect, {
+    name: `Day ${d}`, x: dx, y: 148, w: 112, h: 64,
+    fill: sel ? C.yellow : C.lime,
+    stroke: C.teal, strokeW: full ? 1 : 2,
   });
-  makeText(chip, f, { size: 14, weight: 'Bold', color: C.NAVY });
-}
+  makeText(chip, { text: d, x: 14, y: 12, size: 16, style: "Bold", color: C.teal });
+  makeText(chip, { text: st, x: 14, y: 36, size: 14, style: "Medium", color: C.teal });
+});
 
-const rowsData = [
-  ['9:41 pm', 'Termites', 'Subiaco', 'This week', 'quote_submit', 'new'],
-  ['9:12 pm', 'Cockroaches', 'Joondalup', 'Today if possible', 'call_click', 'called'],
-  ['8:40 pm', 'Rodents', 'Fremantle', 'Today if possible', 'quote_submit', 'booked'],
-  ['7:55 pm', 'Ants', 'Scarborough', 'Just planning', 'quote_submit', 'new'],
-  ['6:30 pm', 'Bed bugs', 'Perth', 'This week', 'quote_submit', 'called'],
-  ['5:15 pm', 'Wasps & bees', 'Rockingham', 'Just planning', 'call_click', 'lost'],
+// Two-hour windows
+const wins = ["08:00 – 10:00", "10:00 – 12:00", "13:00 – 15:00", "15:00 – 17:00"];
+wins.forEach((w, i) => {
+  const wx = 80 + i * 188;
+  const sel = i === 1;
+  const chip = makeFrame(inspect, {
+    name: `Window ${w}`, x: wx, y: 228, w: 176, h: 48,
+    fill: sel ? C.yellow : C.lime,
+    stroke: C.teal, strokeW: 2,
+  });
+  makeText(chip, { text: w, x: 24, y: 14, size: 15, style: "Bold", color: C.teal });
+});
+
+makeText(inspect, { text: "What the inspector checks: timber skirting, wet-area framing, roof void, subfloor piers and perimeter garden beds.", x: 80, y: 300, w: 740, size: 17, style: "Regular", color: C.teal, lh: 26 });
+makeText(inspect, { text: "How to prepare: clear access to the roof void manhole, subfloor hatch and garage wall.", x: 80, y: 364, w: 740, size: 17, style: "Regular", color: C.teal, lh: 26 });
+
+// Written-report block on #F4FF61 sheet
+const reportSheet = makeFrame(inspect, { name: "Written Report Sheet", x: 80, y: 428, w: 740, h: 144, fill: C.yellow, clip: true });
+addPunchedCorner(reportSheet, C.lime, 0, 0);
+makeText(reportSheet, { text: "Written inspection report", x: 32, y: 22, size: 22, style: "Bold", color: C.teal });
+makeText(reportSheet, { text: "Final price confirmed after the technician sees the property.", x: 32, y: 58, w: 460, size: 16, style: "Regular", color: C.teal, lh: 24 });
+const bookBtn = makeFrame(reportSheet, { name: "Book Inspection CTA", x: 520, y: 40, w: 192, h: 56, fill: C.teal });
+makeText(bookBtn, { text: "Get a quote", x: 46, y: 17, size: 18, style: "Bold", color: C.yellow });
+
+// Inspection Photo (420x560, bleeds 64px off top of lime slab => y = -64, x = 940)
+const inspectImg = makeBox(inspect, { name: "Inspection Photo — pest-inspection.jpg", x: 940, y: -64, w: 420, h: 560, fill: C.aqua });
+imageSlots.desktopInspection = inspectImg.id;
+const inspectLabel = makeFrame(inspect, { name: "Inspection Label", x: 892, y: 416, w: 280, h: 64, fill: C.teal });
+makeText(inspectLabel, { text: "What the inspector checks", x: 24, y: 20, size: 17, style: "Bold", color: C.yellow });
+
+// 5. Quote builder (Teal slab: 3140..3740)
+const quote = makeFrame(desktop, { name: "Quote Builder", x: 0, y: 3140, w: 1440, h: 600, fill: C.teal });
+makeText(quote, { text: "Quote builder", x: 80, y: 64, size: 56, style: "Bold", color: C.yellow });
+
+const quoteSheet = makeFrame(quote, { name: "Quote Builder Sheet", x: 80, y: 148, w: 880, h: 388, fill: C.yellow, clip: true });
+addRuleLines(quoteSheet, 880, 388);
+addPunchedCorner(quoteSheet, C.teal, 0, 0);
+makeText(quoteSheet, { text: "1. What you found   ->   2. Access & rooms   ->   3. Suburb & contact", x: 40, y: 28, size: 16, style: "Bold", color: C.teal });
+makeText(quoteSheet, { text: "Where is access needed for termites?", x: 40, y: 84, size: 24, style: "Bold", color: C.teal });
+["Roof void", "Subfloor", "Garage wall", "Garden perimeter"].forEach((opt, i) => {
+  const c = makeFrame(quoteSheet, { name: `Access ${opt}`, x: 40 + i * 200, y: 132, w: 184, h: 48, fill: i < 2 ? C.lime : C.yellow, stroke: C.teal, strokeW: 2 });
+  makeText(c, { text: opt, x: 18, y: 14, size: 15, style: "Bold", color: C.teal });
+});
+makeText(quoteSheet, { text: "How urgent is the visit?", x: 40, y: 208, size: 20, style: "Bold", color: C.teal });
+["Today", "This week", "Flexible"].forEach((u, i) => {
+  const c = makeFrame(quoteSheet, { name: `Urgency ${u}`, x: 40 + i * 168, y: 248, w: 152, h: 44, fill: i === 0 ? C.lime : C.yellow, stroke: C.teal, strokeW: 2 });
+  makeText(c, { text: u, x: 24, y: 12, size: 15, style: "Bold", color: C.teal });
+});
+const submitBtn = makeFrame(quoteSheet, { name: "Submit Quote CTA", x: 40, y: 312, w: 240, h: 52, fill: C.teal });
+makeText(submitBtn, { text: "Get a quote", x: 66, y: 15, size: 18, style: "Bold", color: C.yellow });
+makeText(quoteSheet, { text: "Final price confirmed after the technician sees the property.", x: 304, y: 327, w: 520, size: 15, style: "Regular", color: C.teal });
+
+const quoteSummary = makeFrame(quote, { name: "Step Summary", x: 1000, y: 148, w: 360, h: 388, fill: C.teal, stroke: C.lime, strokeW: 3 });
+makeText(quoteSummary, { text: "JOB SUMMARY", x: 24, y: 24, size: 16, style: "Bold", color: C.lime });
+makeText(quoteSummary, { text: "Pest: Termites\nAccess: Roof void, Subfloor\nUrgency: Today\nFee: Get a quote", x: 24, y: 68, w: 312, size: 18, style: "Medium", color: C.yellow, lh: 34 });
+
+// 6. Prepare for your visit (Lime slab: 3740..4480)
+const prep = makeFrame(desktop, { name: "Prepare for Your Visit", x: 0, y: 3740, w: 1440, h: 740, fill: C.lime });
+makeText(prep, { text: "Prepare for your visit", x: 80, y: 64, size: 56, style: "Bold", color: C.teal });
+const kitchenImg = makeBox(prep, { name: "Kitchen Photo — pest-kitchen.jpg", x: 80, y: 148, w: 640, h: 480, fill: C.aqua });
+imageSlots.desktopKitchen = kitchenImg.id;
+
+// #F4FF61 job-sheet card (400x260, rotated 1 deg) overlapping lower-right by 80px
+const prepCard = makeFrame(prep, { name: "Cockroach Prep Card", x: 640, y: 340, w: 400, h: 260, fill: C.yellow, clip: true });
+prepCard.rotation = 1;
+addRuleLines(prepCard, 400, 260);
+addPunchedCorner(prepCard, C.lime, 0, 0);
+makeText(prepCard, { text: "Cockroaches — kitchen checklist", x: 28, y: 28, w: 344, size: 22, style: "Bold", color: C.teal });
+makeText(prepCard, { text: "• Clear under the sink\n• Empty lower pantry shelves\n• Wipe dry benchtops and tap\n• Keep pets out during treatment", x: 28, y: 74, w: 344, size: 16, style: "Regular", color: C.teal, lh: 30 });
+
+// Row of printable sheet chips below
+PESTS.slice(0, 6).forEach((p, i) => {
+  const sx = 80 + i * 216;
+  const sc = makeFrame(prep, { name: `Print Sheet — ${p.name}`, x: sx, y: 656, w: 200, h: 52, fill: C.yellow, stroke: C.teal, strokeW: 2 });
+  makeText(sc, { text: `${p.name} PDF`, x: 18, y: 16, size: 15, style: "Bold", color: C.teal });
+});
+
+// 7. Service area & contact + 8. Footer + Office Drawer (Teal slab: 4480..5160)
+const area = makeFrame(desktop, { name: "Service Area & Footer", x: 0, y: 4480, w: 1440, h: 680, fill: C.teal });
+makeText(area, { text: "Service area and contact", x: 80, y: 56, size: 56, style: "Bold", color: C.yellow });
+const subInput = makeFrame(area, { name: "Suburb Check Input", x: 80, y: 140, w: 560, h: 52, fill: C.teal, stroke: C.lime, strokeW: 2 });
+makeText(subInput, { text: "Subiaco 6008 — Covered (same-day Perth metro)", x: 18, y: 15, size: 16, style: "Medium", color: C.yellow });
+makeText(area, { text: "Where we work: Subiaco · Fremantle · Joondalup · Victoria Park · Scarborough · Mount Lawley · Como · Midland", x: 80, y: 212, w: 1280, size: 17, style: "Medium", color: C.lime, lh: 26 });
+
+// Footer
+addCorrugatedEdge(area, 1440, 310);
+makeText(area, { text: "Corvane Pest Control", x: 80, y: 344, size: 22, style: "Bold", color: C.yellow });
+makeText(area, { text: "Australia  ·  Mon–Fri 07:00–18:00, Sat 08:00–14:00, Sun Closed  ·  Privacy  ·  Access  ·  Office view", x: 80, y: 382, w: 1280, size: 16, style: "Regular", color: C.lime });
+makeText(area, { text: "The look and the features can all change to suit you.", x: 80, y: 422, size: 15, style: "Medium", color: C.yellow });
+
+// Pinned Office Drawer (72px at bottom)
+const drawer = makeFrame(area, { name: "Pinned Office Drawer", x: 0, y: 608, w: 1440, h: 72, fill: C.teal, stroke: C.lime, strokeW: 2 });
+const dot = figma.createEllipse();
+dot.name = "Tracking Dot"; dot.resize(12, 12); dot.x = 80; dot.y = 30; dot.fills = solid(C.mint);
+drawer.appendChild(dot);
+makeText(drawer, { text: "Office — live enquiries", x: 108, y: 25, size: 16, style: "Bold", color: C.yellow });
+makeText(drawer, { text: "Latest: 14:22 · Termites · Subiaco 6008 · Today · quote_submit", x: 340, y: 26, size: 15, style: "Medium", color: C.lime });
+const newChip = makeFrame(drawer, { name: "Status New", x: 1260, y: 20, w: 100, h: 32, fill: C.yellow });
+makeText(newChip, { text: "04 new", x: 22, y: 7, size: 14, style: "Bold", color: C.teal });
+
+// =========================================================
+// 2. DESKTOP 1440 — DARK THEME (No derived shades)
+// =========================================================
+const dark = makeFrame(page, { name: "Desktop 1440 — Dark", x: 1560, y: 0, w: 1440, h: 1640, fill: C.teal, clip: true });
+const dNav = makeFrame(dark, { name: "Dark Nav", x: 0, y: 0, w: 1440, h: 80, fill: C.teal });
+makeText(dNav, { text: "Corvane Pest Control", x: 80, y: 26, size: 22, style: "Bold", color: C.yellow });
+const dTheme = makeFrame(dNav, { name: "Dark Theme Toggle", x: 1324, y: 22, w: 36, h: 36, fill: C.teal, stroke: C.lime, strokeW: 2 });
+const sun = figma.createEllipse(); sun.resize(16, 16); sun.x = 10; sun.y = 10; sun.fills = solid(C.lime); dTheme.appendChild(sun);
+addCorrugatedEdge(dNav, 1440, 75);
+
+makeText(dark, { text: "Tell us what you found.", x: 80, y: 128, w: 740, size: 96, style: "Bold", color: C.yellow, lh: 92, ls: -2 });
+makeText(dark, { text: "Dark theme: every section stays deep teal (#0A5C7A) with #F4FF61 text, #B8F94A edges and #F4FF61 job sheets.", x: 80, y: 328, w: 720, size: 18, style: "Regular", color: C.lime, lh: 28 });
+
+PESTS.slice(0, 6).forEach((p, i) => {
+  const col = i % 3; const row = Math.floor(i / 3);
+  const cx = 80 + col * 248; const cy = 400 + row * 168;
+  const sel = i === 0;
+  const c = makeFrame(dark, { name: `Dark Card — ${p.name}`, x: cx, y: cy, w: 224, h: 144, fill: sel ? C.lime : C.teal, stroke: C.lime, strokeW: 3 });
+  addPictogram(c, p.id, 20, 20, sel ? C.teal : C.lime);
+  makeText(c, { text: p.name, x: 20, y: 86, w: 184, size: 28, style: "Bold", color: sel ? C.teal : C.yellow, lh: 32 });
+  if (sel) makeBox(c, { x: 0, y: 138, w: 224, h: 6, fill: C.yellow });
+});
+
+const darkHeroImg = makeBox(dark, { name: "Dark Hero Photo — pest-hero.jpg", x: 880, y: 80, w: 480, h: 800, fill: C.aqua });
+imageSlots.darkHero = darkHeroImg.id;
+const darkCta = makeFrame(dark, { name: "Dark Get a Quote Tab", x: 688, y: 816, w: 240, h: 64, fill: C.yellow });
+makeText(darkCta, { text: "Get a quote", x: 62, y: 20, size: 20, style: "Bold", color: C.teal });
+
+addChalkLine(dark, 80, 940, 1280, C.lime);
+makeText(dark, { text: "How a visit works", x: 80, y: 980, size: 56, style: "Bold", color: C.yellow });
+const darkSheet = makeFrame(dark, { name: "Dark Job Sheet", x: 80, y: 1080, w: 1280, h: 240, fill: C.yellow, clip: true });
+addPunchedCorner(darkSheet, C.teal, 0, 0);
+makeText(darkSheet, { text: "Termites — REF CPC-014", x: 40, y: 28, size: 28, style: "Bold", color: C.teal });
+makeText(darkSheet, { text: "Job sheets remain #F4FF61 with #0A5C7A ink in both light and dark themes.", x: 40, y: 80, w: 900, size: 18, style: "Regular", color: C.teal });
+makeText(dark, { text: "Corvane Pest Control — Australia", x: 80, y: 1520, size: 20, style: "Bold", color: C.yellow });
+
+// =========================================================
+// 3. MOBILE 390 — LIGHT THEME
+// =========================================================
+const mobile = makeFrame(page, { name: "Mobile 390 — Light", x: 3120, y: 0, w: 390, h: 2780, fill: C.teal, clip: true });
+const mNav = makeFrame(mobile, { name: "Mobile Nav", x: 0, y: 0, w: 390, h: 68, fill: C.teal });
+makeText(mNav, { text: "Corvane Pest Control", x: 16, y: 22, size: 18, style: "Bold", color: C.yellow, name: "Mobile Wordmark" });
+const mToggle = makeFrame(mNav, { name: "Mobile Toggle", x: 338, y: 16, w: 36, h: 36, fill: C.teal, stroke: C.lime, strokeW: 2 });
+const mDot = figma.createEllipse(); mDot.resize(14, 14); mDot.x = 11; mDot.y = 11; mDot.fills = solid(C.yellow); mToggle.appendChild(mDot);
+addCorrugatedEdge(mNav, 390, 63);
+
+makeText(mobile, { text: "Tell us what you found.", x: 16, y: 92, w: 358, size: 52, style: "Bold", color: C.yellow, lh: 52, ls: -2 });
+// 2-col picker (first 6 shown)
+PESTS.slice(0, 6).forEach((p, i) => {
+  const col = i % 2; const row = Math.floor(i / 2);
+  const cx = 16 + col * 187; const cy = 224 + row * 124;
+  const sel = i === 0;
+  const mc = makeFrame(mobile, { name: `Mob Card — ${p.name}`, x: cx, y: cy, w: 171, h: 108, fill: sel ? C.lime : C.teal, stroke: C.lime, strokeW: 3 });
+  addPictogram(mc, p.id, 14, 14, sel ? C.teal : C.lime);
+  makeText(mc, { text: p.name, x: 14, y: 64, w: 143, size: 20, style: "Bold", color: sel ? C.teal : C.yellow });
+  if (sel) makeBox(mc, { x: 0, y: 102, w: 171, h: 6, fill: C.yellow });
+});
+
+// 16:9 hero photo 390x220 under picker
+const mHeroImg = makeBox(mobile, { name: "Mobile Hero Photo — pest-hero.jpg", x: 0, y: 616, w: 390, h: 220, fill: C.aqua });
+imageSlots.mobileHero = mHeroImg.id;
+
+// Mobile Termite Inspection (Lime slab)
+const mInspect = makeFrame(mobile, { name: "Mobile Inspection", x: 0, y: 860, w: 390, h: 740, fill: C.lime });
+makeText(mInspect, { text: "Termite inspection", x: 16, y: 36, w: 358, size: 36, style: "Bold", color: C.teal });
+const mInspectImg = makeBox(mInspect, { name: "Mobile Inspection Photo", x: 0, y: 96, w: 390, h: 292, fill: C.aqua });
+imageSlots.mobileInspection = mInspectImg.id;
+const mInspectSheet = makeFrame(mInspect, { name: "Mobile Inspect Sheet", x: 16, y: 356, w: 358, h: 160, fill: C.yellow, clip: true });
+addPunchedCorner(mInspectSheet, C.lime, 0, 0);
+makeText(mInspectSheet, { text: "What the inspector checks", x: 24, y: 20, size: 20, style: "Bold", color: C.teal });
+makeText(mInspectSheet, { text: "Skirting boards, wet areas, roof void and subfloor.", x: 24, y: 54, w: 310, size: 17, style: "Regular", color: C.teal, lh: 26 });
+
+// Mobile Prepare (Lime slab)
+const mPrep = makeFrame(mobile, { name: "Mobile Prepare", x: 0, y: 1600, w: 390, h: 680, fill: C.lime });
+makeText(mPrep, { text: "Prepare for your visit", x: 16, y: 24, w: 358, size: 36, style: "Bold", color: C.teal });
+const mKitchenImg = makeBox(mPrep, { name: "Mobile Kitchen Photo", x: 0, y: 84, w: 390, h: 292, fill: C.aqua });
+imageSlots.mobileKitchen = mKitchenImg.id;
+const mPrepSheet = makeFrame(mPrep, { name: "Mobile Prep Card", x: 16, y: 344, w: 358, h: 170, fill: C.yellow, clip: true });
+addPunchedCorner(mPrepSheet, C.lime, 0, 0);
+makeText(mPrepSheet, { text: "Cockroaches — kitchen", x: 24, y: 20, size: 20, style: "Bold", color: C.teal });
+makeText(mPrepSheet, { text: "Clear under the sink and empty lower pantry shelves.", x: 24, y: 56, w: 310, size: 17, style: "Regular", color: C.teal, lh: 26 });
+
+// Mobile Footer + Sticky bottom bar
+makeText(mobile, { text: "Corvane Pest Control", x: 16, y: 2340, size: 20, style: "Bold", color: C.yellow });
+makeText(mobile, { text: "Australia  ·  The look and the features can all change to suit you.", x: 16, y: 2376, w: 358, size: 15, style: "Regular", color: C.lime, lh: 22 });
+const mSticky = makeFrame(mobile, { name: "Mobile Sticky Bar", x: 0, y: 2708, w: 390, h: 72, fill: C.teal, stroke: C.lime, strokeW: 2 });
+makeText(mSticky, { text: "Call now", x: 36, y: 24, size: 17, style: "Bold", color: C.lime });
+const mQuoteBtn = makeFrame(mSticky, { name: "Mobile Quote CTA", x: 166, y: 12, w: 208, h: 48, fill: C.yellow });
+makeText(mQuoteBtn, { text: "Get a quote", x: 52, y: 13, size: 17, style: "Bold", color: C.teal });
+
+// =========================================================
+// 4. OFFICE STAFF VIEW (1440)
+// =========================================================
+const office = makeFrame(page, { name: "Office Staff View — 1440", x: 0, y: 5280, w: 1440, h: 680, fill: C.teal, stroke: C.lime, strokeW: 3 });
+makeText(office, { text: "Office — Staff Inbox & Live Tracking", x: 80, y: 40, size: 36, style: "Bold", color: C.yellow });
+const rows = [
+  ["14:22", "Termites", "Subiaco 6008", "Today", "quote_submit", "new", C.yellow, C.teal],
+  ["13:45", "Cockroaches", "Fremantle 6160", "This week", "quote_submit", "called", C.lime, C.teal],
+  ["11:10", "Termite inspection", "Joondalup 6027", "Thu 10:00", "inspection_book", "booked", C.mint, C.teal],
+  ["09:30", "Rodents", "Mandurah 6210", "Out of area", "suburb_check", "lost", C.teal, C.lime],
 ];
-for (let i = 0; i < rowsData.length; i++) {
-  const [tm, pest, sub, urg, src, st] = rowsData[i];
-  const rowCard = makeAutoFrame(offLeft, {
-    name: `Enquiry / ${pest} ${sub}`,
-    dir: 'HORIZONTAL',
-    bg: i === 0 ? C.SKY : C.ICE,
-    width: 880,
-    height: 56,
-    padL: 44, padR: 20,
-    primaryAlign: 'SPACE_BETWEEN',
-    counterAlign: 'CENTER',
-    stroke: C.NAVY,
-    strokeWeight: i === 0 ? 3 : 1,
-  });
-  addPunchHole(rowCard, C.ROYAL);
-  makeText(rowCard, `${tm}  ·  ${pest}  ·  ${sub}  ·  ${urg}  ·  ${src}`, { size: 15, weight: 'Bold', color: C.NAVY });
-  const badge = makeAutoFrame(rowCard, {
-    name: `Status / ${st}`,
-    dir: 'HORIZONTAL',
-    bg: st === 'booked' ? C.ROYAL : (st === 'new' ? C.SKY : C.ICE),
-    height: 30,
-    padL: 12, padR: 12,
-    primaryAlign: 'CENTER',
-    counterAlign: 'CENTER',
-    stroke: st === 'lost' ? C.MID : C.NAVY,
-    strokeWeight: 2,
-  });
-  makeText(badge, st, { size: 13, weight: 'Bold', color: st === 'booked' ? C.ICE : C.NAVY });
-}
-
-const offRight = makeAutoFrame(offBody, {
-  name: 'Tracking & Switches',
-  dir: 'VERTICAL',
-  bg: C.NAVY,
-  width: 432,
-  padT: 24, padR: 24, padB: 24, padL: 24,
-  gap: 16,
-  stroke: C.SKY,
-  strokeWeight: 2,
+rows.forEach(([tm, pest, sub, urg, src, st, bg, fg], i) => {
+  const ry = 120 + i * 72;
+  makeBox(office, { x: 80, y: ry + 64, w: 1280, h: 2, fill: C.lime });
+  makeText(office, { text: `${tm}   |   ${pest}   |   ${sub}   |   ${urg}   |   ${src}`, x: 80, y: ry + 18, size: 17, style: "Medium", color: C.yellow });
+  const chip = makeFrame(office, { name: `Status ${st}`, x: 1220, y: ry + 10, w: 140, h: 40, fill: bg, stroke: C.lime, strokeW: 2 });
+  makeText(chip, { text: st, x: 42, y: 10, size: 15, style: "Bold", color: fg });
 });
-makeText(offRight, 'TRACKING EVENTS', { size: 15, weight: 'Bold', color: C.SKY });
-for (const ev of ['page_view', 'pest_chosen: termites', 'suburb_check: Subiaco', 'quote_start', 'quote_submit', 'inspection_book', 'call_click']) {
-  const evRow = makeAutoFrame(offRight, { dir: 'HORIZONTAL', gap: 10, counterAlign: 'CENTER' });
-  makeRect(evRow, 'Dot', 8, 8, C.SKY);
-  makeText(evRow, ev, { size: 14, weight: 'Medium', color: C.ICE });
-}
+makeText(office, { text: "dataLayer events: quote_start · quote_submit · call_click · inspection_book · suburb_check", x: 80, y: 460, size: 16, style: "Semi Bold", color: C.lime });
+makeText(office, { text: "Service-area switches: Perth Metro (Active)  ·  Peel (Off)    |    Visit windows: 08:00–17:00 (Active)", x: 80, y: 510, size: 17, style: "Medium", color: C.yellow });
 
-const officeMob = makeAutoFrame(page, {
-  name: 'Office — Mobile (390)',
-  dir: 'VERTICAL',
-  bg: C.NAVY,
-  width: 390,
-});
-officeMob.x = 3520;
-officeMob.y = 0;
-createdNodeIds.push(officeMob.id);
+// =========================================================
+// 5. INTERACTIVE STATES STRIP
+// =========================================================
+const states = makeFrame(page, { name: "Interactive States Strip", x: 1560, y: 1760, w: 1440, h: 440, fill: C.teal, stroke: C.lime, strokeW: 3 });
+makeText(states, { text: "Interactive States — Neon Citrus (Light & Dark)", x: 64, y: 36, size: 32, style: "Bold", color: C.yellow });
 
-makeHeader(officeMob, 390, true);
-const offMobBody = makeAutoFrame(officeMob, {
-  name: 'Office Mobile Body',
-  dir: 'VERTICAL',
-  bg: C.ROYAL,
-  width: 390,
-  padT: 24, padR: 20, padB: 32, padL: 20,
-  gap: 14,
-});
-makeText(offMobBody, 'Office · Enquiries (6)', { size: 26, weight: 'Extra Bold', color: C.ICE, width: 350 });
-for (const [tm, pest, sub, urg, src, st] of rowsData.slice(0, 4)) {
-  const c = makeAutoFrame(offMobBody, {
-    name: `Mobile Enquiry / ${pest}`,
-    dir: 'VERTICAL',
-    bg: C.ICE,
-    width: 350,
-    padT: 14, padR: 16, padB: 14, padL: 44,
-    gap: 6,
-    stroke: C.NAVY,
-    strokeWeight: 2,
-  });
-  addPunchHole(c, C.ROYAL);
-  makeText(c, `${pest} · ${sub}`, { size: 16, weight: 'Bold', color: C.NAVY, width: 290 });
-  makeText(c, `${tm} · ${urg} · ${st}`, { size: 14, weight: 'Medium', color: C.NAVY, width: 290 });
-}
-
-// ============================================================
-// 4. UI STATES STRIP (Gate Rule: hover, focus, selected, theme toggle)
-// ============================================================
-const statesStrip = makeAutoFrame(page, {
-  name: 'UI States Strip (Hover, Focus, Selected, Theme)',
-  dir: 'VERTICAL',
-  bg: C.NAVY,
-  width: 1440,
-  padT: 24, padR: 48, padB: 28, padL: 48,
-  gap: 18,
-  stroke: C.SKY,
-  strokeWeight: 2,
-});
-statesStrip.x = 0;
-statesStrip.y = -280;
-createdNodeIds.push(statesStrip.id);
-
-makeText(statesStrip, 'Interactive States — Hover, Focus (3px ring), Selected & Theme Toggle', { size: 18, weight: 'Extra Bold', color: C.ICE });
-const statesRow = makeAutoFrame(statesStrip, { name: 'States Row', dir: 'HORIZONTAL', gap: 24, counterAlign: 'CENTER' });
-makeButton(statesRow, 'Default CTA', 'primary');
-const focusBtn = makeButton(statesRow, 'Focus CTA (3px)', 'primary');
-focusBtn.strokes = solid(C.ICE);
-focusBtn.strokeWeight = 3;
-focusBtn.strokeAlign = 'OUTSIDE';
-makeButton(statesRow, 'Hover Outline', 'outline-light');
-const selChip = makeAutoFrame(statesRow, {
-  name: 'Selected Chip',
-  dir: 'HORIZONTAL',
-  bg: C.SKY,
-  height: 44,
-  padL: 18, padR: 18,
-  primaryAlign: 'CENTER',
-  counterAlign: 'CENTER',
-  stroke: C.NAVY,
-  strokeWeight: 2,
-});
-makeText(selChip, 'Selected chip', { size: 15, weight: 'Bold', color: C.NAVY });
-const focusInput = makeAutoFrame(statesRow, {
-  name: 'Focus Input',
-  dir: 'HORIZONTAL',
-  bg: C.WHITE,
-  width: 240,
-  height: 44,
-  padL: 14, padR: 14,
-  counterAlign: 'CENTER',
-  stroke: C.SKY,
-  strokeWeight: 3,
-});
-makeText(focusInput, 'Subiaco 6008', { size: 15, weight: 'Medium', color: C.NAVY });
-
-// ============================================================
-// 5. POTENTIAL A — INSPECTION IN LAYERS (1440, standalone)
-// ============================================================
-const potA = figma.createFrame();
-potA.name = 'Potential A — Inspection in layers (1440)';
-potA.resize(1440, 960);
-potA.fills = solid(C.NAVY);
-potA.cornerRadius = 0;
-potA.x = 4000;
-potA.y = 0;
-page.appendChild(potA);
-createdNodeIds.push(potA.id);
-
-const potAHead = makeHeader(potA, 1440, false);
-potAHead.x = 0;
-potAHead.y = 0;
-
-const potALeft = makeAutoFrame(potA, {
-  name: 'Potential A Left',
-  dir: 'VERTICAL',
-  width: 400,
-  gap: 20,
-});
-potALeft.x = 48;
-potALeft.y = 140;
-makeText(potALeft, 'Where the\ninspector\nlooks', { size: 48, weight: 'Extra Bold', color: C.ICE, width: 400, lineHeight: 54 });
-makeText(potALeft, 'A torch, a moisture meter and a clipboard: roof void, subfloor, skirting and outside walls, in that order.', {
-  size: 18, weight: 'Regular', color: C.ICE, width: 380, lineHeight: 26,
-});
-makeButton(potALeft, 'Book an inspection', 'primary');
-makeText(potALeft, 'What to prepare →', { size: 15, weight: 'Bold', color: C.SKY });
-
-const isoGroup = figma.createFrame();
-isoGroup.name = 'Isometric House Cutaway';
-isoGroup.resize(520, 560);
-isoGroup.fills = [];
-isoGroup.x = 470;
-isoGroup.y = 130;
-potA.appendChild(isoGroup);
-
-const subfloor = makeRect(isoGroup, 'Subfloor Plane', 280, 70, C.SKY, { stroke: C.ICE, strokeWeight: 2 });
-subfloor.x = 120;
-subfloor.y = 430;
-const walls = makeRect(isoGroup, 'Walls Plane', 280, 180, C.ROYAL, { stroke: C.ICE, strokeWeight: 2 });
-walls.x = 120;
-walls.y = 230;
-const roof = makeRect(isoGroup, 'Lifted Roof Plane', 320, 90, C.MID, { stroke: C.ICE, strokeWeight: 2 });
-roof.x = 100;
-roof.y = 80;
-
-const sheetsA = [
-  ['Roof void', 'Access hatch, rafters and insulation edges.', 470, 90],
-  ['Outside walls', 'Weep holes, vents and garden beds against the brick.', 810, 190],
-  ['Skirting', 'Torch along the lower wall and a meter on the plaster.', 450, 390],
-  ['Subfloor', 'Piers, timber and any moisture. Clear access helps.', 810, 490],
+const btnStates = [
+  ["Default", C.yellow, C.teal, null, 0],
+  ["Hover", C.lime, C.teal, C.yellow, 2],
+  ["Focus (3px ring)", C.yellow, C.teal, C.yellow, 3],
+  ["Pressed", C.yellow, C.teal, C.lime, 2],
 ];
-for (const [title, desc, sx, sy] of sheetsA) {
-  const s = makeAutoFrame(potA, {
-    name: `Layer Sheet / ${title}`,
-    dir: 'VERTICAL',
-    bg: C.ICE,
-    width: 240,
-    padT: 16, padR: 16, padB: 16, padL: 44,
-    gap: 6,
-    stroke: C.NAVY,
-    strokeWeight: 2,
-  });
-  addPunchHole(s, C.NAVY);
-  makeText(s, title, { size: 16, weight: 'Extra Bold', color: C.NAVY, width: 180 });
-  makeText(s, desc, { size: 14, weight: 'Regular', color: C.NAVY, width: 180, lineHeight: 20 });
-  s.x = sx;
-  s.y = sy;
-}
-
-const potAPhoto = makeRect(potA, 'Slot: pest-inspection.jpg (Potential A)', 360, 760, C.ROYAL);
-potAPhoto.x = 1080;
-potAPhoto.y = 78;
-imageSlots.inspectionPotentialA = potAPhoto.id;
-
-const potAFoot = makeAutoFrame(potA, {
-  name: 'Potential A Footer Strip',
-  dir: 'HORIZONTAL',
-  bg: C.MID,
-  width: 1440,
-  height: 122,
-  padL: 48, padR: 48,
-  counterAlign: 'CENTER',
-});
-potAFoot.x = 0;
-potAFoot.y = 838;
-makeText(potAFoot, 'Inspection fee: Get a quote. Final price confirmed after the technician sees the property.', {
-  size: 18, weight: 'Bold', color: C.NAVY,
+btnStates.forEach(([lbl, bg, fg, ring, rw], i) => {
+  const bx = 64 + i * 240;
+  if (lbl.startsWith("Focus")) makeBox(states, { x: bx - 5, y: 107, w: 210, h: 66, fill: null, stroke: C.yellow, strokeW: 3 });
+  const b = makeFrame(states, { name: `Btn ${lbl}`, x: bx, y: 112, w: 200, h: 56, fill: bg, stroke: ring, strokeW: rw });
+  makeText(b, { text: "Get a quote", x: 48, y: 17, size: 18, style: "Bold", color: fg });
+  makeText(states, { text: lbl, x: bx, y: 182, size: 14, style: "Medium", color: C.lime });
 });
 
-// ============================================================
-// 6. POTENTIAL B — OFFICE DASHBOARD (1440, standalone)
-// ============================================================
-const potB = makeAutoFrame(page, {
-  name: 'Potential B — Office dashboard (1440)',
-  dir: 'VERTICAL',
-  bg: C.NAVY,
-  width: 1440,
-});
-potB.x = 5520;
-potB.y = 0;
-createdNodeIds.push(potB.id);
-
-const potBHead = makeAutoFrame(potB, {
-  name: 'Potential B Header',
-  dir: 'HORIZONTAL',
-  bg: C.NAVY,
-  width: 1440,
-  height: 72,
-  padL: 48, padR: 48,
-  primaryAlign: 'SPACE_BETWEEN',
-  counterAlign: 'CENTER',
-});
-makeText(potBHead, 'OFFICE', { size: 20, weight: 'Extra Bold', color: C.SKY });
-const tabsB = makeAutoFrame(potBHead, { dir: 'HORIZONTAL', gap: 28, counterAlign: 'CENTER' });
-makeText(tabsB, 'Enquiries', { size: 15, weight: 'Bold', color: C.SKY });
-makeText(tabsB, 'Tracking', { size: 15, weight: 'Medium', color: C.ICE });
-makeText(tabsB, 'Areas and windows', { size: 15, weight: 'Medium', color: C.ICE });
-
-const potBMain = makeAutoFrame(potB, {
-  name: 'Potential B Main',
-  dir: 'HORIZONTAL',
-  bg: C.ROYAL,
-  width: 1440,
-  padT: 32, padR: 48, padB: 32, padL: 48,
-  gap: 32,
-});
-const potBLeft = makeAutoFrame(potBMain, { dir: 'VERTICAL', width: 880, gap: 12 });
-makeText(potBLeft, 'Enquiries', { size: 32, weight: 'Extra Bold', color: C.ICE });
-for (let i = 0; i < rowsData.length; i++) {
-  const [tm, pest, sub, urg, src, st] = rowsData[i];
-  const r = makeAutoFrame(potBLeft, {
-    name: `Dash Row / ${pest}`,
-    dir: 'HORIZONTAL',
-    bg: i === 0 ? C.SKY : C.ICE,
-    width: 880,
-    height: 50,
-    padL: 44, padR: 16,
-    primaryAlign: 'SPACE_BETWEEN',
-    counterAlign: 'CENTER',
-    stroke: C.NAVY,
-    strokeWeight: 2,
-  });
-  addPunchHole(r, C.ROYAL);
-  makeText(r, `${tm} · ${pest} · ${sub} · ${urg} · ${src}`, { size: 14, weight: 'Bold', color: C.NAVY });
-  makeText(r, st.toUpperCase(), { size: 13, weight: 'Bold', color: C.NAVY });
-}
-
-const potBRight = makeAutoFrame(potBMain, {
-  name: 'Potential B Tracking & Switches',
-  dir: 'VERTICAL',
-  bg: C.NAVY,
-  width: 432,
-  padT: 24, padR: 24, padB: 24, padL: 24,
-  gap: 14,
-});
-makeText(potBRight, 'Tracking', { size: 18, weight: 'Extra Bold', color: C.SKY });
-for (const ev of ['page_view', 'pest chosen: termites', 'suburb_check', 'quote_start', 'quote_submit', 'inspection_book', 'call_click']) {
-  const er = makeAutoFrame(potBRight, { dir: 'HORIZONTAL', gap: 10, counterAlign: 'CENTER' });
-  makeRect(er, 'Square', 8, 8, C.SKY);
-  makeText(er, ev, { size: 14, weight: 'Medium', color: C.ICE });
-}
-
-const potBBottom = makeAutoFrame(potB, {
-  name: 'Potential B Bottom Strip',
-  dir: 'HORIZONTAL',
-  bg: C.MID,
-  width: 1440,
-  padT: 24, padR: 48, padB: 24, padL: 48,
-  gap: 24,
-  primaryAlign: 'SPACE_BETWEEN',
-  counterAlign: 'CENTER',
-});
-const potBWindows = makeAutoFrame(potBBottom, { dir: 'VERTICAL', gap: 12, width: 960 });
-makeText(potBWindows, "Today's inspection windows", { size: 22, weight: 'Extra Bold', color: C.NAVY });
-const winTiles = makeAutoFrame(potBWindows, { dir: 'HORIZONTAL', gap: 12 });
-for (const [d, w] of [['Mon', '8 to 10'], ['Tue', '10 to 12'], ['Wed', '12 to 2 · Full'], ['Thu', '2 to 4']]) {
-  const t = makeAutoFrame(winTiles, {
-    name: `Tile / ${d}`,
-    dir: 'VERTICAL',
-    bg: C.ICE,
-    width: 220,
-    padT: 14, padR: 16, padB: 14, padL: 16,
-    gap: 4,
-    stroke: C.NAVY,
-    strokeWeight: 2,
-  });
-  makeText(t, d, { size: 14, weight: 'Bold', color: C.NAVY });
-  makeText(t, w, { size: 16, weight: 'Bold', color: C.NAVY });
-}
-const potBPhoto = makeRect(potBBottom, 'Slot: pest-kitchen.jpg (Potential B)', 320, 140, C.NAVY);
-imageSlots.kitchenPotentialB = potBPhoto.id;
+// Chip & Input states
+const cDef = makeFrame(states, { name: "Chip Default", x: 64, y: 248, w: 180, h: 48, fill: C.teal, stroke: C.lime, strokeW: 2 });
+makeText(cDef, { text: "Roof void", x: 24, y: 14, size: 15, style: "Bold", color: C.yellow });
+const cSel = makeFrame(states, { name: "Chip Selected", x: 268, y: 248, w: 180, h: 48, fill: C.lime, stroke: C.yellow, strokeW: 3 });
+makeText(cSel, { text: "Subfloor", x: 24, y: 14, size: 15, style: "Bold", color: C.teal });
+const iFoc = makeFrame(states, { name: "Input Focus", x: 480, y: 248, w: 360, h: 48, fill: C.teal, stroke: C.yellow, strokeW: 3 });
+makeText(iFoc, { text: "Subiaco 6008", x: 18, y: 14, size: 16, style: "Medium", color: C.yellow });
+const iErr = makeFrame(states, { name: "Input Out-of-area", x: 872, y: 248, w: 460, h: 48, fill: C.yellow, stroke: C.teal, strokeW: 2 });
+makeText(iErr, { text: "Outside Perth metro — honest out-of-area note", x: 18, y: 14, size: 15, style: "Bold", color: C.teal });
 
 return {
   pageId: page.id,
-  createdNodeIds,
+  frames: {
+    desktopLight: desktop.id,
+    desktopDark: dark.id,
+    mobileLight: mobile.id,
+    officeView: office.id,
+    statesStrip: states.id,
+  },
   imageSlots,
 };

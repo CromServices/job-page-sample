@@ -1,1968 +1,1634 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-library-palette="cherry-cola">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ostler Lane Recruitment — Technology &amp; Digital Roles in Australia</title>
-  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <style>
+/* Crom wireframe motion + texture module (Production upgrade, 5 Dec 2026).
+ * Values inspired by MIT-licensed community skills — not vendored wholesale:
+ * - https://github.com/jakubkrehel/skills (MIT)
+ * - https://github.com/emilkowalski/skills (MIT)
+ */
+
+:root {
+  --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --crom-btn-pad: 14px 28px;
+  --crom-btn-radius: 6px;
+  --crom-btn-radius-outer: calc(var(--crom-btn-radius) + 4px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.11;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+body[data-surface="light"]::before {
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.04;
+  background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+}
+
+.btn,
+button.btn,
+a.btn,
+a.cta,
+.cta.primary,
+.cta.secondary {
+  display: inline-block;
+  padding: var(--crom-btn-pad);
+  border-radius: var(--crom-btn-radius);
+  text-decoration: none;
+  font-weight: 650;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out), opacity 150ms var(--crom-ease-out);
+}
+
+.btn:hover,
+a.cta:hover,
+.cta.primary:hover,
+.cta.secondary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.btn:active,
+a.cta:active,
+.cta.primary:active,
+.cta.secondary:active {
+  transform: scale(0.96);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.crom-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.crom-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms var(--crom-ease-out), transform 500ms var(--crom-ease-out);
+}
+
+.hero-depth {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.hero-depth .hero-media-layer {
+  transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.hero-depth .hero-media-back {
+  position: absolute;
+  inset: 8% 6% auto 6%;
+  height: 70%;
+  transform: rotateY(-2deg) translateZ(-12px);
+  opacity: 0.45;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  a.cta,
+  .cta.primary,
+  .cta.secondary,
+  .crom-reveal,
+  .crom-reveal.is-visible,
+  .hero-depth .hero-media-layer,
+  .hero-depth .hero-media-back {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  a.cta:hover,
+  a.cta:active {
+    transform: none !important;
+  }
+}
+  </style>
   <style>
     :root {
       --blush: #FFE4E1;
-      --soft-red: #F28B82;
+      --coral: #F28B82;
       --red: #C0262E;
       --wine: #6E0F1A;
       --ink: #2A0A0D;
       --white: #FFFFFF;
-      --black: #0A0A0A;
+      --dark: #0A0A0A;
 
       --bg: var(--white);
-      --fg: var(--ink);
-      --muted-fg: var(--wine);
+      --text: var(--ink);
       --card-bg: var(--blush);
-      --card-fg: var(--ink);
+      --card-text: var(--ink);
       --card-meta: var(--wine);
-      --cta-bg: var(--red);
-      --cta-fg: var(--white);
+      --cta-bg: var(--wine);
+      --cta-text: var(--white);
       --focus-ring: var(--ink);
-      --border-ink: var(--ink);
-      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      --panel-bg: var(--blush);
+      --rule-color: rgba(42, 10, 13, 0.14);
     }
 
     html[data-theme="dark"] {
       --bg: var(--ink);
-      --fg: var(--blush);
-      --muted-fg: var(--soft-red);
+      --text: var(--blush);
       --card-bg: var(--wine);
-      --card-fg: var(--blush);
-      --card-meta: var(--blush);
-      --cta-bg: var(--soft-red);
-      --cta-fg: var(--ink);
-      --focus-ring: var(--soft-red);
-      --border-ink: var(--soft-red);
+      --card-text: var(--blush);
+      --card-meta: var(--coral);
+      --cta-bg: var(--coral);
+      --cta-text: var(--ink);
+      --focus-ring: var(--coral);
+      --panel-bg: var(--wine);
+      --rule-color: rgba(255, 228, 225, 0.16);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      border-radius: 0;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
-      color: var(--fg);
+      color: var(--text);
       font-family: 'Hanken Grotesk', sans-serif;
       font-size: 18px;
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    @media (max-width: 768px) {
-      html, body { font-size: 17px; }
-    }
-
-    h1, h2, h3, h4, .display {
+    h1, h2, h3, .wordmark, .hero-h1, .section-title, .path-h2, .card-title, .step-num {
       font-family: 'Archivo', sans-serif;
       font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.025em;
     }
 
-    .mono {
-      font-family: 'Martian Mono', monospace;
+    .mono-num, .card-ref, .stamp-badge, .wow-stamp {
+      font-family: 'Martian Mono', sans-serif;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    .mono-num { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; font-size: 16px; line-height: 20px; font-weight: 700; }
 
+    /* Focus ring: 3px offset 2px */
     :focus-visible {
       outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
     }
-
-    .on-ink :focus-visible,
-    .ink-band :focus-visible,
-    .site-nav :focus-visible,
-    .site-footer :focus-visible {
-      outline: 3px solid var(--soft-red);
+    .on-ink :focus-visible, .ink-band :focus-visible, .topbar :focus-visible, .footer :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 2px;
     }
 
     .container {
       width: 100%;
-      max-width: 1440px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 48px;
     }
 
-    @media (max-width: 768px) {
-      .container { padding: 0 20px; }
+    /* Grain texture for red & ink slabs */
+    .grain-surface {
+      position: relative;
     }
+
+    /* Top Bar */
+    .topbar {
+      height: 72px;
+      background: var(--ink);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      background: var(--ink);
+      border: 0;
+      color: var(--blush);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--coral); background: var(--ink); }
+    .nav-link.active { color: var(--white); background: var(--ink); border-bottom-color: var(--red); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--wine);
+      color: var(--blush);
+      border: 1.5px solid var(--coral);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .theme-btn:hover { background: var(--red); color: var(--white); transform: scale(1.06); }
 
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 56px;
-      padding: 0 28px;
-      font-family: 'Hanken Grotesk', sans-serif;
-      font-weight: 700;
+      gap: 8px;
+      font-family: inherit;
       font-size: 16px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 4px;
       border: 2px solid transparent;
       cursor: pointer;
-      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-      text-align: center;
-      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--cta-bg); color: var(--cta-text); }
+    .btn-primary:hover { background: var(--wine); color: var(--white); }
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-red:hover { background: var(--wine); color: var(--white); }
+    .btn-ink { background: var(--ink); color: var(--white); }
+    .btn-ink:hover { background: var(--wine); }
+    .btn-white { background: var(--white); color: var(--ink); }
+    .btn-white:hover { background: var(--blush); }
+    .btn-outline-white { background: var(--red); color: var(--white); border-color: var(--white); }
+    .btn-outline-white:hover { background: var(--white); color: var(--ink); }
 
-    .btn-primary {
-      background: var(--cta-bg);
-      color: var(--cta-fg);
-    }
-    .btn-primary:hover {
-      background: var(--wine);
-      color: var(--white);
-      border-color: var(--soft-red);
-      transform: translateY(-2px);
-    }
-
-    .btn-white {
-      background: var(--white);
-      color: var(--ink);
-    }
-    .btn-white:hover {
-      background: var(--blush);
-      transform: translateY(-2px);
-    }
-
-    .btn-ink {
-      background: var(--ink);
-      color: var(--blush);
-      border-color: var(--ink);
-    }
-    .btn-ink:hover {
-      background: var(--wine);
-      color: var(--white);
-    }
-
-    .btn-outline-white {
-      background: transparent;
-      color: var(--white);
-      border-color: var(--white);
-    }
-    .btn-outline-white:hover {
-      background: var(--white);
-      color: var(--ink);
-    }
-
-    .btn-sm {
-      height: 44px;
-      padding: 0 20px;
-      font-size: 15px;
-    }
-
-    /* Chips (replacing native selects) */
-    .chip-group {
+    /* Chips (custom buttons, no native selects) */
+    .chip-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px 12px;
     }
-
     .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 4px;
       background: var(--blush);
       color: var(--ink);
-      border: 2px solid var(--ink);
-      font-family: 'Hanken Grotesk', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
+      border: 1.5px solid var(--wine);
       cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
+    .chip:hover { background: var(--coral); color: var(--ink); border-color: var(--ink); }
+    .chip.selected { background: var(--wine); color: var(--white); border-color: var(--wine); }
+    html[data-theme="dark"] .chip { background: var(--ink); color: var(--blush); border-color: var(--coral); }
+    html[data-theme="dark"] .chip:hover { background: var(--coral); color: var(--ink); }
+    html[data-theme="dark"] .chip.selected { background: var(--coral); color: var(--ink); border-color: var(--coral); }
 
-    .chip:hover {
-      background: var(--soft-red);
-      color: var(--ink);
-    }
-
-    .chip[aria-pressed="true"],
-    .chip.active {
-      background: var(--wine);
-      color: var(--white);
-      border-color: var(--wine);
-    }
-
-    html[data-theme="dark"] .chip {
-      background: var(--ink);
-      color: var(--blush);
-      border-color: var(--soft-red);
-    }
-    html[data-theme="dark"] .chip[aria-pressed="true"],
-    html[data-theme="dark"] .chip.active {
-      background: var(--soft-red);
-      color: var(--ink);
-    }
-
-    /* Top Nav */
-    .site-nav {
-      background: var(--ink);
-      color: var(--white);
-      height: 72px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 2px solid var(--wine);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 16px;
-    }
-
-    .wordmark {
-      font-family: 'Archivo', sans-serif;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.06em;
-      color: var(--white);
-      text-transform: uppercase;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 768px) {
-      .wordmark { font-size: 14px; letter-spacing: 0.03em; }
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-link {
-      font-weight: 600;
-      font-size: 16px;
-      color: var(--blush);
-      padding: 6px 0;
-      border-bottom: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .nav-link:hover, .nav-link.active {
-      color: var(--white);
-      border-bottom-color: var(--soft-red);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .theme-btn {
-      width: 44px;
-      height: 44px;
-      background: var(--wine);
-      color: var(--blush);
-      border: 2px solid var(--soft-red);
-      font-size: 18px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .theme-btn:hover {
-      background: var(--soft-red);
-      color: var(--ink);
-    }
-
-    .nav-signin {
-      height: 44px;
-      padding: 0 20px;
-      background: var(--red);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 15px;
-      border: none;
-      cursor: pointer;
-    }
-    .nav-signin:hover {
-      background: var(--wine);
-      outline: 2px solid var(--soft-red);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      height: 44px;
-      padding: 0 14px;
-      background: var(--red);
-      color: var(--white);
-      border: none;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .mobile-drawer {
-      display: none;
-      background: var(--ink);
-      border-bottom: 3px solid var(--red);
-      padding: 16px 20px 24px;
-    }
-    .mobile-drawer.open { display: block; }
-    .mobile-drawer a, .mobile-drawer button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 12px 0;
-      color: var(--blush);
-      font-weight: 700;
-      font-size: 17px;
-      border-bottom: 1px solid var(--wine);
-      background: none;
-      border-left: none;
-      border-right: none;
-      border-top: none;
-      cursor: pointer;
-    }
-
-    @media (max-width: 1020px) {
-      .nav-links, .nav-signin { display: none; }
-      .mobile-menu-btn { display: inline-flex; align-items: center; }
-    }
-
-    /* Index Card */
+    /* Index Cards */
     .index-card {
       position: relative;
       background: var(--card-bg);
-      color: var(--card-fg);
-      border-top: 5px solid var(--wine);
-      padding: 22px 22px 24px;
-      box-shadow: 0 6px 0 var(--ink);
+      color: var(--card-text);
+      border-top: 3px solid var(--wine);
+      box-shadow: 0 8px 0 var(--ink);
+      padding: 20px 20px 22px;
       background-image: repeating-linear-gradient(
         to bottom,
-        transparent 0,
-        transparent 33px,
-        rgba(42, 10, 13, 0.1) 33px,
-        rgba(42, 10, 13, 0.1) 34px
+        transparent 0px,
+        transparent 27px,
+        var(--rule-color) 27px,
+        var(--rule-color) 28px
       );
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-
     html[data-theme="dark"] .index-card {
-      border-top-color: var(--soft-red);
-      box-shadow: 0 6px 0 var(--black);
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent 33px,
-        rgba(255, 228, 225, 0.12) 33px,
-        rgba(255, 228, 225, 0.12) 34px
-      );
+      border-top-color: var(--coral);
+      box-shadow: 0 8px 0 var(--dark);
     }
-
-    .index-card::before {
-      content: "";
-      position: absolute;
-      top: -10px;
-      left: 12px;
-      width: 12px;
-      height: 18px;
-      border: 2px solid var(--white);
-      pointer-events: none;
-    }
-
     .index-card:hover {
       transform: translateY(-3px);
     }
-
-    .card-ref {
-      font-family: 'Martian Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--card-meta);
-      margin-bottom: 6px;
-      display: block;
+    .index-card:active {
+      transform: translateY(0);
     }
-
-    .card-title {
-      font-family: 'Archivo', sans-serif;
-      font-weight: 800;
-      font-size: 22px;
-      line-height: 1.15;
-      margin-bottom: 8px;
-      color: var(--card-fg);
-    }
-
-    .card-sector {
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .card-meta {
-      font-size: 14px;
-      color: var(--card-meta);
-    }
-
-    /* Wine Stamp */
-    .stamp {
-      display: inline-block;
-      border: 2px solid var(--wine);
-      padding: 4px 10px;
-      background: rgba(255, 228, 225, 0.94);
-      color: var(--wine);
-      font-family: 'Martian Mono', monospace;
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      box-shadow: inset 0 0 0 1px var(--wine);
-      transform: rotate(-3deg);
-    }
-
-    /* Grain & Lamp Pool */
-    .red-slab {
-      background-color: var(--red);
-      background-image: var(--grain);
-      color: var(--white);
-      position: relative;
-    }
-
-    .ink-band {
-      background-color: var(--ink);
-      background-image: var(--grain);
-      color: var(--blush);
-      position: relative;
-    }
-
-    /* HOME HERO */
-    .home-hero {
-      padding-top: 48px;
-      padding-bottom: 84px;
-      overflow: visible;
-    }
-
-    .lamp-pool {
+    .corner-clip {
       position: absolute;
-      top: 40px;
-      left: 0;
-      width: 640px;
-      height: 280px;
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      top: -6px;
+      left: 14px;
+      width: 10px;
+      height: 22px;
+      border: 2px solid var(--white);
+      border-radius: 5px;
       pointer-events: none;
     }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-ref {
+      color: var(--card-meta);
+      font-weight: 700;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stamp-badge {
+      display: inline-block;
+      border: 2px solid var(--wine);
+      padding: 2px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background: rgba(255, 228, 225, 0.85);
+    }
+    html[data-theme="dark"] .stamp-badge {
+      border-color: var(--coral);
+      color: var(--coral);
+      background: rgba(42, 10, 13, 0.7);
+    }
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .card-sector {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .card-loc {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--card-meta);
+    }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 680px) 1fr;
-      gap: 40px;
-      align-items: start;
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* F1 HOME HERO */
+    .hero-wrap {
+      padding: 0;
+      width: 100%;
+      background: var(--red);
+    }
+    .hero-slab {
       position: relative;
-    }
-
-    .hero-headline {
-      font-size: clamp(46px, 5.8vw, 84px);
-      line-height: 0.98;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: 832px;
+      background: var(--red);
       color: var(--white);
-      margin-bottom: 24px;
-      max-width: 620px;
+      padding: 64px 40px 48px 72px;
     }
-
-    .hero-lede {
-      font-size: 24px;
-      line-height: 1.35;
+    .hero-left {
+      position: relative;
+      z-index: 10;
+      max-width: 624px;
+    }
+    .hero-h1 {
+      position: relative;
+      margin: 0 0 20px;
+      font-size: 120px;
+      line-height: 0.94;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--white);
-      max-width: 580px;
-      margin: 0 0 36px;
     }
+    .hero-sub {
+      position: relative;
+      margin: 0 0 48px;
+      max-width: 480px;
+      font-size: 22px;
+      line-height: 32px;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .hero-right {
+      position: absolute;
+      left: 840px;
+      top: 40px;
+      width: 540px;
+      height: 720px;
+      z-index: 5;
+    }
+    .hero-photo {
+      width: 540px;
+      height: 720px;
+      object-fit: cover;
+      object-position: 50% 50%;
+      display: block;
+      background: var(--ink);
+    }
+    .pinned-stack {
+      position: absolute;
+      left: -90px;
+      top: 8px;
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      z-index: 15;
+    }
+    .tilt-neg6 { transform: rotate(-6deg); }
+    .tilt-pos3 { transform: rotate(3deg); }
+    .tilt-neg2 { transform: rotate(-2deg); }
 
+    /* Search Card inside red slab */
     .search-card {
+      position: relative;
+      z-index: 10;
+      width: 624px;
+      max-width: 624px;
       background: var(--white);
       color: var(--ink);
       border: 2px solid var(--ink);
       box-shadow: 0 8px 0 var(--ink);
-      padding: 24px;
-      position: relative;
-      z-index: 10;
-      margin-bottom: -130px;
+      padding: 20px;
+      margin-top: 12px;
+      margin-bottom: 0;
     }
-
     html[data-theme="dark"] .search-card {
-      background: var(--wine);
+      background: var(--ink);
       color: var(--blush);
-      border-color: var(--soft-red);
+      border-color: var(--coral);
     }
-
     .search-row {
       display: flex;
       gap: 12px;
       margin-bottom: 16px;
     }
-
-    .text-input {
-      width: 100%;
-      height: 56px;
+    .input-box {
+      flex: 1;
+      height: 60px;
       padding: 0 16px;
+      font-family: inherit;
+      font-size: 18px;
       background: var(--blush);
       color: var(--ink);
-      border: 2px solid var(--ink);
-      font-family: 'Hanken Grotesk', sans-serif;
-      font-size: 16px;
-      font-weight: 500;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
     }
-
-    .hero-right {
-      position: relative;
-      min-height: 620px;
-    }
-
-    .hero-photo-wrap {
-      margin-left: 110px;
-      height: 690px;
-      overflow: hidden;
-      background: var(--ink);
-      margin-bottom: -110px;
-    }
-
-    .hero-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 50%;
-      display: block;
-    }
-
-    .pinned-stack {
-      position: absolute;
-      top: 12px;
-      left: 0;
-      width: 300px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      z-index: 6;
-    }
-
-    .pinned-stack .index-card:nth-child(1) { transform: rotate(-1.6deg); }
-    .pinned-stack .index-card:nth-child(2) { transform: rotate(1.4deg) translateX(18px); }
-    .pinned-stack .index-card:nth-child(3) { transform: rotate(-1.1deg); }
-
-    @media (max-width: 1100px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-right { min-height: auto; margin-top: 90px; }
-      .hero-photo-wrap { margin-left: 0; height: 380px; margin-bottom: 0; }
-      .pinned-stack {
-        position: static;
-        width: 100%;
-        flex-direction: row;
-        overflow-x: auto;
-        padding: 16px 0;
-      }
-      .pinned-stack .index-card { min-width: 280px; transform: none !important; }
-      .search-card { margin-bottom: 0; }
-    }
-
-    @media (max-width: 768px) {
-      .home-hero { padding-top: 0; padding-bottom: 32px; }
-      .hero-grid { display: flex; flex-direction: column; }
-      .hero-right { order: -1; margin-top: 0; width: calc(100% + 40px); margin-left: -20px; }
-      .hero-photo-wrap { height: 320px; margin: 0; }
-      .hero-photo-wrap img { object-position: 70% 55%; }
-      .hero-left { padding-top: 24px; }
-      .hero-headline { font-size: 46px; }
-      .hero-lede { font-size: 18px; }
-      .search-row { flex-direction: column; }
-      .pinned-stack { padding: 20px 20px 8px; }
+    html[data-theme="dark"] .input-box {
+      background: var(--wine);
+      color: var(--blush);
+      border-color: var(--coral);
     }
 
     /* Sections */
-    .section-pad { padding: 84px 0; }
-    .section-pad-top-xl { padding-top: 140px; padding-bottom: 84px; }
-
-    @media (max-width: 1100px) {
-      .section-pad-top-xl { padding-top: 64px; }
+    .section {
+      padding: 120px 24px;
     }
-
-    .cards-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-top: 32px;
-    }
-
-    .cards-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    @media (max-width: 1020px) {
-      .cards-grid-3 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .cards-grid-3, .cards-grid-2 { grid-template-columns: 1fr; }
-    }
-
-    /* Two paths */
-    .two-paths {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-    .path-slab {
-      padding: 64px 48px;
-    }
-    .path-slab h2 {
-      font-size: clamp(36px, 4vw, 56px);
+    .section-title {
+      margin: 0 0 16px;
+      font-size: clamp(40px, 4.5vw, 64px);
       line-height: 1.02;
-      margin-bottom: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
     }
-    @media (max-width: 768px) {
-      .two-paths { grid-template-columns: 1fr; }
-      .path-slab { padding: 40px 20px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    /* Two Paths */
+    .path-slab {
+      padding: 48px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .path-red { background: var(--red); color: var(--white); }
+    .path-ink { background: var(--ink); color: var(--blush); }
+    .path-h2 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 4.5vw, 64px);
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -0.03em;
     }
 
     /* Employer Band */
-    .employer-band {
-      padding: 72px 0;
-      margin-top: 48px;
-    }
-    .employer-grid {
+    .ink-band {
+      max-width: 1280px;
+      min-height: 560px;
+      margin: 0 auto;
+      background: var(--ink);
+      color: var(--blush);
+      padding: 56px 0 56px 80px;
       display: grid;
-      grid-template-columns: 1fr 620px;
-      gap: 48px;
+      grid-template-columns: 1fr 640px;
+      gap: 40px;
       align-items: center;
-    }
-    .employer-photo-wrap {
       position: relative;
-      margin-top: -108px;
-      height: 465px;
-      overflow: visible;
     }
-    .employer-photo-wrap img {
-      width: 100%;
-      height: 100%;
+    .desk-photo-wrap {
+      position: relative;
+      align-self: start;
+      margin-top: -104px;
+      width: 640px;
+    }
+    .desk-photo {
+      width: 640px;
+      height: 480px;
       object-fit: cover;
       object-position: 80% 70%;
       display: block;
     }
-    .pinboard-overlay {
+    .pinboard-cards {
       position: absolute;
-      top: 24px;
-      right: 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      top: 16px;
+      right: 24px;
+      width: 224px;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
-      width: 380px;
+      z-index: 5;
     }
-    .pinboard-overlay .index-card {
-      padding: 14px;
+    .pinboard-cards .index-card {
+      padding: 12px 14px;
+    }
+    .pinboard-cards .card-title {
+      font-size: 16px;
+      line-height: 20px;
+      margin-bottom: 2px;
+    }
+    .pinboard-cards .card-loc {
       font-size: 13px;
     }
-    .pinboard-overlay .card-title { font-size: 16px; }
-    @media (max-width: 1100px) {
-      .employer-grid { grid-template-columns: 1fr; }
-      .employer-photo-wrap { margin-top: 0; height: 320px; }
-      .pinboard-overlay { display: none; }
+    .emp-step {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 228, 225, 0.18);
+      font-size: 18px;
+      color: var(--white);
     }
 
-    /* Four steps */
-    .steps-row {
+    /* Candidate 4 steps */
+    .steps-grid {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
       margin-top: 40px;
     }
-    .steps-row::before {
-      content: "";
-      position: absolute;
-      top: 50px;
-      left: 52px;
-      right: 120px;
-      height: 4px;
-      background: var(--ink);
-      z-index: 0;
-    }
-    html[data-theme="dark"] .steps-row::before { background: var(--soft-red); }
-    .step-tile {
-      position: relative;
-      z-index: 1;
-    }
-    .step-num {
-      width: 100px;
-      height: 100px;
+    .step-card {
       background: var(--red);
       color: var(--white);
-      font-family: 'Archivo', sans-serif;
-      font-weight: 800;
-      font-size: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 0 var(--ink);
-      margin-bottom: 20px;
+      padding: 24px;
     }
-    @media (max-width: 768px) {
-      .steps-row { grid-template-columns: 1fr; }
-      .steps-row::before { display: none; }
+    .step-card h3 {
+      font-size: 22px;
+    }
+    .step-num {
+      font-size: 88px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
     }
 
     /* FAQ */
     .faq-item {
-      border-bottom: 1px solid rgba(42, 10, 13, 0.25);
+      border-bottom: 1.5px solid var(--text);
+      padding: 18px 0;
     }
-    html[data-theme="dark"] .faq-item { border-bottom-color: rgba(255, 228, 225, 0.2); }
     .faq-btn {
       width: 100%;
-      text-align: left;
       background: none;
-      border: none;
-      padding: 20px 0;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-family: 'Hanken Grotesk', sans-serif;
+      border: 0;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 20px;
       font-weight: 700;
-      font-size: 18px;
-      color: var(--fg);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       cursor: pointer;
+      padding: 0;
     }
-    .faq-plus {
-      font-family: 'Archivo', sans-serif;
-      font-weight: 800;
-      font-size: 24px;
-      color: var(--wine);
-      width: 24px;
-      flex-shrink: 0;
-    }
-    html[data-theme="dark"] .faq-plus { color: var(--soft-red); }
-    .faq-ans {
-      display: none;
-      padding: 0 0 20px 40px;
-      color: var(--muted-fg);
-      max-width: 780px;
-    }
+    .faq-plus { color: var(--wine); font-size: 22px; font-weight: 800; }
+    html[data-theme="dark"] .faq-plus { color: var(--coral); }
+    .faq-ans { display: none; margin-top: 10px; font-size: 17px; }
     .faq-item.open .faq-ans { display: block; }
 
-    /* Views */
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-
-    /* Jobs Board */
-    .jobs-header {
-      overflow: hidden;
-      min-height: 240px;
-    }
-    .jobs-header-grid {
+    /* Inner Page Header Band (full width, 320px min-height) */
+    .inner-band {
+      width: 100%;
+      background: var(--red);
+      color: var(--white);
       display: grid;
-      grid-template-columns: 1fr 560px;
+      grid-template-columns: 1fr 1fr;
+      min-height: 320px;
       align-items: stretch;
     }
-    .jobs-header-photo img {
+    .inner-band-left {
+      padding: 48px 48px 48px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .inner-band-img {
       width: 100%;
-      height: 100%;
-      min-height: 240px;
+      height: 320px;
       object-fit: cover;
       object-position: 85% 60%;
       display: block;
     }
-    .jobs-layout {
+
+    /* Jobs Board Layout */
+    .board-layout {
+      max-width: 1280px;
+      margin: 48px auto;
+      padding: 0 24px;
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 340px 1fr;
       gap: 36px;
-      padding: 48px 0 84px;
+      align-items: start;
     }
     .filter-panel {
-      background: var(--blush);
-      color: var(--ink);
+      background: var(--panel-bg);
       border: 2px solid var(--ink);
       padding: 24px;
-      align-self: start;
-    }
-    html[data-theme="dark"] .filter-panel {
-      background: var(--wine);
-      color: var(--blush);
-      border-color: var(--soft-red);
     }
     .alert-ticket {
+      margin-top: 24px;
       background: var(--wine);
       color: var(--white);
       padding: 20px;
-      margin-top: 24px;
-      border: 2px solid var(--ink);
-    }
-    @media (max-width: 960px) {
-      .jobs-header-grid { grid-template-columns: 1fr; }
-      .jobs-layout { grid-template-columns: 1fr; }
+      border-radius: 4px;
     }
 
     /* Job Detail */
-    .detail-grid {
+    .detail-layout {
+      max-width: 1280px;
+      margin: 48px auto;
+      padding: 0 24px;
       display: grid;
       grid-template-columns: 1fr 420px;
       gap: 48px;
-      padding: 48px 0 84px;
+      align-items: start;
     }
     .match-panel {
-      background: var(--ink);
-      color: var(--blush);
-      padding: 28px;
-      box-shadow: 0 8px 0 var(--wine);
       position: sticky;
       top: 96px;
-      align-self: start;
-    }
-    .skill-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 20px 0 28px;
-      list-style: none;
-      padding: 0;
-    }
-    .skill-match { color: var(--soft-red); font-weight: 600; }
-    @media (max-width: 960px) {
-      .detail-grid { grid-template-columns: 1fr; }
-      .match-panel { position: static; }
+      background: var(--ink);
+      color: var(--blush);
+      padding: 32px;
+      box-shadow: 0 8px 0 var(--wine);
     }
 
-    /* Confirmation Stamp Animation */
-    @keyframes stampLand {
-      0% { transform: scale(1.18) rotate(-8deg) translateY(-18px); opacity: 0.2; filter: drop-shadow(0 16px 0 #6E0F1A); }
-      75% { transform: scale(0.98) rotate(-5deg) translateY(2px); opacity: 1; }
-      100% { transform: scale(1) rotate(-6deg) translateY(0); opacity: 1; filter: drop-shadow(0 4px 0 #6E0F1A); }
+    /* F4 Confirmation Stamp Moment */
+    .confirm-field {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--red);
+      color: var(--white);
+      padding: 56px 48px;
     }
-    .confirm-scene {
+    .confirm-grid {
       display: grid;
       grid-template-columns: 420px 1fr;
+      gap: 32px;
       align-items: center;
-      padding: 56px 0 40px;
     }
     .confirm-photo {
-      width: 420px;
-      height: 420px;
-      overflow: hidden;
-    }
-    .confirm-photo img {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
       object-position: 70% 60%;
+      display: block;
     }
-    .confirm-card {
-      margin-left: -80px;
-      z-index: 4;
-      padding: 36px;
+    .confirm-card-wrap {
       position: relative;
+      margin-left: -80px;
+      max-width: 560px;
     }
-    .confirm-stamp {
+    .wow-stamp {
       position: absolute;
-      top: -22px;
-      right: -18px;
-      padding: 12px 24px;
-      font-size: 22px;
-      border-width: 3px;
-      animation: stampLand 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      top: -20px;
+      right: -28px;
+      width: 220px;
+      height: 96px;
+      border: 4px solid var(--wine);
+      background: rgba(255, 228, 225, 0.92);
+      color: var(--wine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      transform: scale(1);
+      box-shadow: 0 4px 0 rgba(42, 10, 13, 0.35);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, box-shadow 0.45s ease;
+    }
+    .wow-stamp.before {
+      opacity: 0.35;
+      border-style: dashed;
+      background: transparent;
+      transform: scale(1);
+      box-shadow: none;
+    }
+    .wow-stamp.mid {
+      opacity: 1;
+      border-style: solid;
+      transform: scale(1.18) translateY(-24px);
+      box-shadow: 0 24px 0 rgba(42, 10, 13, 0.25);
+    }
+    .wow-stamp.after {
+      opacity: 1;
+      border-style: solid;
+      transform: scale(1);
+      box-shadow: 0 6px 0 rgba(42, 10, 13, 0.4);
     }
     .tracker-row {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
       background: var(--ink);
       padding: 20px;
-      margin: 24px 0 36px;
+      margin-top: 32px;
     }
-    .tracker-step {
-      border: 2px solid var(--wine);
-      padding: 14px;
-      color: var(--blush);
+    .tracker-stage {
+      padding: 10px 12px;
+      border: 1.5px solid var(--wine);
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
     }
-    .tracker-step.done {
+    .tracker-stage.done {
       background: var(--wine);
-      border-color: var(--soft-red);
-    }
-    @media (max-width: 960px) {
-      .confirm-scene { grid-template-columns: 1fr; }
-      .confirm-photo { width: 100%; height: 260px; }
-      .confirm-card { margin-left: 0; margin-top: -32px; }
-      .confirm-stamp { right: 8px; top: -16px; font-size: 16px; padding: 8px 14px; }
-      .tracker-row { grid-template-columns: 1fr 1fr; }
+      border-color: var(--coral);
+      color: var(--white);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .confirm-stamp { animation: none; transform: rotate(-6deg); }
-      * { transition: none !important; }
+    /* F6 Employer Board */
+    .board-ink-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--ink);
+      color: var(--white);
+      padding: 48px 32px;
     }
-
-    /* Employer Board */
-    .board-grid {
+    .kanban-grid {
       display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 28px;
-      padding: 36px 0 64px;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) 280px;
+      gap: 16px;
+      margin-top: 28px;
+      align-items: start;
     }
-    .kanban-cols {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-    .kanban-col {
-      border: 1px solid var(--wine);
-      min-height: 460px;
-      display: flex;
-      flex-direction: column;
-    }
-    .kanban-tab {
+    .col-tab {
       background: var(--red);
       color: var(--white);
-      font-family: 'Archivo', sans-serif;
-      font-weight: 800;
       padding: 10px 12px;
-      font-size: 15px;
-    }
-    .kanban-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-    }
-    .empty-drop {
-      border: 2px dashed var(--soft-red);
-      padding: 24px 12px;
-      color: var(--soft-red);
       font-size: 14px;
-      text-align: center;
+      font-weight: 800;
+      border-radius: 4px;
+      margin-bottom: 12px;
     }
-    .tracker-panel {
+    .cand-card {
+      background: var(--blush);
+      color: var(--ink);
+      border-top: 3px solid var(--wine);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 0 var(--dark);
+    }
+    .mirrored-panel {
       background: var(--wine);
       color: var(--blush);
-      padding: 24px;
-      align-self: start;
+      padding: 20px;
+      box-shadow: 0 8px 0 var(--dark);
     }
-    @media (max-width: 1100px) {
-      .board-grid { grid-template-columns: 1fr; }
-      .kanban-cols {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-      }
-      .kanban-col { min-width: 260px; scroll-snap-align: start; }
-    }
-
-    /* Potential Standalone Frames */
-    .potential-screen {
-      display: none;
-      min-height: 100vh;
-    }
-    .potential-screen.active { display: block; }
 
     /* Footer */
-    .site-footer {
+    .footer {
+      max-width: 1280px;
+      margin: 80px auto 0;
       background: var(--ink);
       color: var(--blush);
-      padding: 56px 0 40px;
-      border-top: 4px solid var(--red);
-    }
-    .footer-grid {
+      padding: 56px 64px;
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       gap: 32px;
     }
     .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
     }
-    .footer-links a:hover { color: var(--soft-red); }
-    @media (max-width: 768px) {
-      .footer-grid { grid-template-columns: 1fr; }
+    .footer-link {
+      background: none;
+      border: 0;
+      color: var(--coral);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      padding: 2px 0;
     }
+    .footer-link:hover { color: var(--white); text-decoration: underline; }
 
-    /* Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(42, 10, 13, 0.85);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    /* Mobile (390px) */
+    @media (max-width: 960px) {
+      body { font-size: 17px; }
+      .topbar-inner { padding: 0 16px; gap: 8px; }
+      .wordmark { font-size: 17px; }
+      .topbar .btn { padding: 8px 14px; font-size: 14px; }
+      .nav-links { display: none; }
+      .hero-wrap { padding: 0; }
+      .hero-slab {
+        display: flex;
+        flex-direction: column;
+        padding: 0 0 40px 0;
+        min-height: 0;
+      }
+      .hero-left, .hero-right { display: contents; }
+      .hero-photo {
+        order: 1;
+        width: 100%;
+        height: 420px;
+        max-width: 100%;
+        object-position: 70% 55%;
+        margin-bottom: 0;
+      }
+      .search-card {
+        order: 2;
+        width: auto;
+        max-width: none;
+        margin: -48px 20px 24px;
+      }
+      .hero-h1 {
+        order: 3;
+        font-size: 56px;
+        margin: 0 20px 16px;
+      }
+      .hero-sub {
+        order: 4;
+        margin: 0 20px 24px;
+      }
+      .pinned-stack {
+        order: 5;
+        position: static;
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        margin-top: 0;
+        padding: 8px 20px 16px;
+      }
+      .pinned-stack .index-card {
+        flex: 0 0 260px;
+        min-width: 260px;
+        scroll-snap-align: start;
+        transform: none;
+      }
+      .search-row { flex-direction: column; }
+      .input-box { width: 100%; min-width: 0; }
+      .section { padding: 72px 20px; }
+      .grid-3, .grid-2, .steps-grid, .ink-band, .inner-band, .board-layout, .detail-layout, .confirm-grid, .tracker-row, .kanban-grid, .footer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ink-band { padding: 40px 20px; min-height: 0; }
+      .desk-photo-wrap { margin-top: 0; width: 100%; }
+      .desk-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+      .pinboard-cards { position: static; width: 100%; margin-top: 16px; }
+      .inner-band-left { padding: 32px 20px; }
+      .confirm-field { padding: 32px 20px; }
+      .confirm-card-wrap { margin-left: 0; }
+      .wow-stamp {
+        right: 16px;
+        top: 16px;
+        width: auto;
+        height: auto;
+        padding: 6px 12px;
+        font-size: 16px;
+      }
+      .footer { padding: 40px 20px; }
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--white);
-      color: var(--ink);
-      border: 3px solid var(--ink);
-      box-shadow: 0 10px 0 var(--wine);
-      max-width: 560px;
-      width: 100%;
-      padding: 32px;
-    }
-    html[data-theme="dark"] .modal-box {
-      background: var(--ink);
-      color: var(--blush);
-      border-color: var(--soft-red);
+    @media (prefers-reduced-motion: reduce) {
+      .index-card, .wow-stamp, .nav-link, .theme-btn, .chip {
+        transition: none !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- TOP NAVIGATION -->
-  <header class="site-nav" id="main-nav">
-    <div class="container nav-inner">
-      <a href="#home" class="wordmark" data-nav="home">Ostler Lane Recruitment</a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#jobs" class="nav-link" data-nav="jobs">Jobs</a>
-        <a href="#candidates" class="nav-link" data-nav="candidates">Candidates</a>
-        <a href="#employers" class="nav-link" data-nav="employers">Employers</a>
-        <a href="#consultants" class="nav-link" data-nav="consultants">Consultants</a>
-        <a href="#guides" class="nav-link" data-nav="guides">Guides</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="wordmark" onclick="showView('home')">Ostler Lane Recruitment</button>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-link active" data-view="home" onclick="showView('home')">Home</button>
+        <button class="nav-link" data-view="jobs" onclick="showView('jobs')">Jobs</button>
+        <button class="nav-link" data-view="detail" onclick="showView('detail')">Job detail</button>
+        <button class="nav-link" data-view="confirm" onclick="showView('confirm')">Confirmation</button>
+        <button class="nav-link" data-view="employers" onclick="showView('employers')">Employers</button>
+        <button class="nav-link" data-view="board" onclick="showView('board')">Employer board</button>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
-        <button type="button" class="nav-signin" data-nav="candidates">Sign in</button>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false">Menu</button>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+        <button class="btn btn-red" onclick="showView('confirm')">Sign in</button>
       </div>
-    </div>
-    <div class="mobile-drawer" id="mobile-drawer">
-      <a href="#jobs" data-nav="jobs">Jobs</a>
-      <a href="#candidates" data-nav="candidates">Candidates</a>
-      <a href="#employers" data-nav="employers">Employers</a>
-      <a href="#consultants" data-nav="consultants">Consultants</a>
-      <a href="#guides" data-nav="guides">Guides</a>
-      <button type="button" data-nav="candidates">Sign in</button>
     </div>
   </header>
 
-  <main id="site-main">
-    <!-- ==================== HOME VIEW ==================== -->
-    <section id="view-home" class="view-section active">
-      <div class="red-slab home-hero">
-        <div class="lamp-pool" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div class="hero-left">
-            <h1 class="hero-headline">Know<br>where you<br>stand</h1>
-            <p class="hero-lede">Every application gets a tracker, and a person reads it.</p>
+  <!-- F1 HOME -->
+  <main id="view-home" class="view active">
+    <div class="hero-wrap">
+      <section class="hero-slab grain-surface">
+        <div class="hero-left">
+          <h1 class="hero-h1">Know where<br />you stand.</h1>
+          <p class="hero-sub">Every application gets a live tracker and a real person reading it from our Perth desk.</p>
 
-            <div class="search-card">
-              <div class="search-row">
-                <input type="text" id="home-keyword" class="text-input" placeholder="Role, skill or reference (e.g. React, Cloud)" aria-label="Search roles by keyword">
-                <button type="button" class="btn btn-primary" id="home-search-btn">Search roles</button>
-              </div>
-              <div class="chip-group" aria-label="Location and work type choices">
-                <button type="button" class="chip active" data-home-loc="Perth CBD" aria-pressed="true">Perth CBD</button>
-                <button type="button" class="chip" data-home-loc="Subiaco" aria-pressed="false">Subiaco</button>
-                <button type="button" class="chip" data-home-loc="Joondalup" aria-pressed="false">Joondalup</button>
-                <button type="button" class="chip" data-home-loc="Fremantle" aria-pressed="false">Fremantle</button>
-                <button type="button" class="chip" data-home-loc="Osborne Park" aria-pressed="false">Osborne Park</button>
-                <button type="button" class="chip" data-home-loc="Remote within Australia" aria-pressed="false">Remote within Australia</button>
-                <button type="button" class="chip" data-home-type="Full time" aria-pressed="false">Full time</button>
-                <button type="button" class="chip" data-home-type="Contract" aria-pressed="false">Contract</button>
-              </div>
+          <div class="search-card">
+            <div class="search-row">
+              <input class="input-box" id="homeSearchInput" type="text" placeholder="Role title, skill or reference..." aria-label="Search roles" />
+              <button class="btn btn-red" onclick="searchFromHome()">Search roles</button>
             </div>
-          </div>
-
-          <div class="hero-right">
-            <div class="pinned-stack">
-              <a href="#job-detail" class="index-card" data-open-job="OL-2409">
-                <span class="card-ref">OL-2409</span>
-                <div class="card-title">Front-end engineer</div>
-                <div class="card-sector">Retail platform team</div>
-                <div class="card-meta">Perth CBD · Hybrid</div>
-                <div style="margin-top:12px;"><span class="stamp">RECEIVED</span></div>
-              </a>
-              <a href="#job-detail" class="index-card" data-open-job="OL-2412">
-                <span class="card-ref">OL-2412</span>
-                <div class="card-title">Cloud engineer</div>
-                <div class="card-sector">Software business</div>
-                <div class="card-meta">Subiaco · Hybrid</div>
-                <div style="margin-top:12px;"><span class="stamp">WITH A CONSULTANT</span></div>
-              </a>
-              <a href="#job-detail" class="index-card" data-open-job="OL-2415">
-                <span class="card-ref">OL-2415</span>
-                <div class="card-title">Data analyst</div>
-                <div class="card-sector">Logistics business</div>
-                <div class="card-meta">Osborne Park · On site</div>
-                <div style="margin-top:12px;"><span class="stamp">INTERVIEW</span></div>
-              </a>
+            <div class="chip-row" style="margin-bottom: 10px;">
+              <button class="chip" onclick="toggleHomeChip(this, 'Perth CBD')">Perth CBD</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Subiaco')">Subiaco</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Joondalup')">Joondalup</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Fremantle')">Fremantle</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Remote within Australia')">Remote within Australia</button>
             </div>
-            <div class="hero-photo-wrap">
-              <img src="images/recruitment-hero.jpg" alt="Empty recruitment office at night with a glowing laptop by the window and a dark cherry wall">
+            <div class="chip-row">
+              <button class="chip selected" onclick="toggleHomeChip(this, 'Full-time')">Full-time</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Contract')">Contract</button>
+              <button class="chip" onclick="toggleHomeChip(this, 'Hybrid')">Hybrid</button>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Latest roles -->
-      <div class="container section-pad-top-xl">
-        <h2 style="font-size:44px;">Latest roles</h2>
-        <p style="color:var(--muted-fg); margin:8px 0 0;">Twelve technology and digital roles across Australia.</p>
-        <div class="cards-grid-3" id="home-latest-grid"></div>
-      </div>
-
-      <!-- Two Paths -->
-      <div class="two-paths">
-        <div class="red-slab path-slab">
-          <h2>Looking<br>for a role</h2>
-          <a href="#jobs" class="btn btn-white" data-nav="jobs">Browse all roles</a>
+        <div class="hero-right">
+          <img class="hero-photo" src="images/recruitment-hero.jpg" alt="Laptop open on a window ledge in a dark red office, a jacket over an empty chair" />
+          <div class="pinned-stack">
+            <article class="index-card tilt-neg6" onclick="showView('detail')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">SE-12-01</span>
+                <span class="stamp-badge">RECEIVED</span>
+              </div>
+              <h3 class="card-title">Senior Front-End Engineer</h3>
+              <p class="card-sector">Retail platform team</p>
+              <p class="card-loc">Perth CBD · Hybrid</p>
+            </article>
+            <article class="index-card tilt-pos3" onclick="showView('detail')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">DA-12-02</span>
+                <span class="stamp-badge">REVIEWING</span>
+              </div>
+              <h3 class="card-title">Data &amp; Analytics Lead</h3>
+              <p class="card-sector">Logistics business</p>
+              <p class="card-loc">Subiaco · On site</p>
+            </article>
+            <article class="index-card tilt-neg2" onclick="showView('detail')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">CI-12-03</span>
+                <span class="stamp-badge">SHORTLIST</span>
+              </div>
+              <h3 class="card-title">Platform Engineer</h3>
+              <p class="card-sector">Mining services team</p>
+              <p class="card-loc">Remote Australia</p>
+            </article>
+          </div>
         </div>
-        <div class="ink-band path-slab">
-          <h2 style="color:var(--blush);">Hiring</h2>
-          <p style="margin:0 0 24px;">Shortlist without the CV dump.</p>
-          <a href="#employers" class="btn btn-primary" style="background:var(--soft-red); color:var(--ink);" data-nav="employers">Brief us on a role</a>
-        </div>
-      </div>
+      </section>
+    </div>
 
-      <!-- Employer Band -->
-      <div class="ink-band employer-band">
-        <div class="container employer-grid">
+    <section class="section container" style="padding-top: 180px;">
+      <h2 class="section-title">Latest roles</h2>
+      <p style="max-width: 580px; margin: 0;">Twelve live technology and digital roles across Western Australia and remote Australia.</p>
+      <div class="grid-3" id="homeLatestGrid"></div>
+    </section>
+
+    <section class="section container" style="padding-top: 20px;">
+      <div class="grid-2">
+        <div class="path-slab path-red grain-surface">
           <div>
-            <h2 style="font-size:40px; color:var(--white); margin-bottom:24px;">For employers who want the right five people</h2>
-            <ol style="padding-left:20px; margin:0 0 32px; display:flex; flex-direction:column; gap:14px;">
-              <li>Send a plain brief — no padded job spec needed.</li>
-              <li>Speak with one consultant who knows the stack.</li>
-              <li>Review shortlisted candidates with skill counts, not CV piles.</li>
-              <li>Move candidates between stages and watch their tracker update.</li>
-            </ol>
-            <a href="#employers" class="btn btn-primary" data-nav="employers">Brief us on a role</a>
+            <h2 class="path-h2">Looking for<br />a role</h2>
+            <p style="color: var(--white); max-width: 440px;">No ghosting. See every stage from received to outcome, with real dates.</p>
           </div>
-          <div class="employer-photo-wrap">
-            <img src="images/recruitment-desk.jpg" alt="Desk with notepad, pen, lamp light and pinboard in a cherry-red office">
-            <div class="pinboard-overlay">
-              <div class="index-card">
-                <span class="card-ref">STAGE</span>
-                <div class="card-title">Shortlisted</div>
-                <div class="card-meta">Ready for review</div>
-              </div>
-              <div class="index-card">
-                <span class="card-ref">STAGE</span>
-                <div class="card-title">Interview</div>
-                <div class="card-meta">Tracker synced</div>
-              </div>
-              <div class="index-card" style="grid-column: span 2;">
-                <span class="card-ref">STAGE</span>
-                <div class="card-title">Put forward</div>
-                <div class="card-meta">Contact details shared once put forward</div>
-              </div>
-            </div>
+          <div>
+            <button class="btn btn-white" onclick="showView('jobs')">Browse 12 roles</button>
           </div>
         </div>
-      </div>
-
-      <!-- Four steps for candidates -->
-      <div class="container section-pad">
-        <h2 style="font-size:38px;">How every application moves</h2>
-        <div class="steps-row">
-          <div class="step-tile">
-            <div class="step-num">1</div>
-            <h3 style="font-size:20px; margin-bottom:8px;">Apply in two minutes</h3>
-            <p style="color:var(--muted-fg); margin:0;">No 40-field portal. Upload or link your work.</p>
+        <div class="path-slab path-ink grain-surface on-ink">
+          <div>
+            <h2 class="path-h2">Hiring for<br />your team</h2>
+            <p style="color: var(--white); max-width: 440px;">Brief us once in 15 minutes. Shortlists of people we have already spoken with.</p>
           </div>
-          <div class="step-tile">
-            <div class="step-num">2</div>
-            <h3 style="font-size:20px; margin-bottom:8px;">Stamped on arrival</h3>
-            <p style="color:var(--muted-fg); margin:0;">Your tracker opens immediately with a mono reference.</p>
+          <div>
+            <button class="btn btn-red" onclick="showView('employers')">Brief us on a role</button>
           </div>
-          <div class="step-tile">
-            <div class="step-num">3</div>
-            <h3 style="font-size:20px; margin-bottom:8px;">Read by a consultant</h3>
-            <p style="color:var(--muted-fg); margin:0;">A specialist reviews your skills within two business days.</p>
-          </div>
-          <div class="step-tile">
-            <div class="step-num">4</div>
-            <h3 style="font-size:20px; margin-bottom:8px;">Clear stage updates</h3>
-            <p style="color:var(--muted-fg); margin:0;">See every move from consultant review to outcome.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- FAQ -->
-      <div class="container" style="padding-bottom:84px;">
-        <h2 style="font-size:32px; margin-bottom:16px;">Common questions</h2>
-        <div class="faq-item">
-          <button type="button" class="faq-btn"><span class="faq-plus">+</span>How quickly will a person read my application?</button>
-          <div class="faq-ans">Every application is stamped on arrival and read by the role's named consultant within two business days.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-btn"><span class="faq-plus">+</span>Why isn't a salary band printed on every role?</button>
-          <div class="faq-ans">Pay is shared as a range at your first conversation with the consultant, so you have real context before deciding to proceed.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-btn"><span class="faq-plus">+</span>When are my contact details shared with an employer?</button>
-          <div class="faq-ans">Contact details are shared once a consultant puts you forward with your agreement.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-btn"><span class="faq-plus">+</span>Can I withdraw an application after it is stamped?</button>
-          <div class="faq-ans">Yes. Open Candidates, sign in with your emailed code, and withdraw from any active tracker in one click.</div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== JOBS BOARD VIEW ==================== -->
-    <section id="view-jobs" class="view-section">
-      <div class="red-slab jobs-header">
-        <div class="container jobs-header-grid">
-          <div style="padding:48px 24px 48px 0;">
-            <h1 style="font-size:64px; color:var(--white);">Roles</h1>
-            <p style="font-size:20px; margin:12px 0 0; max-width:520px;">Twelve open technology and digital roles across Australia.</p>
-          </div>
-          <div class="jobs-header-photo">
-            <img src="images/recruitment-meeting.jpg" alt="Meeting table with glass water jug and two glasses in a dark cherry room">
-          </div>
-        </div>
-      </div>
-
-      <div class="container jobs-layout">
-        <aside class="filter-panel" aria-label="Filter roles">
-          <h2 style="font-size:22px; margin-bottom:16px;">Filter roles</h2>
-          <p class="mono" style="font-size:12px; font-weight:700; margin:16px 0 8px;">SPECIALISM</p>
-          <div class="chip-group" id="filter-specialisms"></div>
-
-          <p class="mono" style="font-size:12px; font-weight:700; margin:20px 0 8px;">LOCATION</p>
-          <div class="chip-group" id="filter-locations"></div>
-
-          <p class="mono" style="font-size:12px; font-weight:700; margin:20px 0 8px;">ARRANGEMENT &amp; TYPE</p>
-          <div class="chip-group" id="filter-types"></div>
-
-          <div class="alert-ticket">
-            <h3 style="font-size:18px; color:var(--white); margin-bottom:8px;">Create an alert from this search</h3>
-            <p style="font-size:14px; color:var(--blush); margin:0 0 14px;">Get emailed only when a matching role opens.</p>
-            <button type="button" class="btn btn-sm" id="save-alert-btn" style="background:var(--soft-red); color:var(--ink); width:100%;">Save search alert</button>
-          </div>
-        </aside>
-
+    <section class="section" style="padding-top: 20px;">
+      <div class="ink-band grain-surface on-ink">
         <div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px;">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-              <strong id="jobs-count" style="font-size:20px;">Showing 12 roles</strong>
-              <div id="active-filter-chips" class="chip-group"></div>
-            </div>
-            <div class="chip-group">
-              <button type="button" class="chip active" data-sort="newest">Sort: Newest</button>
-              <button type="button" class="chip" data-sort="title">Sort: Title A–Z</button>
-            </div>
+          <h2 class="section-title" style="color: var(--white);">How we hire<br />with you</h2>
+          <div class="emp-step"><strong>1.</strong> &nbsp;15-minute brief call — scope, team and must-haves.</div>
+          <div class="emp-step"><strong>2.</strong> &nbsp;Shortlist of people we have already spoken with.</div>
+          <div class="emp-step"><strong>3.</strong> &nbsp;Structured interviews — clear feedback both ways.</div>
+          <div class="emp-step" style="border-bottom:0;"><strong>4.</strong> &nbsp;Offer handled cleanly; fees agreed on the brief call.</div>
+        </div>
+        <div class="desk-photo-wrap">
+          <img class="desk-photo" src="images/recruitment-desk.jpg" alt="Desk with a laptop, a blank notepad under a lamp, and a pinboard of blank cards" />
+          <div class="pinboard-cards">
+            <article class="index-card" onclick="showView('board')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">SE-12-01</span>
+                <span class="stamp-badge">SHORTLIST</span>
+              </div>
+              <h3 class="card-title">Senior Front-End Engineer</h3>
+              <p class="card-loc">Perth CBD · Hybrid</p>
+            </article>
+            <article class="index-card" onclick="showView('board')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">DA-12-02</span>
+                <span class="stamp-badge">REVIEWING</span>
+              </div>
+              <h3 class="card-title">Data &amp; Analytics Lead</h3>
+              <p class="card-loc">Subiaco · On site</p>
+            </article>
+            <article class="index-card" onclick="showView('board')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">CI-12-03</span>
+                <span class="stamp-badge">OPEN</span>
+              </div>
+              <h3 class="card-title">Platform Engineer</h3>
+              <p class="card-loc">Remote Australia</p>
+            </article>
           </div>
-          <div class="cards-grid-2" id="jobs-board-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== JOB DETAIL VIEW ==================== -->
-    <section id="view-job-detail" class="view-section">
-      <div class="red-slab" style="padding:48px 0;">
-        <div class="container">
-          <a href="#jobs" data-nav="jobs" style="color:var(--blush); font-weight:700; display:inline-block; margin-bottom:16px;">← Back to all roles</a>
-          <div class="mono" id="detail-ref" style="font-size:13px; color:var(--blush); margin-bottom:8px;">OL-2409 · SOFTWARE ENGINEERING</div>
-          <h1 id="detail-title" style="font-size:clamp(36px, 4.5vw, 56px); color:var(--white); margin-bottom:12px;">Front-end engineer</h1>
-          <p id="detail-meta" style="font-size:18px; margin:0;">Retail platform team · Perth CBD · Hybrid · Full time · Pay: range shared at first conversation</p>
+    <section class="section container" style="padding-top: 20px;">
+      <h2 class="section-title">Four steps for candidates</h2>
+      <div class="steps-grid">
+        <div class="step-card grain-surface">
+          <div class="step-num">1</div>
+          <h3 style="margin:0 0 8px;">Find a fit</h3>
+          <p style="margin:0; color:var(--white); font-size:16px;">Filter by specialism, arrangement and suburb.</p>
+        </div>
+        <div class="step-card grain-surface">
+          <div class="step-num">2</div>
+          <h3 style="margin:0 0 8px;">Apply quickly</h3>
+          <p style="margin:0; color:var(--white); font-size:16px;">Attach a CV or use your saved profile.</p>
+        </div>
+        <div class="step-card grain-surface">
+          <div class="step-num">3</div>
+          <h3 style="margin:0 0 8px;">Get stamped</h3>
+          <p style="margin:0; color:var(--white); font-size:16px;">Immediate receipt and live 6-stage tracker.</p>
+        </div>
+        <div class="step-card grain-surface">
+          <div class="step-num">4</div>
+          <h3 style="margin:0 0 8px;">Hear back</h3>
+          <p style="margin:0; color:var(--white); font-size:16px;">Consultant review and clear outcome dates.</p>
         </div>
       </div>
+    </section>
 
-      <div class="container detail-grid">
+    <section class="section container" style="padding-top: 20px;">
+      <div class="grid-2">
         <div>
-          <h2 style="font-size:28px; margin-bottom:12px;">About the role</h2>
-          <p id="detail-about">You will work directly inside a small product engineering group maintaining the customer checkout, account portal and inventory views. The codebase is React 18 and TypeScript with strict accessibility checks and zero external UI kits.</p>
-          <h3 style="font-size:22px; margin:28px 0 12px;">What the team needs</h3>
-          <ul id="detail-needs" style="padding-left:20px; display:flex; flex-direction:column; gap:10px;">
-            <li>Production experience with React, TypeScript and semantic HTML</li>
-            <li>Comfort owning component state, keyboard navigation and form validation</li>
-            <li>Clear written handoffs with designers and back-end engineers</li>
-          </ul>
-          <h3 style="font-size:22px; margin:28px 0 12px;">How we handle your application</h3>
-          <p style="color:var(--muted-fg);">When you apply, your application is stamped with a reference and read by your named consultant. Contact details are shared once a consultant puts a candidate forward.</p>
+          <h2 class="section-title">Questions</h2>
         </div>
-
-        <aside class="match-panel">
-          <div class="mono" style="font-size:12px; color:var(--soft-red); margin-bottom:8px;">SKILL TAG COUNT</div>
-          <h2 id="detail-match-heading" style="font-size:28px; color:var(--blush); margin-bottom:8px;">You match 7 of 9 listed skills</h2>
-          <p style="font-size:15px; margin:0;">Plainly labelled count of matching tags from your profile (never a score).</p>
-          <ul class="skill-list" id="detail-skill-list">
-            <li class="skill-match">✓ React</li>
-            <li class="skill-match">✓ TypeScript</li>
-            <li class="skill-match">✓ Semantic HTML</li>
-            <li class="skill-match">✓ CSS Grid</li>
-            <li class="skill-match">✓ Accessibility</li>
-            <li class="skill-match">✓ REST APIs</li>
-            <li class="skill-match">✓ Git</li>
-            <li>○ GraphQL</li>
-            <li>○ Playwright</li>
-          </ul>
-          <button type="button" class="btn btn-primary" id="open-apply-btn" style="width:100%;">Apply for this role</button>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================== APPLICATION CONFIRMATION VIEW ==================== -->
-    <section id="view-confirmation" class="view-section">
-      <div class="red-slab" style="padding-bottom:72px;">
-        <div class="container">
-          <div class="confirm-scene">
-            <div class="confirm-photo">
-              <img src="images/recruitment-hero.jpg" alt="Open laptop in dark cherry office">
-            </div>
-            <div class="index-card confirm-card">
-              <span class="stamp confirm-stamp">RECEIVED</span>
-              <span class="card-ref" id="confirm-ref">OL-2409 · APPLICATION TRACKER OPEN</span>
-              <h1 class="card-title" id="confirm-title" style="font-size:40px;">Front-end engineer</h1>
-              <div class="card-sector" id="confirm-sector">Retail platform team</div>
-              <div class="card-meta" id="confirm-meta">Perth CBD · Hybrid · Full time</div>
-            </div>
+        <div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><h3 style="margin:0; font:inherit; display:inline;">How fast do I hear back after applying?</h3> <span class="faq-plus">+</span></button>
+            <div class="faq-ans">A named consultant reviews every application within two working days and updates your tracker.</div>
           </div>
-
-          <div class="tracker-row" role="region" aria-label="Application status tracker">
-            <div class="tracker-step done">
-              <div class="mono" style="font-size:11px; font-weight:700;">RECEIVED</div>
-              <div class="mono" style="font-size:13px; margin-top:8px;">15 Dec</div>
-            </div>
-            <div class="tracker-step">
-              <div class="mono" style="font-size:11px;">WITH A CONSULTANT</div>
-              <div class="mono" style="font-size:13px; margin-top:8px;">—</div>
-            </div>
-            <div class="tracker-step">
-              <div class="mono" style="font-size:11px;">PUT TO THE CLIENT</div>
-              <div class="mono" style="font-size:13px; margin-top:8px;">—</div>
-            </div>
-            <div class="tracker-step">
-              <div class="mono" style="font-size:11px;">INTERVIEW</div>
-              <div class="mono" style="font-size:13px; margin-top:8px;">—</div>
-            </div>
-            <div class="tracker-step">
-              <div class="mono" style="font-size:11px;">OUTCOME</div>
-              <div class="mono" style="font-size:13px; margin-top:8px;">—</div>
-            </div>
-            <div class="tracker-step">
-              <div class="mono" style="font-size:11px;">CLOSED</div>
-              <div class="mono" style="font-size:13px; margin-top:8px;">—</div>
-            </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><h3 style="margin:0; font:inherit; display:inline;">Do you share my details without asking me?</h3> <span class="faq-plus">+</span></button>
+            <div class="faq-ans">Never. Your contact details stay hidden until a consultant speaks with you and you confirm.</div>
           </div>
-
-          <h2 style="font-size:30px; color:var(--white); margin-bottom:10px;">What happens next</h2>
-          <p style="max-width:720px; margin:0 0 24px;">Your application is stamped and queued for your named consultant. You can check stage changes or withdraw any time in Candidates.</p>
-          <a href="#candidates" class="btn btn-white" data-nav="candidates">View my tracker</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CANDIDATES ACCOUNT VIEW ==================== -->
-    <section id="view-candidates" class="view-section">
-      <div class="red-slab" style="padding:48px 0;">
-        <div class="container">
-          <h1 style="font-size:48px; color:var(--white);">Candidate tracker</h1>
-          <p style="margin:8px 0 0;">Sign in with an emailed code to track applications, saved roles and alerts.</p>
-        </div>
-      </div>
-      <div class="container section-pad">
-        <div id="cand-auth-box" class="index-card" style="max-width:520px; margin-bottom:36px;">
-          <span class="card-ref">SIGN IN BY EMAILED CODE</span>
-          <h2 style="font-size:24px; margin-bottom:12px;">Check your application status</h2>
-          <input type="email" id="cand-email" class="text-input" value="alex.morgan@example.com.au" style="margin-bottom:12px;" aria-label="Email address">
-          <button type="button" class="btn btn-primary" id="cand-signin-btn">Send &amp; verify code</button>
-        </div>
-
-        <div id="cand-dashboard">
-          <h2 style="font-size:28px; margin-bottom:16px;">Your active applications</h2>
-          <div id="cand-apps-list" style="display:flex; flex-direction:column; gap:20px;"></div>
-          <h2 style="font-size:28px; margin:48px 0 16px;">Saved roles &amp; alerts</h2>
-          <div id="cand-saved-list" class="cards-grid-2"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== EMPLOYERS LANDING VIEW ==================== -->
-    <section id="view-employers" class="view-section">
-      <div class="red-slab" style="padding:56px 0;">
-        <div class="container" style="display:grid; grid-template-columns:1fr 520px; gap:40px; align-items:center;">
-          <div>
-            <h1 style="font-size:clamp(40px, 5vw, 64px); color:var(--white); margin-bottom:16px;">Brief us<br>on a role</h1>
-            <p style="font-size:20px; margin:0 0 28px;">No CV dumps. Fees agreed on the brief call.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <a href="#brief-form" class="btn btn-white">Brief us on a role</a>
-              <a href="#employer-board" class="btn btn-ink" data-nav="employer-board">Employer sign-in</a>
-            </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><h3 style="margin:0; font:inherit; display:inline;">How is pay shared on listed roles?</h3> <span class="faq-plus">+</span></button>
+            <div class="faq-ans">Pay is shared as a clear range at the first conversation with your consultant.</div>
           </div>
-          <div style="height:320px; overflow:hidden;">
-            <img src="images/recruitment-desk.jpg" alt="Desk with notepad and pen in lamp light" style="width:100%; height:100%; object-fit:cover; object-position:80% 70%;">
+          <div class="faq-item">
+            <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><h3 style="margin:0; font:inherit; display:inline;">Can I withdraw an application at any stage?</h3> <span class="faq-plus">+</span></button>
+            <div class="faq-ans">Yes. You can withdraw in one click from My applications at any point.</div>
           </div>
         </div>
-      </div>
-
-      <div class="container section-pad">
-        <h2 style="font-size:36px; margin-bottom:28px;">Four steps from brief to offer</h2>
-        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;">
-          <div class="index-card"><span class="card-ref">1</span><div class="card-title">Send a short brief</div><div class="card-meta">Plain language</div></div>
-          <div class="index-card" style="transform:translateY(16px);"><span class="card-ref">2</span><div class="card-title">Brief call</div><div class="card-meta">Fees agreed on call</div></div>
-          <div class="index-card" style="transform:translateY(32px);"><span class="card-ref">3</span><div class="card-title">Skill shortlist</div><div class="card-meta">Tag counts, no spam</div></div>
-          <div class="index-card" style="transform:translateY(48px);"><span class="card-ref">4</span><div class="card-title">Applicant board</div><div class="card-meta">Live stage sync</div></div>
-        </div>
-
-        <div class="index-card" style="margin-top:88px; padding:32px;">
-          <span class="card-ref">TRANSPARENCY</span>
-          <h2 style="font-size:28px; margin-bottom:14px;">What the employer provides</h2>
-          <ul style="padding-left:20px; margin:0; display:flex; flex-direction:column; gap:8px;">
-            <li>The real problem the hire will own in their first ninety days</li>
-            <li>Must-have technical tags (used for transparent candidate tag counts)</li>
-            <li>Work arrangement, location and interview availability</li>
-            <li>Fees agreed on the brief call</li>
-          </ul>
-        </div>
-
-        <form id="brief-form" class="index-card" style="margin-top:40px; padding:32px;">
-          <span class="card-ref">NEW ROLE BRIEF</span>
-          <h2 style="font-size:28px; margin-bottom:16px;">Send a role brief</h2>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-            <input type="text" id="brief-title" class="text-input" placeholder="Role title (e.g. Platform engineer)" required>
-            <input type="text" id="brief-loc" class="text-input" placeholder="Location (e.g. Perth CBD or Remote)" required>
-          </div>
-          <button type="submit" class="btn btn-primary">Submit brief</button>
-          <p id="brief-msg" style="margin:12px 0 0; font-weight:700; color:var(--wine);"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== EMPLOYER AREA & APPLICANT BOARD ==================== -->
-    <section id="view-employer-board" class="view-section ink-band">
-      <div class="container">
-        <div style="padding-top:36px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px;">
-          <div>
-            <div class="mono" style="font-size:12px; color:var(--soft-red);">EMPLOYER AREA · OL-2409</div>
-            <h1 style="font-size:38px; color:var(--white);">Front-end engineer — Applicant board</h1>
-          </div>
-          <p style="margin:0; font-size:15px;">Click any candidate card's stage button to move them and update their mirrored tracker.</p>
-        </div>
-
-        <div class="board-grid">
-          <div class="kanban-cols" id="kanban-board"></div>
-
-          <aside class="tracker-panel">
-            <div class="mono" style="font-size:12px; color:var(--soft-red); margin-bottom:6px;">MIRRORED CANDIDATE TRACKER</div>
-            <h2 id="board-tracker-name" style="font-size:26px; color:var(--blush); margin-bottom:18px;">Candidate 0412</h2>
-            <div id="board-tracker-steps" style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;"></div>
-            <p style="font-size:15px; margin:0;">Contact details are shared once a consultant puts a candidate forward.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONSULTANTS VIEW ==================== -->
-    <section id="view-consultants" class="view-section">
-      <div class="red-slab" style="padding:48px 0;">
-        <div class="container">
-          <h1 style="font-size:48px; color:var(--white);">Consultants</h1>
-          <p style="margin:8px 0 0;">Five specialists across Perth and remote Australia. One consultant per role.</p>
-        </div>
-      </div>
-      <div class="container section-pad">
-        <div class="cards-grid-3">
-          <div class="index-card"><span class="card-ref">SOFTWARE ENGINEERING</span><div class="card-title">Tessa Reid</div><div class="card-meta">Front-end, full-stack and product engineering roles.</div></div>
-          <div class="index-card"><span class="card-ref">CLOUD &amp; INFRASTRUCTURE</span><div class="card-title">Callum Vance</div><div class="card-meta">AWS, Azure, Kubernetes and platform reliability.</div></div>
-          <div class="index-card"><span class="card-ref">DATA &amp; ANALYTICS</span><div class="card-title">Priya Nair</div><div class="card-meta">Analytics engineering, BI and data platforms.</div></div>
-          <div class="index-card"><span class="card-ref">CYBER SECURITY</span><div class="card-title">Lachlan Kerr</div><div class="card-meta">Security operations, GRC and cloud security.</div></div>
-          <div class="index-card"><span class="card-ref">PRODUCT, PROJECT &amp; UX</span><div class="card-title">Mei-Ling Zhou</div><div class="card-meta">Product management, delivery and UX design.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== GUIDES VIEW ==================== -->
-    <section id="view-guides" class="view-section">
-      <div class="red-slab" style="padding:48px 0;">
-        <div class="container">
-          <h1 style="font-size:48px; color:var(--white);">Guides</h1>
-          <p style="margin:8px 0 0;">Plain notes for candidates and hiring managers.</p>
-        </div>
-      </div>
-      <div class="container section-pad">
-        <div class="cards-grid-3">
-          <div class="index-card"><span class="card-ref">CANDIDATES</span><div class="card-title">Writing a two-page technical CV</div><div class="card-meta">Lead with systems you owned, not tool lists.</div></div>
-          <div class="index-card"><span class="card-ref">CANDIDATES</span><div class="card-title">Asking about pay early</div><div class="card-meta">How we share ranges at the first conversation.</div></div>
-          <div class="index-card"><span class="card-ref">CANDIDATES</span><div class="card-title">Notice periods in WA</div><div class="card-meta">Four weeks is standard; negotiate start dates cleanly.</div></div>
-          <div class="index-card"><span class="card-ref">EMPLOYERS</span><div class="card-title">Writing a brief without buzzwords</div><div class="card-meta">Focus on the ninety-day problem, not a wish list.</div></div>
-          <div class="index-card"><span class="card-ref">EMPLOYERS</span><div class="card-title">Two-stage technical interviews</div><div class="card-meta">Respecting candidate time while testing real work.</div></div>
-          <div class="index-card"><span class="card-ref">EMPLOYERS</span><div class="card-title">Remote vs hybrid in Perth</div><div class="card-meta">Be explicit about anchor days before the first call.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DESK & INFO VIEWS ==================== -->
-    <section id="view-desk" class="view-section">
-      <div class="ink-band" style="padding:48px 0;">
-        <div class="container">
-          <h1 style="font-size:40px; color:var(--white);">Consultant Desk</h1>
-          <p style="margin:8px 0 0;">Internal queue of active roles and incoming applications.</p>
-        </div>
-      </div>
-      <div class="container section-pad">
-        <div class="cards-grid-2" id="desk-list"></div>
-      </div>
-    </section>
-
-    <section id="view-privacy" class="view-section">
-      <div class="red-slab" style="padding:48px 0;">
-        <div class="container">
-          <h1 style="font-size:44px; color:var(--white);">Privacy &amp; terms</h1>
-        </div>
-      </div>
-      <div class="container section-pad" style="max-width:820px;">
-        <p>Ostler Lane Recruitment operates across Australia with a base in Perth. Candidate contact details are never shared with an employer until a consultant puts you forward with your explicit agreement.</p>
-        <p>You can withdraw any application and request removal of your profile at any time.</p>
       </div>
     </section>
   </main>
 
-  <!-- ==================== STANDALONE POTENTIAL SCREENS (NEVER IN NAV/FOOTER) ==================== -->
-  <section id="potential-a" class="potential-screen red-slab" aria-label="Potential: The stamp wall">
-    <div class="container" style="padding:56px 48px; display:grid; grid-template-columns:480px 1fr; gap:36px; align-items:center;">
-      <div>
-        <h1 style="font-size:84px; line-height:0.94; color:var(--white); margin-bottom:24px;">Stamped<br>on arrival</h1>
-        <p style="font-size:24px; margin:0 0 36px;">Every application gets a tracker, and a person reads it.</p>
-        <div style="display:flex; gap:14px;">
-          <a href="#jobs" class="btn btn-white">Search roles</a>
-          <a href="#employers" class="btn btn-outline-white">Brief us on a role</a>
-        </div>
+  <!-- F2 JOBS BOARD -->
+  <main id="view-jobs" class="view">
+    <section class="inner-band grain-surface">
+      <div class="inner-band-left">
+        <h1 class="hero-h1" style="margin-bottom: 12px;">Roles</h1>
+        <p style="margin:0; color:var(--white); font-size:20px;">Twelve open technology and digital roles across Perth and remote Australia.</p>
       </div>
-      <div style="position:relative; min-height:660px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; align-items:center;">
-        <img src="images/recruitment-hero.jpg" alt="Office at night" style="position:absolute; right:-48px; top:-56px; width:520px; height:760px; object-fit:cover; z-index:0;">
-        <div style="display:flex; flex-direction:column; gap:18px; z-index:3;">
-          <div class="index-card"><div class="card-title">Front-end engineer</div><div class="card-sector">Retail platform team</div><div class="card-meta">Perth CBD · Hybrid</div></div>
-          <div class="index-card"><div class="card-title">Data analyst</div><div class="card-sector">Logistics business</div><div class="card-meta">Osborne Park · On site</div></div>
-          <div class="index-card"><div class="card-title">Cloud engineer</div><div class="card-sector">Software business</div><div class="card-meta">Subiaco · Hybrid</div></div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:16px; z-index:2; transform:scale(0.92);">
-          <div class="index-card"><div class="card-title">Security analyst</div><div class="card-sector">Services business</div><div class="card-meta">Remote within Australia</div></div>
-          <div class="index-card"><div class="card-title">Project coordinator</div><div class="card-sector">Health services business</div><div class="card-meta">Fremantle · Hybrid</div></div>
-          <div class="index-card"><div class="card-title">IT support analyst</div><div class="card-sector">Education business</div><div class="card-meta">Joondalup · On site</div></div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:14px; z-index:1; transform:scale(0.84);">
-          <div class="index-card"><div class="card-title">Product designer</div><div class="card-sector">Retail platform team</div><div class="card-meta">Perth CBD · Hybrid</div></div>
-          <div class="index-card"><div class="card-title">Platform engineer</div><div class="card-sector">Logistics business</div><div class="card-meta">Remote within Australia</div></div>
-          <div class="index-card"><div class="card-title">Data engineer</div><div class="card-sector">Software business</div><div class="card-meta">Subiaco · Remote</div></div>
-        </div>
-        <div class="stamp" style="position:absolute; left:36px; bottom:120px; z-index:5; font-size:36px; padding:16px 36px; border-width:4px; transform:rotate(-8deg);">RECEIVED</div>
-      </div>
-    </div>
-  </section>
+      <img class="inner-band-img" src="images/recruitment-meeting.jpg" alt="Small meeting room with a round black table, two chairs and a water jug" />
+    </section>
 
-  <section id="potential-b" class="potential-screen ink-band" aria-label="Potential: Employer pipeline">
-    <div class="container" style="padding:36px 48px;">
-      <div style="display:flex; align-items:center; gap:16px; margin-bottom:28px;">
-        <h1 style="font-size:44px; color:var(--white);">Front-end engineer</h1>
-        <span class="chip" style="background:transparent; color:var(--soft-red); border-color:var(--soft-red);">LIVE</span>
-      </div>
-      <div class="board-grid">
-        <div class="kanban-cols">
-          <div class="kanban-col"><div class="kanban-tab">New</div><div class="kanban-body"><div class="index-card"><span class="card-ref">CANDIDATE 0419</span><div class="card-meta">5 yrs React, TS</div></div><div class="index-card"><span class="card-ref">CANDIDATE 0423</span><div class="card-meta">4 yrs React</div></div><div class="index-card"><span class="card-ref">CANDIDATE 0428</span><div class="card-meta">3 yrs Next.js</div></div></div></div>
-          <div class="kanban-col"><div class="kanban-tab">Shortlisted</div><div class="kanban-body"><div class="index-card"><span class="card-ref">CANDIDATE 0408</span><div class="card-meta">7 yrs Front-end</div></div><div class="index-card" style="transform:rotate(2deg) translateX(22px); box-shadow:0 14px 0 #6E0F1A;"><span class="card-ref">CANDIDATE 0412</span><div class="card-meta">6 yrs React, TS · Matches 7/9</div></div></div></div>
-          <div class="kanban-col"><div class="kanban-tab">Interview</div><div class="kanban-body"><div class="index-card"><span class="card-ref">CANDIDATE 0394</span><div class="card-meta">6 yrs UI eng</div></div></div></div>
-          <div class="kanban-col"><div class="kanban-tab">Offer</div><div class="kanban-body"><div class="empty-drop">Drop a candidate here</div></div></div>
-          <div class="kanban-col"><div class="kanban-tab">Closed</div><div class="kanban-body"><div class="index-card"><span class="card-ref">CANDIDATE 0381</span><div class="card-meta">Withdrawn</div></div></div></div>
+    <section class="board-layout">
+      <aside class="filter-panel" aria-label="Role filters">
+        <h2 style="margin:0 0 16px; font-size:24px; font-weight:800;">Filter roles</h2>
+        <input class="input-box" id="boardKeyword" type="text" placeholder="Keyword or reference..." style="width:100%; height:48px; margin-bottom:20px;" oninput="renderJobsBoard()" />
+
+        <p style="margin:0 0 8px; font-weight:700; color:var(--card-meta); font-size:15px;">Specialism</p>
+        <div class="chip-row" id="specChips" style="margin-bottom:18px;"></div>
+
+        <p style="margin:0 0 8px; font-weight:700; color:var(--card-meta); font-size:15px;">Arrangement</p>
+        <div class="chip-row" id="arrChips" style="margin-bottom:18px;"></div>
+
+        <p style="margin:0 0 8px; font-weight:700; color:var(--card-meta); font-size:15px;">Posted within</p>
+        <div class="chip-row" id="postedChips"></div>
+
+        <div class="alert-ticket">
+          <h3 style="margin:0 0 8px; font-size:18px;">Create an alert from this search</h3>
+          <p style="margin:0 0 12px; font-size:14px; color:var(--blush);">Daily or weekly email when matching roles open.</p>
+          <button class="btn btn-white" style="padding:8px 14px; font-size:14px;" onclick="alert('Search alert saved for your current filters.')">Save search alert</button>
         </div>
-        <aside class="tracker-panel" style="padding:0; overflow:hidden;">
-          <div style="padding:24px;">
-            <div class="mono" style="font-size:12px; color:var(--soft-red);">CANDIDATE TRACKER</div>
-            <h2 style="font-size:26px; color:var(--blush); margin:6px 0 18px;">Candidate 0412</h2>
-            <div class="mono" style="font-size:13px; display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
-              <div>■ Received · 3 Dec</div>
-              <div>■ With a consultant · 4 Dec</div>
-              <div>□ Put to the client · —</div>
-              <div>□ Interview · —</div>
-              <div>□ Outcome · —</div>
-              <div>□ Closed · —</div>
-            </div>
-            <p style="font-size:14px; margin:0;">Contact details are shared once a consultant puts a candidate forward.</p>
+      </aside>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <strong id="roleCountLabel" style="font-size:22px;">12 open roles</strong>
+            <div class="chip-row" id="activeFilterChips"></div>
           </div>
-          <img src="images/recruitment-desk.jpg" alt="Notepad and pen on desk" style="width:100%; height:220px; object-fit:cover; object-position:80% 70%; display:block;">
+          <div class="chip-row" id="sortChips">
+            <button class="chip selected" onclick="setSort(this, 'newest')">Newest</button>
+            <button class="chip" onclick="setSort(this, 'closing')">Closing soon</button>
+            <button class="chip" onclick="setSort(this, 'match')">Best match for me</button>
+          </div>
+        </div>
+        <div class="grid-2" id="jobsBoardGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- F3 JOB DETAIL -->
+  <main id="view-detail" class="view">
+    <section class="inner-band grain-surface" style="min-height: 240px; grid-template-columns: 1fr;">
+      <div class="inner-band-left">
+        <span class="mono-num" style="color:var(--white);">SE-12-01 &nbsp;·&nbsp; Software Engineering</span>
+        <h1 style="margin:8px 0 10px; font-size:clamp(36px, 4.5vw, 58px); line-height:1.05; font-weight:800; letter-spacing:-0.03em;">Senior Front-End Engineer</h1>
+        <p style="margin:0; color:var(--white);">Perth CBD · Hybrid · Full-time · Range shared at first conversation</p>
+      </div>
+    </section>
+
+    <section class="detail-layout">
+      <div>
+        <h2 style="margin:0 0 12px; font-size:28px;">Role summary</h2>
+        <p>Join a mid-sized retail platform team in Perth building checkout, inventory and store-operations tools used daily across Australia. You will work directly with two staff engineers and a product owner.</p>
+
+        <h2 style="margin:36px 0 12px; font-size:28px;">What you will do</h2>
+        <ul>
+          <li>Own the TypeScript and React component system across customer and staff portals.</li>
+          <li>Pair with design and backend engineers to ship accessible, fast interfaces.</li>
+          <li>Review pull requests and mentor two mid-level front-end developers.</li>
+        </ul>
+
+        <h2 style="margin:36px 0 12px; font-size:28px;">What you bring</h2>
+        <ul>
+          <li>Production React and TypeScript experience</li>
+          <li>Strong CSS architecture and WCAG AA accessibility habits</li>
+          <li>Clear written communication for async handovers</li>
+          <li>Nice to have: GraphQL or automated Playwright testing</li>
+        </ul>
+
+        <h2 style="margin:36px 0 12px; font-size:28px;">About the client</h2>
+        <p>A mid-sized Australian retail technology business headquartered in Perth CBD, with a forty-person engineering group.</p>
+      </div>
+
+      <aside class="match-panel on-ink">
+        <p class="mono-num" style="margin:0 0 8px; color:var(--coral);">SKILL TAG MATCH</p>
+        <h2 style="margin:0 0 12px; font-size:30px; line-height:1.15;">You match 5 of 6 listed skills</h2>
+        <p style="margin:0 0 20px; font-size:15px;">Count of matching skill tags from your profile — never an opaque score.</p>
+        <ul style="list-style:none; padding:0; margin:0 0 28px; display:grid; gap:8px; font-size:16px; font-weight:600;">
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>TypeScript</li>
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>React 18</li>
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>WCAG AA</li>
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>Design systems</li>
+          <li style="color:var(--coral);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><polyline points="3 8.5 6.5 12 13 4"/></svg>REST &amp; GraphQL</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle; margin-right:6px;"><circle cx="8" cy="8" r="5"/></svg>Playwright</li>
+        </ul>
+        <button class="btn btn-red" style="width:100%;" onclick="showView('confirm')">Apply for this role</button>
+      </aside>
+    </section>
+  </main>
+
+  <!-- F4 APPLICATION CONFIRMATION (THE WOW) -->
+  <main id="view-confirm" class="view">
+    <section class="confirm-field grain-surface">
+      <div class="confirm-grid">
+        <img class="confirm-photo" src="images/recruitment-hero.jpg" alt="Laptop open on a window ledge in a dark red office" />
+        <div class="confirm-card-wrap">
+          <article class="index-card" style="padding: 32px; min-height: 320px;">
+            <span class="corner-clip" aria-hidden="true"></span>
+            <p class="card-ref mono-num" style="margin:0 0 12px;">SE-12-01 &nbsp;·&nbsp; APPLICATION</p>
+            <h1 style="margin:0 0 14px; font-size:38px; line-height:1.08; font-weight:800; letter-spacing:-0.03em;">Senior Front-End<br />Engineer</h1>
+            <p style="margin:0 0 8px; font-size:18px; font-weight:500;">Software Engineering · Retail platform team</p>
+            <p style="margin:0 0 24px; font-size:16px; font-weight:600; color:var(--wine);">Perth CBD · Hybrid · Full-time</p>
+            <p class="mono-num" style="margin:0;">Submitted 15 Dec 2026 · Consultant: Hannah Gallagher</p>
+          </article>
+          <div class="wow-stamp after" id="wowStamp">RECEIVED</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-white" onclick="replayStamp()">Replay stamp landing</button>
+        <button class="btn btn-outline-white" onclick="withdrawApp()">Withdraw application</button>
+        <span id="withdrawStatus" style="font-size:15px; font-weight:600; color:var(--white);"></span>
+      </div>
+
+      <div class="tracker-row" id="confirmTracker">
+        <div class="tracker-stage done">1. Received</div>
+        <div class="tracker-stage">2. With a consultant</div>
+        <div class="tracker-stage">3. Put to the client</div>
+        <div class="tracker-stage">4. Interview</div>
+        <div class="tracker-stage">5. Outcome</div>
+        <div class="tracker-stage">6. Closed</div>
+      </div>
+
+      <div style="margin-top: 32px; max-width: 680px;">
+        <h2 style="margin:0 0 10px; font-size:32px;">What happens next</h2>
+        <p style="margin:0; color:var(--white);">Hannah Gallagher reads every application for Software Engineering within two working days. You will see the tracker move to With a consultant before your details are ever shared with a client.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- F5 EMPLOYERS -->
+  <main id="view-employers" class="view">
+    <section class="inner-band grain-surface" style="min-height:380px; grid-template-columns:1fr;">
+      <div class="inner-band-left">
+        <h1 class="hero-h1" style="font-size:clamp(44px, 5.5vw, 76px); margin-bottom:16px;">Brief us once,<br />meet people who fit.</h1>
+        <p style="margin:0 0 28px; color:var(--white); max-width:600px;">No CV dumps. We speak with every shortlisted person before you see a profile. Fees are agreed on the brief call.</p>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <button class="btn btn-ink" onclick="showView('board')">Brief us on a role</button>
+          <button class="btn btn-white" onclick="showView('board')">Employer sign-in</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top: 64px;">
+      <h2 class="section-title">Four steps from brief to offer</h2>
+      <div class="grid-2" style="margin-top:32px;">
+        <div class="index-card">
+          <span class="card-ref mono-num">Step 1</span>
+          <h3 class="card-title">15-minute brief call</h3>
+          <p class="card-sector">We clarify must-haves, team context, and pay range.</p>
+        </div>
+        <div class="index-card">
+          <span class="card-ref mono-num">Step 2</span>
+          <h3 class="card-title">Curated shortlist</h3>
+          <p class="card-sector">Only candidates we have spoken with directly.</p>
+        </div>
+        <div class="index-card">
+          <span class="card-ref mono-num">Step 3</span>
+          <h3 class="card-title">Structured interviews</h3>
+          <p class="card-sector">Clear scheduling and honest feedback both ways.</p>
+        </div>
+        <div class="index-card">
+          <span class="card-ref mono-num">Step 4</span>
+          <h3 class="card-title">Clean offer</h3>
+          <p class="card-sector">Notice periods, start dates, and fees agreed on the call.</p>
+        </div>
+      </div>
+
+      <div class="filter-panel" style="margin-top:48px;">
+        <h3 style="margin:0 0 12px; font-size:28px;">What the employer provides</h3>
+        <ul style="margin:0 0 16px; padding-left:20px;">
+          <li>15 minutes for the brief call</li>
+          <li>An honest split between must-haves and nice-to-haves</li>
+          <li>Interview stages and who is in the room</li>
+          <li>Feedback within 48 hours of each conversation</li>
+        </ul>
+        <p style="margin:0; font-weight:700; color:var(--card-meta);">Fees are agreed on the brief call. Retention: until you ask us to delete it or the role closes.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- F6 EMPLOYER BOARD -->
+  <main id="view-board" class="view">
+    <section class="board-ink-wrap grain-surface on-ink">
+      <h1 style="margin:0 0 8px; font-size:36px; font-weight:800;">Applicant board — SE-12-01 Senior Front-End Engineer</h1>
+      <p style="margin:0; color:var(--blush);">Move Lachlan R. between stages below to see the mirrored candidate tracker update live.</p>
+
+      <div class="kanban-grid">
+        <div>
+          <div class="col-tab">New · 3</div>
+          <div class="cand-card"><strong>Maya K.</strong><br /><span class="mono-num">5 of 6 tags</span><br />Perth CBD</div>
+        </div>
+        <div>
+          <div class="col-tab">Shortlisted · 2</div>
+          <div class="cand-card" id="lachlanCard">
+            <strong>Lachlan R.</strong><br />
+            <span class="mono-num">6 of 6 tags</span><br />
+            Subiaco · Hybrid
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="chip" style="padding:4px 8px; font-size:12px;" onclick="moveTracker('With a consultant', 2)">To Consultant</button>
+              <button class="chip" style="padding:4px 8px; font-size:12px;" onclick="moveTracker('Put to the client', 3)">Shortlist</button>
+              <button class="chip selected" style="padding:4px 8px; font-size:12px;" onclick="moveTracker('Interview', 4)">Interview</button>
+              <button class="chip" style="padding:4px 8px; font-size:12px;" onclick="moveTracker('Outcome', 5)">Offer</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="col-tab">Interview · 1</div>
+          <div class="cand-card"><strong>Sienna T.</strong><br /><span class="mono-num">5 of 6 tags</span><br />Fremantle</div>
+        </div>
+        <div>
+          <div class="col-tab">Offer · 1</div>
+          <div class="cand-card"><strong>Noah W.</strong><br /><span class="mono-num">6 of 6 tags</span><br />Perth CBD</div>
+        </div>
+        <div>
+          <div class="col-tab">Closed · 2</div>
+          <div class="cand-card"><strong>Ethan B.</strong><br /><span class="mono-num">Withdrawn</span><br />Remote</div>
+        </div>
+
+        <aside class="mirrored-panel">
+          <p class="mono-num" style="margin:0 0 6px; color:var(--coral);">MIRRORED TRACKER</p>
+          <h3 style="margin:0 0 14px; font-size:20px; color:var(--white);">Lachlan R. sees:</h3>
+          <ol id="mirroredList" style="padding-left:18px; margin:0 0 18px; display:grid; gap:8px; font-size:15px;">
+            <li>Received</li>
+            <li>With a consultant</li>
+            <li>Put to the client</li>
+            <li style="color:var(--coral); font-weight:800;">Interview ← LIVE</li>
+            <li>Outcome</li>
+            <li>Closed</li>
+          </ol>
+          <p style="margin:0; font-size:13px;">Contact details stay hidden until a consultant puts the candidate forward.</p>
         </aside>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer" id="main-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="wordmark" style="margin-bottom:10px;">Ostler Lane Recruitment</div>
-        <p style="margin:0 0 16px;">Technology and digital roles across Australia. Perth base.</p>
-        <p style="color:var(--soft-red); margin:0; font-size:15px;">The look and the features can all change to suit you.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#jobs" data-nav="jobs">Jobs</a>
-        <a href="#candidates" data-nav="candidates">Candidates</a>
-        <a href="#employers" data-nav="employers">Employers</a>
-        <a href="#consultants" data-nav="consultants">Consultants</a>
-      </div>
-      <div class="footer-links">
-        <a href="#guides" data-nav="guides">Guides</a>
-        <a href="#desk" data-nav="desk">Desk</a>
-        <a href="#privacy" data-nav="privacy">Privacy &amp; terms</a>
-      </div>
+  <footer class="footer grain-surface">
+    <div>
+      <div style="font-size:22px; font-weight:800; color:var(--white); margin-bottom:10px;">Ostler Lane Recruitment</div>
+      <p style="margin:0 0 24px; max-width:440px; font-size:16px;">Technology and digital roles across Australia, from our desk in Perth.</p>
+      <p style="margin:0; font-size:16px; font-weight:600; color:var(--blush);">The look and the features can all change to suit you.</p>
+    </div>
+    <div class="footer-links">
+      <button class="footer-link" onclick="showView('jobs')">Jobs</button>
+      <button class="footer-link" onclick="showView('confirm')">Candidates</button>
+      <button class="footer-link" onclick="showView('employers')">Employers</button>
+      <button class="footer-link" onclick="showView('board')">Employer board</button>
+      <button class="footer-link" onclick="showView('detail')">Job detail</button>
+      <button class="footer-link" onclick="showView('home')">Privacy &amp; terms</button>
+      <button class="footer-link" onclick="showView('home')">Contact Perth desk</button>
+      <button class="footer-link" onclick="showView('board')">Desk</button>
     </div>
   </footer>
 
-  <!-- APPLY MODAL -->
-  <div class="modal-backdrop" id="apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title">
-    <div class="modal-box">
-      <h2 id="apply-modal-title" style="font-size:28px; margin-bottom:8px;">Apply for role</h2>
-      <p id="apply-role-name" style="color:var(--muted-fg); margin:0 0 20px;">OL-2409 · Front-end engineer</p>
-      <form id="apply-form" style="display:flex; flex-direction:column; gap:14px;">
-        <input type="text" id="apply-name" class="text-input" placeholder="Full name" required>
-        <input type="email" id="apply-email" class="text-input" placeholder="Email address" required>
-        <input type="text" id="apply-link" class="text-input" placeholder="GitHub, LinkedIn or portfolio link (optional)">
-        <div style="display:flex; gap:12px; margin-top:8px;">
-          <button type="submit" class="btn btn-primary" style="flex:1;">Submit application</button>
-          <button type="button" class="btn btn-ink" id="close-apply-btn">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     const ROLES = [
-      { ref: "OL-2409", title: "Front-end engineer", sector: "Retail platform team", loc: "Perth CBD", arr: "Hybrid", type: "Full time", spec: "Software engineering", level: "Mid", stamp: "RECEIVED" },
-      { ref: "OL-2412", title: "Cloud engineer", sector: "Software business", loc: "Subiaco", arr: "Hybrid", type: "Full time", spec: "Cloud and infrastructure", level: "Senior", stamp: "WITH A CONSULTANT" },
-      { ref: "OL-2415", title: "Data analyst", sector: "Logistics business", loc: "Osborne Park", arr: "On site", type: "Full time", spec: "Data and analytics", level: "Mid", stamp: "INTERVIEW" },
-      { ref: "OL-2418", title: "Security analyst", sector: "Services business", loc: "Remote within Australia", arr: "Remote", type: "Contract", spec: "Cyber security", level: "Senior", stamp: "RECEIVED" },
-      { ref: "OL-2421", title: "Project coordinator", sector: "Health services business", loc: "Fremantle", arr: "Hybrid", type: "Part time", spec: "Product and project", level: "Mid", stamp: "RECEIVED" },
-      { ref: "OL-2424", title: "Product designer", sector: "Retail platform team", loc: "Perth CBD", arr: "Hybrid", type: "Full time", spec: "Design and UX", level: "Senior", stamp: "WITH A CONSULTANT" },
-      { ref: "OL-2427", title: "IT support analyst", sector: "Education business", loc: "Joondalup", arr: "On site", type: "Full time", spec: "IT support", level: "Graduate", stamp: "RECEIVED" },
-      { ref: "OL-2430", title: "Platform engineer", sector: "Logistics business", loc: "Remote within Australia", arr: "Remote", type: "Full time", spec: "Cloud and infrastructure", level: "Lead", stamp: "RECEIVED" },
-      { ref: "OL-2433", title: "Data engineer", sector: "Software business", loc: "Subiaco", arr: "Remote", type: "Full time", spec: "Data and analytics", level: "Senior", stamp: "WITH A CONSULTANT" },
-      { ref: "OL-2436", title: "Back-end engineer", sector: "Services business", loc: "Perth CBD", arr: "Hybrid", type: "Full time", spec: "Software engineering", level: "Senior", stamp: "RECEIVED" },
-      { ref: "OL-2439", title: "UX researcher", sector: "Health services business", loc: "Fremantle", arr: "Hybrid", type: "Contract", spec: "Design and UX", level: "Mid", stamp: "RECEIVED" },
-      { ref: "OL-2442", title: "Delivery lead", sector: "Education business", loc: "Osborne Park", arr: "Hybrid", type: "Full time", spec: "Product and project", level: "Lead", stamp: "INTERVIEW" }
+      { ref: "SE-12-01", title: "Senior Front-End Engineer", sector: "Retail platform team", loc: "Perth CBD · Hybrid", arr: "Hybrid", spec: "Software Engineering", posted: "24 hours", stamp: "OPEN" },
+      { ref: "DA-12-02", title: "Data & Analytics Lead", sector: "Logistics business", loc: "Subiaco · On site", arr: "On site", spec: "Data & Analytics", posted: "24 hours", stamp: "OPEN" },
+      { ref: "CI-12-03", title: "Platform Engineer", sector: "Mining services company", loc: "Remote Australia", arr: "Remote", spec: "Cloud & Infra", posted: "7 days", stamp: "OPEN" },
+      { ref: "CS-12-04", title: "Cyber Security Analyst", sector: "Regional energy operator", loc: "Perth CBD · Hybrid", arr: "Hybrid", spec: "Cyber Security", posted: "7 days", stamp: "REVIEWING" },
+      { ref: "IT-12-05", title: "Service Desk Lead", sector: "Professional services firm", loc: "Osborne Park · On site", arr: "On site", spec: "IT Support", posted: "7 days", stamp: "OPEN" },
+      { ref: "PP-12-06", title: "Product Owner", sector: "Health-software team", loc: "Fremantle · Hybrid", arr: "Hybrid", spec: "Product & Project", posted: "30 days", stamp: "OPEN" },
+      { ref: "UX-12-07", title: "Senior UX Designer", sector: "Fintech product team", loc: "Perth CBD · Hybrid", arr: "Hybrid", spec: "Design & UX", posted: "7 days", stamp: "OPEN" },
+      { ref: "SE-12-08", title: "Back-End Go Engineer", sector: "Payments infrastructure", loc: "Remote Australia", arr: "Remote", spec: "Software Engineering", posted: "24 hours", stamp: "OPEN" },
+      { ref: "DA-12-09", title: "Analytics Engineer", sector: "Retail operations", loc: "Perth CBD · Hybrid", arr: "Hybrid", spec: "Data & Analytics", posted: "30 days", stamp: "OPEN" },
+      { ref: "CI-12-10", title: "Cloud Security Architect", sector: "Utilities provider", loc: "Subiaco · Hybrid", arr: "Hybrid", spec: "Cloud & Infra", posted: "7 days", stamp: "REVIEWING" },
+      { ref: "PP-12-11", title: "Delivery Lead", sector: "State health program", loc: "Perth CBD · On site", arr: "On site", spec: "Product & Project", posted: "30 days", stamp: "OPEN" },
+      { ref: "IT-12-12", title: "Systems Administrator", sector: "Engineering consultancy", loc: "Joondalup · On site", arr: "On site", spec: "IT Support", posted: "7 days", stamp: "OPEN" }
     ];
 
     const state = {
-      view: "home",
-      selectedRef: "OL-2409",
-      savedRefs: new Set(["OL-2409"]),
-      filters: { spec: null, loc: null, type: null, sort: "newest", kw: "" },
-      applications: [
-        { ref: "OL-2409", title: "Front-end engineer", stage: 0, date: "15 Dec" },
-        { ref: "OL-2412", title: "Cloud engineer", stage: 1, date: "14 Dec" }
-      ],
-      boardCandidates: [
-        { id: "0419", title: "5 yrs React, TS", skills: "Matches 8 of 9 skills", col: "New" },
-        { id: "0423", title: "4 yrs Vue & React", skills: "Matches 6 of 9 skills", col: "New" },
-        { id: "0412", title: "6 yrs React, TS", skills: "Matches 7 of 9 skills", col: "Shortlisted" },
-        { id: "0408", title: "7 yrs Front-end", skills: "Matches 8 of 9 skills", col: "Shortlisted" },
-        { id: "0394", title: "6 yrs Design sys", skills: "Matches 7 of 9 skills", col: "Interview" }
-      ],
-      activeCandidateId: "0412"
+      spec: null,
+      arr: null,
+      posted: null,
+      sort: "newest",
+      saved: new Set()
     };
 
-    const STAGES = ["RECEIVED", "WITH A CONSULTANT", "PUT TO THE CLIENT", "INTERVIEW", "OUTCOME", "CLOSED"];
-    const BOARD_COLS = ["New", "Shortlisted", "Interview", "Offer", "Closed"];
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.view === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    function cardHTML(r, withSave = false) {
-      const saved = state.savedRefs.has(r.ref);
-      return `
-        <article class="index-card" data-open-job="${r.ref}" style="cursor:pointer;">
-          <span class="card-ref">${r.ref}</span>
-          <div class="card-title">${r.title}</div>
-          <div class="card-sector">${r.sector}</div>
-          <div class="card-meta">${r.loc} · ${r.arr} · ${r.type}</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
-            <span class="stamp">${r.stamp}</span>
-            ${withSave ? `<button type="button" class="chip" data-save-ref="${r.ref}" aria-pressed="${saved}">${saved ? "♥ Saved" : "♡ Save"}</button>` : ""}
-          </div>
-        </article>`;
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    });
+
+    function toggleHomeChip(btn, val) {
+      btn.classList.toggle("selected");
+    }
+
+    function searchFromHome() {
+      const kw = document.getElementById("homeSearchInput").value.trim();
+      document.getElementById("boardKeyword").value = kw;
+      showView("jobs");
+      renderJobsBoard();
     }
 
     function renderHomeLatest() {
-      const el = document.getElementById("home-latest-grid");
-      el.innerHTML = ROLES.slice(0, 6).map((r, i) =>
-        `<div style="transform:rotate(${i % 2 === 0 ? -0.7 : 0.6}deg);">${cardHTML(r, false)}</div>`
-      ).join("");
-    }
-
-    function renderFilters() {
-      const specs = [...new Set(ROLES.map(r => r.spec))];
-      const locs = [...new Set(ROLES.map(r => r.loc))];
-      const types = [...new Set(ROLES.map(r => r.type))];
-
-      document.getElementById("filter-specialisms").innerHTML = specs.map(s =>
-        `<button type="button" class="chip ${state.filters.spec === s ? "active" : ""}" data-f-spec="${s}" aria-pressed="${state.filters.spec === s}">${s}</button>`
-      ).join("");
-      document.getElementById("filter-locations").innerHTML = locs.map(l =>
-        `<button type="button" class="chip ${state.filters.loc === l ? "active" : ""}" data-f-loc="${l}" aria-pressed="${state.filters.loc === l}">${l}</button>`
-      ).join("");
-      document.getElementById("filter-types").innerHTML = types.map(t =>
-        `<button type="button" class="chip ${state.filters.type === t ? "active" : ""}" data-f-type="${t}" aria-pressed="${state.filters.type === t}">${t}</button>`
-      ).join("");
-    }
-
-    function renderJobsBoard() {
-      let list = ROLES.filter(r => {
-        if (state.filters.spec && r.spec !== state.filters.spec) return false;
-        if (state.filters.loc && r.loc !== state.filters.loc) return false;
-        if (state.filters.type && r.type !== state.filters.type) return false;
-        if (state.filters.kw) {
-          const q = state.filters.kw.toLowerCase();
-          if (!`${r.title} ${r.sector} ${r.spec} ${r.ref}`.toLowerCase().includes(q)) return false;
-        }
-        return true;
-      });
-      if (state.filters.sort === "title") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
-
-      document.getElementById("jobs-count").textContent = `Showing ${list.length} role${list.length === 1 ? "" : "s"}`;
-      const activeChips = [];
-      if (state.filters.spec) activeChips.push(`<button type="button" class="chip active" data-clear="spec">${state.filters.spec} ×</button>`);
-      if (state.filters.loc) activeChips.push(`<button type="button" class="chip active" data-clear="loc">${state.filters.loc} ×</button>`);
-      if (state.filters.type) activeChips.push(`<button type="button" class="chip active" data-clear="type">${state.filters.type} ×</button>`);
-      if (state.filters.kw) activeChips.push(`<button type="button" class="chip active" data-clear="kw">"${state.filters.kw}" ×</button>`);
-      document.getElementById("active-filter-chips").innerHTML = activeChips.join("");
-      document.getElementById("jobs-board-grid").innerHTML = list.map(r => cardHTML(r, true)).join("") || `<p>No roles match those filters. Clear a chip to see all twelve.</p>`;
-    }
-
-    function openJobDetail(ref) {
-      state.selectedRef = ref;
-      const r = ROLES.find(x => x.ref === ref) || ROLES[0];
-      document.getElementById("detail-ref").textContent = `${r.ref} · ${r.spec.toUpperCase()}`;
-      document.getElementById("detail-title").textContent = r.title;
-      document.getElementById("detail-meta").textContent = `${r.sector} · ${r.loc} · ${r.arr} · ${r.type} · Pay: range shared at first conversation`;
-      document.getElementById("apply-role-name").textContent = `${r.ref} · ${r.title}`;
-      switchView("job-detail");
-    }
-
-    function renderCandidates() {
-      document.getElementById("cand-apps-list").innerHTML = state.applications.map((a, idx) => `
-        <div class="index-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <div>
-              <span class="card-ref">${a.ref} · UPDATED ${a.date}</span>
-              <div class="card-title">${a.title}</div>
-              <span class="stamp">${STAGES[a.stage]}</span>
-            </div>
-            <button type="button" class="btn btn-ink btn-sm" data-withdraw="${idx}">Withdraw</button>
+      const grid = document.getElementById("homeLatestGrid");
+      grid.innerHTML = ROLES.slice(0, 6).map((r, i) => `
+        <article class="index-card" style="cursor:pointer;" onclick="showView('detail')">
+          <span class="corner-clip" aria-hidden="true"></span>
+          <div class="card-top">
+            <span class="card-ref">${r.ref}</span>
+            <span class="stamp-badge">${r.stamp}</span>
           </div>
-        </div>
-      `).join("") || `<p>No active applications. Browse roles to apply.</p>`;
-
-      const saved = ROLES.filter(r => state.savedRefs.has(r.ref));
-      document.getElementById("cand-saved-list").innerHTML = saved.map(r => cardHTML(r, true)).join("") || `<p>No saved roles yet.</p>`;
-    }
-
-    function renderBoard() {
-      document.getElementById("kanban-board").innerHTML = BOARD_COLS.map(col => {
-        const items = state.boardCandidates.filter(c => c.col === col);
-        const body = items.length ? items.map(c => `
-          <div class="index-card" style="padding:14px; cursor:pointer;" data-select-cand="${c.id}">
-            <span class="card-ref">CANDIDATE ${c.id}</span>
-            <div class="card-title" style="font-size:16px;">${c.title}</div>
-            <div class="card-meta" style="margin-bottom:10px;">${c.skills}</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${BOARD_COLS.filter(x => x !== col).slice(0, 2).map(next =>
-                `<button type="button" class="chip" style="min-height:28px; padding:2px 8px; font-size:11px;" data-move-cand="${c.id}" data-to-col="${next}">→ ${next}</button>`
-              ).join("")}
-            </div>
-          </div>`).join("") : `<div class="empty-drop">Drop a candidate here</div>`;
-        return `<div class="kanban-col"><div class="kanban-tab">${col}</div><div class="kanban-body">${body}</div></div>`;
-      }).join("");
-
-      const cand = state.boardCandidates.find(c => c.id === state.activeCandidateId) || state.boardCandidates[0];
-      document.getElementById("board-tracker-name").textContent = `Candidate ${cand.id}`;
-      const colIdx = BOARD_COLS.indexOf(cand.col);
-      const reached = colIdx === 0 ? 1 : colIdx === 1 ? 2 : colIdx === 2 ? 3 : colIdx === 3 ? 4 : 5;
-      document.getElementById("board-tracker-steps").innerHTML = STAGES.map((st, i) => `
-        <div class="mono" style="font-size:13px; display:flex; align-items:center; gap:10px;">
-          <span>${i <= reached ? "■" : "□"}</span>
-          <span>${st} ${i <= reached ? "· 15 Dec" : "· —"}</span>
-        </div>
+          <h3 class="card-title">${r.title}</h3>
+          <p class="card-sector">${r.sector}</p>
+          <p class="card-loc">${r.loc}</p>
+        </article>
       `).join("");
     }
 
-    function renderDesk() {
-      document.getElementById("desk-list").innerHTML = ROLES.slice(0, 4).map(r => cardHTML(r, false)).join("");
+    function buildFilterChips() {
+      const specs = ["Software Engineering", "Data & Analytics", "Cloud & Infra", "Cyber Security", "Product & Project", "IT Support", "Design & UX"];
+      const arrs = ["On site", "Hybrid", "Remote"];
+      const posteds = ["24 hours", "7 days", "30 days"];
+
+      document.getElementById("specChips").innerHTML = specs.map(s =>
+        `<button class="chip ${state.spec === s ? "selected" : ""}" onclick="toggleFilter('spec', '${s}')">${s}</button>`
+      ).join("");
+      document.getElementById("arrChips").innerHTML = arrs.map(a =>
+        `<button class="chip ${state.arr === a ? "selected" : ""}" onclick="toggleFilter('arr', '${a}')">${a}</button>`
+      ).join("");
+      document.getElementById("postedChips").innerHTML = posteds.map(p =>
+        `<button class="chip ${state.posted === p ? "selected" : ""}" onclick="toggleFilter('posted', '${p}')">${p}</button>`
+      ).join("");
     }
 
-    function switchView(name) {
-      const potential = name === "potential-a" || name === "potential-b";
-      document.getElementById("main-nav").style.display = potential ? "none" : "block";
-      document.getElementById("site-main").style.display = potential ? "none" : "block";
-      document.getElementById("main-footer").style.display = potential ? "none" : "block";
-      document.querySelectorAll(".potential-screen").forEach(el => el.classList.remove("active"));
-      if (potential) {
-        document.getElementById(name).classList.add("active");
-        return;
-      }
-      state.view = name;
-      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
-      const target = document.getElementById(`view-${name}`);
-      if (target) target.classList.add("active");
-      document.querySelectorAll(".nav-link").forEach(a => a.classList.toggle("active", a.dataset.nav === name));
-      document.getElementById("mobile-drawer").classList.remove("open");
-      window.scrollTo({ top: 0, behavior: "instant" });
-      if (name === "jobs") { renderFilters(); renderJobsBoard(); }
-      if (name === "candidates") renderCandidates();
-      if (name === "employer-board") renderBoard();
-      if (name === "desk") renderDesk();
+    function toggleFilter(key, val) {
+      state[key] = state[key] === val ? null : val;
+      buildFilterChips();
+      renderJobsBoard();
     }
 
-    // Event delegation
-    document.addEventListener("click", (e) => {
-      const navEl = e.target.closest("[data-nav]");
-      if (navEl) {
-        e.preventDefault();
-        switchView(navEl.dataset.nav);
-        return;
-      }
-      const saveBtn = e.target.closest("[data-save-ref]");
-      if (saveBtn) {
-        e.stopPropagation();
-        const ref = saveBtn.dataset.saveRef;
-        if (state.savedRefs.has(ref)) state.savedRefs.delete(ref); else state.savedRefs.add(ref);
-        renderJobsBoard();
-        if (state.view === "candidates") renderCandidates();
-        return;
-      }
-      const jobCard = e.target.closest("[data-open-job]");
-      if (jobCard) {
-        e.preventDefault();
-        openJobDetail(jobCard.dataset.openJob);
-        return;
-      }
-      const fSpec = e.target.closest("[data-f-spec]");
-      if (fSpec) {
-        state.filters.spec = state.filters.spec === fSpec.dataset.fSpec ? null : fSpec.dataset.fSpec;
-        renderFilters(); renderJobsBoard(); return;
-      }
-      const fLoc = e.target.closest("[data-f-loc]");
-      if (fLoc) {
-        state.filters.loc = state.filters.loc === fLoc.dataset.fLoc ? null : fLoc.dataset.fLoc;
-        renderFilters(); renderJobsBoard(); return;
-      }
-      const fType = e.target.closest("[data-f-type]");
-      if (fType) {
-        state.filters.type = state.filters.type === fType.dataset.fType ? null : fType.dataset.fType;
-        renderFilters(); renderJobsBoard(); return;
-      }
-      const clr = e.target.closest("[data-clear]");
-      if (clr) {
-        state.filters[clr.dataset.clear] = clr.dataset.clear === "kw" ? "" : null;
-        renderFilters(); renderJobsBoard(); return;
-      }
-      const sortBtn = e.target.closest("[data-sort]");
-      if (sortBtn) {
-        state.filters.sort = sortBtn.dataset.sort;
-        document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b === sortBtn));
-        renderJobsBoard(); return;
-      }
-      const faqBtn = e.target.closest(".faq-btn");
-      if (faqBtn) {
-        faqBtn.parentElement.classList.toggle("open");
-        return;
-      }
-      const wdBtn = e.target.closest("[data-withdraw]");
-      if (wdBtn) {
-        state.applications.splice(Number(wdBtn.dataset.withdraw), 1);
-        renderCandidates();
-        return;
-      }
-      const mvBtn = e.target.closest("[data-move-cand]");
-      if (mvBtn) {
-        e.stopPropagation();
-        const c = state.boardCandidates.find(x => x.id === mvBtn.dataset.moveCand);
-        if (c) { c.col = mvBtn.dataset.toCol; state.activeCandidateId = c.id; renderBoard(); }
-        return;
-      }
-      const selCand = e.target.closest("[data-select-cand]");
-      if (selCand) {
-        state.activeCandidateId = selCand.dataset.selectCand;
-        renderBoard();
-      }
-    });
+    function setSort(btn, mode) {
+      state.sort = mode;
+      document.querySelectorAll("#sortChips .chip").forEach(c => c.classList.remove("selected"));
+      btn.classList.add("selected");
+      renderJobsBoard();
+    }
 
-    // Home chips & search
-    document.querySelectorAll("[data-home-loc]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-home-loc]").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
-        btn.classList.add("active");
-        btn.setAttribute("aria-pressed", "true");
-        state.filters.loc = btn.dataset.homeLoc;
+    function toggleSave(e, ref) {
+      e.stopPropagation();
+      if (state.saved.has(ref)) state.saved.delete(ref);
+      else state.saved.add(ref);
+      renderJobsBoard();
+    }
+
+    function renderJobsBoard() {
+      const kw = (document.getElementById("boardKeyword").value || "").toLowerCase();
+      let list = ROLES.filter(r => {
+        if (state.spec && r.spec !== state.spec) return false;
+        if (state.arr && r.arr !== state.arr) return false;
+        if (state.posted === "24 hours" && r.posted !== "24 hours") return false;
+        if (state.posted === "7 days" && r.posted === "30 days") return false;
+        if (kw && !(`${r.ref} ${r.title} ${r.sector} ${r.loc}`.toLowerCase().includes(kw))) return false;
+        return true;
       });
-    });
-    document.querySelectorAll("[data-home-type]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const on = btn.classList.toggle("active");
-        btn.setAttribute("aria-pressed", String(on));
-        state.filters.type = on ? btn.dataset.homeType : null;
-      });
-    });
-    document.getElementById("home-search-btn").addEventListener("click", () => {
-      state.filters.kw = document.getElementById("home-keyword").value.trim();
-      switchView("jobs");
-    });
+      if (state.sort === "match") list = [...list].reverse();
 
-    // Theme toggle & mobile menu
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-    });
-    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-      const dr = document.getElementById("mobile-drawer");
-      const open = dr.classList.toggle("open");
-      document.getElementById("mobile-menu-btn").setAttribute("aria-expanded", String(open));
-    });
+      document.getElementById("roleCountLabel").textContent = `${list.length} open role${list.length === 1 ? "" : "s"}`;
 
-    // Apply modal
-    document.getElementById("open-apply-btn").addEventListener("click", () => {
-      document.getElementById("apply-modal").classList.add("open");
-    });
-    document.getElementById("close-apply-btn").addEventListener("click", () => {
-      document.getElementById("apply-modal").classList.remove("open");
-    });
-    document.getElementById("apply-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const r = ROLES.find(x => x.ref === state.selectedRef) || ROLES[0];
-      state.applications.unshift({ ref: r.ref, title: r.title, stage: 0, date: "15 Dec" });
-      document.getElementById("confirm-ref").textContent = `${r.ref} · APPLICATION TRACKER OPEN`;
-      document.getElementById("confirm-title").textContent = r.title;
-      document.getElementById("confirm-sector").textContent = r.sector;
-      document.getElementById("confirm-meta").textContent = `${r.loc} · ${r.arr} · ${r.type}`;
-      document.getElementById("apply-modal").classList.remove("open");
-      switchView("confirmation");
-    });
+      const active = [];
+      if (state.spec) active.push(["spec", state.spec]);
+      if (state.arr) active.push(["arr", state.arr]);
+      if (state.posted) active.push(["posted", state.posted]);
+      document.getElementById("activeFilterChips").innerHTML = active.map(([k, v]) =>
+        `<button class="chip selected" onclick="toggleFilter('${k}', '${v}')">${v} ×</button>`
+      ).join("");
 
-    // Employer brief form
-    document.getElementById("brief-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const t = document.getElementById("brief-title").value.trim();
-      const l = document.getElementById("brief-loc").value.trim();
-      if (t && l) {
-        ROLES.unshift({ ref: `OL-${2445 + ROLES.length}`, title: t, sector: "Employer brief", loc: l, arr: "Hybrid", type: "Full time", spec: "Software engineering", level: "Senior", stamp: "RECEIVED" });
-        document.getElementById("brief-msg").textContent = "Brief received. Your consultant will confirm fees on the brief call.";
-        e.target.reset();
-        renderHomeLatest();
-      }
-    });
-
-    // Save alert
-    document.getElementById("save-alert-btn").addEventListener("click", (e) => {
-      e.target.textContent = "Alert saved ✓";
-    });
-
-    // Hash routing (supports standalone #potential-a and #potential-b)
-    function handleHash() {
-      const h = window.location.hash.replace("#", "");
-      if (h === "potential-a" || h === "potential-b") switchView(h);
-      else if (h && document.getElementById(`view-${h}`)) switchView(h);
+      document.getElementById("jobsBoardGrid").innerHTML = list.map(r => `
+        <article class="index-card" style="cursor:pointer;" onclick="showView('detail')">
+          <span class="corner-clip" aria-hidden="true"></span>
+          <div class="card-top">
+            <span class="card-ref">${r.ref}</span>
+            <button class="chip ${state.saved.has(r.ref) ? "selected" : ""}" style="padding:4px 10px; font-size:12px;" onclick="toggleSave(event, '${r.ref}')">${state.saved.has(r.ref) ? "♥ SAVED" : "♡ SAVE"}</button>
+          </div>
+          <h3 class="card-title">${r.title}</h3>
+          <p class="card-sector">${r.sector}</p>
+          <p class="card-loc">${r.loc}</p>
+        </article>
+      `).join("");
     }
-    window.addEventListener("hashchange", handleHash);
+
+    function replayStamp() {
+      const st = document.getElementById("wowStamp");
+      st.className = "wow-stamp before";
+      setTimeout(() => { st.className = "wow-stamp mid"; }, 220);
+      setTimeout(() => { st.className = "wow-stamp after"; }, 650);
+    }
+
+    function withdrawApp() {
+      const st = document.getElementById("wowStamp");
+      st.textContent = "WITHDRAWN";
+      document.getElementById("withdrawStatus").textContent = "Application withdrawn — tracker closed.";
+      const stages = document.querySelectorAll("#confirmTracker .tracker-stage");
+      stages.forEach((s, i) => s.classList.toggle("done", i === 5));
+    }
+
+    function moveTracker(label, stageNum) {
+      const stages = ["Received", "With a consultant", "Put to the client", "Interview", "Outcome", "Closed"];
+      document.getElementById("mirroredList").innerHTML = stages.map((s, i) =>
+        i + 1 === stageNum
+          ? `<li style="color:var(--coral); font-weight:800;">${s} ← LIVE</li>`
+          : `<li>${s}</li>`
+      ).join("");
+    }
+
     renderHomeLatest();
-    handleHash();
+    buildFilterChips();
+    renderJobsBoard();
   </script>
 </body>
 </html>

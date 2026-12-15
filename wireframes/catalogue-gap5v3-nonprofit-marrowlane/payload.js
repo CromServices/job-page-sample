@@ -1,704 +1,994 @@
-// Marrow Lane Community Pantry — Figma build payload (v3 Watermelon)
-// Runs inside Figma Plugin API via use_figma
+// Marrow Lane Community Pantry — Watermelon v2 Figma Payload
+// Palette: Watermelon (#FFE3E3, #FF8FA3, #FF4D6D, #6FD08C, #1F7A4C) + #FFFFFF + #0A0A0A
+// Font: Inter only
 
-const PALETTE = {
-  green: { r: 0x1F / 255, g: 0x7A / 255, b: 0x4C / 255 },      // #1F7A4C
-  pink: { r: 0xFF / 255, g: 0x4D / 255, b: 0x6D / 255 },       // #FF4D6D
-  mint: { r: 0x6F / 255, g: 0xD0 / 255, b: 0x8C / 255 },       // #6FD08C
-  chalkPink: { r: 0xFF / 255, g: 0x8F / 255, b: 0xA3 / 255 },  // #FF8FA3
-  blush: { r: 0xFF / 255, g: 0xE3 / 255, b: 0xE3 / 255 },      // #FFE3E3
-  white: { r: 1, g: 1, b: 1 },                                  // #FFFFFF
-  ink: { r: 0x0A / 255, g: 0x0A / 255, b: 0x0A / 255 },        // #0A0A0A
+const C = {
+  blush: '#FFE3E3',
+  pink: '#FF8FA3',
+  hot: '#FF4D6D',
+  mint: '#6FD08C',
+  green: '#1F7A4C',
+  white: '#FFFFFF',
+  ink: '#0A0A0A'
 };
 
-const solid = (color, opacity = 1) => [{ type: 'SOLID', color, opacity }];
-
-const hardShadow = (offset = 6) => ([{
-  type: 'DROP_SHADOW',
-  color: { ...PALETTE.ink, a: 1 },
-  offset: { x: offset, y: offset },
-  radius: 0,
-  spread: 0,
-  visible: true,
-  blendMode: 'NORMAL',
-}]);
-
-let DISPLAY_FONT = { family: 'Outfit', style: 'ExtraBold' };
-let SEMI_FONT = { family: 'Outfit', style: 'SemiBold' };
-let BODY_FONT = { family: 'Figtree', style: 'Regular' };
-let BODY_BOLD = { family: 'Figtree', style: 'SemiBold' };
-
-async function loadFonts() {
-  const tryLoad = async (candidates) => {
-    for (const f of candidates) {
-      try {
-        await figma.loadFontAsync(f);
-        return f;
-      } catch (e) {}
-    }
-    await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
-    return { family: 'Inter', style: 'Regular' };
+function rgb(hex) {
+  const h = hex.replace('#', '');
+  return {
+    r: parseInt(h.slice(0, 2), 16) / 255,
+    g: parseInt(h.slice(2, 4), 16) / 255,
+    b: parseInt(h.slice(4, 6), 16) / 255
   };
-  DISPLAY_FONT = await tryLoad([
-    { family: 'Outfit', style: 'ExtraBold' },
-    { family: 'Outfit', style: 'Bold' },
-  ]);
-  SEMI_FONT = await tryLoad([
-    { family: 'Outfit', style: 'SemiBold' },
-    { family: 'Outfit', style: 'Bold' },
-  ]);
-  BODY_FONT = await tryLoad([
-    { family: 'Figtree', style: 'Regular' },
-  ]);
-  BODY_BOLD = await tryLoad([
-    { family: 'Figtree', style: 'SemiBold' },
-    { family: 'Figtree', style: 'Bold' },
-  ]);
 }
 
-function mkFrame(parent, name, x, y, w, h, fill = PALETTE.white) {
-  const f = figma.createFrame();
-  f.name = name;
-  f.x = x;
-  f.y = y;
-  f.resize(w, h);
-  f.fills = fill ? solid(fill) : [];
-  f.clipsContent = true;
-  if (parent) parent.appendChild(f);
-  return f;
+function solid(hex, opacity = 1) {
+  return [{ type: 'SOLID', color: rgb(hex), opacity }];
 }
 
-function mkRect(parent, name, x, y, w, h, fill, opts = {}) {
-  const r = figma.createRectangle();
-  r.name = name;
-  r.x = x;
-  r.y = y;
-  r.resize(w, h);
-  r.fills = fill ? solid(fill, opts.opacity ?? 1) : [];
-  if (opts.stroke) {
-    r.strokes = solid(opts.stroke);
-    r.strokeWeight = opts.strokeWeight ?? 1;
-    r.strokeAlign = 'INSIDE';
-    if (opts.dash) r.dashPattern = opts.dash;
-  }
-  if (opts.radius) r.cornerRadius = opts.radius;
-  if (opts.shadow) r.effects = hardShadow(opts.shadow);
-  if (opts.rotation) r.rotation = opts.rotation;
-  parent.appendChild(r);
-  return r;
+function hardShadow() {
+  return [{
+    type: 'DROP_SHADOW',
+    color: { r: 10 / 255, g: 10 / 255, b: 10 / 255, a: 1 },
+    offset: { x: 6, y: 6 },
+    radius: 0,
+    spread: 0,
+    visible: true,
+    blendMode: 'NORMAL'
+  }];
 }
 
-function mkText(parent, str, x, y, size, color, opts = {}) {
-  const t = figma.createText();
-  t.fontName = opts.font || BODY_FONT;
-  t.characters = str;
-  t.fontSize = size;
-  t.fills = solid(color);
-  if (opts.lineHeight) t.lineHeight = { value: opts.lineHeight, unit: 'PIXELS' };
-  if (opts.letterSpacing) t.letterSpacing = { value: opts.letterSpacing, unit: 'PERCENT' };
-  if (opts.align) t.textAlignHorizontal = opts.align;
-  if (opts.width) {
-    t.resize(opts.width, 20);
-    t.textAutoResize = 'HEIGHT';
-  } else {
-    t.textAutoResize = 'WIDTH_AND_HEIGHT';
-  }
-  t.x = x;
-  t.y = y;
-  parent.appendChild(t);
-  return t;
-}
+async function run() {
+  await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  await figma.loadFontAsync({ family: 'Inter', style: 'Medium' });
+  await figma.loadFontAsync({ family: 'Inter', style: 'Semi Bold' });
+  await figma.loadFontAsync({ family: 'Inter', style: 'Bold' });
+  await figma.loadFontAsync({ family: 'Inter', style: 'Extra Bold' });
 
-function mkStitchLine(parent, x, y, len, vertical = false) {
-  const l = figma.createLine();
-  l.name = 'Stitch line';
-  l.x = x;
-  l.y = y;
-  l.resize(len, 0);
-  if (vertical) l.rotation = -90;
-  l.strokes = solid(PALETTE.chalkPink);
-  l.strokeWeight = 3;
-  l.dashPattern = [12, 10];
-  parent.appendChild(l);
-  return l;
-}
+  const page = figma.currentPage;
+  page.name = 'Marrow Lane Community Pantry — Watermelon v2';
 
-function mkTicket(parent, name, x, y, w, h, fill, title, subtitle, titleSize = 40) {
-  const g = mkFrame(parent, name, x, y, w, h, fill);
-  g.strokes = solid(PALETTE.ink);
-  g.strokeWeight = 1;
-  g.strokeAlign = 'INSIDE';
-  g.effects = hardShadow(6);
-  g.clipsContent = false;
-  // Hole-punched notch on left
-  const notch = figma.createEllipse();
-  notch.name = 'Notch';
-  notch.resize(16, 16);
-  notch.x = 14;
-  notch.y = Math.round(h / 2 - 8);
-  notch.fills = solid(PALETTE.green);
-  notch.strokes = solid(PALETTE.ink);
-  notch.strokeWeight = 1;
-  g.appendChild(notch);
+  const frameIds = {};
+  const imageSlots = {
+    hero: [],
+    welcome: [],
+    packing: []
+  };
 
-  mkText(g, title, 44, Math.round(h / 2 - (subtitle ? 36 : 22)), titleSize, PALETTE.ink, {
-    font: DISPLAY_FONT,
-    letterSpacing: -2,
-    width: w - 60,
-  });
-  if (subtitle) {
-    mkText(g, subtitle, 44, Math.round(h / 2 + 14), 18, PALETTE.ink, {
-      font: BODY_FONT,
-      width: w - 60,
-    });
-  }
-  return g;
-}
-
-function mkSlot(parent, name, x, y, w, h, label) {
-  const r = mkRect(parent, name, x, y, w, h, PALETTE.green, { opacity: 0.25 });
-  r.name = name;
-  return r;
-}
-
-function mkHeader(parent, isPhone = false, activeNav = '') {
-  if (isPhone) {
-    const h = mkFrame(parent, 'Header (Phone)', 0, 0, 390, 68, PALETTE.green);
-    mkText(h, 'Marrow Lane Community Pantry', 20, 23, 15, PALETTE.white, { font: DISPLAY_FONT });
-    const btn = mkFrame(h, 'Menu button', 306, 16, 68, 36, PALETTE.green);
-    btn.strokes = solid(PALETTE.white);
-    btn.strokeWeight = 1.5;
-    btn.cornerRadius = 4;
-    mkText(btn, 'Menu', 14, 8, 15, PALETTE.white, { font: BODY_BOLD });
-    return h;
-  }
-  const h = mkFrame(parent, 'Header (Desktop)', 0, 0, 1440, 88, PALETTE.green);
-  mkText(h, 'Marrow Lane Community Pantry', 80, 30, 22, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -1 });
-  const nav = [
-    ['Get food', 660],
-    ['What to expect', 768],
-    ['Volunteer', 920],
-    ['Give', 1028],
-    ['Opening times', 1100],
-  ];
-  for (const [label, nx] of nav) {
-    const isAct = label === activeNav;
-    mkText(h, label, nx, 34, 16, isAct ? PALETTE.blush : PALETTE.white, {
-      font: isAct ? BODY_BOLD : BODY_FONT,
-    });
-    if (isAct) mkRect(h, 'Active underline', nx, 58, label.length * 8.5, 2, PALETTE.pink);
-  }
-  const tog = mkFrame(h, 'Theme toggle', 1324, 26, 36, 36, PALETTE.green);
-  tog.strokes = solid(PALETTE.white);
-  tog.strokeWeight = 1.5;
-  tog.cornerRadius = 18;
-  mkText(tog, '◐', 10, 7, 18, PALETTE.white, { font: BODY_BOLD });
-  return h;
-}
-
-function mkFooter(parent, y, isPhone = false) {
-  if (isPhone) {
-    const f = mkFrame(parent, 'Footer (Phone)', 0, y, 390, 420, PALETTE.green);
-    mkText(f, 'Marrow Lane Community Pantry', 20, 40, 22, PALETTE.white, { font: DISPLAY_FONT, width: 350 });
-    mkText(f, 'Volunteer-run community food pantry · Australia', 20, 78, 16, PALETTE.white, { width: 350 });
-    mkText(f, 'Tue & Thu 10am–1pm · Fri 2pm–5pm · Sat 9am–12pm', 20, 118, 16, PALETTE.white, { width: 350 });
-    mkText(f, 'Get food   Volunteer   Give   What to expect\nOpening times   Privacy & dignity   Accessibility   Office', 20, 180, 16, PALETTE.white, { lineHeight: 28, width: 350 });
-    mkText(f, 'The look and the features can all change to suit you.', 20, 360, 14, PALETTE.blush, { width: 350 });
+  function mkFrame(name, x, y, w, h, bg = C.white) {
+    const f = figma.createFrame();
+    f.name = name;
+    f.x = x;
+    f.y = y;
+    f.resize(w, h);
+    f.fills = solid(bg);
+    f.clipsContent = true;
+    page.appendChild(f);
+    frameIds[name] = f.id;
     return f;
   }
-  const f = mkFrame(parent, 'Footer (Desktop)', 0, y, 1440, 360, PALETTE.green);
-  mkText(f, 'Marrow Lane Community Pantry', 80, 56, 32, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -1 });
-  mkText(f, 'Volunteer-run community food pantry · Australia', 80, 108, 18, PALETTE.white);
-  mkText(f, 'Tue & Thu 10:00am–1:00pm · Fri 2:00pm–5:00pm · Sat 9:00am–12:00pm', 80, 144, 18, PALETTE.white);
-  mkText(f, 'Get food\nWhat to expect\nOpening times', 780, 64, 18, PALETTE.white, { lineHeight: 34 });
-  mkText(f, 'Volunteer\nGive\nPrivacy & dignity', 980, 64, 18, PALETTE.white, { lineHeight: 34 });
-  mkText(f, 'Accessibility\nOffice', 1180, 64, 18, PALETTE.white, { lineHeight: 34 });
-  mkStitchLine(f, 80, 276, 1280);
-  mkText(f, 'The look and the features can all change to suit you.', 80, 300, 16, PALETTE.blush);
-  return f;
-}
 
-const slots = {};
+  function mkRect(parent, x, y, w, h, fillHex, opts = {}) {
+    const r = figma.createRectangle();
+    r.name = opts.name || 'Rect';
+    r.x = x;
+    r.y = y;
+    r.resize(w, h);
+    r.fills = fillHex ? solid(fillHex, opts.opacity !== undefined ? opts.opacity : 1) : [];
+    if (opts.stroke) {
+      r.strokes = solid(opts.stroke);
+      r.strokeWeight = opts.strokeWeight || 1;
+      if (opts.dash) r.dashPattern = opts.dash;
+    }
+    if (opts.radius) r.cornerRadius = opts.radius;
+    if (opts.shadow) r.effects = hardShadow();
+    if (opts.rotation) r.rotation = opts.rotation;
+    parent.appendChild(r);
+    return r;
+  }
 
-// ============================================================
-// BUILD ALL 12 SITE FRAMES + 2 POTENTIAL FRAMES + STATES STRIP
-// ============================================================
-async function main() {
-  await loadFonts();
-  const page = figma.currentPage;
-  page.name = 'Marrow Lane Community Pantry — v3';
+  function mkEllipse(parent, x, y, w, h, fillHex, opts = {}) {
+    const e = figma.createEllipse();
+    e.name = opts.name || 'Circle';
+    e.x = x;
+    e.y = y;
+    e.resize(w, h);
+    e.fills = fillHex ? solid(fillHex, opts.opacity !== undefined ? opts.opacity : 1) : [];
+    if (opts.stroke) {
+      e.strokes = solid(opts.stroke);
+      e.strokeWeight = opts.strokeWeight || 1;
+    }
+    parent.appendChild(e);
+    return e;
+  }
 
-  // ---------------- F1 HOME — DESKTOP (1440 x 3800) ----------------
-  const f1d = mkFrame(page, 'F1 Home — Desktop', 0, 0, 1440, 3780, PALETTE.white);
-  mkHeader(f1d, false, '');
+  function mkText(parent, str, x, y, opts = {}) {
+    const t = figma.createText();
+    t.name = opts.name || str.slice(0, 28);
+    t.fontName = { family: 'Inter', style: opts.weight || 'Regular' };
+    t.fontSize = opts.size || 18;
+    t.fills = solid(opts.color || C.ink);
+    if (opts.lineHeight) t.lineHeight = { value: opts.lineHeight, unit: 'PIXELS' };
+    if (opts.letterSpacing !== undefined) t.letterSpacing = { value: opts.letterSpacing, unit: 'PERCENT' };
+    if (opts.align) t.textAlignHorizontal = opts.align;
+    t.characters = str;
+    if (opts.w) {
+      t.resize(opts.w, 20);
+      t.textAutoResize = 'HEIGHT';
+    } else {
+      t.textAutoResize = 'WIDTH_AND_HEIGHT';
+    }
+    t.x = x;
+    t.y = y;
+    parent.appendChild(t);
+    return t;
+  }
 
-  // Hero block (1440 x 760, green ground, 520x760 photo flush right of 1280 container)
-  const hero = mkFrame(f1d, 'Hero Section', 0, 88, 1440, 760, PALETTE.green);
-  // Subtle diagonal light band (white 8%)
-  mkRect(hero, 'Door light band', 460, -80, 340, 960, PALETTE.white, { opacity: 0.08, rotation: -18 });
-  // Hero photo slot: 520x760 at x=840 (flush to right of 1280 block at x=1360)
-  slots.home_hero_desktop = mkSlot(hero, 'HERO_IMAGE_SLOT', 840, 0, 520, 760, 'nonprofit-hero.jpg');
-  // Left 600px type on green
-  mkText(hero, 'Come as you are.', 80, 96, 112, PALETTE.white, {
-    font: DISPLAY_FONT,
-    lineHeight: 104,
-    letterSpacing: -2,
-    width: 600,
-  });
-  mkText(hero, 'The door is open, the kettle is on, and nobody asks why.', 80, 326, 24, PALETTE.white, {
-    font: BODY_FONT,
-    lineHeight: 34,
-    width: 580,
-  });
-  // Two shelf tickets straddling the seam (overlapping photo left edge at x=840 by 100px: 420+320=740.. wait: 840-220=620, 620+320=940 overlaps by 100px!)
-  // Let's place Get food at x=80..400 and Help out at x=424..744? Wait: brief says "two shelf tickets straddle the seam, overlapping the photo's left edge by 100px"
-  // At x=620, Help out (width 320) goes 620..940, overlapping x=840 by 100px! Get food at x=80..400 or stacked/side-by-side:
-  // If Get food is x=276..596 and Help out is x=620..940 (24px apart), Help out overlaps photo by 100px!
-  mkTicket(hero, 'Ticket: Get food', 276, 444, 320, 160, PALETTE.pink, 'Get food', 'Plan a visit or just turn up');
-  mkTicket(hero, 'Ticket: Help out', 620, 444, 320, 160, PALETTE.mint, 'Help out', 'Pick a shift in a minute');
+  function mkImgSlot(parent, slotKey, name, x, y, w, h) {
+    const r = mkRect(parent, x, y, w, h, C.green, { name });
+    imageSlots[slotKey].push(r.id);
+    return r;
+  }
 
-  // Section 2: Chalkboard sessions strip (1440 x 280)
-  const chalk = mkFrame(f1d, 'Sessions Chalkboard', 0, 848, 1440, 280, PALETTE.ink);
-  mkText(chalk, "This week's sessions", 80, 24, 24, PALETTE.white, { font: SEMI_FONT });
-  const sessions = [
-    ['Tue', '10:00am – 1:00pm', 'Plenty of space', 'plenty'],
-    ['Thu', '10:00am – 1:00pm', 'Quiet session · plenty', 'plenty'],
-    ['Fri', '2:00pm – 5:00pm', 'A few spots left', 'few'],
-    ['Sat', '9:00am – 12:00pm', 'Full this week', 'full'],
-  ];
-  sessions.forEach(([day, time, status, kind], i) => {
-    const sx = 80 + i * 328;
-    const isFew = kind === 'few';
-    const isPlenty = kind === 'plenty';
-    const bg = isFew ? PALETTE.chalkPink : PALETTE.ink;
-    const fg = isFew ? PALETTE.ink : PALETTE.white;
-    const slab = mkFrame(chalk, `Session ${day}`, sx, 64, 296, 188, bg);
-    slab.strokes = solid(isPlenty ? PALETTE.mint : isFew ? PALETTE.ink : PALETTE.white);
-    slab.strokeWeight = isFew ? 1 : 2;
-    mkText(slab, day, 24, 22, 48, fg, { font: DISPLAY_FONT, letterSpacing: -2 });
-    mkText(slab, time, 24, 86, 18, fg, { font: BODY_BOLD });
-    mkText(slab, status, 24, 134, 16, fg, { font: BODY_FONT });
-  });
+  function mkStitch(parent, x, y, w, h, vertical = false) {
+    const line = figma.createLine();
+    line.name = 'Stitch';
+    line.x = x;
+    line.y = y;
+    line.resize(vertical ? h : w, 0);
+    if (vertical) line.rotation = -90;
+    line.strokes = solid(C.pink);
+    line.strokeWeight = 3;
+    line.dashPattern = [12, 10];
+    parent.appendChild(line);
+    return line;
+  }
 
-  // Section 3: A first visit in four plain steps (1440 x 640, green, 200px blush numerals, 48px diagonal drop, 3px dashed stitch line)
-  const stepsBand = mkFrame(f1d, 'First visit in four steps', 0, 1128, 1440, 640, PALETTE.green);
-  mkText(stepsBand, 'A first visit in four plain steps', 80, 56, 56, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -2 });
-  mkStitchLine(stepsBand, 140, 230, 1140);
-  const steps = [
-    ['1', 'Walk straight in', 'No reception desk to explain yourself to. The door is open.'],
-    ['2', 'Grab a cuppa', 'Put the kettle on or sit for a minute while you look around.'],
-    ['3', "Pick what you'll use", 'Take a bag and choose the food and essentials your household needs.'],
-    ['4', 'Head off when ready', 'No sign-out, no follow-up, and no questions asked.'],
-  ];
-  steps.forEach(([num, title, desc], i) => {
-    const sx = 80 + i * 328;
-    const sy = 156 + i * 48; // 48px diagonal drop per step
-    mkText(stepsBand, num, sx, sy, 200, PALETTE.blush, { font: DISPLAY_FONT, lineHeight: 180, letterSpacing: -2 });
-    mkText(stepsBand, title, sx, sy + 188, 32, PALETTE.white, { font: SEMI_FONT, lineHeight: 38, width: 290 });
-    mkText(stepsBand, desc, sx, sy + 234, 18, PALETTE.white, { font: BODY_FONT, lineHeight: 28, width: 290 });
-  });
+  function mkTicket(parent, x, y, w, h, fillHex, title, subtitle, titleSize = 40) {
+    const g = mkRect(parent, x, y, w, h, fillHex, {
+      name: `Ticket: ${title}`,
+      stroke: C.ink,
+      strokeWeight: 1,
+      shadow: true
+    });
+    mkEllipse(parent, x - 10, y + h / 2 - 10, 20, 20, C.green, {
+      name: 'Ticket Notch',
+      stroke: C.ink,
+      strokeWeight: 1
+    });
+    mkText(parent, title, x + 28, y + 28, {
+      size: titleSize,
+      weight: 'Extra Bold',
+      color: C.ink,
+      letterSpacing: -2,
+      w: w - 48
+    });
+    mkText(parent, subtitle, x + 28, y + 86, {
+      size: 18,
+      weight: 'Medium',
+      color: C.ink,
+      lineHeight: 24,
+      w: w - 48
+    });
+    return g;
+  }
 
-  // Section 4: What we need most (white ground)
-  const needsSec = mkFrame(f1d, 'What we need most', 0, 1768, 1440, 560, PALETTE.white);
-  mkText(needsSec, 'What we need most', 80, 88, 56, PALETTE.green, { font: DISPLAY_FONT, letterSpacing: -2 });
-  const needs = [
-    ['Tinned tomatoes & soup', 'Low', 0.28, PALETTE.pink, PALETTE.ink],
-    ['Long-life milk & oats', 'Getting there', 0.62, PALETTE.mint, PALETTE.ink],
-    ['Rice & dry pasta', 'Full', 0.92, PALETTE.green, PALETTE.white],
-  ];
-  needs.forEach(([label, state, pct, fill, txtCol], i) => {
-    const ny = 188 + i * 116;
-    const track = mkFrame(needsSec, `Need ${label}`, 80, ny, 1280, 96, PALETTE.blush);
-    track.strokes = solid(PALETTE.ink);
-    track.strokeWeight = 1;
-    mkRect(track, 'Bar fill', 0, 0, Math.round(1280 * pct), 96, fill);
-    mkText(track, label, 28, 32, 24, txtCol, { font: DISPLAY_FONT });
-    mkText(track, state, 1080, 34, 20, PALETTE.ink, { font: BODY_BOLD });
-  });
+  function mkNav(parent, w, isMobile = false) {
+    const navH = isMobile ? 64 : 80;
+    mkRect(parent, 0, 0, w, navH, C.green, { name: 'Nav Bar' });
+    if (isMobile) {
+      mkText(parent, 'Marrow Lane Community Pantry', 16, 20, {
+        size: 15,
+        weight: 'Extra Bold',
+        color: C.white,
+        letterSpacing: -1
+      });
+      mkRect(parent, w - 52, 14, 36, 36, C.blush, {
+        name: 'Theme Toggle',
+        radius: 18,
+        stroke: C.ink,
+        strokeWeight: 1
+      });
+      mkText(parent, '◐', w - 41, 21, { size: 16, weight: 'Bold', color: C.ink });
+    } else {
+      mkText(parent, 'Marrow Lane Community Pantry', 80, 26, {
+        size: 20,
+        weight: 'Extra Bold',
+        color: C.white,
+        letterSpacing: -1
+      });
+      const links = ['Get food', 'What to expect', 'Volunteer', 'Give', 'Opening times'];
+      let lx = 680;
+      for (const lbl of links) {
+        const t = mkText(parent, lbl, lx, 29, {
+          size: 16,
+          weight: 'Semi Bold',
+          color: C.white
+        });
+        lx += t.width + 28;
+      }
+      mkRect(parent, w - 116, 22, 36, 36, C.blush, {
+        name: 'Theme Toggle',
+        radius: 18,
+        stroke: C.ink,
+        strokeWeight: 1
+      });
+      mkText(parent, '◐', w - 105, 29, { size: 16, weight: 'Bold', color: C.ink });
+    }
+    return navH;
+  }
 
-  // Section 5: How the pantry runs (white ground, bleeding packing photo on right edge)
-  const runsSec = mkFrame(f1d, 'How the pantry runs', 0, 2328, 1440, 620, PALETTE.white);
-  mkText(runsSec, 'Run by neighbours, stocked by local grocers and kitchens.', 80, 80, 56, PALETTE.green, {
-    font: DISPLAY_FONT, lineHeight: 60, letterSpacing: -2, width: 520,
-  });
-  mkText(runsSec, 'Marrow Lane Community Pantry is run entirely by local volunteers across four weekly sessions.\n\nGroceries come from partner markets, bakeries and neighbours who drop off what is needed most each week.\n\nNo referrals, no means tests and no forms to prove you belong here.', 640, 88, 18, PALETTE.ink, {
-    font: BODY_FONT, lineHeight: 28, width: 380,
-  });
-  // Bleeding off the right edge of the 1440 page (x=1040, w=400, h=533 -> 3:4)
-  slots.home_packing_desktop = mkSlot(runsSec, 'PACKING_IMAGE_SLOT', 1040, 44, 400, 533, 'nonprofit-packing.jpg');
+  function mkFooter(parent, y, w, isMobile = false) {
+    const fh = isMobile ? 420 : 360;
+    const x0 = isMobile ? 0 : 80;
+    const fw = isMobile ? w : 1280;
+    mkRect(parent, 0, y, w, fh, C.green, { name: 'Footer Band' });
+    if (isMobile) {
+      mkText(parent, 'Marrow Lane Community Pantry', 20, y + 36, {
+        size: 22,
+        weight: 'Extra Bold',
+        color: C.white,
+        w: w - 40
+      });
+      mkText(parent, 'Tue 10am–1pm · Wed 5:30–7:30pm\nThu 10am–12pm (Quiet time) · Sat 9am–12:30pm\nMarrow Lane & Station Rd, Australia', 20, y + 80, {
+        size: 16,
+        color: C.white,
+        lineHeight: 24,
+        w: w - 40
+      });
+      mkText(parent, 'Privacy and dignity   ·   Accessibility   ·   Office', 20, y + 188, {
+        size: 16,
+        weight: 'Semi Bold',
+        color: C.blush,
+        w: w - 40
+      });
+      mkStitch(parent, 20, y + 240, w - 40, 0);
+      mkText(parent, 'The look and the features can all change to suit you.', 20, y + 264, {
+        size: 15,
+        color: C.white,
+        w: w - 40
+      });
+    } else {
+      mkText(parent, 'Marrow Lane Community Pantry', x0, y + 56, {
+        size: 28,
+        weight: 'Extra Bold',
+        color: C.white,
+        letterSpacing: -1
+      });
+      mkText(parent, 'Open Tuesday 10:00–13:00, Wednesday 17:30–19:30,\nThursday 10:00–12:00 (Quiet time), Saturday 09:00–12:30.\nCorner of Marrow Lane and Station Road, Australia.', x0, y + 108, {
+        size: 18,
+        color: C.white,
+        lineHeight: 28,
+        w: 560
+      });
+      mkText(parent, 'Pages', 820, y + 56, { size: 16, weight: 'Bold', color: C.blush });
+      mkText(parent, 'Get food\nWhat to expect\nVolunteer\nGive\nOpening times', 820, y + 92, {
+        size: 18,
+        color: C.white,
+        lineHeight: 30
+      });
+      mkText(parent, 'Trust & Care', 1080, y + 56, { size: 16, weight: 'Bold', color: C.blush });
+      mkText(parent, 'Privacy and dignity\nAccessibility\nAbout & News\nContact\nOffice', 1080, y + 92, {
+        size: 18,
+        color: C.white,
+        lineHeight: 30
+      });
+      mkStitch(parent, x0, y + 276, fw, 0);
+      mkText(parent, 'The look and the features can all change to suit you.', x0, y + 298, {
+        size: 16,
+        color: C.white
+      });
+    }
+    return y + fh;
+  }
 
-  // Section 6: News (white ground, 3 ticket cards with 6px hard shadow, #FF4D6D top tab)
-  const newsSec = mkFrame(f1d, 'News', 0, 2948, 1440, 472, PALETTE.white);
-  mkText(newsSec, 'Pantry news', 80, 40, 56, PALETTE.green, { font: DISPLAY_FONT, letterSpacing: -2 });
-  const posts = [
-    ['Session update', 'Thursday quiet hour is open', 'Lower lights, fewer people and extra time to browse without a rush.'],
-    ['This week', 'Tinned tomatoes and oats needed', 'Our dry shelves are full of pasta, so please focus on tins and breakfast staples.'],
-    ['Thank you', 'Fresh loaves from local bakers', 'Three neighbourhood bakeries now drop off surplus bread every Friday morning.'],
-  ];
-  posts.forEach(([tag, title, body], i) => {
-    const cx = 80 + i * 432;
-    const card = mkFrame(newsSec, `News ${i + 1}`, cx, 132, 400, 280, PALETTE.white);
-    card.strokes = solid(PALETTE.ink);
-    card.strokeWeight = 1;
-    card.effects = hardShadow(6);
-    const tab = mkFrame(card, 'Top tab', 0, 0, 400, 44, PALETTE.pink);
-    mkText(tab, tag.toUpperCase(), 20, 12, 14, PALETTE.ink, { font: BODY_BOLD, letterSpacing: 4 });
-    mkText(card, title, 24, 68, 28, PALETTE.ink, { font: SEMI_FONT, lineHeight: 34, width: 352 });
-    mkText(card, body, 24, 152, 18, PALETTE.ink, { font: BODY_FONT, lineHeight: 26, width: 352 });
-  });
+  // F1: HOME (DESKTOP 1440 x 3520)
+  {
+    const f = mkFrame('F1 Home - Desktop', 0, 0, 1440, 3520, C.white);
+    mkNav(f, 1440, false);
 
-  mkFooter(f1d, 3420, false);
+    mkRect(f, 80, 80, 1280, 760, C.green, { name: 'Hero Green Block' });
+    mkRect(f, 480, 80, 320, 760, C.white, { name: 'Hero Light Band', opacity: 0.08 });
+    mkImgSlot(f, 'hero', 'Hero Photo (nonprofit-hero)', 680, 80, 680, 760);
 
-  // ---------------- F1 HOME — PHONE (390 wide) ----------------
-  const f1p = mkFrame(page, 'F1 Home — Phone', 1520, 0, 390, 3700, PALETTE.white);
-  mkHeader(f1p, true, '');
-  const pHero = mkFrame(f1p, 'Hero (Phone)', 0, 68, 390, 860, PALETTE.green);
-  mkText(pHero, 'Come as you are.', 20, 32, 52, PALETTE.white, { font: DISPLAY_FONT, lineHeight: 52, letterSpacing: -2, width: 350 });
-  mkText(pHero, 'The door is open, the kettle is on, and nobody asks why.', 20, 152, 18, PALETTE.white, { lineHeight: 26, width: 350 });
-  mkTicket(pHero, 'Ticket: Get food', 20, 232, 350, 128, PALETTE.pink, 'Get food', 'Plan a visit or just turn up', 32);
-  mkTicket(pHero, 'Ticket: Help out', 20, 380, 350, 128, PALETTE.mint, 'Help out', 'Pick a shift in a minute', 32);
-  slots.home_hero_phone = mkSlot(pHero, 'HERO_IMAGE_SLOT_PHONE', 0, 540, 390, 300, 'nonprofit-hero.jpg');
+    mkText(f, 'Come as\nyou are.', 120, 152, {
+      size: 112,
+      weight: 'Extra Bold',
+      color: C.white,
+      lineHeight: 104,
+      letterSpacing: -2,
+      w: 520
+    });
+    mkText(f, 'The door is open, the kettle is on, and nobody asks why.', 120, 384, {
+      size: 24,
+      weight: 'Medium',
+      color: C.white,
+      lineHeight: 32,
+      w: 500
+    });
 
-  const pChalk = mkFrame(f1p, 'Sessions (Phone)', 0, 928, 390, 620, PALETTE.ink);
-  mkText(pChalk, "This week's sessions", 20, 28, 24, PALETTE.white, { font: SEMI_FONT });
-  sessions.forEach(([day, time, status, kind], i) => {
-    const sy = 76 + i * 128;
-    const isFew = kind === 'few';
-    const bg = isFew ? PALETTE.chalkPink : PALETTE.ink;
-    const fg = isFew ? PALETTE.ink : PALETTE.white;
-    const slab = mkFrame(pChalk, `Session ${day}`, 20, sy, 350, 112, bg);
-    slab.strokes = solid(kind === 'plenty' ? PALETTE.mint : isFew ? PALETTE.ink : PALETTE.white);
-    slab.strokeWeight = isFew ? 1 : 2;
-    mkText(slab, `${day} · ${time}`, 20, 20, 22, fg, { font: DISPLAY_FONT });
-    mkText(slab, status, 20, 58, 16, fg);
-  });
+    mkTicket(f, 120, 484, 320, 160, C.hot, 'Get food', 'Pick a session or just turn up');
+    mkTicket(f, 464, 484, 316, 160, C.mint, 'Help out', 'Sign up for a shift in a minute');
 
-  const pSteps = mkFrame(f1p, 'Steps (Phone)', 0, 1548, 390, 820, PALETTE.green);
-  mkText(pSteps, 'A first visit in four plain steps', 20, 40, 40, PALETTE.white, { font: DISPLAY_FONT, lineHeight: 44, width: 350 });
-  mkStitchLine(pSteps, 36, 160, 600, true);
-  steps.forEach(([num, title, desc], i) => {
-    const sy = 152 + i * 160;
-    mkText(pSteps, num, 56, sy, 64, PALETTE.blush, { font: DISPLAY_FONT });
-    mkText(pSteps, title, 116, sy + 6, 24, PALETTE.white, { font: SEMI_FONT, width: 254 });
-    mkText(pSteps, desc, 116, sy + 42, 17, PALETTE.white, { lineHeight: 24, width: 254 });
-  });
+    mkRect(f, 0, 840, 1440, 320, C.ink, { name: 'Sessions Chalkboard' });
+    mkText(f, 'THIS WEEK\'S SESSIONS', 80, 872, {
+      size: 16,
+      weight: 'Bold',
+      color: C.white,
+      letterSpacing: 4
+    });
+    const sessions = [
+      { day: 'Tuesday', time: '10:00 – 13:00', status: 'Plenty of space', type: 'plenty' },
+      { day: 'Wednesday', time: '17:30 – 19:30', status: 'A few spots left', type: 'few' },
+      { day: 'Thursday', time: '10:00 – 12:00 · Quiet', status: 'Plenty of space', type: 'plenty' },
+      { day: 'Saturday', time: '09:00 – 12:30', status: 'Session full', type: 'full' }
+    ];
+    sessions.forEach((s, i) => {
+      const sx = 80 + i * 328;
+      const sy = 920;
+      if (s.type === 'plenty') {
+        mkRect(f, sx, sy, 296, 200, C.ink, { stroke: C.mint, strokeWeight: 3 });
+        mkText(f, s.day, sx + 24, sy + 28, { size: 32, weight: 'Extra Bold', color: C.white, w: 248 });
+        mkText(f, s.time, sx + 24, sy + 78, { size: 18, color: C.white, w: 248 });
+        mkText(f, s.status, sx + 24, sy + 144, { size: 16, weight: 'Bold', color: C.mint });
+      } else if (s.type === 'few') {
+        mkRect(f, sx, sy, 296, 200, C.pink, { stroke: C.ink, strokeWeight: 1 });
+        mkText(f, s.day, sx + 24, sy + 28, { size: 32, weight: 'Extra Bold', color: C.ink, w: 248 });
+        mkText(f, s.time, sx + 24, sy + 78, { size: 18, color: C.ink, w: 248 });
+        mkText(f, s.status, sx + 24, sy + 144, { size: 16, weight: 'Bold', color: C.ink });
+      } else {
+        mkRect(f, sx, sy, 296, 200, C.ink, { stroke: C.white, strokeWeight: 2 });
+        mkText(f, s.day, sx + 24, sy + 28, { size: 32, weight: 'Extra Bold', color: C.white, w: 248 });
+        mkText(f, s.time, sx + 24, sy + 78, { size: 18, color: C.white, w: 248 });
+        mkText(f, s.status, sx + 24, sy + 144, { size: 16, weight: 'Bold', color: C.white });
+      }
+    });
 
-  const pNeeds = mkFrame(f1p, 'Needs (Phone)', 0, 2368, 390, 440, PALETTE.white);
-  mkText(pNeeds, 'What we need most', 20, 40, 40, PALETTE.green, { font: DISPLAY_FONT, width: 350 });
-  needs.forEach(([label, state, pct, fill, txtCol], i) => {
-    const ny = 112 + i * 96;
-    const track = mkFrame(pNeeds, `Need ${label}`, 20, ny, 350, 76, PALETTE.blush);
-    track.strokes = solid(PALETTE.ink);
-    mkRect(track, 'Fill', 0, 0, Math.round(350 * pct), 76, fill);
-    mkText(track, `${label} (${state})`, 16, 26, 17, txtCol, { font: BODY_BOLD, width: 318 });
-  });
+    mkRect(f, 0, 1160, 1440, 640, C.green, { name: 'Four Plain Steps Band' });
+    mkText(f, 'A first visit in four plain steps', 80, 1216, {
+      size: 56,
+      weight: 'Extra Bold',
+      color: C.white,
+      letterSpacing: -2
+    });
+    mkStitch(f, 80, 1340, 1280, 0);
+    const steps = [
+      { n: '1', t: 'Walk right in', b: 'No form at the door and no reason asked.' },
+      { n: '2', t: 'Grab a cuppa', b: 'The kettle is on while you catch your breath.' },
+      { n: '3', t: 'Pick what fits', b: 'Choose the groceries and produce you actually eat.' },
+      { n: '4', t: 'Pack and head off', b: 'Paper bags and crates are ready at the bench.' }
+    ];
+    steps.forEach((st, i) => {
+      const sx = 80 + i * 320;
+      const sy = 1320 + i * 48;
+      mkText(f, st.n, sx, sy, { size: 160, weight: 'Extra Bold', color: C.blush, lineHeight: 160 });
+      mkText(f, st.t, sx, sy + 168, { size: 28, weight: 'Bold', color: C.white, w: 280 });
+      mkText(f, st.b, sx, sy + 208, { size: 18, color: C.white, lineHeight: 26, w: 280 });
+    });
 
-  const pRuns = mkFrame(f1p, 'How it runs (Phone)', 0, 2808, 390, 472, PALETTE.white);
-  mkText(pRuns, 'Run by neighbours, stocked by local grocers.', 20, 24, 32, PALETTE.green, { font: DISPLAY_FONT, lineHeight: 36, width: 350 });
-  slots.home_packing_phone = mkSlot(pRuns, 'PACKING_IMAGE_SLOT_PHONE', 30, 140, 360, 300, 'nonprofit-packing.jpg');
-  mkFooter(f1p, 3280, true);
+    mkText(f, 'What we need most this week', 80, 1872, {
+      size: 56,
+      weight: 'Extra Bold',
+      color: C.ink,
+      letterSpacing: -2
+    });
+    const needs = [
+      { label: 'Tinned tomatoes & soup', state: 'Low — shelves are nearly bare', fill: C.hot, pct: 0.24 },
+      { label: 'Long-life milk & rolled oats', state: 'Getting there — a few crates left', fill: C.mint, pct: 0.58 },
+      { label: 'Dried pasta & rice', state: 'Full — enough for this week', fill: C.green, pct: 0.92 }
+    ];
+    needs.forEach((n, i) => {
+      const ny = 1972 + i * 116;
+      mkRect(f, 80, ny, 1280, 96, C.blush, { stroke: C.ink, strokeWeight: 1 });
+      mkRect(f, 80, ny, Math.round(1280 * n.pct), 96, n.fill);
+      const txtColor = n.fill === C.green ? C.white : C.ink;
+      mkText(f, n.label, 112, ny + 22, { size: 24, weight: 'Bold', color: txtColor });
+      mkText(f, n.state, 112, ny + 54, { size: 18, color: txtColor });
+    });
 
-  // ---------------- F2 GET FOOD — DESKTOP (1440 x 1560) ----------------
-  const f2d = mkFrame(page, 'F2 Get food — Desktop', 2040, 0, 1440, 1560, PALETTE.white);
-  mkHeader(f2d, false, 'Get food');
-  const f2Head = mkFrame(f2d, 'Page Header', 0, 88, 1440, 280, PALETTE.green);
-  mkText(f2Head, 'Plan your visit', 80, 64, 88, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -2 });
-  mkText(f2Head, 'No ID. No proof. No reason asked.', 80, 178, 24, PALETTE.white, { font: BODY_FONT });
+    mkText(f, 'Run by neighbours, stocked by the street, open to anyone.', 80, 2380, {
+      size: 48,
+      weight: 'Extra Bold',
+      color: C.green,
+      lineHeight: 54,
+      letterSpacing: -2,
+      w: 440
+    });
+    mkText(f, 'Marrow Lane Community Pantry is run entirely by local volunteers who sort crates, brew tea, and keep the shelves steady four days a week.\n\nGroceries come from neighbourhood food drives, local growers, and households dropping off spare tins on their way past.\n\nEverything is free, and you never need a referral, ID card, or explanation.', 560, 2388, {
+      size: 18,
+      color: C.ink,
+      lineHeight: 28,
+      w: 420
+    });
+    mkImgSlot(f, 'packing', 'How Pantry Runs Photo (nonprofit-packing)', 1020, 2340, 420, 560);
 
-  // Left stepper (640px)
-  const stepCol = mkFrame(f2d, 'Stepper Column', 80, 424, 640, 720, PALETTE.white);
-  mkText(stepCol, '1. Pick a session', 0, 0, 24, PALETTE.ink, { font: SEMI_FONT });
-  const chipData = [['Tue 10am', true], ['Thu 10am', false], ['Fri 2pm', false], ['Sat 9am', false]];
-  chipData.forEach(([lbl, sel], i) => {
-    const ch = mkFrame(stepCol, `Session ${lbl}`, i * 136, 40, 120, 96, sel ? PALETTE.mint : PALETTE.white);
-    ch.strokes = solid(sel ? PALETTE.ink : PALETTE.green);
-    ch.strokeWeight = sel ? 2 : 1.5;
-    if (sel) ch.effects = hardShadow(4);
-    mkText(ch, lbl, 16, 36, 18, PALETTE.ink, { font: BODY_BOLD });
-  });
-  mkText(stepCol, '2. Household size & dietary', 0, 168, 24, PALETTE.ink, { font: SEMI_FONT });
-  const diets = [['Vegetarian', true], ['Halal', false], ['Gluten-free', false], ['No nuts', true], ['Baby items', false], ['Pet food', false]];
-  diets.forEach(([lbl, sel], i) => {
-    const row = Math.floor(i / 3);
-    const col = i % 3;
-    const ch = mkFrame(stepCol, `Diet ${lbl}`, col * 156, 210 + row * 56, 144, 44, sel ? PALETTE.mint : PALETTE.white);
-    ch.strokes = solid(sel ? PALETTE.ink : PALETTE.green);
-    ch.strokeWeight = 1.5;
-    ch.cornerRadius = 6;
-    mkText(ch, lbl, 16, 11, 16, PALETTE.ink, { font: BODY_BOLD });
-  });
-  mkText(stepCol, '3. First name (optional)', 0, 344, 24, PALETTE.ink, { font: SEMI_FONT });
-  const inp = mkFrame(stepCol, 'First name input', 0, 386, 440, 52, PALETTE.white);
-  inp.strokes = solid(PALETTE.green);
-  inp.strokeWeight = 2;
-  mkText(inp, 'Sam', 16, 14, 18, PALETTE.ink);
+    mkText(f, 'Latest notes from the hall', 80, 2760, {
+      size: 40,
+      weight: 'Extra Bold',
+      color: C.ink,
+      letterSpacing: -2
+    });
+    const news = [
+      { tab: 'QUIET SESSION', title: 'Thursday mornings stay calm and unhurried', body: 'Lower lights, no background music, and plenty of seating near the door.' },
+      { tab: 'PANTRY NEEDS', title: 'Tinned tomatoes and soup are running low', body: 'Drop-offs welcome Tuesday through Saturday whenever the hall is open.' },
+      { tab: 'LOCAL GROWERS', title: 'Fresh autumn oranges arrived this morning', body: 'Crates from regional orchards are set out on the front welcome table.' }
+    ];
+    news.forEach((nw, i) => {
+      const nx = 80 + i * 312;
+      const ny = 2828;
+      mkRect(f, nx, ny, 288, 240, C.white, { stroke: C.ink, strokeWeight: 1, shadow: true });
+      mkRect(f, nx, ny, 288, 40, C.hot, { stroke: C.ink, strokeWeight: 1 });
+      mkText(f, nw.tab, nx + 16, ny + 11, { size: 14, weight: 'Bold', color: C.ink, letterSpacing: 2 });
+      mkText(f, nw.title, nx + 20, ny + 60, { size: 20, weight: 'Bold', color: C.ink, lineHeight: 26, w: 248 });
+      mkText(f, nw.body, nx + 20, ny + 128, { size: 16, color: C.ink, lineHeight: 24, w: 248 });
+    });
 
-  // Right sticky Visit Card (480 x 340, #FFE3E3, notched, 6px hard shadow, -3 deg)
-  const vCard = mkFrame(f2d, 'Visit Card (Done)', 840, 432, 480, 340, PALETTE.blush);
-  vCard.strokes = solid(PALETTE.ink);
-  vCard.strokeWeight = 1;
-  vCard.effects = hardShadow(6);
-  vCard.rotation = 3;
-  mkText(vCard, 'TUE-10-A7K', 36, 36, 40, PALETTE.ink, { font: DISPLAY_FONT, letterSpacing: -2 });
-  mkRect(vCard, 'Green seam', 36, 94, 408, 3, PALETTE.green);
-  mkText(vCard, 'Tue 10:00am · Household of 2\nVegetarian · No nuts · Sam', 36, 120, 18, PALETTE.ink, { lineHeight: 28, width: 408 });
-  mkText(vCard, 'You can also just turn up.', 36, 268, 18, PALETTE.ink, { font: BODY_BOLD });
-  mkTicket(f2d, 'Save to phone', 840, 810, 224, 60, PALETTE.pink, 'Save to phone', '', 20);
-  mkTicket(f2d, 'Print', 1096, 810, 224, 60, PALETTE.mint, 'Print', '', 20);
-  mkFooter(f2d, 1200, false);
+    mkFooter(f, 3160, 1440, false);
+  }
 
-  // ---------------- F2 GET FOOD — PHONE (390 wide) ----------------
-  const f2p = mkFrame(page, 'F2 Get food — Phone', 3560, 0, 390, 1340, PALETTE.white);
-  mkHeader(f2p, true, '');
-  const f2pH = mkFrame(f2p, 'Header (Phone)', 0, 68, 390, 180, PALETTE.green);
-  mkText(f2pH, 'Plan your visit', 20, 32, 44, PALETTE.white, { font: DISPLAY_FONT });
-  mkText(f2pH, 'No ID. No proof. No reason asked.', 20, 96, 18, PALETTE.white);
-  // Sticky 72px summary bar
-  const sticky = mkFrame(f2p, 'Sticky Visit Bar', 0, 248, 390, 72, PALETTE.green);
-  sticky.strokes = solid(PALETTE.white);
-  mkText(sticky, 'Visit card: TUE-10-A7K · Tap to open', 20, 24, 17, PALETTE.white, { font: BODY_BOLD });
-  // Wrapping chip rows (no horizontal overflow)
-  mkText(f2p, 'Pick a session', 20, 344, 22, PALETTE.ink, { font: SEMI_FONT });
-  chipData.forEach(([lbl, sel], i) => {
-    const r = Math.floor(i / 2);
-    const c = i % 2;
-    const ch = mkFrame(f2p, `Chip ${lbl}`, 20 + c * 180, 384 + r * 80, 168, 68, sel ? PALETTE.mint : PALETTE.white);
-    ch.strokes = solid(sel ? PALETTE.ink : PALETTE.green);
-    ch.strokeWeight = 1.5;
-    mkText(ch, lbl, 16, 22, 17, PALETTE.ink, { font: BODY_BOLD });
-  });
-  mkFooter(f2p, 920, true);
+  // F1: HOME (PHONE 390 x 3460)
+  {
+    const f = mkFrame('F1 Home - Phone', 0, 3680, 390, 3460, C.white);
+    mkNav(f, 390, true);
 
-  // ---------------- F3 WHAT TO EXPECT — DESKTOP (1440) & PHONE (390) ----------------
-  const f3d = mkFrame(page, 'F3 What to expect — Desktop', 4080, 0, 1440, 2900, PALETTE.white);
-  mkHeader(f3d, false, 'What to expect');
-  const f3H = mkFrame(f3d, 'Header Band', 0, 88, 1440, 480, PALETTE.green);
-  slots.expect_welcome = mkSlot(f3H, 'WELCOME_IMAGE_SLOT', 680, 52, 760, 428, 'nonprofit-welcome.jpg');
-  mkRect(f3H, 'Hard green overlap', 0, 0, 740, 480, PALETTE.green);
-  mkText(f3H, 'What to expect', 80, 150, 88, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -2, width: 600 });
-  mkText(f3H, 'A plain walk-through of your first visit.', 80, 268, 24, PALETTE.white, { width: 560 });
+    mkRect(f, 0, 64, 390, 820, C.green, { name: 'Hero Green Block' });
+    mkText(f, 'Come as\nyou are.', 20, 96, {
+      size: 52,
+      weight: 'Extra Bold',
+      color: C.white,
+      lineHeight: 52,
+      letterSpacing: -2,
+      w: 350
+    });
+    mkText(f, 'The door is open, the kettle is on, and nobody asks why.', 20, 216, {
+      size: 18,
+      weight: 'Medium',
+      color: C.white,
+      lineHeight: 26,
+      w: 350
+    });
+    mkTicket(f, 20, 296, 350, 124, C.hot, 'Get food', 'Pick a session or just turn up', 32);
+    mkTicket(f, 20, 440, 350, 124, C.mint, 'Help out', 'Sign up for a shift in a minute', 32);
+    mkImgSlot(f, 'hero', 'Hero Photo Mobile (nonprofit-hero)', 0, 584, 390, 300);
 
-  const walk = [
-    ['01', 'Where to park', 'Free spaces out front and level access from the street.'],
-    ['02', 'The door', 'The main hall door stands open during every session.'],
-    ['03', 'The greeting', 'A volunteer says hello and offers a cuppa. Nobody asks why you are here.'],
-    ['04', 'How choosing works', 'Take a bag and pick the items your household will actually use.'],
-    ['05', 'What to bring', 'Just yourself, or a reusable bag if you have one.'],
-    ['06', 'How long', 'Stay five minutes or half an hour. There is no rush.'],
-  ];
-  walk.forEach(([num, title, desc], i) => {
-    const ry = 568 + i * 320;
-    const row = mkFrame(f3d, `Step ${num}`, 0, ry, 1440, 320, PALETTE.white);
-    const slabX = i % 2 === 0 ? 80 : 760;
-    const txtX = i % 2 === 0 ? 760 : 80;
-    const slab = mkFrame(row, `Number slab ${num}`, slabX, 32, 600, 256, PALETTE.green);
-    mkText(slab, num, 40, 36, 140, PALETTE.blush, { font: DISPLAY_FONT });
-    mkText(row, title, txtX, 72, 40, PALETTE.green, { font: DISPLAY_FONT, width: 560 });
-    mkText(row, desc, txtX, 134, 20, PALETTE.ink, { lineHeight: 30, width: 560 });
-  });
-  const acc = mkFrame(f3d, 'Access & Quiet time', 80, 2500, 1280, 140, PALETTE.blush);
-  mkText(acc, 'Access notes: step-free ramp, wide aisles, accessible toilet and seating.', 32, 48, 20, PALETTE.ink, { font: BODY_BOLD, width: 720 });
-  const quiet = mkFrame(acc, 'Quiet session slab', 820, 24, 428, 92, PALETTE.mint);
-  quiet.strokes = solid(PALETTE.ink);
-  mkText(quiet, 'Quiet-time session: Thu 10am–1pm', 24, 34, 20, PALETTE.ink, { font: BODY_BOLD });
-  mkFooter(f3d, 2680, false);
+    mkRect(f, 0, 884, 390, 560, C.ink, { name: 'Sessions Chalkboard' });
+    mkText(f, 'THIS WEEK\'S SESSIONS', 20, 916, { size: 15, weight: 'Bold', color: C.white, letterSpacing: 3 });
+    const msess = [
+      { d: 'Tuesday · 10:00–13:00', s: 'Plenty of space', c: C.mint, fill: C.ink, tc: C.white },
+      { d: 'Wednesday · 17:30–19:30', s: 'A few spots left', c: C.ink, fill: C.pink, tc: C.ink },
+      { d: 'Thursday · 10:00–12:00 Quiet', s: 'Plenty of space', c: C.mint, fill: C.ink, tc: C.white },
+      { d: 'Saturday · 09:00–12:30', s: 'Session full', c: C.white, fill: C.ink, tc: C.white }
+    ];
+    msess.forEach((s, i) => {
+      const sy = 956 + i * 114;
+      mkRect(f, 20, sy, 350, 96, s.fill, { stroke: s.c, strokeWeight: 2 });
+      mkText(f, s.d, 36, sy + 18, { size: 20, weight: 'Bold', color: s.tc, w: 318 });
+      mkText(f, s.s, 36, sy + 52, { size: 16, weight: 'Semi Bold', color: s.fill === C.pink ? C.ink : s.c });
+    });
 
-  const f3p = mkFrame(page, 'F3 What to expect — Phone', 5600, 0, 390, 1800, PALETTE.white);
-  mkHeader(f3p, true, '');
-  const f3pH = mkFrame(f3p, 'Header (Phone)', 0, 68, 390, 260, PALETTE.green);
-  mkText(f3pH, 'What to expect', 20, 40, 48, PALETTE.white, { font: DISPLAY_FONT });
-  walk.forEach(([num, title, desc], i) => {
-    const ry = 348 + i * 168;
-    mkText(f3p, `${num} · ${title}`, 20, ry, 24, PALETTE.green, { font: DISPLAY_FONT, width: 350 });
-    mkText(f3p, desc, 20, ry + 36, 17, PALETTE.ink, { lineHeight: 25, width: 350 });
-  });
-  mkFooter(f3p, 1380, true);
+    mkRect(f, 0, 1444, 390, 620, C.green, { name: 'Steps Band' });
+    mkText(f, 'A first visit in four plain steps', 20, 1480, { size: 36, weight: 'Extra Bold', color: C.white, lineHeight: 40, w: 350 });
+    mkStitch(f, 36, 1584, 0, 440, true);
+    const msteps = [
+      ['1', 'Walk right in', 'No form at the door and no reason asked.'],
+      ['2', 'Grab a cuppa', 'The kettle is on while you catch your breath.'],
+      ['3', 'Pick what fits', 'Choose the groceries you actually eat.'],
+      ['4', 'Pack and head off', 'Bags and crates are ready at the bench.']
+    ];
+    msteps.forEach((st, i) => {
+      const sy = 1584 + i * 112;
+      mkText(f, st[0], 56, sy, { size: 48, weight: 'Extra Bold', color: C.blush });
+      mkText(f, st[1], 108, sy + 4, { size: 22, weight: 'Bold', color: C.white, w: 260 });
+      mkText(f, st[2], 108, sy + 36, { size: 17, color: C.white, lineHeight: 24, w: 260 });
+    });
 
-  // ---------------- F4 VOLUNTEER — DESKTOP (1440) & PHONE (390) ----------------
-  const f4d = mkFrame(page, 'F4 Volunteer — Desktop', 6120, 0, 1440, 2100, PALETTE.white);
-  mkHeader(f4d, false, 'Volunteer');
-  const f4H = mkFrame(f4d, 'Header Band', 0, 88, 1440, 280, PALETTE.green);
-  mkText(f4H, 'Volunteer with us', 80, 84, 88, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -2 });
+    mkText(f, 'What we need most', 20, 2104, { size: 36, weight: 'Extra Bold', color: C.ink, w: 350 });
+    const mneeds = [
+      ['Tinned tomatoes & soup', 'Low — nearly bare', C.hot, 0.25],
+      ['Long-life milk & oats', 'Getting there', C.mint, 0.58],
+      ['Dried pasta & rice', 'Full for this week', C.green, 0.90]
+    ];
+    mneeds.forEach((n, i) => {
+      const ny = 2168 + i * 100;
+      mkRect(f, 20, ny, 350, 84, C.blush, { stroke: C.ink, strokeWeight: 1 });
+      mkRect(f, 20, ny, Math.round(350 * n[3]), 84, n[2]);
+      const tc = n[2] === C.green ? C.white : C.ink;
+      mkText(f, n[0], 36, ny + 16, { size: 18, weight: 'Bold', color: tc });
+      mkText(f, n[1], 36, ny + 44, { size: 15, color: tc });
+    });
 
-  const roles = [
-    ['Sorting & stocking', PALETTE.pink],
-    ['Front desk & welcome', PALETTE.mint],
-    ['Driving & pick-ups', PALETTE.blush],
-    ['Packing', PALETTE.pink],
-    ['Weekend market stall', PALETTE.mint],
-    ['Kitchen help', PALETTE.blush],
-  ];
-  slots.volunteer_packing = mkSlot(f4d, 'VOLUNTEER_PACKING_SLOT', 940, 420, 420, 560, 'nonprofit-packing.jpg');
-  roles.forEach(([rName, col], i) => {
-    const colIdx = i % 2;
-    const rowIdx = Math.floor(i / 2);
-    mkTicket(f4d, `Role ${rName}`, 80 + colIdx * 404, 420 + rowIdx * 240, 380, 220, col, rName, '2–3 hours · no experience needed', 28);
-  });
+    mkImgSlot(f, 'packing', 'Packing Photo Mobile (nonprofit-packing)', 0, 2500, 390, 280);
+    mkText(f, 'Run by neighbours, stocked by the street, open to anyone.', 20, 2808, {
+      size: 28,
+      weight: 'Extra Bold',
+      color: C.green,
+      lineHeight: 34,
+      w: 350
+    });
+    mkText(f, 'Everything is free, and you never need a referral, ID card, or explanation.', 20, 2924, {
+      size: 17,
+      color: C.ink,
+      lineHeight: 26,
+      w: 350
+    });
 
-  // Week-view roster (#0A0A0A chalkboard, #1F7A4C header row)
-  const roster = mkFrame(f4d, 'Shift Roster', 80, 1180, 1280, 480, PALETTE.ink);
-  mkFrame(roster, 'Roster Header Row', 0, 0, 1280, 64, PALETTE.green);
-  mkText(roster, 'Role                    Tue              Thu              Fri              Sat', 32, 20, 20, PALETTE.white, { font: DISPLAY_FONT });
-  roles.forEach(([rName], i) => {
-    const ry = 84 + i * 62;
-    mkText(roster, rName, 32, ry, 18, PALETTE.white, { font: BODY_BOLD });
-    mkText(roster, '✓✓ plenty        ✓ a few          ✓✓ plenty        full', 320, ry, 18, PALETTE.chalkPink);
-  });
-  mkFooter(f4d, 1740, false);
+    mkFooter(f, 3040, 390, true);
+  }
 
-  const f4p = mkFrame(page, 'F4 Volunteer — Phone', 7640, 0, 390, 1440, PALETTE.white);
-  mkHeader(f4p, true, '');
-  const f4pH = mkFrame(f4p, 'Header (Phone)', 0, 68, 390, 180, PALETTE.green);
-  mkText(f4pH, 'Volunteer', 20, 48, 48, PALETTE.white, { font: DISPLAY_FONT });
-  roles.slice(0, 3).forEach(([rName, col], i) => {
-    mkTicket(f4p, `Role ${rName}`, 20, 272 + i * 144, 350, 120, col, rName, '2–3 hours', 24);
-  });
-  mkFooter(f4p, 1020, true);
+  // F2: GET FOOD (DESKTOP 1440 x 1720)
+  {
+    const f = mkFrame('F2 Get food - Desktop', 1560, 0, 1440, 1720, C.white);
+    mkNav(f, 1440, false);
 
-  // ---------------- F5 GIVE — DESKTOP (1440) & PHONE (390) ----------------
-  const f5d = mkFrame(page, 'F5 Give — Desktop', 8160, 0, 1440, 1720, PALETTE.white);
-  mkHeader(f5d, false, 'Give');
-  const f5H = mkFrame(f5d, 'Header Band', 0, 88, 1440, 280, PALETTE.green);
-  mkText(f5H, 'Give to the pantry', 80, 84, 88, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -2 });
-  // 3 ticket tabs
-  mkTicket(f5d, 'Tab: Money', 80, 408, 280, 72, PALETTE.white, 'Money', '', 24);
-  mkTicket(f5d, 'Tab: Goods (Active)', 384, 408, 280, 72, PALETTE.pink, 'Goods', '', 24);
-  mkTicket(f5d, 'Tab: Food drive', 688, 408, 320, 72, PALETTE.white, 'Host a food drive', '', 24);
-  mkRect(f5d, '8px green rule', 80, 504, 1280, 8, PALETTE.green);
-  slots.give_welcome = mkSlot(f5d, 'GIVE_WELCOME_SLOT', 80, 520, 1280, 360, 'nonprofit-welcome.jpg');
-  mkText(f5d, 'Drop-off times: Tue & Thu 9:30am–1:00pm · Fri 1:30pm–5:00pm · Sat 8:30am–12:00pm', 80, 920, 20, PALETTE.ink, { font: BODY_BOLD });
-  // Money tab variant card
-  const mCard = mkFrame(f5d, 'Money Tab Variant', 80, 980, 1280, 300, PALETTE.blush);
-  mCard.strokes = solid(PALETTE.ink);
-  mkText(mCard, 'Give money (Once or Monthly — enter any amount)', 36, 36, 28, PALETTE.ink, { font: DISPLAY_FONT });
-  const amt = mkFrame(mCard, 'Free amount input', 36, 96, 360, 56, PALETTE.white);
-  amt.strokes = solid(PALETTE.green);
-  amt.strokeWeight = 2;
-  mkText(amt, 'Enter amount', 16, 16, 18, PALETTE.ink);
-  mkText(mCard, 'No suggested figures. Donations go directly to fresh produce and hall running costs.', 36, 176, 18, PALETTE.ink, { width: 900 });
-  mkFooter(f5d, 1360, false);
+    mkRect(f, 80, 80, 1280, 280, C.green, { name: 'Header Band' });
+    mkText(f, 'Plan your visit', 120, 136, { size: 88, weight: 'Extra Bold', color: C.white, letterSpacing: -2 });
+    mkText(f, 'No ID. No proof. No reason asked.', 120, 252, { size: 24, weight: 'Medium', color: C.white });
 
-  const f5p = mkFrame(page, 'F5 Give — Phone', 9680, 0, 390, 1200, PALETTE.white);
-  mkHeader(f5p, true, '');
-  const f5pH = mkFrame(f5p, 'Header (Phone)', 0, 68, 390, 180, PALETTE.green);
-  mkText(f5pH, 'Give', 20, 48, 48, PALETTE.white, { font: DISPLAY_FONT });
-  mkText(f5p, 'Goods · Money · Host a food drive', 20, 280, 20, PALETTE.green, { font: BODY_BOLD });
-  mkFooter(f5p, 780, true);
+    mkText(f, '1. Choose a session', 80, 412, { size: 24, weight: 'Bold', color: C.ink });
+    const chips = [
+      { d: 'Tue', t: '10am–1pm', sel: true },
+      { d: 'Wed', t: '5:30–7:30', sel: false },
+      { d: 'Thu', t: 'Quiet 10am', sel: false },
+      { d: 'Sat', t: 'Full', sel: false }
+    ];
+    chips.forEach((c, i) => {
+      const cx = 80 + i * 144;
+      mkRect(f, cx, 456, 120, 96, c.sel ? C.mint : C.white, {
+        stroke: c.sel ? C.ink : C.green,
+        strokeWeight: 2,
+        shadow: c.sel
+      });
+      mkText(f, c.d, cx + 16, 474, { size: 22, weight: 'Extra Bold', color: C.ink });
+      mkText(f, c.t, cx + 16, 508, { size: 15, color: C.ink });
+    });
 
-  // ---------------- F6 OPENING TIMES — DESKTOP (1440) & PHONE (390) ----------------
-  const f6d = mkFrame(page, 'F6 Opening times — Desktop', 10200, 0, 1440, 1500, PALETTE.white);
-  mkHeader(f6d, false, 'Opening times');
-  const f6H = mkFrame(f6d, 'Header Band', 0, 88, 1440, 280, PALETTE.green);
-  mkText(f6H, 'Opening times', 80, 84, 88, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -2 });
-  sessions.forEach(([day, time, status, kind], i) => {
-    const sx = 80 + i * 328;
-    const slab = mkFrame(f6d, `Slab ${day}`, sx, 408, 296, 180, kind === 'few' ? PALETTE.chalkPink : PALETTE.mint);
-    slab.strokes = solid(PALETTE.ink);
-    mkText(slab, day, 24, 24, 40, PALETTE.ink, { font: DISPLAY_FONT });
-    mkText(slab, time, 24, 80, 18, PALETTE.ink, { font: BODY_BOLD });
-    mkText(slab, status, 24, 118, 16, PALETTE.ink);
-  });
-  // Drawn plan of hall entrance (#1F7A4C lines on white, #FF4D6D arrow)
-  const plan = mkFrame(f6d, 'Hall Entrance Plan', 80, 640, 1280, 420, PALETTE.white);
-  plan.strokes = solid(PALETTE.green);
-  plan.strokeWeight = 3;
-  mkRect(plan, 'Hall walls', 80, 60, 720, 300, PALETTE.white, { stroke: PALETTE.green, strokeWeight: 4 });
-  mkRect(plan, 'Door opening', 796, 150, 12, 120, PALETTE.white);
-  mkRect(plan, 'Pink door arrow', 840, 198, 96, 24, PALETTE.pink);
-  mkText(plan, 'Open door →', 830, 160, 20, PALETTE.ink, { font: BODY_BOLD });
-  mkText(plan, 'Kettle & welcome table\nStep-free ramp from cross street\nAustralia', 120, 140, 22, PALETTE.green, { font: DISPLAY_FONT, lineHeight: 36 });
-  mkFooter(f6d, 1140, false);
+    mkText(f, '2. Household size & dietary needs', 80, 592, { size: 24, weight: 'Bold', color: C.ink });
+    mkRect(f, 80, 636, 200, 52, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, '−     2 people     +', 106, 650, { size: 18, weight: 'Bold', color: C.ink });
 
-  const f6p = mkFrame(page, 'F6 Opening times — Phone', 11720, 0, 390, 1200, PALETTE.white);
-  mkHeader(f6p, true, '');
-  const f6pH = mkFrame(f6p, 'Header (Phone)', 0, 68, 390, 180, PALETTE.green);
-  mkText(f6pH, 'Opening times', 20, 48, 44, PALETTE.white, { font: DISPLAY_FONT });
-  mkFooter(f6p, 780, true);
+    const diet = ['Vegetarian', 'Halal', 'Gluten-free', 'No nuts', 'Baby items', 'Pet food'];
+    diet.forEach((d, i) => {
+      const dx = 80 + (i % 3) * 184;
+      const dy = 712 + Math.floor(i / 3) * 56;
+      const sel = i === 0 || i === 3;
+      mkRect(f, dx, dy, 168, 44, sel ? C.mint : C.white, { stroke: C.green, strokeWeight: 2, radius: 6 });
+      mkText(f, d, dx + 18, dy + 11, { size: 16, weight: 'Semi Bold', color: C.ink });
+    });
 
-  // ---------------- POTENTIAL FRAME A (1440 x 2700) ----------------
-  const potA = mkFrame(page, 'Potential: through the open door', 0, 4000, 1440, 2700, PALETTE.green);
-  // State 1: Outside (0..900)
-  const s1 = mkFrame(potA, 'State 1: Outside', 0, 0, 1440, 900, PALETTE.green);
-  mkText(s1, 'Come as you are.', 80, 120, 160, PALETTE.white, { font: DISPLAY_FONT, lineHeight: 152, letterSpacing: -2, width: 960 });
-  mkText(s1, 'No ID. No proof. No reason asked.', 80, 460, 24, PALETTE.white);
-  mkTicket(s1, 'Get food', 80, 540, 320, 160, PALETTE.pink, 'Get food', 'Plan a visit');
-  mkTicket(s1, 'Help out', 424, 540, 320, 160, PALETTE.mint, 'Help out', 'Join a shift');
+    mkText(f, '3. Language & first name (optional)', 80, 848, { size: 24, weight: 'Bold', color: C.ink });
+    const langs = ['English', 'Mandarin', 'Arabic', 'Vietnamese'];
+    langs.forEach((l, i) => {
+      const lx = 80 + i * 140;
+      const sel = i === 0;
+      mkRect(f, lx, 892, 128, 44, sel ? C.mint : C.white, { stroke: C.green, strokeWeight: 2, radius: 6 });
+      mkText(f, l, lx + 18, 903, { size: 16, weight: 'Semi Bold', color: C.ink });
+    });
 
-  // State 2: Doorway (900..1800)
-  const s2 = mkFrame(potA, 'State 2: Doorway', 0, 900, 1440, 900, PALETTE.green);
-  slots.potential_door = mkSlot(s2, 'POTENTIAL_DOOR_SLOT', 440, 20, 560, 860, 'nonprofit-hero.jpg');
-  slots.potential_door.topLeftRadius = 280;
-  slots.potential_door.topRightRadius = 280;
-  mkRect(s2, 'Left door panel', 0, 0, 380, 900, PALETTE.green);
-  mkRect(s2, 'Right door panel', 1060, 0, 380, 900, PALETTE.green);
-  mkStitchLine(s2, 380, 0, 900, true);
-  mkStitchLine(s2, 1060, 0, 900, true);
+    mkRect(f, 80, 960, 560, 56, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Sam', 100, 976, { size: 18, weight: 'Medium', color: C.ink });
 
-  // State 3: Table (1800..2700)
-  const s3 = mkFrame(potA, 'State 3: Table', 0, 1800, 1440, 900, PALETTE.green);
-  slots.potential_table = mkSlot(s3, 'POTENTIAL_TABLE_SLOT', 80, 70, 1280, 760, 'nonprofit-welcome.jpg');
-  const pCard = mkFrame(s3, 'Visit Card Unfolded', 120, 440, 480, 340, PALETTE.blush);
-  pCard.strokes = solid(PALETTE.ink);
-  pCard.effects = hardShadow(6);
-  mkText(pCard, 'TUE-10-A7K', 36, 40, 40, PALETTE.ink, { font: DISPLAY_FONT });
-  mkText(pCard, 'You can also just turn up.', 36, 120, 20, PALETTE.ink);
+    mkRect(f, 840, 420, 480, 340, C.blush, {
+      name: 'Visit Card (Done)',
+      stroke: C.ink,
+      strokeWeight: 1,
+      shadow: true
+    });
+    mkEllipse(f, 830, 580, 20, 20, C.white, { stroke: C.ink, strokeWeight: 1 });
+    mkText(f, 'VISIT CARD · MARROW LANE', 876, 448, { size: 14, weight: 'Bold', color: C.ink, letterSpacing: 3 });
+    mkText(f, 'TUE-10-A7K', 876, 484, { size: 40, weight: 'Extra Bold', color: C.ink, letterSpacing: -2 });
+    mkRect(f, 876, 540, 408, 4, C.green);
+    mkText(f, 'Tuesday 10:00 – 13:00  ·  2 people\nVegetarian, No nuts  ·  English  ·  Sam', 876, 564, {
+      size: 18,
+      weight: 'Medium',
+      color: C.ink,
+      lineHeight: 28,
+      w: 408
+    });
+    mkText(f, 'You can also just turn up.', 876, 710, { size: 18, weight: 'Bold', color: C.green });
 
-  // ---------------- POTENTIAL FRAME B (1440 x 1100) ----------------
-  const potB = mkFrame(page, 'Potential: volunteer roster', 1560, 4000, 1440, 1100, PALETTE.white);
-  const pbH = mkFrame(potB, 'Green Header', 0, 0, 1440, 240, PALETTE.green);
-  mkText(pbH, 'Shifts this week', 80, 68, 88, PALETTE.white, { font: DISPLAY_FONT, letterSpacing: -2 });
-  const board = mkFrame(potB, 'Chalkboard Roster', 80, 280, 820, 620, PALETTE.ink);
-  mkText(board, 'Sorting · Welcome · Driving · Packing · Market · Kitchen', 32, 32, 24, PALETTE.white, { font: SEMI_FONT, width: 756 });
-  mkTicket(board, 'Selected shift', 32, 112, 220, 88, PALETTE.pink, 'Thu · Packing', 'A few left', 20);
-  const gapCell = mkFrame(board, 'Gap cell', 280, 112, 220, 88, PALETTE.ink);
-  gapCell.strokes = solid(PALETTE.chalkPink);
-  gapCell.strokeWeight = 2;
-  gapCell.dashPattern = [8, 6];
-  mkText(gapCell, 'Fri · Driving', 20, 28, 18, PALETTE.white, { font: BODY_BOLD });
+    mkRect(f, 840, 788, 228, 56, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Save to phone', 886, 804, { size: 18, weight: 'Bold', color: C.ink });
+    mkRect(f, 1092, 788, 228, 56, C.mint, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Print card', 1160, 804, { size: 18, weight: 'Bold', color: C.ink });
 
-  slots.potential_packing = mkSlot(potB, 'POTENTIAL_PACKING_SLOT', 1100, 320, 300, 400, 'nonprofit-packing.jpg');
-  const suCard = mkFrame(potB, 'Sign-up Card', 940, 280, 420, 480, PALETTE.blush);
-  suCard.strokes = solid(PALETTE.ink);
-  suCard.effects = hardShadow(6);
-  mkText(suCard, 'Sign up in a minute', 28, 28, 28, PALETTE.ink, { font: DISPLAY_FONT });
-  mkText(suCard, 'First name · Contact · This week / Weekly for a month\nI have a group', 28, 88, 18, PALETTE.ink, { lineHeight: 30, width: 364 });
+    mkRect(f, 840, 888, 228, 132, C.blush, { stroke: C.pink, strokeWeight: 2, dash: [8, 6] });
+    mkText(f, 'State 1: Empty\nYour card builds here as you choose.', 860, 912, { size: 15, color: C.ink, lineHeight: 22, w: 188 });
 
-  // ---------------- INTERACTIVE STATES STRIP ----------------
-  const states = mkFrame(page, 'Interactive States Strip', 3120, 4000, 1440, 420, PALETTE.white);
-  mkText(states, 'Interactive states (Light & Dark)', 80, 32, 32, PALETTE.green, { font: DISPLAY_FONT });
-  mkTicket(states, 'Button Default', 80, 100, 240, 72, PALETTE.pink, 'Get food', '', 24);
-  const hov = mkTicket(states, 'Button Hover', 344, 100, 240, 72, PALETTE.mint, 'Help out', '', 24);
-  hov.strokes = solid(PALETTE.ink);
-  hov.strokeWeight = 2;
-  const foc = mkFrame(states, 'Focus State', 608, 100, 240, 72, PALETTE.white);
-  foc.strokes = solid(PALETTE.green);
-  foc.strokeWeight = 3;
-  mkText(foc, 'Focus ring 3px', 28, 24, 18, PALETTE.ink, { font: BODY_BOLD });
-  const darkPanel = mkFrame(states, 'Dark Mode Sample', 880, 100, 480, 240, PALETTE.ink);
-  mkFrame(darkPanel, 'Dark Green Field', 24, 24, 432, 120, PALETTE.green);
-  mkText(darkPanel, 'Dark ground #0A0A0A + Green #1F7A4C + White text', 36, 68, 18, PALETTE.white, { font: BODY_BOLD, width: 400 });
+    mkRect(f, 1092, 888, 228, 132, C.blush, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'State 2: Filling\nChalk lines draw in as you tap.', 1112, 912, { size: 15, color: C.ink, lineHeight: 22, w: 188 });
+
+    mkFooter(f, 1360, 1440, false);
+  }
+
+  // F2: GET FOOD (PHONE 390 x 1560)
+  {
+    const f = mkFrame('F2 Get food - Phone', 1560, 3680, 390, 1560, C.white);
+    mkNav(f, 390, true);
+    mkRect(f, 0, 64, 390, 200, C.green);
+    mkText(f, 'Plan your visit', 20, 96, { size: 44, weight: 'Extra Bold', color: C.white, letterSpacing: -2 });
+    mkText(f, 'No ID. No proof. No reason asked.', 20, 160, { size: 18, color: C.white, w: 350 });
+
+    mkText(f, '1. Choose a session', 20, 296, { size: 20, weight: 'Bold', color: C.ink });
+    mkRect(f, 20, 336, 168, 84, C.mint, { stroke: C.ink, strokeWeight: 2, shadow: true });
+    mkText(f, 'Tue · 10am–1pm', 34, 364, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 202, 336, 168, 84, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Wed · 5:30–7:30', 216, 364, { size: 16, weight: 'Bold', color: C.ink });
+
+    mkText(f, '2. Household & dietary', 20, 452, { size: 20, weight: 'Bold', color: C.ink });
+    mkRect(f, 20, 492, 350, 48, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, '−     2 people     +', 96, 504, { size: 18, weight: 'Bold', color: C.ink });
+
+    mkRect(f, 20, 560, 168, 44, C.mint, { stroke: C.green, strokeWeight: 2, radius: 6 });
+    mkText(f, 'Vegetarian', 48, 572, { size: 16, weight: 'Semi Bold', color: C.ink });
+    mkRect(f, 202, 560, 168, 44, C.white, { stroke: C.green, strokeWeight: 2, radius: 6 });
+    mkText(f, 'Halal', 266, 572, { size: 16, weight: 'Semi Bold', color: C.ink });
+
+    mkRect(f, 20, 648, 350, 260, C.blush, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'TUE-10-A7K', 40, 676, { size: 32, weight: 'Extra Bold', color: C.ink });
+    mkRect(f, 40, 724, 310, 4, C.green);
+    mkText(f, 'Tuesday 10:00 · 2 people\nVegetarian · English\nYou can also just turn up.', 40, 744, {
+      size: 16,
+      color: C.ink,
+      lineHeight: 26,
+      w: 310
+    });
+
+    mkRect(f, 0, 948, 390, 72, C.green, { name: 'Sticky Summary Bar' });
+    mkText(f, 'Card ready: TUE-10-A7K', 20, 972, { size: 18, weight: 'Bold', color: C.white });
+    mkRect(f, 268, 962, 102, 44, C.hot, { stroke: C.ink, strokeWeight: 1 });
+    mkText(f, 'Open', 296, 974, { size: 16, weight: 'Bold', color: C.ink });
+
+    mkFooter(f, 1140, 390, true);
+  }
+
+  // F3: WHAT TO EXPECT (DESKTOP 1440 x 2960)
+  {
+    const f = mkFrame('F3 What to expect - Desktop', 3120, 0, 1440, 2960, C.white);
+    mkNav(f, 1440, false);
+
+    mkRect(f, 80, 80, 1280, 480, C.green, { name: 'Header Band' });
+    mkImgSlot(f, 'welcome', 'Welcome Header Photo (nonprofit-welcome)', 600, 132, 760, 428);
+    mkRect(f, 80, 80, 580, 480, C.green, { name: 'Green Overlap Cut' });
+    mkText(f, 'What to\nexpect', 120, 168, { size: 88, weight: 'Extra Bold', color: C.white, lineHeight: 88, letterSpacing: -2 });
+    mkText(f, 'Every step from the street to the bench.', 120, 384, { size: 22, color: C.white, w: 460 });
+
+    const walk = [
+      ['1', 'Where to park', 'Free street parking right outside the hall, with two level bays by the ramp.'],
+      ['2', 'The door', 'The main timber door stands open during every session. Walk straight in.'],
+      ['3', 'The greeting', 'A volunteer says hello and points to the kettle. Nobody asks for ID or a story.'],
+      ['4', 'How choosing works', 'Take a basket and pick the tins, bread, and fresh produce your household uses.'],
+      ['5', 'What to bring', 'Nothing is required. Bring reusable bags if you have them, or use our paper ones.'],
+      ['6', 'How long it takes', 'Most visits take ten to fifteen minutes, or stay longer for a cuppa.']
+    ];
+    walk.forEach((w, i) => {
+      const ry = 600 + i * 276;
+      const even = i % 2 === 0;
+      mkRect(f, even ? 80 : 760, ry, 600, 240, C.green, { name: `Step Slab ${w[0]}` });
+      mkText(f, w[0], even ? 120 : 800, ry + 32, { size: 140, weight: 'Extra Bold', color: C.blush });
+      mkText(f, w[1], even ? 740 : 80, ry + 48, { size: 32, weight: 'Bold', color: C.ink });
+      mkText(f, w[2], even ? 740 : 80, ry + 96, { size: 18, color: C.ink, lineHeight: 28, w: 580 });
+    });
+
+    mkRect(f, 80, 2292, 620, 220, C.blush, { stroke: C.ink, strokeWeight: 1 });
+    mkText(f, 'Access notes', 112, 2324, { size: 28, weight: 'Bold', color: C.ink });
+    mkText(f, 'Step-free ramp at the front door, wide aisles between shelves, and an accessible toilet inside the hall.', 112, 2372, {
+      size: 18, color: C.ink, lineHeight: 28, w: 556
+    });
+
+    mkRect(f, 740, 2292, 620, 220, C.mint, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Thursday Quiet Time (10:00 – 12:00)', 772, 2324, { size: 28, weight: 'Bold', color: C.ink });
+    mkText(f, 'Dimmer lighting, no music, and extra seating if you prefer a calmer room.', 772, 2372, {
+      size: 18, color: C.ink, lineHeight: 28, w: 556
+    });
+
+    mkFooter(f, 2600, 1440, false);
+  }
+
+  // F3: WHAT TO EXPECT (PHONE 390 x 1920)
+  {
+    const f = mkFrame('F3 What to expect - Phone', 3120, 3680, 390, 1920, C.white);
+    mkNav(f, 390, true);
+    mkRect(f, 0, 64, 390, 200, C.green);
+    mkText(f, 'What to expect', 20, 96, { size: 44, weight: 'Extra Bold', color: C.white });
+    mkImgSlot(f, 'welcome', 'Welcome Photo Mobile (nonprofit-welcome)', 0, 264, 390, 220);
+
+    const mwalk = [
+      ['1', 'Where to park', 'Free street parking and two level bays by the ramp.'],
+      ['2', 'The door', 'Main door stands open during every session.'],
+      ['3', 'The greeting', 'A volunteer says hello. No ID or story asked.'],
+      ['4', 'How choosing works', 'Pick the tins and produce your household uses.'],
+      ['5', 'What to bring', 'Nothing required; paper bags are ready.'],
+      ['6', 'How long', 'Around 10 to 15 minutes, or stay for tea.']
+    ];
+    mwalk.forEach((w, i) => {
+      const sy = 516 + i * 116;
+      mkRect(f, 20, sy, 64, 64, C.green);
+      mkText(f, w[0], 42, sy + 12, { size: 32, weight: 'Extra Bold', color: C.blush });
+      mkText(f, w[1], 100, sy, { size: 20, weight: 'Bold', color: C.ink });
+      mkText(f, w[2], 100, sy + 28, { size: 16, color: C.ink, lineHeight: 22, w: 270 });
+    });
+
+    mkRect(f, 20, 1240, 350, 180, C.mint, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Thursday Quiet Time', 40, 1264, { size: 22, weight: 'Bold', color: C.ink });
+    mkText(f, '10:00–12:00 with dimmer lighting, no music, and extra seating.', 40, 1304, { size: 17, color: C.ink, lineHeight: 24, w: 310 });
+
+    mkFooter(f, 1500, 390, true);
+  }
+
+  // F4: VOLUNTEER (DESKTOP 1440 x 2160)
+  {
+    const f = mkFrame('F4 Volunteer - Desktop', 4680, 0, 1440, 2160, C.white);
+    mkNav(f, 1440, false);
+
+    mkRect(f, 80, 80, 1280, 280, C.green);
+    mkText(f, 'Help out at the pantry', 120, 136, { size: 72, weight: 'Extra Bold', color: C.white, letterSpacing: -2 });
+    mkText(f, 'Six practical roles. Pick a shift in a minute.', 120, 240, { size: 24, color: C.white });
+
+    const roles = [
+      ['Sorting & stocking', 'Unpack crates and rotate tins on the shelves.', C.hot],
+      ['Front desk & welcome', 'Put the kettle on and greet visitors at the door.', C.mint],
+      ['Driving & pick-ups', 'Collect produce crates from local suppliers.', C.blush],
+      ['Packing', 'Weigh produce and pack paper bags for sessions.', C.hot],
+      ['Weekend market stall', 'Run the Saturday morning stall outside the hall.', C.mint],
+      ['Kitchen help', 'Prep tea, coffee, and simple toasties.', C.blush]
+    ];
+    roles.forEach((r, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const rx = 80 + col * 404;
+      const ry = 416 + row * 244;
+      mkRect(f, rx, ry, 380, 220, r[2], { stroke: C.ink, strokeWeight: 1, shadow: true });
+      mkText(f, r[0], rx + 24, ry + 28, { size: 26, weight: 'Extra Bold', color: C.ink, w: 332 });
+      mkText(f, r[1], rx + 24, ry + 84, { size: 18, color: C.ink, lineHeight: 26, w: 332 });
+    });
+
+    mkImgSlot(f, 'packing', 'Volunteer Packing Photo (nonprofit-packing)', 940, 460, 420, 560);
+
+    mkRect(f, 80, 1180, 1280, 320, C.ink);
+    mkRect(f, 80, 1180, 1280, 56, C.green);
+    mkText(f, 'THIS WEEK\'S SHIFT ROSTER (CHALK TICKS = SPOTS OPEN)', 108, 1198, {
+      size: 16, weight: 'Bold', color: C.white, letterSpacing: 2
+    });
+    const days = ['Tuesday', 'Wednesday', 'Thursday', 'Saturday'];
+    days.forEach((d, i) => {
+      const dx = 108 + i * 310;
+      mkText(f, d, dx, 1264, { size: 22, weight: 'Bold', color: C.white });
+      mkText(f, 'Sorting   ✓ ✓\nFront desk   ✓\nPacking   ✓ ✓ ✓', dx, 1308, {
+        size: 18, color: C.mint, lineHeight: 36
+      });
+    });
+
+    mkRect(f, 80, 1540, 1280, 210, C.blush, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Put your name down', 112, 1568, { size: 28, weight: 'Bold', color: C.ink });
+    mkRect(f, 112, 1624, 340, 52, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'First name', 128, 1639, { size: 17, color: C.ink });
+    mkRect(f, 476, 1624, 340, 52, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Email or contact', 492, 1639, { size: 17, color: C.ink });
+    mkRect(f, 840, 1624, 220, 52, C.mint, { stroke: C.ink, strokeWeight: 1 });
+    mkText(f, 'This week', 898, 1639, { size: 17, weight: 'Bold', color: C.ink });
+    mkRect(f, 1084, 1624, 240, 52, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Book shift', 1152, 1639, { size: 18, weight: 'Bold', color: C.ink });
+
+    mkFooter(f, 1800, 1440, false);
+  }
+
+  // F4: VOLUNTEER (PHONE 390 x 1760)
+  {
+    const f = mkFrame('F4 Volunteer - Phone', 4680, 3680, 390, 1760, C.white);
+    mkNav(f, 390, true);
+    mkRect(f, 0, 64, 390, 180, C.green);
+    mkText(f, 'Help out', 20, 96, { size: 44, weight: 'Extra Bold', color: C.white });
+    mkText(f, 'Six practical roles at the hall.', 20, 156, { size: 18, color: C.white });
+
+    const mroles = [
+      ['Sorting & stocking', C.hot],
+      ['Front desk & welcome', C.mint],
+      ['Driving & pick-ups', C.blush],
+      ['Packing', C.hot]
+    ];
+    mroles.forEach((r, i) => {
+      const ry = 276 + i * 108;
+      mkRect(f, 20, ry, 350, 88, r[1], { stroke: C.ink, strokeWeight: 1, shadow: true });
+      mkText(f, r[0], 40, ry + 28, { size: 22, weight: 'Bold', color: C.ink });
+    });
+
+    mkRect(f, 20, 736, 350, 220, C.ink);
+    mkRect(f, 20, 736, 350, 48, C.green);
+    mkText(f, 'TUESDAY ROSTER', 36, 750, { size: 16, weight: 'Bold', color: C.white });
+    mkText(f, 'Sorting   ✓ ✓\nFront desk   ✓\nPacking   ✓ ✓ ✓', 36, 808, { size: 18, color: C.mint, lineHeight: 36 });
+
+    mkRect(f, 20, 988, 350, 260, C.blush, { stroke: C.ink, strokeWeight: 1 });
+    mkText(f, 'Put your name down', 36, 1012, { size: 22, weight: 'Bold', color: C.ink });
+    mkRect(f, 36, 1060, 318, 48, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'First name', 52, 1074, { size: 16, color: C.ink });
+    mkRect(f, 36, 1128, 318, 48, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Book shift', 148, 1142, { size: 17, weight: 'Bold', color: C.ink });
+
+    mkFooter(f, 1340, 390, true);
+  }
+
+  // F5: GIVE (DESKTOP 1440 x 1880)
+  {
+    const f = mkFrame('F5 Give - Desktop', 6240, 0, 1440, 1880, C.white);
+    mkNav(f, 1440, false);
+
+    mkRect(f, 80, 80, 1280, 280, C.green);
+    mkText(f, 'Give goods or funds', 120, 136, { size: 72, weight: 'Extra Bold', color: C.white, letterSpacing: -2 });
+    mkText(f, 'Every tin and every dollar goes straight to the shelves.', 120, 240, { size: 24, color: C.white });
+
+    mkRect(f, 80, 400, 240, 64, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Money', 166, 420, { size: 20, weight: 'Bold', color: C.ink });
+    mkRect(f, 344, 400, 240, 64, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Goods (Active)', 390, 420, { size: 20, weight: 'Bold', color: C.ink });
+    mkRect(f, 608, 400, 280, 64, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Host a food drive', 658, 420, { size: 20, weight: 'Bold', color: C.ink });
+
+    mkRect(f, 80, 496, 1280, 8, C.green);
+    mkImgSlot(f, 'welcome', 'Give Goods Letterbox (nonprofit-welcome)', 80, 504, 1280, 360);
+
+    mkText(f, 'What we need at drop-off', 80, 904, { size: 32, weight: 'Bold', color: C.ink });
+    const gneeds = [
+      ['Tinned tomatoes, soup & beans', 'Low', C.hot, 0.25],
+      ['Long-life milk & oats', 'Getting there', C.mint, 0.58],
+      ['Pasta, rice & flour', 'Full', C.green, 0.90]
+    ];
+    gneeds.forEach((n, i) => {
+      const ny = 960 + i * 76;
+      mkRect(f, 80, ny, 1280, 60, C.blush, { stroke: C.ink, strokeWeight: 1 });
+      mkRect(f, 80, ny, Math.round(1280 * n[3]), 60, n[2]);
+      const tc = n[2] === C.green ? C.white : C.ink;
+      mkText(f, `${n[0]} — ${n[1]}`, 108, ny + 18, { size: 18, weight: 'Bold', color: tc });
+    });
+
+    mkRect(f, 80, 1220, 1280, 240, C.blush, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Money tab: choose your own amount', 112, 1248, { size: 26, weight: 'Bold', color: C.ink });
+    mkRect(f, 112, 1304, 140, 48, C.mint, { stroke: C.ink, strokeWeight: 1 });
+    mkText(f, 'Once', 156, 1317, { size: 17, weight: 'Bold', color: C.ink });
+    mkRect(f, 268, 1304, 140, 48, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Monthly', 300, 1317, { size: 17, weight: 'Bold', color: C.ink });
+    mkRect(f, 440, 1304, 340, 48, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Enter any amount', 460, 1317, { size: 17, color: C.ink });
+    mkRect(f, 804, 1304, 240, 48, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Continue', 882, 1317, { size: 18, weight: 'Bold', color: C.ink });
+
+    mkFooter(f, 1520, 1440, false);
+  }
+
+  // F5: GIVE (PHONE 390 x 1560)
+  {
+    const f = mkFrame('F5 Give - Phone', 6240, 3680, 390, 1560, C.white);
+    mkNav(f, 390, true);
+    mkRect(f, 0, 64, 390, 180, C.green);
+    mkText(f, 'Give goods or funds', 20, 96, { size: 36, weight: 'Extra Bold', color: C.white });
+
+    mkRect(f, 20, 272, 110, 44, C.hot, { stroke: C.ink, strokeWeight: 1 });
+    mkText(f, 'Goods', 46, 284, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 140, 272, 110, 44, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Money', 166, 284, { size: 16, weight: 'Bold', color: C.ink });
+
+    mkImgSlot(f, 'welcome', 'Give Photo Mobile (nonprofit-welcome)', 0, 340, 390, 200);
+    mkText(f, 'Drop-off needs', 20, 572, { size: 24, weight: 'Bold', color: C.ink });
+    mkRect(f, 20, 616, 350, 64, C.blush, { stroke: C.ink, strokeWeight: 1 });
+    mkRect(f, 20, 616, 96, 64, C.hot);
+    mkText(f, 'Tinned tomatoes — Low', 36, 636, { size: 17, weight: 'Bold', color: C.ink });
+
+    mkRect(f, 20, 720, 350, 220, C.blush, { stroke: C.ink, strokeWeight: 1 });
+    mkText(f, 'Give funds (any amount)', 36, 744, { size: 20, weight: 'Bold', color: C.ink });
+    mkRect(f, 36, 792, 318, 48, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Enter any amount', 52, 806, { size: 16, color: C.ink });
+    mkRect(f, 36, 860, 318, 48, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Continue', 152, 874, { size: 17, weight: 'Bold', color: C.ink });
+
+    mkFooter(f, 1140, 390, true);
+  }
+
+  // F6: OPENING TIMES (DESKTOP 1440 x 1760)
+  {
+    const f = mkFrame('F6 Opening times - Desktop', 7800, 0, 1440, 1760, C.white);
+    mkNav(f, 1440, false);
+
+    mkRect(f, 80, 80, 1280, 280, C.green);
+    mkText(f, 'When and where', 120, 136, { size: 88, weight: 'Extra Bold', color: C.white, letterSpacing: -2 });
+    mkText(f, 'Corner of Marrow Lane and Station Road, Australia.', 120, 252, { size: 24, color: C.white });
+
+    const oslabs = [
+      ['Tuesday', '10:00 – 13:00', 'Open pantry', C.blush],
+      ['Wednesday', '17:30 – 19:30', 'Evening pantry', C.blush],
+      ['Thursday', '10:00 – 12:00', 'Quiet time session', C.mint],
+      ['Saturday', '09:00 – 12:30', 'Weekend pantry', C.blush]
+    ];
+    oslabs.forEach((s, i) => {
+      const sx = 80 + i * 328;
+      mkRect(f, sx, 408, 296, 180, s[3], { stroke: C.ink, strokeWeight: 1, shadow: true });
+      mkText(f, s[0], sx + 24, 432, { size: 28, weight: 'Extra Bold', color: C.ink });
+      mkText(f, s[1], sx + 24, 476, { size: 20, weight: 'Bold', color: C.ink });
+      mkText(f, s[2], sx + 24, 524, { size: 16, color: C.ink });
+    });
+
+    mkText(f, 'Hall entrance plan', 80, 640, { size: 32, weight: 'Bold', color: C.ink });
+    mkRect(f, 80, 696, 720, 420, C.white, { stroke: C.green, strokeWeight: 4 });
+    mkRect(f, 120, 740, 220, 80, C.blush, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Welcome table & kettle', 140, 768, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 440, 740, 300, 140, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Pantry shelves & produce crates', 476, 796, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 120, 980, 200, 80, C.mint, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Step-free ramp', 152, 1008, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 200, 1096, 80, 20, C.hot);
+    mkText(f, '↑ OPEN DOOR', 184, 1064, { size: 16, weight: 'Bold', color: C.hot });
+
+    mkText(f, 'Getting here', 860, 696, { size: 28, weight: 'Bold', color: C.ink });
+    mkText(f, 'Five minutes on foot from Station Road bus stop. Level footpath from street parking to the front ramp.', 860, 744, {
+      size: 18, color: C.ink, lineHeight: 28, w: 460
+    });
+    mkRect(f, 860, 872, 200, 56, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Ring ahead', 908, 888, { size: 18, weight: 'Bold', color: C.ink });
+    mkRect(f, 1084, 872, 200, 56, C.mint, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Email hall', 1138, 888, { size: 18, weight: 'Bold', color: C.ink });
+
+    mkFooter(f, 1400, 1440, false);
+  }
+
+  // F6: OPENING TIMES (PHONE 390 x 1560)
+  {
+    const f = mkFrame('F6 Opening times - Phone', 7800, 3680, 390, 1560, C.white);
+    mkNav(f, 390, true);
+    mkRect(f, 0, 64, 390, 180, C.green);
+    mkText(f, 'When & where', 20, 96, { size: 44, weight: 'Extra Bold', color: C.white });
+    mkText(f, 'Marrow Lane & Station Rd, Australia.', 20, 156, { size: 18, color: C.white });
+
+    mkRect(f, 20, 276, 350, 96, C.mint, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Thursday · 10:00–12:00 (Quiet)', 36, 308, { size: 20, weight: 'Bold', color: C.ink });
+
+    mkText(f, 'Hall entrance plan', 20, 412, { size: 24, weight: 'Bold', color: C.ink });
+    mkRect(f, 20, 456, 350, 260, C.white, { stroke: C.green, strokeWeight: 3 });
+    mkRect(f, 40, 480, 140, 60, C.blush, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Kettle table', 56, 500, { size: 15, weight: 'Bold', color: C.ink });
+    mkRect(f, 40, 620, 160, 56, C.mint, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Step-free ramp', 56, 638, { size: 15, weight: 'Bold', color: C.ink });
+    mkRect(f, 150, 704, 80, 14, C.hot);
+
+    mkRect(f, 20, 760, 168, 52, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Ring ahead', 56, 776, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 202, 760, 168, 52, C.mint, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Email hall', 246, 776, { size: 16, weight: 'Bold', color: C.ink });
+
+    mkFooter(f, 1140, 390, true);
+  }
+
+  // INTERACTIVE STATES STRIP (1440 x 360)
+  {
+    const f = mkFrame('Interactive States Strip', 0, 5400, 1440, 360, C.white);
+    mkRect(f, 0, 0, 1440, 64, C.green);
+    mkText(f, 'INTERACTIVE STATES — WATERMELON (LIGHT & FOCUS)', 80, 22, { size: 16, weight: 'Bold', color: C.white, letterSpacing: 3 });
+
+    mkText(f, 'Button (Default / Hover / Focus)', 80, 96, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 80, 132, 160, 52, C.hot, { stroke: C.ink, strokeWeight: 1, shadow: true });
+    mkText(f, 'Default', 128, 148, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 260, 132, 160, 52, C.pink, { stroke: C.ink, strokeWeight: 2, shadow: true });
+    mkText(f, 'Hover', 316, 148, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 440, 132, 160, 52, C.hot, { stroke: C.green, strokeWeight: 3, shadow: true });
+    mkText(f, 'Focus', 496, 148, { size: 16, weight: 'Bold', color: C.ink });
+
+    mkText(f, 'Chip (Default / Selected / Focus)', 680, 96, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 680, 132, 120, 44, C.white, { stroke: C.green, strokeWeight: 2, radius: 6 });
+    mkText(f, 'Halal', 720, 144, { size: 16, weight: 'Semi Bold', color: C.ink });
+    mkRect(f, 820, 132, 140, 44, C.mint, { stroke: C.ink, strokeWeight: 2, radius: 6 });
+    mkText(f, 'Selected ✓', 844, 144, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 980, 132, 120, 44, C.blush, { stroke: C.green, strokeWeight: 3, radius: 6 });
+    mkText(f, 'Focus', 1018, 144, { size: 16, weight: 'Bold', color: C.ink });
+
+    mkRect(f, 80, 224, 340, 52, C.white, { stroke: C.green, strokeWeight: 2 });
+    mkText(f, 'Input: First name', 98, 240, { size: 16, color: C.ink });
+    mkRect(f, 460, 224, 340, 52, C.blush, { stroke: C.hot, strokeWeight: 3 });
+    mkText(f, 'Input Focus (3px #FF4D6D)', 478, 240, { size: 16, weight: 'Bold', color: C.ink });
+    mkRect(f, 840, 224, 520, 52, C.ink);
+    mkText(f, 'Dark Mode Ground (#0A0A0A) + #6FD08C chip', 864, 240, { size: 16, weight: 'Bold', color: C.white });
+  }
 
   return {
     pageId: page.id,
-    frames: {
-      f1_desktop: f1d.id,
-      f1_phone: f1p.id,
-      f2_desktop: f2d.id,
-      f2_phone: f2p.id,
-      f3_desktop: f3d.id,
-      f3_phone: f3p.id,
-      f4_desktop: f4d.id,
-      f4_phone: f4p.id,
-      f5_desktop: f5d.id,
-      f5_phone: f5p.id,
-      f6_desktop: f6d.id,
-      f6_phone: f6p.id,
-      potential_a: potA.id,
-      potential_b: potB.id,
-      states_strip: states.id,
-    },
-    slots: Object.fromEntries(Object.entries(slots).map(([k, v]) => [k, v.id])),
+    frameIds,
+    imageSlots
   };
 }
 
-return await main();
+return await run();
