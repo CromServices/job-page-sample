@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en" data-library-palette="watermelon" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marrow Lane Community Pantry</title>
+  <style>
+    /* Crom wireframe motion + texture module */
+    :root {
+      --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
+      --crom-btn-pad: 14px 28px;
+      --crom-btn-radius: 6px;
+      --crom-btn-radius-outer: calc(var(--crom-btn-radius) + 4px);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.11;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    body[data-surface="light"]::before {
+      opacity: 0.07;
+      mix-blend-mode: multiply;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9997;
+      opacity: 0.04;
+      background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+    }
+
+    .btn,
+    button.btn,
+    a.btn,
+    a.cta,
+    .cta.primary,
+    .cta.secondary {
+      display: inline-block;
+      padding: var(--crom-btn-pad);
+      border-radius: var(--crom-btn-radius);
+      text-decoration: none;
+      font-weight: 650;
+      border: none;
+      cursor: pointer;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.12) inset,
+        0 2px 4px rgba(0, 0, 0, 0.18),
+        0 8px 20px rgba(0, 0, 0, 0.12);
+      transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out), opacity 150ms var(--crom-ease-out);
+    }
+
+    .btn:hover,
+    a.cta:hover,
+    .cta.primary:hover,
+    .cta.secondary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.14) inset,
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        0 12px 28px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn:active,
+    a.cta:active,
+    .cta.primary:active,
+    .cta.secondary:active {
+      transform: scale(0.96);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.08) inset,
+        0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+
+    .crom-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .crom-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 500ms var(--crom-ease-out), transform 500ms var(--crom-ease-out);
+    }
+
+    .hero-depth {
+      perspective: 900px;
+      transform-style: preserve-3d;
+    }
+
+    .hero-depth .hero-media-layer {
+      transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-depth .hero-media-back {
+      position: absolute;
+      inset: 8% 6% auto 6%;
+      height: 70%;
+      transform: rotateY(-2deg) translateZ(-12px);
+      opacity: 0.45;
+      filter: blur(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      a.cta,
+      .cta.primary,
+      .cta.secondary,
+      .crom-reveal,
+      .crom-reveal.is-visible,
+      .hero-depth .hero-media-layer,
+      .hero-depth .hero-media-back {
+        transition: none !important;
+        transform: none !important;
+      }
+
+      .btn:hover,
+      .btn:active,
+      a.cta:hover,
+      a.cta:active {
+        transform: none !important;
+      }
+    }
+  </style>
+  <style>
+    :root {
+      --blush: #FFE3E3;
+      --pink: #FF8FA3;
+      --hot: #FF4D6D;
+      --mint: #6FD08C;
+      --green: #1F7A4C;
+      --white: #FFFFFF;
+      --ink: #0A0A0A;
+
+      --bg: var(--white);
+      --fg: var(--ink);
+      --card-bg: var(--white);
+      --panel-bg: var(--blush);
+      --input-bg: var(--white);
+      --focus-on-light: var(--green);
+      --focus-on-green: var(--hot);
+    }
+
+    [data-theme="dark"] {
+      --bg: var(--ink);
+      --fg: var(--white);
+      --card-bg: var(--ink);
+      --panel-bg: var(--blush);
+      --input-bg: var(--white);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 18px;
+      line-height: 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    button, input { font-family: inherit; font-size: 16px; }
+    h3 { font-size: 24px; line-height: 30px; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus-on-light);
+      outline-offset: 2px;
+    }
+    .on-green :focus-visible,
+    .site-nav :focus-visible,
+    .site-footer :focus-visible {
+      outline: 3px solid var(--focus-on-green);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .site-nav {
+      background: var(--green);
+      color: var(--white);
+      border-bottom: 1px solid var(--ink);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      background: transparent;
+      border: none;
+      padding: 6px 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: var(--green);
+      color: var(--white);
+      border: 2px solid transparent;
+      padding: 8px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .nav-btn:hover {
+      background: var(--blush);
+      color: var(--ink);
+    }
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+    .nav-btn[aria-current="page"] {
+      background: var(--mint);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--blush);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      background: var(--mint);
+    }
+    .theme-toggle:active {
+      transform: scale(0.96);
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero */
+    .hero-wrap {
+      padding: 0;
+    }
+    .hero-box {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--green);
+      color: var(--white);
+      position: relative;
+      display: grid;
+      grid-template-columns: 600px 1fr;
+      min-height: 760px;
+      overflow: hidden;
+    }
+    .hero-copy {
+      padding: 72px 40px 72px 80px;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-h1 {
+      font-size: 112px;
+      line-height: 104px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 24px 0;
+      color: var(--white);
+    }
+    .hero-sub {
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 500;
+      margin: 0 0 48px 0;
+      max-width: 500px;
+      color: var(--white);
+    }
+    .ticket-row {
+      display: flex;
+      gap: 24px;
+      width: 664px;
+      position: relative;
+      z-index: 4;
+    }
+    .ticket {
+      flex: 1;
+      min-height: 160px;
+      padding: 28px;
+      border: 1px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: transform 150ms ease, background 150ms ease;
+    }
+    .ticket::before {
+      content: "";
+      position: absolute;
+      left: -11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 1px solid var(--ink);
+    }
+    .ticket:hover {
+      transform: translate(-2px, -2px);
+    }
+    .ticket-hot { background: var(--hot); }
+    .ticket-hot:hover { background: var(--pink); }
+    .ticket-mint { background: var(--mint); }
+    .ticket-title {
+      display: block;
+      font-size: 40px;
+      line-height: 44px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .ticket-sub {
+      display: block;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 500;
+    }
+    .hero-media {
+      position: relative;
+      z-index: 2;
+      height: 760px;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% 50%;
+    }
+
+    /* Chalkboard Sessions Strip */
+    .chalk-band {
+      background: var(--ink);
+      color: var(--white);
+      padding: 48px 0 64px;
+    }
+    .label-upper {
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 24px 0;
+    }
+    .session-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .slab {
+      min-height: 200px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slab-plenty {
+      background: var(--ink);
+      border: 3px solid var(--mint);
+      color: var(--white);
+    }
+    .slab-few {
+      background: var(--pink);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+    }
+    .slab-full {
+      background: var(--ink);
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+    .slab-day {
+      font-size: 40px;
+      line-height: 44px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .slab-time { font-size: 18px; margin-top: 8px; }
+    .slab-status { font-size: 16px; font-weight: 700; }
+    .slab-plenty .slab-status { color: var(--mint); }
+
+    /* Four Plain Steps */
+    .steps-band {
+      background: var(--green);
+      color: var(--white);
+      padding: 80px 0 96px;
+    }
+    .h2 {
+      font-size: 56px;
+      line-height: 60px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 40px 0;
+    }
+    .stitch-line {
+      height: 0;
+      border-top: 3px dashed var(--pink);
+      margin: 24px 0;
+    }
+    .steps-diagonal {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding-bottom: 96px;
+    }
+    .step-item:nth-child(2) { transform: translateY(32px); }
+    .step-item:nth-child(3) { transform: translateY(64px); }
+    .step-item:nth-child(4) { transform: translateY(96px); }
+    .step-num {
+      font-size: 112px;
+      line-height: 112px;
+      font-weight: 800;
+      color: var(--blush);
+      margin-bottom: 12px;
+    }
+    .step-title {
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+    .step-body {
+      font-size: 18px;
+      line-height: 26px;
+      margin: 0;
+    }
+
+    /* Needs Bars */
+    .section { padding: 96px 0; }
+    .needs-list { display: flex; flex-direction: column; gap: 20px; }
+    .need-bar {
+      position: relative;
+      min-height: 96px;
+      background: var(--blush);
+      border: 1px solid var(--ink);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 16px 28px;
+    }
+    .need-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transition: width 600ms ease;
+    }
+    .need-fill.low { background: var(--hot); width: 25%; }
+    .need-fill.mid { background: var(--mint); width: 58%; }
+    .need-fill.full { background: var(--green); width: 92%; }
+    .need-text {
+      position: relative;
+      z-index: 2;
+      color: var(--ink);
+    }
+    .need-bar.is-full .need-text { color: var(--white); }
+    .need-name { font-size: 24px; font-weight: 700; display: block; }
+    .need-state { font-size: 18px; display: block; }
+
+    /* How Pantry Runs */
+    .runs-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr 420px;
+      gap: 40px;
+      align-items: start;
+    }
+    .pull-quote {
+      font-size: 40px;
+      line-height: 46px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--green);
+      margin: 0;
+    }
+    [data-theme="dark"] .pull-quote { color: var(--mint); }
+    .packing-bleed {
+      width: 420px;
+      height: 560px;
+      object-fit: cover;
+      object-position: 100% 100%;
+    }
+
+    /* News Tickets */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .news-card {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 150ms ease;
+    }
+    .news-card:hover { transform: translateY(-2px); }
+    .news-card:active { transform: scale(0.99); }
+    .news-tab {
+      background: var(--hot);
+      color: var(--ink);
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--ink);
+    }
+    .news-body { padding: 20px; }
+    .news-body h3 { margin: 0 0 10px; font-size: 24px; line-height: 30px; }
+    .news-body p { margin: 0; font-size: 16px; line-height: 24px; }
+
+    /* Inner Page Header */
+    .page-header {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--green);
+      color: var(--white);
+      padding: 56px 80px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .page-header h1 {
+      font-size: 88px;
+      line-height: 92px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px 0;
+    }
+    .page-header p {
+      font-size: 24px;
+      line-height: 32px;
+      margin: 0;
+    }
+
+    /* Welcome Header with hard cut */
+    .welcome-header {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--green);
+      color: var(--white);
+      min-height: 480px;
+      display: grid;
+      grid-template-columns: 580px 1fr;
+      overflow: hidden;
+    }
+    .welcome-header-copy {
+      padding: 72px 48px 72px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--green);
+      position: relative;
+      z-index: 2;
+    }
+    .welcome-header-copy h1 {
+      font-size: 88px;
+      line-height: 88px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px 0;
+    }
+    .welcome-header-media {
+      position: relative;
+      margin-left: -60px;
+      padding-top: 52px;
+    }
+    .welcome-header-media img {
+      width: 100%;
+      height: 428px;
+      object-fit: cover;
+      object-position: 100% 60%;
+    }
+
+    /* Get Food Stepper + Visit Card */
+    .stepper-layout {
+      display: grid;
+      grid-template-columns: 640px 480px;
+      justify-content: space-between;
+      gap: 48px;
+      align-items: start;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0 32px;
+    }
+    .session-chip {
+      width: 140px;
+      min-height: 96px;
+      padding: 14px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--green);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+    .session-chip.selected {
+      background: var(--mint);
+      border-color: var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .session-chip:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .pill-chip {
+      padding: 10px 18px;
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--green);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-chip.selected {
+      background: var(--mint);
+      border-color: var(--ink);
+    }
+    .stepper-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      border: 2px solid var(--green);
+      background: var(--white);
+      color: var(--ink);
+      padding: 6px 14px;
+      margin: 12px 0 24px;
+    }
+    .stepper-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--ink);
+      background: var(--blush);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .field-input {
+      width: 100%;
+      max-width: 480px;
+      height: 56px;
+      padding: 0 16px;
+      font-size: 18px;
+      background: var(--input-bg);
+      color: var(--ink);
+      border: 2px solid var(--green);
+    }
+
+    /* Signature Visit Card */
+    .visit-card-wrap {
+      position: sticky;
+      top: 32px;
+    }
+    .visit-card {
+      width: 480px;
+      max-width: 100%;
+      min-height: 340px;
+      background: var(--blush);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 28px 32px;
+      position: relative;
+      transition: transform 600ms ease;
+    }
+    .visit-card.empty {
+      border: 3px dashed var(--pink);
+      box-shadow: none;
+    }
+    .visit-card.done {
+      transform: none;
+    }
+    .visit-card::before {
+      content: "";
+      position: absolute;
+      left: -11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--ink);
+    }
+    .visit-code {
+      font-size: 40px;
+      line-height: 44px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 8px 0 14px;
+    }
+    .visit-seam {
+      height: 4px;
+      background: var(--green);
+      margin: 0 0 18px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .btn {
+      padding: 14px 24px;
+      font-size: 18px;
+      font-weight: 700;
+      border: 1px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-hot { background: var(--hot); }
+    .btn-hot:hover { background: var(--pink); }
+    .btn-mint { background: var(--mint); }
+
+    /* What to expect rows */
+    .walk-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    .walk-slab {
+      background: var(--green);
+      color: var(--blush);
+      min-height: 240px;
+      padding: 36px 48px;
+      font-size: 112px;
+      line-height: 112px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+    }
+    .walk-row.rev .walk-slab { order: 2; }
+    .two-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .panel-blush {
+      background: var(--blush);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 32px;
+    }
+    .panel-mint {
+      background: var(--mint);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 32px;
+    }
+
+    /* Volunteer */
+    .roles-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 40px;
+      align-items: start;
+    }
+    .roles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .role-card {
+      min-height: 200px;
+      padding: 24px;
+      border: 1px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      color: var(--ink);
+    }
+    .role-hot { background: var(--hot); }
+    .role-mint { background: var(--mint); }
+    .role-blush { background: var(--blush); }
+    .roster-board {
+      background: var(--ink);
+      color: var(--white);
+      margin-top: 56px;
+      border: 1px solid var(--ink);
+    }
+    .roster-head {
+      background: var(--green);
+      color: var(--white);
+      padding: 16px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 28px 24px;
+    }
+    .roster-ticks { color: var(--mint); margin-top: 10px; line-height: 32px; }
+    .tick-icon { display: inline-block; vertical-align: middle; margin-left: 2px; }
+
+    /* Give */
+    .tab-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: 700;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--green);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--hot);
+      border-color: var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .letterbox-img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: 50% 70%;
+      border-top: 8px solid var(--green);
+      margin-bottom: 32px;
+    }
+
+    /* Opening times & Hall plan */
+    .hall-grid {
+      display: grid;
+      grid-template-columns: 720px 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-top: 48px;
+    }
+    .hall-svg {
+      width: 100%;
+      height: auto;
+      border: 4px solid var(--green);
+      background: var(--white);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--green);
+      color: var(--white);
+      padding: 56px 0 40px;
+      margin-top: 64px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-link {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 18px;
+      padding: 4px 0;
+      cursor: pointer;
+      display: block;
+      text-align: left;
+    }
+    .footer-link:hover { text-decoration: underline; }
+
+    .mobile-summary-bar { display: none; }
+
+    /* Responsive 390px */
+    @media (max-width: 900px) {
+      body { font-size: 17px; line-height: 26px; }
+      .hero-box, .welcome-header, .stepper-layout, .walk-row, .two-panels,
+      .roles-layout, .roles-grid, .roster-grid, .hall-grid, .footer-grid,
+      .runs-grid, .news-grid, .session-grid, .steps-diagonal {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy { padding: 32px 20px; }
+      .hero-h1 { font-size: 52px; line-height: 52px; }
+      .ticket-row { flex-direction: column; width: 100%; }
+      .hero-media { height: 300px; margin-top: -20px; }
+      .step-item:nth-child(n) { transform: none; }
+      .packing-bleed { width: 100%; height: 280px; }
+      .page-header { padding: 36px 20px; min-height: 200px; }
+      .page-header h1, .welcome-header-copy h1 { font-size: 44px; line-height: 48px; }
+      .welcome-header-copy { padding: 36px 20px; }
+      .welcome-header-media { margin-left: 0; padding-top: 0; }
+      .welcome-header-media img { height: 220px; }
+      .walk-row.rev .walk-slab { order: 0; }
+      .visit-card { transform: none; }
+      .mobile-summary-bar {
+        display: flex;
+        position: sticky;
+        bottom: 0;
+        background: var(--green);
+        color: var(--white);
+        padding: 14px 20px;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 20;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <button type="button" class="brand" data-view="home">Marrow Lane Community Pantry</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button type="button" class="nav-btn" data-view="home" aria-current="page">Home</button>
+        <button type="button" class="nav-btn" data-view="get-food">Get food</button>
+        <button type="button" class="nav-btn" data-view="what-to-expect">What to expect</button>
+        <button type="button" class="nav-btn" data-view="volunteer">Volunteer</button>
+        <button type="button" class="nav-btn" data-view="give">Give</button>
+        <button type="button" class="nav-btn" data-view="opening-times">Opening times</button>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch colour theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- F1: HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero-wrap">
+        <div class="hero-box on-green">
+          <div class="hero-copy">
+            <h1 class="hero-h1">Come as<br>you are.</h1>
+            <p class="hero-sub">The door is open, the kettle is on, and nobody asks why.</p>
+            <div class="ticket-row">
+              <button type="button" class="ticket ticket-hot" data-view="get-food">
+                <span class="ticket-title">Get food</span>
+                <span class="ticket-sub">Pick a session or just turn up</span>
+              </button>
+              <button type="button" class="ticket ticket-mint" data-view="volunteer">
+                <span class="ticket-title">Help out</span>
+                <span class="ticket-sub">Sign up for a shift in a minute</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="images/nonprofit-hero.jpg" alt="Hall with an open door, a white table with a kettle, mugs and oranges, and shelves of tins" />
+          </div>
+        </div>
+      </div>
+
+      <div class="chalk-band">
+        <div class="container">
+          <p class="label-upper">This week's sessions</p>
+          <div class="session-grid">
+            <div class="slab slab-plenty">
+              <div>
+                <div class="slab-day">Tuesday</div>
+                <div class="slab-time">10:00 – 13:00</div>
+              </div>
+              <div class="slab-status">Plenty of space</div>
+            </div>
+            <div class="slab slab-few">
+              <div>
+                <div class="slab-day">Wednesday</div>
+                <div class="slab-time">17:30 – 19:30</div>
+              </div>
+              <div class="slab-status">A few spots left</div>
+            </div>
+            <div class="slab slab-plenty">
+              <div>
+                <div class="slab-day">Thursday</div>
+                <div class="slab-time">10:00 – 12:00 · Quiet</div>
+              </div>
+              <div class="slab-status">Plenty of space</div>
+            </div>
+            <div class="slab slab-full">
+              <div>
+                <div class="slab-day">Saturday</div>
+                <div class="slab-time">09:00 – 12:30</div>
+              </div>
+              <div class="slab-status">Session full</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps-band on-green">
+        <div class="container">
+          <h2 class="h2">A first visit in four plain steps</h2>
+          <div class="stitch-line"></div>
+          <div class="steps-diagonal">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <h3 class="step-title">Walk right in</h3>
+              <p class="step-body">No form at the door and no reason asked.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <h3 class="step-title">Grab a cuppa</h3>
+              <p class="step-body">The kettle is on while you catch your breath.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <h3 class="step-title">Pick what fits</h3>
+              <p class="step-body">Choose the groceries and produce you actually eat.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <h3 class="step-title">Pack and head off</h3>
+              <p class="step-body">Paper bags and crates are ready at the bench.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <h2 class="h2">What we need most this week</h2>
+          <div class="needs-list">
+            <div class="need-bar">
+              <div class="need-fill low"></div>
+              <div class="need-text">
+                <span class="need-name">Tinned tomatoes &amp; soup</span>
+                <span class="need-state">Low — shelves are nearly bare</span>
+              </div>
+            </div>
+            <div class="need-bar">
+              <div class="need-fill mid"></div>
+              <div class="need-text">
+                <span class="need-name">Long-life milk &amp; rolled oats</span>
+                <span class="need-state">Getting there — a few crates left</span>
+              </div>
+            </div>
+            <div class="need-bar is-full">
+              <div class="need-fill full"></div>
+              <div class="need-text">
+                <span class="need-name">Dried pasta &amp; rice</span>
+                <span class="need-state">Full — enough for this week</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top: 24px;">
+        <div class="container">
+          <div class="runs-grid">
+            <p class="pull-quote">Run by neighbours, stocked by the street, open to anyone.</p>
+            <div>
+              <p>Marrow Lane Community Pantry is run entirely by local volunteers who sort crates, brew tea, and keep the shelves steady four days a week.</p>
+              <p>Groceries come from neighbourhood food drives, local growers, and households dropping off spare tins on their way past.</p>
+              <p>Everything is free, and you never need a referral, ID card, or explanation.</p>
+            </div>
+            <img class="packing-bleed" src="images/nonprofit-packing.jpg" alt="Packing table with paper bags, kitchen scales and a crate of tomatoes and apples" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top: 24px;">
+        <div class="container">
+          <h2 class="h2" style="font-size: 40px;">Latest notes from the hall</h2>
+          <div class="news-grid">
+            <article class="news-card">
+              <div class="news-tab">QUIET SESSION</div>
+              <div class="news-body">
+                <h3>Thursday mornings stay calm and unhurried</h3>
+                <p>Lower lights, no background music, and plenty of seating near the door.</p>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="news-tab">PANTRY NEEDS</div>
+              <div class="news-body">
+                <h3>Tinned tomatoes and soup are running low</h3>
+                <p>Drop-offs welcome Tuesday through Saturday whenever the hall is open.</p>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="news-tab">LOCAL GROWERS</div>
+              <div class="news-body">
+                <h3>Fresh autumn oranges arrived this morning</h3>
+                <p>Crates from regional orchards are set out on the front welcome table.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F2: GET FOOD -->
+    <section id="view-get-food" class="view">
+      <div class="page-header on-green">
+        <h1>Plan your visit</h1>
+        <p>No ID. No proof. No reason asked.</p>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="stepper-layout">
+            <div>
+              <h3>1. Choose a session</h3>
+              <div class="chip-row" id="sessionChips">
+                <button type="button" class="session-chip selected" data-session="Tue 10:00 – 13:00" data-code="TUE-10-A7K"><strong>Tue</strong><br>10am–1pm</button>
+                <button type="button" class="session-chip" data-session="Wed 17:30 – 19:30" data-code="WED-17-B4M"><strong>Wed</strong><br>5:30–7:30pm</button>
+                <button type="button" class="session-chip" data-session="Thu 10:00 – 12:00 (Quiet)" data-code="THU-10-Q2P"><strong>Thu</strong><br>Quiet 10am</button>
+                <button type="button" class="session-chip" disabled><strong>Sat</strong><br>Full</button>
+              </div>
+
+              <h3>2. Household size</h3>
+              <div class="stepper-num">
+                <button type="button" class="stepper-btn" id="hhMinus" aria-label="Decrease household size">−</button>
+                <span id="hhCount">2 people</span>
+                <button type="button" class="stepper-btn" id="hhPlus" aria-label="Increase household size">+</button>
+              </div>
+
+              <h3>3. Dietary needs</h3>
+              <div class="chip-row" id="dietChips">
+                <button type="button" class="pill-chip selected">Vegetarian</button>
+                <button type="button" class="pill-chip">Halal</button>
+                <button type="button" class="pill-chip">Gluten-free</button>
+                <button type="button" class="pill-chip selected">No nuts</button>
+                <button type="button" class="pill-chip">Baby items</button>
+                <button type="button" class="pill-chip">Pet food</button>
+              </div>
+
+              <h3>4. Language &amp; first name (optional)</h3>
+              <div class="chip-row" id="langChips">
+                <button type="button" class="pill-chip selected">English</button>
+                <button type="button" class="pill-chip">Mandarin</button>
+                <button type="button" class="pill-chip">Arabic</button>
+                <button type="button" class="pill-chip">Vietnamese</button>
+              </div>
+              <input type="text" id="firstNameInput" class="field-input" value="Sam" aria-label="First name (optional)" placeholder="First name (optional)" />
+            </div>
+
+            <div class="visit-card-wrap">
+              <div class="visit-card done" id="visitCard">
+                <div class="label-upper" style="margin-bottom: 4px;">Visit card · Marrow Lane</div>
+                <div class="visit-code" id="cardCode">TUE-10-A7K</div>
+                <div class="visit-seam"></div>
+                <p id="cardSummary" style="margin: 0 0 20px; font-weight: 500;">
+                  Tue 10:00 – 13:00 · 2 people<br>
+                  Vegetarian, No nuts · English · Sam
+                </p>
+                <p style="margin: 0; font-weight: 700; color: var(--green);">You can also just turn up.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-hot" id="saveCardBtn">Save to phone</button>
+                <button type="button" class="btn btn-mint" onclick="window.print()">Print card</button>
+                <button type="button" class="pill-chip" id="resetCardBtn">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-summary-bar">
+        <strong id="mobileCardCode">Card ready: TUE-10-A7K</strong>
+        <button type="button" class="btn btn-hot" style="padding: 8px 16px;" onclick="document.getElementById('visitCard').scrollIntoView({behavior:'smooth'})">View card</button>
+      </div>
+    </section>
+
+    <!-- F3: WHAT TO EXPECT -->
+    <section id="view-what-to-expect" class="view">
+      <div class="welcome-header on-green">
+        <div class="welcome-header-copy">
+          <h1>What to<br>expect</h1>
+          <p>Every step from the street to the bench.</p>
+        </div>
+        <div class="welcome-header-media">
+          <img src="images/nonprofit-welcome.jpg" alt="Welcome table with a kettle, mugs and a bowl of oranges against a green and white wall" />
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="walk-row"><div class="walk-slab">1</div><div><h3>Where to park</h3><p>Free street parking right outside the hall, with two level bays by the ramp.</p></div></div>
+          <div class="walk-row rev"><div class="walk-slab">2</div><div><h3>The door</h3><p>The main timber door stands open during every session. Walk straight in.</p></div></div>
+          <div class="walk-row"><div class="walk-slab">3</div><div><h3>The greeting</h3><p>A volunteer says hello and points to the kettle. Nobody asks for ID or a story.</p></div></div>
+          <div class="walk-row rev"><div class="walk-slab">4</div><div><h3>How choosing works</h3><p>Take a basket and pick the tins, bread, and fresh produce your household uses.</p></div></div>
+          <div class="walk-row"><div class="walk-slab">5</div><div><h3>What to bring</h3><p>Nothing is required. Bring reusable bags if you have them, or use our paper ones.</p></div></div>
+          <div class="walk-row rev"><div class="walk-slab">6</div><div><h3>How long it takes</h3><p>Most visits take ten to fifteen minutes, or stay longer for a cuppa.</p></div></div>
+
+          <div class="two-panels">
+            <div class="panel-blush">
+              <h3>Access notes</h3>
+              <p>Step-free ramp at the front door, wide aisles between shelves, and an accessible toilet inside the hall.</p>
+            </div>
+            <div class="panel-mint">
+              <h3>Thursday Quiet Time (10:00 – 12:00)</h3>
+              <p>Dimmer lighting, no music, and extra seating if you prefer a calmer room.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F4: VOLUNTEER -->
+    <section id="view-volunteer" class="view">
+      <div class="page-header on-green">
+        <h1>Help out at the pantry</h1>
+        <p>Six practical roles. Pick a shift in a minute.</p>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="roles-layout">
+            <div class="roles-grid">
+              <div class="role-card role-hot"><h3>Sorting &amp; stocking</h3><p>Unpack crates and rotate tins on the shelves.</p></div>
+              <div class="role-card role-mint"><h3>Front desk &amp; welcome</h3><p>Put the kettle on and greet visitors at the door.</p></div>
+              <div class="role-card role-blush"><h3>Driving &amp; pick-ups</h3><p>Collect produce crates from local suppliers.</p></div>
+              <div class="role-card role-hot"><h3>Packing</h3><p>Weigh produce and pack paper bags for sessions.</p></div>
+              <div class="role-card role-mint"><h3>Weekend market stall</h3><p>Run the Saturday morning stall outside the hall.</p></div>
+              <div class="role-card role-blush"><h3>Kitchen help</h3><p>Prep tea, coffee, and simple toasties.</p></div>
+            </div>
+            <img class="packing-bleed" src="images/nonprofit-packing.jpg" alt="Packing table with paper bags, kitchen scales and a crate of tomatoes and apples" />
+          </div>
+
+          <div class="roster-board">
+            <div class="roster-head">THIS WEEK'S SHIFT ROSTER (CHALK TICKS = SPOTS OPEN)</div>
+            <div class="roster-grid">
+              <div><strong>Tuesday</strong><div class="roster-ticks">Sorting <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg> <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><br>Front desk <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><br>Packing <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg> <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg> <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div></div>
+              <div><strong>Wednesday</strong><div class="roster-ticks">Sorting <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><br>Front desk <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg> <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><br>Packing <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg> <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div></div>
+              <div><strong>Thursday (Quiet)</strong><div class="roster-ticks">Front desk <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><br>Kitchen help <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><br>Packing <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg> <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div></div>
+              <div><strong>Saturday</strong><div class="roster-ticks">Market stall <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg> <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><br>Driving <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg><br>Packing <svg class="tick-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div></div>
+            </div>
+          </div>
+
+          <div class="panel-blush" style="margin-top: 36px; box-shadow: 6px 6px 0 var(--ink);">
+            <h3>Put your name down</h3>
+            <div class="chip-row" style="align-items: center;">
+              <input type="text" class="field-input" style="max-width: 260px;" placeholder="First name" aria-label="Volunteer first name" />
+              <input type="text" class="field-input" style="max-width: 280px;" placeholder="Email or contact" aria-label="Volunteer email or contact" />
+              <button type="button" class="pill-chip selected" id="repeatToggle">This week</button>
+              <button type="button" class="btn btn-hot" id="bookShiftBtn">Book shift</button>
+            </div>
+            <p id="shiftFeedback" style="margin: 0; font-weight: 700;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F5: GIVE -->
+    <section id="view-give" class="view">
+      <div class="page-header on-green">
+        <h1>Give goods or funds</h1>
+        <p>Every tin and every dollar goes straight to the shelves.</p>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="tab-row">
+            <button type="button" class="tab-btn" data-tab="money">Money</button>
+            <button type="button" class="tab-btn active" data-tab="goods">Goods</button>
+            <button type="button" class="tab-btn" data-tab="drive">Host a food drive</button>
+          </div>
+
+          <div id="tab-goods" class="tab-panel active">
+            <img class="letterbox-img" src="images/nonprofit-welcome.jpg" alt="Welcome table with a kettle, mugs and a bowl of oranges against a green and white wall" />
+            <h3>What we need at drop-off</h3>
+            <div class="needs-list">
+              <div class="need-bar"><div class="need-fill low"></div><div class="need-text"><span class="need-name">Tinned tomatoes, soup &amp; beans</span><span class="need-state">Low</span></div></div>
+              <div class="need-bar"><div class="need-fill mid"></div><div class="need-text"><span class="need-name">Long-life milk &amp; oats</span><span class="need-state">Getting there</span></div></div>
+              <div class="need-bar is-full"><div class="need-fill full"></div><div class="need-text"><span class="need-name">Pasta, rice &amp; flour</span><span class="need-state">Full</span></div></div>
+            </div>
+            <p style="margin-top: 24px;">Drop off unopened, in-date pantry staples during any open session. We cannot take home-cooked meals or opened packets.</p>
+          </div>
+
+          <div id="tab-money" class="tab-panel">
+            <div class="panel-blush" style="box-shadow: 6px 6px 0 var(--ink);">
+              <h3>Choose your own amount</h3>
+              <p>Funds pay for fresh fruit, milk, and pantry staples when shelves run thin. No suggested figures.</p>
+              <div class="chip-row">
+                <button type="button" class="pill-chip selected">Once</button>
+                <button type="button" class="pill-chip">Monthly</button>
+              </div>
+              <div class="chip-row">
+                <input type="text" class="field-input" style="max-width: 280px;" placeholder="Enter any amount" aria-label="Donation amount" />
+                <button type="button" class="btn btn-hot" id="donateConfirmBtn">Continue</button>
+              </div>
+              <p id="donateFeedback" style="margin: 0; font-weight: 700;"></p>
+            </div>
+          </div>
+
+          <div id="tab-drive" class="tab-panel">
+            <div class="panel-mint">
+              <h3>Host a neighbourhood or workplace food drive</h3>
+              <p>Let us know your group size and time of year, and we will share a one-page checklist of what the shelves need most.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F6: OPENING TIMES -->
+    <section id="view-opening-times" class="view">
+      <div class="page-header on-green">
+        <h1>When and where</h1>
+        <p>The hall on Marrow Lane, Australia.</p>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="session-grid">
+            <div class="panel-blush"><strong>Tuesday</strong><br>10:00 – 13:00<br>Open pantry</div>
+            <div class="panel-blush"><strong>Wednesday</strong><br>17:30 – 19:30<br>Evening pantry</div>
+            <div class="panel-mint"><strong>Thursday</strong><br>10:00 – 12:00<br>Quiet time session</div>
+            <div class="panel-blush"><strong>Saturday</strong><br>09:00 – 12:30<br>Weekend pantry</div>
+          </div>
+
+          <div class="hall-grid">
+            <div>
+              <h3>Hall entrance plan</h3>
+              <svg class="hall-svg" viewBox="0 0 720 420" role="img" aria-label="Floor plan of Marrow Lane hall entrance showing step-free ramp, open door arrow, welcome table and pantry shelves">
+                <rect x="40" y="40" width="220" height="80" fill="#FFE3E3" stroke="#1F7A4C" stroke-width="2" />
+                <text x="60" y="86" fill="#0A0A0A" font-size="16" font-weight="700">Welcome table &amp; kettle</text>
+                <rect x="360" y="40" width="300" height="140" fill="#FFFFFF" stroke="#1F7A4C" stroke-width="2" />
+                <text x="396" y="114" fill="#0A0A0A" font-size="16" font-weight="700">Pantry shelves &amp; crates</text>
+                <rect x="40" y="280" width="200" height="80" fill="#6FD08C" stroke="#1F7A4C" stroke-width="2" />
+                <text x="72" y="326" fill="#0A0A0A" font-size="16" font-weight="700">Step-free ramp</text>
+                <rect x="120" y="380" width="80" height="36" fill="#FF4D6D" />
+                <text x="114" y="370" fill="#FF4D6D" font-size="16" font-weight="800">↑ OPEN DOOR</text>
+              </svg>
+            </div>
+            <div>
+              <h3>Getting here</h3>
+              <p>Five minutes on foot from the local bus stop. Level footpath from street parking to the front ramp.</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-hot">Ring ahead</button>
+                <button type="button" class="btn btn-mint">Email hall</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-green">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-size: 24px;">Marrow Lane Community Pantry</strong>
+          <p>Open Tuesday 10:00–13:00, Wednesday 17:30–19:30, Thursday 10:00–12:00 (Quiet time), Saturday 09:00–12:30.<br>The hall on Marrow Lane, Australia.</p>
+        </div>
+        <div>
+          <strong style="color: var(--blush);">Pages</strong>
+          <button type="button" class="footer-link" data-view="get-food">Get food</button>
+          <button type="button" class="footer-link" data-view="what-to-expect">What to expect</button>
+          <button type="button" class="footer-link" data-view="volunteer">Volunteer</button>
+          <button type="button" class="footer-link" data-view="give">Give</button>
+          <button type="button" class="footer-link" data-view="opening-times">Opening times</button>
+        </div>
+        <div>
+          <strong style="color: var(--blush);">Trust &amp; Care</strong>
+          <button type="button" class="footer-link" data-view="what-to-expect">Privacy and dignity</button>
+          <button type="button" class="footer-link" data-view="what-to-expect">Accessibility</button>
+          <button type="button" class="footer-link" data-view="volunteer">Office</button>
+        </div>
+      </div>
+      <div class="stitch-line"></div>
+      <p style="margin: 0; font-size: 16px;">The look and the features can all change to suit you.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+      });
+
+      const views = document.querySelectorAll('.view');
+      const navBtns = document.querySelectorAll('.nav-btn');
+      function showView(id) {
+        views.forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
+        navBtns.forEach(b => {
+          if (b.dataset.view === id) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      document.querySelectorAll('[data-view]').forEach(el => {
+        el.addEventListener('click', () => showView(el.dataset.view));
+      });
+
+      // Visit card interactive builder
+      let sessionText = 'Tue 10:00 – 13:00';
+      let sessionCode = 'TUE-10-A7K';
+      let hh = 2;
+      let lang = 'English';
+      const visitCard = document.getElementById('visitCard');
+      const cardCode = document.getElementById('cardCode');
+      const mobileCardCode = document.getElementById('mobileCardCode');
+      const cardSummary = document.getElementById('cardSummary');
+      const firstNameInput = document.getElementById('firstNameInput');
+
+      function updateCard() {
+        visitCard.classList.remove('empty');
+        visitCard.classList.add('done');
+        const diets = Array.from(document.querySelectorAll('#dietChips .pill-chip.selected')).map(b => b.textContent);
+        const name = firstNameInput.value.trim();
+        cardCode.textContent = sessionCode;
+        mobileCardCode.textContent = 'Card ready: ' + sessionCode;
+        cardSummary.innerHTML = `${sessionText} · ${hh} ${hh === 1 ? 'person' : 'people'}<br>${diets.length ? diets.join(', ') : 'No dietary notes'} · ${lang}${name ? ' · ' + name : ''}`;
+      }
+
+      document.querySelectorAll('#sessionChips .session-chip:not(:disabled)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#sessionChips .session-chip').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          sessionText = btn.dataset.session;
+          sessionCode = btn.dataset.code;
+          updateCard();
+        });
+      });
+
+      document.getElementById('hhMinus').addEventListener('click', () => {
+        if (hh > 1) hh--;
+        document.getElementById('hhCount').textContent = `${hh} ${hh === 1 ? 'person' : 'people'}`;
+        updateCard();
+      });
+      document.getElementById('hhPlus').addEventListener('click', () => {
+        if (hh < 10) hh++;
+        document.getElementById('hhCount').textContent = `${hh} ${hh === 1 ? 'person' : 'people'}`;
+        updateCard();
+      });
+
+      document.querySelectorAll('#dietChips .pill-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('selected');
+          updateCard();
+        });
+      });
+
+      document.querySelectorAll('#langChips .pill-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#langChips .pill-chip').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          lang = btn.textContent;
+          updateCard();
+        });
+      });
+
+      firstNameInput.addEventListener('input', updateCard);
+
+      document.getElementById('resetCardBtn').addEventListener('click', () => {
+        visitCard.classList.remove('done');
+        visitCard.classList.add('empty');
+        cardCode.textContent = '—';
+        cardSummary.textContent = 'Your card builds here as you choose.';
+      });
+
+      document.getElementById('saveCardBtn').addEventListener('click', () => {
+        document.getElementById('saveCardBtn').textContent = 'Saved';
+      });
+
+      // Volunteer repeat toggle
+      const repeatToggle = document.getElementById('repeatToggle');
+      repeatToggle.addEventListener('click', () => {
+        repeatToggle.textContent = repeatToggle.textContent === 'This week' ? 'Weekly for a month' : 'This week';
+      });
+      document.getElementById('bookShiftBtn').addEventListener('click', () => {
+        document.getElementById('shiftFeedback').textContent = 'Shift noted. Thank you for lending a hand.';
+      });
+
+      // Give tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
+        });
+      });
+      document.getElementById('donateConfirmBtn').addEventListener('click', () => {
+        document.getElementById('donateFeedback').textContent = 'Thank you — summary ready.';
+      });
+    })();
+  </script>
+</body>
+</html>
