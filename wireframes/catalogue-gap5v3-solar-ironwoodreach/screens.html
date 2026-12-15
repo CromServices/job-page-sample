@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ironwood Reach Solar — Honest Solar &amp; Battery Estimator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <style id="motion-texture">
     :root {
       --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
@@ -170,19 +168,40 @@
 
     html {
       scroll-behavior: smooth;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Source Sans 3', sans-serif;
       background: var(--page-bg);
       color: var(--ink);
     }
 
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Source Sans 3', sans-serif;
       font-size: 18px;
       line-height: 1.5;
       background: var(--page-bg);
       color: var(--ink);
       overflow-x: hidden;
+    }
+
+    .tabular,
+    .input-label,
+    .readout-kicker,
+    .step-num,
+    .month-lbl,
+    .assumption-name,
+    .assumption-input,
+    .chip,
+    svg text {
+      font-family: 'IBM Plex Mono', sans-serif;
+    }
+
+    h1, h2, h3, h4,
+    .section-title,
+    .wordmark,
+    .readout-big {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-stretch: 125%;
     }
 
     .tabular {
@@ -222,6 +241,8 @@
     .site-header {
       background: var(--hero-bg);
       color: var(--hero-body);
+      position: relative;
+      z-index: 40;
     }
 
     .nav-bar {
@@ -233,6 +254,20 @@
       justify-content: space-between;
       gap: 20px;
       border-bottom: 1px solid var(--ink);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      background: var(--btn-lime-bg);
+      color: var(--btn-lime-fg);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     [data-theme="dark"] .nav-bar {
@@ -352,6 +387,7 @@
       background: var(--hero-bg);
       color: var(--hero-body);
       overflow: hidden;
+      position: relative;
     }
 
     .hero-inner {
@@ -362,12 +398,12 @@
       grid-template-columns: repeat(12, 1fr);
       gap: 24px;
       align-items: center;
-      position: relative;
     }
 
     .hero-copy {
       grid-column: 1 / 6;
       padding: 24px 0 96px;
+      position: relative;
       z-index: 2;
     }
 
@@ -389,10 +425,11 @@
     }
 
     .hero-photo-wrap {
-      grid-column: 6 / 13;
-      position: relative;
-      height: 640px;
-      align-self: stretch;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      left: calc(50% - min(640px, 50%) / 6);
     }
 
     .hero-photo-box {
@@ -749,17 +786,22 @@
     }
 
     /* Battery band */
+    #battery {
+      padding: 0 0 64px;
+    }
+
     .battery-split {
       display: grid;
       grid-template-columns: 7fr 5fr;
       gap: 48px;
-      align-items: start;
-      max-width: 1440px;
-      margin: 0 auto;
+      align-items: stretch;
+      width: 100%;
+      margin: 0;
     }
 
     .battery-photo {
       width: 100%;
+      height: 100%;
       aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--grid-teal);
@@ -774,7 +816,7 @@
     }
 
     .battery-copy {
-      padding-right: 48px;
+      padding: 64px max(24px, calc(50vw - 616px)) 48px 0;
     }
 
     .battery-copy p {
@@ -1017,7 +1059,7 @@
       .hero-copy h1 { font-size: 72px; }
       .estimator-card { grid-template-columns: 1fr; }
       .battery-split { grid-template-columns: 1fr; }
-      .battery-copy { padding: 0 24px; }
+      .battery-copy { padding: 32px 24px 0; }
       .install-split { grid-template-columns: 1fr; }
       .install-steps { padding: 0 24px; }
       .step-list { grid-template-columns: 1fr 1fr; }
@@ -1025,13 +1067,41 @@
 
     @media (max-width: 767px) {
       body { font-size: 17px; }
+      .nav-bar {
+        padding: 12px 20px;
+        min-height: 72px;
+      }
+      .wordmark { font-size: 20px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--hero-bg);
+        padding: 20px 24px 24px;
+        border-bottom: 2px solid var(--ink);
+        z-index: 40;
+      }
+      .nav-links.open { display: flex; }
+      [data-theme="dark"] .nav-links { border-bottom-color: var(--mint); }
       .band-teal, .band-lime { padding: 64px 0; }
+      #battery { padding: 0 0 64px; }
       .hero-inner {
         grid-template-columns: 1fr;
         padding: 0 0 48px;
         gap: 0;
       }
       .hero-photo-wrap {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
         grid-column: 1;
         order: -1;
         height: 390px;
@@ -1097,7 +1167,12 @@
   <header class="site-header">
     <nav class="nav-bar" aria-label="Primary">
       <a href="#top" class="wordmark">Ironwood Reach Solar</a>
-      <div class="nav-links">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNavLinks" aria-label="Toggle navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+      <div class="nav-links" id="primaryNavLinks">
         <a href="#estimator">Estimator</a>
         <a href="#battery">Battery</a>
         <a href="#quote">Compare quote</a>
@@ -1473,6 +1548,21 @@
         const cur = document.documentElement.getAttribute("data-theme");
         document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
       });
+
+      const menuToggle = document.getElementById("menuToggle");
+      const primaryNavLinks = document.getElementById("primaryNavLinks");
+      if (menuToggle && primaryNavLinks) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = primaryNavLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        primaryNavLinks.querySelectorAll("a, .nav-link-btn").forEach((el) => {
+          el.addEventListener("click", () => {
+            primaryNavLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
 
       function renderAssumptions() {
         const rows = [

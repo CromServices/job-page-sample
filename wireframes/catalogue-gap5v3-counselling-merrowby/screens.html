@@ -4,9 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Merrowby Counselling — Australia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <style>
     /* Crom wireframe motion + texture module */
     :root {
@@ -178,12 +176,17 @@
 
     body {
       margin: 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Nunito Sans', sans-serif;
       font-size: 18px;
       line-height: 1.6;
       background-color: var(--lh-indigo);
       color: var(--lh-light);
       overflow-x: hidden;
+    }
+
+    h1, h2, h3, .section-title, .hero-h1, .pull-line, .step-numeral, .monogram {
+      font-family: 'Albert Sans', sans-serif;
+      font-weight: 600;
     }
 
     img {
@@ -192,7 +195,7 @@
     }
 
     button, input, textarea {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Nunito Sans', sans-serif;
       font-size: inherit;
     }
 
@@ -305,7 +308,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding: 24px 0;
+      padding: 16px 0;
     }
 
     .wordmark {
@@ -409,14 +412,16 @@
 
     .hero-top {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: 1fr 256px;
       gap: 24px;
       align-items: end;
-      margin-top: 48px;
+      margin-top: 16px;
+      width: min(1280px, 100vw);
+      margin-left: calc(50% - min(640px, 50vw));
     }
 
     .hero-h1 {
-      grid-column: 1 / 9;
+      grid-column: 1;
       margin: 0;
       font-size: 112px;
       line-height: 104px;
@@ -426,7 +431,7 @@
     }
 
     .hero-aside {
-      grid-column: 9 / 13;
+      grid-column: 2;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -443,13 +448,14 @@
 
     .hero-visual {
       position: relative;
-      margin-top: 96px;
+      margin-top: 32px;
       padding-bottom: 96px;
     }
 
     .hero-photo-wrap {
-      width: 100%;
-      max-width: 1280px;
+      width: min(1280px, 100vw);
+      max-width: none;
+      margin-left: calc(50% - min(640px, 50vw));
       height: 560px;
       overflow: hidden;
       border-top-right-radius: 280px;
@@ -466,6 +472,7 @@
     .openings-card-wrap {
       position: relative;
       margin-top: -120px;
+      margin-left: calc(50% - min(640px, 50vw));
       width: 560px;
       max-width: 100%;
       z-index: 2;
@@ -477,6 +484,10 @@
       color: var(--lh-indigo);
       border: 2px solid var(--lh-indigo);
       padding: 24px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       box-shadow: 12px 12px 0 0 var(--lh-accent);
     }
 
@@ -611,11 +622,19 @@
       border-bottom-color: var(--lh-accent);
     }
 
-    .step-mark {
-      width: 14px;
-      height: 14px;
-      background-color: var(--lh-accent);
+    .step-numeral {
+      font-family: 'Albert Sans', sans-serif;
+      font-size: 160px;
+      line-height: 0.85;
+      font-weight: 600;
+      color: var(--lh-lilac);
       flex-shrink: 0;
+      width: 112px;
+      user-select: none;
+    }
+
+    html[data-theme="dark"] .step-numeral {
+      color: var(--lh-accent);
     }
 
     .step-body h3 {
@@ -1173,9 +1192,14 @@
 
     /* Responsive 390px Mobile */
     @media (max-width: 960px) {
+      body {
+        font-size: 17px;
+      }
       .hero-top {
         grid-template-columns: 1fr;
         margin-top: 24px;
+        width: 100%;
+        margin-left: 0;
       }
       .hero-h1 {
         grid-column: 1 / -1;
@@ -1190,6 +1214,8 @@
         padding-bottom: 48px;
       }
       .hero-photo-wrap {
+        width: 100%;
+        margin-left: 0;
         height: 292px;
         border-top-right-radius: 120px;
       }
@@ -1198,7 +1224,11 @@
       }
       .openings-card-wrap {
         margin-top: -48px;
+        margin-left: 0;
         width: 100%;
+      }
+      .openings-card {
+        min-height: 0;
       }
       .first-session-grid {
         grid-template-columns: 1fr;
@@ -1333,28 +1363,28 @@
             <h2 class="section-title">How a first session goes</h2>
             <ol class="steps-list">
               <li class="step-item">
-                <span class="step-mark" aria-hidden="true"></span>
+                <span class="step-numeral" aria-hidden="true">1</span>
                 <div class="step-body">
                   <h3>Arrive and settle</h3>
                   <p>Come in five minutes early, pour a glass of water, and take a seat.</p>
                 </div>
               </li>
               <li class="step-item">
-                <span class="step-mark" aria-hidden="true"></span>
+                <span class="step-numeral" aria-hidden="true">2</span>
                 <div class="step-body">
                   <h3>Say as much or as little as you like</h3>
                   <p>We start with what brought you here today, at your own pace.</p>
                 </div>
               </li>
               <li class="step-item">
-                <span class="step-mark" aria-hidden="true"></span>
+                <span class="step-numeral" aria-hidden="true">3</span>
                 <div class="step-body">
                   <h3>Decide how you want to work</h3>
                   <p>Together we agree on a rhythm, whether weekly, fortnightly, or one check-in.</p>
                 </div>
               </li>
               <li class="step-item">
-                <span class="step-mark" aria-hidden="true"></span>
+                <span class="step-numeral" aria-hidden="true">4</span>
                 <div class="step-body">
                   <h3>Leave with your next time held</h3>
                   <p>No pressure to book on the spot, or you can hold a time before you go.</p>

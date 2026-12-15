@@ -4,9 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Corvane Pest Control — Perth Home Pest Control &amp; Termite Inspections</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -113,9 +111,10 @@
       --ink-alt: var(--nc-yellow);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; background: var(--nc-teal); color: var(--nc-yellow); }
-    body { font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.55; background: var(--nc-teal); color: var(--nc-yellow); padding-bottom: 72px; overflow-x: hidden; }
-    button, input, textarea { font-family: 'Inter', sans-serif; font-size: inherit; }
+    html { scroll-behavior: smooth; font-family: 'IBM Plex Sans', sans-serif; background: var(--nc-teal); color: var(--nc-yellow); }
+    body { font-family: 'IBM Plex Sans', sans-serif; font-size: 18px; line-height: 1.55; background: var(--nc-teal); color: var(--nc-yellow); padding-bottom: 72px; overflow-x: hidden; }
+    button, input, textarea { font-family: 'IBM Plex Sans', sans-serif; font-size: inherit; }
+    h1, h2, h3, .hero-h1, .sec-title, .step-num, .step-title, .wordmark { font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; }
     a { color: inherit; }
     :focus-visible { outline: 3px solid var(--nc-yellow); outline-offset: 2px; }
     .slab-lime :focus-visible, .job-sheet :focus-visible { outline: 3px solid var(--nc-teal); outline-offset: 2px; }
@@ -139,24 +138,24 @@
     .theme-toggle:active { transform: scale(0.96); }
 
     /* Hero */
-    .hero-slab { padding: 48px 0 96px; }
+    .hero-slab { padding: 24px 0 48px; }
     .hero-grid { display: grid; grid-template-columns: 1fr 480px; gap: 24px; align-items: start; position: relative; }
     .hero-grid > *, .inspect-grid > *, .quote-grid > * { min-width: 0; }
     .hero-h1 { font-size: 96px; line-height: 92px; letter-spacing: -0.02em; font-weight: 700; color: var(--nc-yellow); max-width: 740px; }
-    .hero-sub { margin-top: 24px; color: var(--nc-lime); max-width: 640px; font-size: 18px; }
-    .picker-grid { display: grid; grid-template-columns: repeat(3, 224px); gap: 24px; margin-top: 40px; }
-    .pest-card { position: relative; width: 224px; height: 144px; background: var(--nc-teal); border: 3px solid var(--nc-lime); color: var(--nc-yellow); padding: 18px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: transform 160ms ease, background-color 160ms ease; }
+    .hero-sub { margin-top: 16px; color: var(--nc-lime); max-width: 640px; font-size: 18px; }
+    .picker-grid { display: grid; grid-template-columns: repeat(3, 224px); gap: 16px; margin-top: 24px; }
+    .pest-card { position: relative; width: 224px; height: 112px; background: var(--nc-teal); border: 3px solid var(--nc-lime); color: var(--nc-yellow); padding: 16px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: transform 160ms ease, background-color 160ms ease; }
     .pest-card:hover { transform: translateY(-2px); }
     .pest-card:active { transform: scale(0.98); }
     .pest-card.is-selected { background: var(--nc-lime); color: var(--nc-teal); border-bottom: 6px solid var(--nc-yellow); box-shadow: 8px 8px 0 var(--nc-mint); }
-    .pest-card .pest-label { font-size: 28px; font-weight: 700; line-height: 1.1; }
-    .pest-actions { margin-top: 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .pest-card .pest-label { font-family: 'Familjen Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; }
+    .pest-actions { margin-top: 16px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
     .call-link { background: none; border: 0; color: var(--nc-lime); font-size: 18px; font-weight: 700; text-decoration: underline; cursor: pointer; }
     .call-link:hover { color: var(--nc-yellow); }
 
-    .hero-photo-wrap { position: relative; margin-top: -48px; }
-    .hero-photo { width: 480px; height: 800px; object-fit: cover; object-position: left bottom; display: block; }
-    .hero-quote-tab { width: 240px; height: 64px; background: var(--nc-yellow); color: var(--nc-teal); border: 0; font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 120ms ease, background-color 120ms ease; }
+    .hero-photo-wrap { position: relative; margin-top: -24px; margin-right: -24px; justify-self: end; width: 480px; }
+    .hero-photo { width: 480px; height: 720px; object-fit: cover; object-position: left bottom; display: block; }
+    .hero-quote-tab { position: absolute; left: -48px; bottom: 24px; z-index: 2; width: 240px; height: 64px; background: var(--nc-yellow); color: var(--nc-teal); border: 0; font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 120ms ease, background-color 120ms ease; }
     .hero-quote-tab:hover { background: var(--nc-lime); }
     .hero-quote-tab:active { transform: translateY(4px); }
 
@@ -178,7 +177,7 @@
     .job-sheet { background: var(--nc-yellow); color: var(--nc-teal); position: relative; padding: 32px; background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(184, 249, 74, 0.6) 27px 28px); }
     .job-sheet::before { content: ""; position: absolute; top: -12px; left: -12px; width: 24px; height: 24px; border-radius: 50%; background: var(--nc-teal); }
     .slab-lime .job-sheet::before { background: var(--slab-alt); }
-    .ref-code { font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .ref-code { font-family: 'JetBrains Mono', sans-serif; font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
 
     /* Section titles */
     .sec-title { font-size: 56px; line-height: 1.05; font-weight: 700; margin-bottom: 40px; }
@@ -188,6 +187,7 @@
     .visit-slab { padding: 160px 0; }
     .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
     .step-item { border-top: 3px solid var(--ink-alt); padding-top: 16px; }
+    .step-num { font-family: 'Familjen Grotesk', sans-serif; font-size: 200px; line-height: 0.9; font-weight: 700; color: var(--ink-alt); margin-bottom: 16px; }
     .step-title { font-size: 28px; font-weight: 700; }
     .step-desc { font-size: 18px; margin-top: 8px; }
 
@@ -254,8 +254,9 @@
 
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .hero-photo-wrap { margin-top: 24px; }
+      .hero-photo-wrap { margin-top: 24px; margin-right: 0; width: 100%; justify-self: stretch; }
       .hero-photo { width: 100%; height: 420px; }
+      .hero-quote-tab { left: 16px; bottom: 16px; }
       .inspect-grid, .quote-grid { grid-template-columns: 1fr; }
       .inspect-photo-wrap { margin-top: 24px; }
       .inspect-label { position: static; margin-top: 12px; }
@@ -270,7 +271,9 @@
       .picker-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .pest-card { width: 100%; height: 112px; padding: 12px; }
       .pest-card .pest-label { font-size: 20px; }
-      .hero-photo { width: 100%; height: 220px; }
+      .hero-photo-wrap { margin: 24px -24px 0; width: calc(100% + 48px); }
+      .hero-photo { width: 100%; height: 220px; object-position: left center; }
+      .hero-quote-tab { position: static; margin: 16px 24px 0; }
       .steps-grid, .acc-cols, .prep-sheets-row { grid-template-columns: 1fr; }
       .step-num { font-size: 112px; }
       .day-strip { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 8px; }
@@ -319,7 +322,6 @@
           </div>
 
           <div class="pest-actions">
-            <a href="#quote" class="hero-quote-tab" id="hero-quote-btn" style="text-decoration:none;">Get a quote</a>
             <button type="button" class="call-link" data-call-trigger>Call now — Perth team</button>
             <span id="call-log-msg" style="font-size:14px; color:var(--nc-lime);"></span>
           </div>
@@ -327,6 +329,7 @@
 
         <div class="hero-photo-wrap">
           <img class="hero-photo" src="images/pest-hero.jpg" alt="White brick house with a technician's open tool case and torch on the front step">
+          <a href="#quote" class="hero-quote-tab" id="hero-quote-btn" style="text-decoration:none;">Get a quote</a>
         </div>
       </div>
     </section>
@@ -336,10 +339,10 @@
         <div class="chalk-divider"></div>
         <h2 class="sec-title">How a visit works</h2>
         <div class="steps-grid">
-          <div class="step-item"><div class="step-title">Say what you found</div><p class="step-desc">Pick the pest or answer three quick questions.</p></div>
-          <div class="step-item"><div class="step-title">See the next hour</div><p class="step-desc">Calm do and do not steps while you wait.</p></div>
-          <div class="step-item"><div class="step-title">Send your request</div><p class="step-desc">Pick a window or request a callback.</p></div>
-          <div class="step-item"><div class="step-title">Technician arrives</div><p class="step-desc">Checks the spot, confirms the plan and fee.</p></div>
+          <div class="step-item"><div class="step-num" aria-hidden="true">01</div><div class="step-title">Say what you found</div><p class="step-desc">Pick the pest or answer three quick questions.</p></div>
+          <div class="step-item"><div class="step-num" aria-hidden="true">02</div><div class="step-title">See the next hour</div><p class="step-desc">Calm do and do not steps while you wait.</p></div>
+          <div class="step-item"><div class="step-num" aria-hidden="true">03</div><div class="step-title">Send your request</div><p class="step-desc">Pick a window or request a callback.</p></div>
+          <div class="step-item"><div class="step-num" aria-hidden="true">04</div><div class="step-title">Technician arrives</div><p class="step-desc">Checks the spot, confirms the plan and fee.</p></div>
         </div>
       </div>
     </section>
