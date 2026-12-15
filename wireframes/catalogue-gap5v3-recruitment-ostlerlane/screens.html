@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ostler Lane Recruitment — Technology &amp; Digital Roles in Australia</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
   <style>
 /* Crom wireframe motion + texture module (Production upgrade, 5 Dec 2026).
  * Values inspired by MIT-licensed community skills — not vendored wholesale:
@@ -177,11 +178,20 @@ a.cta:active,
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       font-size: 18px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    h1, h2, h3, .wordmark, .hero-h1, .section-title, .path-h2, .card-title, .step-num {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+    }
+
+    .mono-num, .card-ref, .stamp-badge, .wow-stamp {
+      font-family: 'Martian Mono', sans-serif;
     }
 
     .mono-num { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; font-size: 16px; line-height: 20px; font-weight: 700; }
@@ -425,25 +435,28 @@ a.cta:active,
 
     /* F1 HOME HERO */
     .hero-wrap {
-      padding: 0 24px;
+      padding: 0;
+      width: 100%;
+      background: var(--red);
     }
     .hero-slab {
       position: relative;
-      max-width: 1280px;
+      max-width: 1440px;
       margin: 0 auto;
-      min-height: 680px;
+      min-height: 832px;
       background: var(--red);
       color: var(--white);
-      padding: 64px 48px 64px 80px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: start;
+      padding: 64px 40px 48px 72px;
+    }
+    .hero-left {
+      position: relative;
+      z-index: 10;
+      max-width: 624px;
     }
     .hero-h1 {
       position: relative;
       margin: 0 0 20px;
-      font-size: clamp(56px, 7.8vw, 120px);
+      font-size: 120px;
       line-height: 0.94;
       font-weight: 800;
       letter-spacing: -0.03em;
@@ -459,28 +472,29 @@ a.cta:active,
       color: var(--white);
     }
     .hero-right {
-      position: relative;
-      display: flex;
-      justify-content: flex-end;
+      position: absolute;
+      left: 840px;
+      top: 40px;
+      width: 540px;
+      height: 720px;
+      z-index: 5;
     }
     .hero-photo {
-      width: 100%;
-      max-width: 540px;
-      aspect-ratio: 3 / 4;
+      width: 540px;
+      height: 720px;
       object-fit: cover;
       object-position: 50% 50%;
       display: block;
-      margin-bottom: -140px;
       background: var(--ink);
     }
     .pinned-stack {
       position: absolute;
-      left: 20px;
-      top: 24px;
+      left: -90px;
+      top: 8px;
       width: 260px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 24px;
       z-index: 15;
     }
     .tilt-neg6 { transform: rotate(-6deg); }
@@ -491,8 +505,8 @@ a.cta:active,
     .search-card {
       position: relative;
       z-index: 10;
-      width: 100%;
-      max-width: 640px;
+      width: 624px;
+      max-width: 624px;
       background: var(--white);
       color: var(--ink);
       border: 2px solid var(--ink);
@@ -572,23 +586,50 @@ a.cta:active,
     /* Employer Band */
     .ink-band {
       max-width: 1280px;
+      min-height: 560px;
       margin: 0 auto;
       background: var(--ink);
       color: var(--blush);
-      padding: 56px;
+      padding: 56px 0 56px 80px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 640px;
       gap: 40px;
       align-items: center;
       position: relative;
     }
+    .desk-photo-wrap {
+      position: relative;
+      align-self: start;
+      margin-top: -104px;
+      width: 640px;
+    }
     .desk-photo {
-      width: 100%;
-      aspect-ratio: 4 / 3;
+      width: 640px;
+      height: 480px;
       object-fit: cover;
       object-position: 80% 70%;
       display: block;
-      margin-top: -80px;
+    }
+    .pinboard-cards {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      width: 224px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 5;
+    }
+    .pinboard-cards .index-card {
+      padding: 12px 14px;
+    }
+    .pinboard-cards .card-title {
+      font-size: 16px;
+      line-height: 20px;
+      margin-bottom: 2px;
+    }
+    .pinboard-cards .card-loc {
+      font-size: 13px;
     }
     .emp-step {
       padding: 14px 0;
@@ -646,10 +687,9 @@ a.cta:active,
     .faq-ans { display: none; margin-top: 10px; font-size: 17px; }
     .faq-item.open .faq-ans { display: block; }
 
-    /* Inner Page Header Band (1280 x 320) */
+    /* Inner Page Header Band (full width, 320px min-height) */
     .inner-band {
-      max-width: 1280px;
-      margin: 0 auto;
+      width: 100%;
       background: var(--red);
       color: var(--white);
       display: grid;
@@ -876,32 +916,73 @@ a.cta:active,
       .nav-links { display: none; }
       .hero-wrap { padding: 0; }
       .hero-slab {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 24px 20px 40px;
+        display: flex;
+        flex-direction: column;
+        padding: 0 0 40px 0;
+        min-height: 0;
       }
-      .hero-right { order: -1; flex-direction: column; }
-      .hero-photo { margin-bottom: 0; max-width: 100%; aspect-ratio: 390 / 420; }
+      .hero-left, .hero-right { display: contents; }
+      .hero-photo {
+        order: 1;
+        width: 100%;
+        height: 420px;
+        max-width: 100%;
+        object-position: 70% 55%;
+        margin-bottom: 0;
+      }
+      .search-card {
+        order: 2;
+        width: auto;
+        max-width: none;
+        margin: -48px 20px 24px;
+      }
+      .hero-h1 {
+        order: 3;
+        font-size: 56px;
+        margin: 0 20px 16px;
+      }
+      .hero-sub {
+        order: 4;
+        margin: 0 20px 24px;
+      }
       .pinned-stack {
+        order: 5;
         position: static;
         width: 100%;
-        flex-direction: column;
-        overflow-x: visible;
-        margin-top: 20px;
-        padding-bottom: 12px;
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        margin-top: 0;
+        padding: 8px 20px 16px;
       }
-      .pinned-stack .index-card { width: 100%; min-width: 0; transform: none; }
-      .search-card { margin-top: 0; margin-bottom: 0; }
+      .pinned-stack .index-card {
+        flex: 0 0 260px;
+        min-width: 260px;
+        scroll-snap-align: start;
+        transform: none;
+      }
       .search-row { flex-direction: column; }
       .input-box { width: 100%; min-width: 0; }
       .section { padding: 72px 20px; }
       .grid-3, .grid-2, .steps-grid, .ink-band, .inner-band, .board-layout, .detail-layout, .confirm-grid, .tracker-row, .kanban-grid, .footer {
         grid-template-columns: minmax(0, 1fr);
       }
+      .ink-band { padding: 40px 20px; min-height: 0; }
+      .desk-photo-wrap { margin-top: 0; width: 100%; }
+      .desk-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+      .pinboard-cards { position: static; width: 100%; margin-top: 16px; }
       .inner-band-left { padding: 32px 20px; }
-      .desk-photo { margin-top: 0; }
       .confirm-field { padding: 32px 20px; }
       .confirm-card-wrap { margin-left: 0; }
-      .wow-stamp { right: 0; top: -16px; width: 180px; height: 76px; font-size: 22px; }
+      .wow-stamp {
+        right: 16px;
+        top: 16px;
+        width: auto;
+        height: auto;
+        padding: 6px 12px;
+        font-size: 16px;
+      }
       .footer { padding: 40px 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -935,7 +1016,7 @@ a.cta:active,
   <main id="view-home" class="view active">
     <div class="hero-wrap">
       <section class="hero-slab grain-surface">
-        <div>
+        <div class="hero-left">
           <h1 class="hero-h1">Know where<br />you stand.</h1>
           <p class="hero-sub">Every application gets a live tracker and a real person reading it from our Perth desk.</p>
 
@@ -1035,8 +1116,37 @@ a.cta:active,
           <div class="emp-step"><strong>3.</strong> &nbsp;Structured interviews — clear feedback both ways.</div>
           <div class="emp-step" style="border-bottom:0;"><strong>4.</strong> &nbsp;Offer handled cleanly; fees agreed on the brief call.</div>
         </div>
-        <div>
+        <div class="desk-photo-wrap">
           <img class="desk-photo" src="images/recruitment-desk.jpg" alt="Desk with a laptop, a blank notepad under a lamp, and a pinboard of blank cards" />
+          <div class="pinboard-cards">
+            <article class="index-card" onclick="showView('board')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">SE-12-01</span>
+                <span class="stamp-badge">SHORTLIST</span>
+              </div>
+              <h3 class="card-title">Senior Front-End Engineer</h3>
+              <p class="card-loc">Perth CBD · Hybrid</p>
+            </article>
+            <article class="index-card" onclick="showView('board')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">DA-12-02</span>
+                <span class="stamp-badge">REVIEWING</span>
+              </div>
+              <h3 class="card-title">Data &amp; Analytics Lead</h3>
+              <p class="card-loc">Subiaco · On site</p>
+            </article>
+            <article class="index-card" onclick="showView('board')" style="cursor:pointer;">
+              <span class="corner-clip" aria-hidden="true"></span>
+              <div class="card-top">
+                <span class="card-ref">CI-12-03</span>
+                <span class="stamp-badge">OPEN</span>
+              </div>
+              <h3 class="card-title">Platform Engineer</h3>
+              <p class="card-loc">Remote Australia</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
