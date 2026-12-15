@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fremantle Recruitment: technology and digital roles in Australia</title>
+<meta name="description" content="Know where you stand. Technology and digital roles across Perth and remote within Australia, with a tracker on every application and a person reading it.">
+<link rel="preload" href="images/recruitment-hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="fonts/archivo-800x.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EmploymentAgency","name":"Fremantle Recruitment","areaServed":["Perth","Subiaco","Joondalup","Fremantle","Osborne Park","Australia"],"address":{"@type":"PostalAddress","addressRegion":"WA","addressCountry":"AU"}}</script>
+<style>
+:root{--blush:#FFE4E1;--soft:#F28B82;--red:#C0262E;--wine:#6E0F1A;--ink:#2A0A0D;--white:#FFFFFF;--black:#0A0A0A;
+--disp:"Archivo",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);background:var(--white);overflow-x:clip}
+img{display:block;max-width:100%}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--wine);text-underline-offset:4px}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;letter-spacing:-0.03em;line-height:.95}
+h2{font-size:64px}
+h3{font-size:26px;line-height:1.05;letter-spacing:-0.02em}
+p{margin:0 0 10px}
+.mono{font-family:var(--mono);font-size:15px;letter-spacing:0}
+.small{font-size:16px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-ink :focus-visible,.hdr :focus-visible,.hero :focus-visible{outline-color:var(--soft)}
+.wrap{padding:0 64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;font:700 18px/1 var(--body);border:0;border-radius:0;cursor:pointer;text-decoration:none;transition:transform .15s var(--ease),background-color .15s}
+.btn:active{transform:translateY(2px)}
+.btn.red{background:var(--red);color:var(--white)}
+.btn.red:hover{background:var(--wine)}
+.btn.ink{background:var(--ink);color:var(--blush)}
+.btn.white{background:var(--white);color:var(--ink)}
+.btn.line{background:transparent;color:var(--white);box-shadow:inset 0 0 0 3px var(--white)}
+.btn.line-ink{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+.sq,.sq-s{display:grid;place-items:center;border-radius:0;cursor:pointer;background:transparent}
+.sq{width:44px;height:44px;border:2px solid var(--blush);color:var(--blush)}
+.sq svg,.sq-s svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2}
+.sq-s{width:44px;height:44px;border:2px solid var(--wine);color:var(--wine);margin-left:auto}
+.sq-s[aria-pressed=true]{background:var(--soft)}
+.sq-s[aria-pressed=true] svg{fill:var(--wine)}
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--blush)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:72px;padding:0 64px}
+.word{font:800 22px/1 var(--disp);color:var(--white);text-decoration:none;letter-spacing:-0.02em;margin-right:auto;white-space:nowrap}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{color:var(--blush);text-decoration:none;font-size:16px}
+.nav a:hover{text-decoration:underline}
+.nav a.brief{font-weight:700;text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:3px}
+.signin{height:44px;padding:0 20px;font-size:16px;white-space:nowrap}
+.menu{display:none}
+/* grain */
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* hero */
+.hero{position:relative;min-height:max(640px,calc(100vh - 182px));background:var(--ink);color:var(--white);overflow:hidden;isolation:isolate}
+.hero-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-2}
+.hero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(42,10,13,.62) 0%,rgba(42,10,13,.35) 42%,rgba(42,10,13,0) 64%)}
+.lamp{position:absolute;left:-6%;top:22%;width:62%;height:70%;z-index:-1;background:radial-gradient(ellipse at 40% 45%,rgba(255,255,255,.09),rgba(255,255,255,0) 62%);pointer-events:none}
+.hero-in{position:relative;padding:64px 64px 72px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,420px);column-gap:56px;align-content:start;min-height:inherit}
+.hero h1{grid-column:1/-1;font-size:120px;line-height:.9;letter-spacing:-0.045em;color:var(--white);margin-bottom:36px}
+.hl-line{display:block;padding-bottom:.06em}
+.hl-line>span{display:inline-block}
+.hero-copy{grid-column:1}
+.hero-copy p{font-size:22px;line-height:1.45;color:var(--blush);max-width:500px;margin-bottom:28px}
+.hero-stamp{position:absolute;left:540px;top:384px}
+.stamp{display:inline-block;transform:rotate(-5deg);color:var(--wine)}
+.stamp .st{display:block;position:relative;padding:20px 28px;border:5px solid currentColor;outline:2px solid currentColor;outline-offset:6px;font:800 34px/1 var(--disp);letter-spacing:.02em;white-space:nowrap;background:rgba(255,228,225,.0);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .stamp{color:var(--soft)}
+.hero .stamp .st{background:var(--wine);color:var(--blush);border-color:var(--soft);outline-color:var(--soft)}
+/* search band */
+.band-soft{position:relative;background:var(--soft);padding:72px 64px 96px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.scard{background:var(--blush);padding:36px;box-shadow:0 12px 0 var(--ink);border-top:10px solid var(--wine)}
+.scard h2{font-size:40px;margin-bottom:20px}
+.kw{position:relative}
+.kw label,.flabel{display:block;font-weight:700;font-size:16px;margin:0 0 8px}
+.kw input,.field input,.field textarea{width:100%;height:72px;border:3px solid var(--ink);border-radius:0;background:var(--white);padding:0 20px;font-size:22px}
+.field textarea{height:120px;padding:16px 20px;font-size:18px}
+.sugg{position:absolute;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:var(--white);border:3px solid var(--ink);border-top:0;z-index:5}
+.sugg li{padding:12px 20px;cursor:pointer;font-size:18px}
+.sugg li[aria-selected=true],.sugg li:hover{background:var(--soft)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ch{height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--white);border-radius:0;cursor:pointer;font-size:16px}
+.ch[aria-pressed=true]{background:var(--ink);color:var(--blush)}
+.pins{position:relative;display:grid;gap:28px;padding-top:8px}
+/* index cards */
+.icard{position:relative;background:var(--blush);color:var(--ink);padding:26px 26px 22px;border-top:8px solid var(--wine);box-shadow:0 10px 0 var(--ink);
+ background-image:linear-gradient(to bottom,transparent 33px,rgba(42,10,13,.28) 33px,rgba(42,10,13,.28) 34px,transparent 34px);background-size:100% 102px;background-position:0 44px}
+.icard.tilt{transform:rotate(var(--t,0deg))}
+.icard h3 a{color:var(--ink);text-decoration:none}
+.icard h3 a:hover{text-decoration:underline}
+.icard h3{margin-bottom:10px}
+.icard .ref{color:var(--wine);margin-bottom:6px}
+.icard .ln{margin:0 0 2px;font-size:17px}
+.clip{position:absolute;top:-22px;left:22px;width:22px;height:40px;fill:none;stroke-linecap:round}
+.clip path{stroke:var(--white);stroke-width:3;paint-order:stroke;filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(1px 1px 0 var(--ink)) drop-shadow(-1px -1px 0 var(--ink))}
+.crow{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.skill{background:var(--soft);color:var(--ink);padding:6px 12px;font-size:15px;font-weight:700}
+.echo{display:inline-flex;align-items:center;gap:8px;color:var(--wine);font:500 14px/1 var(--mono);padding:7px 10px;border:2px solid var(--wine);outline:1px solid var(--wine);outline-offset:2px;transition:background-color .15s}
+.icard:hover .echo{background:var(--soft)}
+.mini{width:30px;height:20px;fill:none;stroke:var(--wine);stroke-width:2;vertical-align:middle;margin-right:12px}
+/* sections */
+.sec{padding:104px 64px}
+.sec-h{display:flex;align-items:center;gap:6px;margin-bottom:48px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px}
+.paths{display:grid;grid-template-columns:1fr 1fr}
+.path{padding:88px 64px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.path h2{font-size:96px;line-height:.9}
+.path p{font-size:20px;max-width:440px}
+.path.red{background:var(--red);color:var(--white)}
+.path.ink{background:var(--ink);color:var(--blush)}
+.path.ink h2{color:var(--blush)}
+.emp{position:relative;background:var(--ink);color:var(--white);padding:104px 64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;margin-top:96px}
+.emp h2{color:var(--white);margin-bottom:36px}
+.emp ol{list-style:none;margin:0 0 36px;padding:0;display:grid;gap:22px}
+.emp li{display:grid;grid-template-columns:48px 1fr;gap:16px;font-size:19px}
+.emp li b{font:800 36px/1 var(--disp);color:var(--soft)}
+.emp-ph{position:relative;margin:-200px -64px 0 0}
+.emp-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:80% 70%}
+.emp-ph .icard{position:absolute;width:210px;padding:18px 18px 16px}
+.emp-ph .icard h3{font-size:20px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:0}
+.steps:before{content:"";position:absolute;left:12%;right:12%;top:96px;height:10px;background:var(--ink);z-index:0}
+.step{position:relative;z-index:1;padding:0 20px}
+.step .d{display:grid;place-items:center;width:192px;height:192px;background:var(--red);color:var(--white);font:800 150px/1 var(--disp);margin-bottom:24px}
+.step h3{margin-bottom:10px}
+#faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
+#faq .sec-h{margin:0}
+.faq{max-width:none}
+.faq details{border-top:3px solid var(--ink);padding:22px 0}
+.faq details:last-child{border-bottom:3px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:800 26px/1.15 var(--disp)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--wine);font-size:40px;line-height:.7}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin-top:14px;max-width:760px}
+.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.guides article{padding:28px 24px 28px 0;border-bottom:3px solid var(--ink);margin-right:24px}
+.guides h3{font-size:24px;line-height:1.15;margin-bottom:8px}.guides h3 a{color:var(--ink);text-decoration:none}.guides h3 a:hover{color:var(--wine);text-decoration:underline}
+.guides p{font-size:17px;margin:0}
+.foot{background:var(--ink);color:var(--blush);padding:80px 64px 48px}
+.foot .close{font:800 48px/1.05 var(--disp);color:var(--white);max-width:900px;margin-bottom:48px;letter-spacing:-0.03em}
+.foot nav{display:flex;flex-wrap:wrap;gap:24px}
+.foot a{color:var(--blush)}
+/* inner screens */
+.screen[hidden],#main-view[hidden]{display:none}
+.band-red{position:relative;background:var(--red);color:var(--white);overflow:hidden;isolation:isolate}
+.jobs-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:380px}
+.jobs-h .t{padding:72px 64px}
+.jobs-h h2{font-size:150px;line-height:.85;color:var(--white)}
+.jobs-h p{font-size:20px;margin-top:20px;max-width:460px}
+.jobs-h img{width:100%;height:100%;object-fit:cover;object-position:85% 60%;margin:0 0 -1px}
+.jobs-b{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;padding:56px 64px 96px}
+.fpanel h3{font-size:22px;margin:0 0 12px}
+.fpanel .flabel{margin-top:10px}
+.fpanel .choices{gap:6px}
+.fpanel .ch{height:40px;font-size:15px;padding:0 12px}
+.fsheet-btn{display:none}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:28px}
+.fbar .count{font-weight:700;margin-right:12px}
+.rm{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:var(--soft);border:0;border-radius:0;cursor:pointer;font-size:15px;font-weight:700}
+.rm:after{content:"×";font-size:20px}
+.sort{margin-left:auto;display:flex;gap:6px;align-items:center}
+.ticket{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--wine);color:var(--white);padding:22px 28px;margin:0 0 36px;border:0;width:100%;text-align:left;cursor:pointer;font:700 19px var(--body);
+ -webkit-mask:radial-gradient(circle 12px at 0 50%,transparent 11.5px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 11.5px,#000 12px) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 50%,transparent 11.5px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 11.5px,#000 12px) right/51% 100% no-repeat}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}
+.detail-h{padding:72px 64px 64px}
+.detail-h .ref{color:var(--blush);font-size:16px;margin-bottom:16px}
+.detail-h h2{font-size:104px;color:var(--white)}
+.detail-b{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:64px;padding:64px 64px 104px;align-items:start}
+.detail-b h3{font-size:32px;margin:36px 0 14px}
+.detail-b ul{padding-left:22px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.facts div{padding:16px 0;border-bottom:1px solid var(--ink)}
+.facts b{display:block;font-size:16px}
+.match{position:sticky;top:96px;background:var(--ink);color:var(--blush);padding:32px;box-shadow:0 12px 0 var(--wine)}
+.match h3{color:var(--white);font-size:30px;margin-bottom:8px}
+.match ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:8px}
+.match li{color:var(--soft);display:flex;gap:10px}
+.match li.no{color:var(--blush)}
+.match .btn{width:100%}
+.conf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;padding:88px 64px 96px;align-items:center}
+.conf-ph{aspect-ratio:1;object-fit:cover;object-position:70% 60%;width:100%}
+.conf-card{position:relative;margin-left:-96px;background:var(--blush);color:var(--ink);padding:40px;box-shadow:0 14px 0 var(--ink);border-top:10px solid var(--wine)}
+.conf-card .top{min-height:92px;max-width:52%}
+.conf-card h3{font-size:64px;margin-bottom:14px;line-height:.92}
+.target{display:none;position:absolute;top:-30px;right:-34px;width:300px;height:118px;border:3px dashed var(--wine);transform:rotate(-6deg)}
+.recv{position:absolute;top:-30px;right:-34px;transform:rotate(-6deg)}
+.recv .st{font-size:52px;padding:22px 30px;background:var(--blush)}
+.splat{position:absolute;right:-44px;top:64px;width:40px;height:40px;fill:var(--wine)}
+.next{padding:0 64px 96px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;color:var(--white)}
+.next h3{font-size:40px;color:var(--white);margin-bottom:18px}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:3px solid currentColor}
+.track li{padding:16px 12px 6px 0;display:grid;gap:6px;align-content:start;font-size:16px;font-weight:700}
+.track .mk{display:block;width:22px;height:22px;border:3px solid currentColor}
+.track li.on .mk{background:var(--wine);border-color:var(--white)}
+.track .when{font-size:14px;font-weight:400}
+.band-red .track li.on .mk{background:var(--wine)}
+.emp-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);min-height:520px}
+.emp-hero .t{padding:88px 64px}
+.emp-hero h2{font-size:112px;line-height:.88;color:var(--white);margin-bottom:28px}
+.emp-hero p{font-size:21px;max-width:520px;margin-bottom:32px}
+.emp-hero img{width:100%;height:100%;object-fit:cover;object-position:80% 70%}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.diag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:104px 64px 64px}
+.diag .icard:nth-child(2){margin-top:56px}.diag .icard:nth-child(3){margin-top:112px}.diag .icard:nth-child(4){margin-top:168px}
+.diag .num{font:800 64px/1 var(--disp);color:var(--red);display:block;margin-bottom:10px}
+.provide{margin:0 64px 104px;background:var(--blush);padding:56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px}
+.provide ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.team .icard h3{font-size:22px}
+.briefform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;max-width:1100px}
+.briefform .full{grid-column:1/-1}
+.field label{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+.field input{height:60px;font-size:18px}
+.board-w{background:var(--ink);color:var(--blush);padding:56px 64px 96px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;min-height:900px}
+.board-top{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.board-top h2{color:var(--white);font-size:72px}
+.live{background:var(--soft);color:var(--ink);font-weight:700;padding:8px 14px;font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:start}
+.col{min-height:520px;display:flex;flex-direction:column;gap:16px}
+.col h3{background:var(--red);color:var(--white);font:700 18px/1 var(--body);letter-spacing:0;padding:14px 14px}
+.col.over{outline:3px solid var(--soft);outline-offset:4px}
+.ccard{background:var(--blush);color:var(--ink);padding:16px 14px 12px;box-shadow:0 8px 0 var(--wine);cursor:grab;font-size:15px;line-height:1.5;
+ background-image:linear-gradient(to bottom,transparent 45px,rgba(42,10,13,.28) 45px,rgba(42,10,13,.28) 46px,transparent 46px);background-size:100% 68px;transition:transform .25s var(--ease)}
+.ccard p{margin:0 0 2px}
+.ccard .cid{font-size:14px;color:var(--wine);margin-bottom:8px}
+.ccard .m{font-weight:700;margin-top:6px}
+.ccard.lift{transform:translate(26px,-14px);box-shadow:0 26px 0 var(--wine);position:relative;z-index:3}
+.ccard.sel{outline:3px solid var(--soft);outline-offset:3px}
+.dropzone{border:3px dashed var(--soft);color:var(--soft);min-height:200px;display:grid;place-items:center;text-align:center;padding:16px;font-weight:700}
+.tpanel{background:var(--wine);color:var(--blush);padding:28px 28px 0;display:flex;flex-direction:column;align-self:start;position:sticky;top:96px;overflow:hidden}
+.tpanel h3{color:var(--white);font-size:28px;margin-bottom:6px}
+.tpanel .track{grid-template-columns:1fr;border-top:0;margin:18px 0}
+.tpanel .track li{grid-template-columns:28px 1fr auto;align-items:center;border-top:1px solid var(--blush);padding:12px 0}
+.tpanel .track li.on .mk{background:var(--blush);border-color:var(--blush)}
+.tpanel img{margin:12px -28px 0 0;width:calc(100% + 28px);aspect-ratio:2/1;object-fit:cover;object-position:80% 70%}
+.signin-w{padding:96px 64px;max-width:760px}
+/* potential frames: 1440-wide */
+.pot{min-width:1440px}
+.wall{position:relative;background:var(--red);color:var(--white);min-height:900px;overflow:hidden;isolation:isolate}
+.wall .copy{position:absolute;left:64px;top:96px;width:520px;z-index:6}
+.wall .copy h2{font-size:100px;line-height:.86;color:var(--white);margin-bottom:28px}
+.wall .copy p{font-size:22px;margin-bottom:28px;color:var(--white)}
+.wall .side{position:absolute;right:0;top:0;bottom:0;width:380px;object-fit:cover;object-position:70% 60%;z-index:0}
+.wall .depth{position:absolute;display:grid;gap:22px}
+.wall .icard .skill{display:inline-block;margin-top:8px}
+.d1{left:620px;top:120px;width:300px;z-index:5}
+.d2{left:960px;top:70px;width:230px;z-index:3}
+.d3{left:1220px;top:40px;width:180px;z-index:2}
+.d2 .icard h3{font-size:22px}.d3 .icard h3{font-size:19px}.d3 .icard .ln{font-size:15px}
+.d2 .icard{box-shadow:0 8px 0 var(--ink)}.d3 .icard{box-shadow:0 6px 0 var(--ink)}
+.bigstamp{position:absolute;left:96px;top:640px;z-index:7;color:var(--wine)}
+.bigstamp .st{font-size:58px;padding:26px 36px;border-width:8px;outline-width:3px;outline-offset:8px;background:var(--blush)}
+.pipe{background:var(--ink);color:var(--blush);min-height:900px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;padding:48px 64px 0}
+.pipe .board-top{padding-bottom:12px}
+.pipe .tpanel{position:relative;top:0;min-height:780px}
+@media (prefers-reduced-motion:no-preference){
+ .icard.deal{animation:deal .5s var(--ease) backwards}
+}
+/* hero entrance (Production motion brief). Static final state is the default CSS above; the entrance only runs here. */
+@media (prefers-reduced-motion: no-preference){
+ .hero-ph{animation:lampup 600ms cubic-bezier(.2,.7,.2,1) backwards}
+ .hero .hl-line{animation:hlmask 390ms cubic-bezier(.2,.7,.2,1) 150ms backwards}
+ .hero .hl-line>span{animation:hlrise 390ms cubic-bezier(.2,.7,.2,1) 150ms backwards}
+ .hero .hl-line:nth-child(2),.hero .hl-line:nth-child(2)>span{animation-delay:230ms}
+ .hero .hl-line:nth-child(3),.hero .hl-line:nth-child(3)>span{animation-delay:310ms}
+ .hero-stamp .stamp>.st{animation:press 300ms cubic-bezier(.2,.9,.3,1) 600ms backwards}
+ .hero-copy>*{animation:arrive 350ms cubic-bezier(.2,.7,.2,1) 850ms backwards}
+}
+@keyframes lampup{from{clip-path:inset(38% 42% 38% 42%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hlmask{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hlrise{from{transform:translateY(.4em)}to{transform:translateY(0)}}
+@keyframes press{0%{transform:scale(1.08);opacity:0}70%{transform:scale(.99);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes arrive{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes deal{from{transform:translateX(60px) rotate(var(--t,0deg));opacity:0}to{transform:translateX(0) rotate(var(--t,0deg));opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-delay:0s!important}}
+/* dark theme */
+[data-theme=dark] body{background:var(--ink);color:var(--blush)}
+[data-theme=dark] .sec h2,[data-theme=dark] .faq summary,[data-theme=dark] .guides h3 a{color:var(--blush)}
+[data-theme=dark] .icard,[data-theme=dark] .scard,[data-theme=dark] .provide,[data-theme=dark] .conf-card{background:var(--wine);color:var(--blush)}
+[data-theme=dark] .icard h3 a,[data-theme=dark] .icard .ref{color:var(--blush)}
+[data-theme=dark] .btn.red{background:var(--soft);color:var(--ink)}
+[data-theme=dark] .faq details,[data-theme=dark] .guides,[data-theme=dark] .guides article{border-color:var(--blush)}
+[data-theme=dark] a{color:var(--soft)}
+/* phone */
+@media (max-width:900px){
+ body{font-size:17px}
+ h2{font-size:44px}
+ .wrap,.sec{padding-left:20px;padding-right:20px}
+ .hdr-in{padding:0 16px;height:64px;gap:10px}
+ .word{font-size:18px}
+ .nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:16px 20px 24px}
+ .nav.show{display:flex}
+ .theme{display:none}
+ .menu{display:grid}
+ .signin{padding:0 14px}
+ .hero{min-height:680px}
+ .hero-ph{object-position:70% 50%}
+ .hero-scrim{background:linear-gradient(180deg,rgba(42,10,13,.55) 0%,rgba(42,10,13,.3) 55%,rgba(42,10,13,.1) 100%)}
+ .hero-in{grid-template-columns:minmax(0,1fr);padding:40px 20px 48px}
+ .hero h1{font-size:54px;margin-bottom:20px}
+ .hero-copy p{font-size:18px;margin-bottom:22px}
+ .hero-stamp{position:static;grid-column:1;margin:40px 0 0 6px}
+ .stamp .st{font-size:22px;padding:14px 18px;border-width:4px}
+ .band-soft{grid-template-columns:minmax(0,1fr);padding:48px 20px 64px;gap:40px}
+ .scard{padding:24px 20px}
+ .scard h2{font-size:32px}
+ .kw input{height:64px;font-size:19px}
+ .grid3,.grid2,.team{grid-template-columns:minmax(0,1fr)}
+ .paths{grid-template-columns:1fr}
+ .path{padding:56px 20px;min-height:0}
+ .path h2{font-size:56px}
+ .emp{grid-template-columns:minmax(0,1fr);padding:64px 20px;margin-top:64px}
+ .emp-ph{margin:0 -20px 0 0}
+ .emp-ph .icard{width:140px;padding:12px}
+ .emp-ph .icard:nth-of-type(1){left:38%!important}.emp-ph .icard:nth-of-type(2){left:58%!important}.emp-ph .icard:nth-of-type(3){left:44%!important}
+ .emp-ph .icard h3{font-size:16px}
+ .emp-ph .icard .ln{font-size:14px}
+ .steps{grid-template-columns:minmax(0,1fr);gap:28px}
+ .steps:before{left:46px;right:auto;top:0;bottom:0;width:10px;height:auto}
+ .step{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;padding:0}
+ .step .d{width:100px;height:100px;font-size:72px;margin:0}
+ .faq summary{font-size:21px}
+ #faq{grid-template-columns:minmax(0,1fr);gap:28px}
+ .guides{grid-template-columns:minmax(0,1fr)}
+ .foot{padding:56px 20px 40px}
+ .foot .close{font-size:32px}
+ .jobs-h{grid-template-columns:minmax(0,1fr);min-height:0}
+ .jobs-h .t{padding:48px 20px 24px}
+ .jobs-h h2{font-size:88px}
+ .jobs-h img{height:200px}
+ .jobs-b{grid-template-columns:minmax(0,1fr);padding:32px 20px 72px}
+ .fsheet-btn{display:inline-flex}
+ .fpanel{display:none}
+ .fpanel.open{display:block;position:fixed;left:0;right:0;bottom:0;max-height:75vh;overflow:auto;background:var(--blush);z-index:60;padding:24px 20px;box-shadow:0 -10px 0 var(--ink)}
+ .sort{margin-left:0}
+ .detail-h{padding:48px 20px}
+ .detail-h h2{font-size:52px}
+ .detail-b{grid-template-columns:minmax(0,1fr);padding:40px 20px 72px;gap:40px}
+ .match{position:static}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .conf{grid-template-columns:minmax(0,1fr);padding:40px 20px 64px}
+ .conf-ph{aspect-ratio:4/3;max-height:280px}
+ .conf-card{margin:-60px 12px 0 0;padding:28px 20px}
+ .conf-card .top{min-height:84px;max-width:48%}
+ .conf-card h3{font-size:40px}
+ .target,.recv{top:-20px;right:-10px}
+ .target{width:180px;height:76px}
+ .recv .st{font-size:28px;padding:14px 16px}
+ .splat{right:-8px;top:60px;width:24px;height:24px}
+ .next{grid-template-columns:minmax(0,1fr);padding:0 20px 72px;gap:32px}
+ .track{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ .emp-hero{grid-template-columns:minmax(0,1fr)}
+ .emp-hero .t{padding:56px 20px}
+ .emp-hero h2{font-size:60px}
+ .emp-hero img{height:240px}
+ .diag{grid-template-columns:minmax(0,1fr);padding:64px 20px 40px;gap:36px}
+ .diag .icard:nth-child(n){margin-top:0}
+ .provide{margin:0 20px 72px;padding:28px 20px;grid-template-columns:minmax(0,1fr)}
+ .briefform{grid-template-columns:minmax(0,1fr)}
+ .board-w{grid-template-columns:minmax(0,1fr);padding:40px 20px 72px}
+ .board-top h2{font-size:44px}
+ .cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:16px;max-width:100%}
+ .col{flex:0 0 82%;scroll-snap-align:start;min-height:0}
+ .ccard.lift{transform:translateY(-8px)}
+ .tpanel{position:static}
+ .signin-w{padding:56px 20px}
+}</style>
+</head>
+<body data-library-palette="cherry-cola" data-brand-hex="#FFE4E1 #F28B82 #C0262E #6E0F1A #2A0A0D">
+<a class="btn red" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<div id="main-view"><header class="hdr"><div class="hdr-in"><a class="word" href="#top">Fremantle Recruitment</a>
+<nav class="nav" aria-label="Main"><a href="#jobs">Jobs</a><a href="#applied">Candidates</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#brief" class="brief">Brief us on a role</a></nav>
+<a class="btn red signin" href="#signin">Sign in</a>
+<button type="button" class="sq theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header><main id="main">
+<section id="top" class="hero">
+ <img class="hero-ph" src="images/recruitment-hero.webp" alt="An office after hours, a laptop still open on the ledge by a lit window" width="864" height="1152" fetchpriority="high">
+ <div class="hero-scrim"></div><div class="lamp"></div><div class="grain"></div>
+ <div class="hero-in">
+  <h1><span class="hl-line"><span>Know</span></span><span class="hl-line"><span>where you</span></span><span class="hl-line"><span>stand.</span></span></h1>
+  <div class="hero-copy"><p class="hero-intro">Every application gets a tracker with a dated status, and a person reads it.</p><a class="btn red hero-cta" href="#search">Search roles</a></div>
+  <div class="hero-stamp"><span class="stamp "><span class="st">READ BY A PERSON</span></span></div>
+ </div>
+</section>
+<section class="band-soft" id="search" aria-label="Search roles">
+ <form class="scard" id="sform" autocomplete="off" role="search">
+  <h2>Find a role</h2>
+  <div class="kw"><label for="kw">Role, skill or keyword</label><input id="kw" type="text" role="combobox" aria-expanded="false" aria-controls="kwlist" aria-autocomplete="list" value=""><ul class="sugg" id="kwlist" role="listbox" hidden></ul></div>
+  <p class="flabel" style="margin-top:18px">Location</p><div class="choices" role="group" aria-label="Location"><button type="button" class="ch" aria-pressed="true">Perth CBD</button><button type="button" class="ch" aria-pressed="false">Subiaco</button><button type="button" class="ch" aria-pressed="false">Joondalup</button><button type="button" class="ch" aria-pressed="false">Fremantle</button><button type="button" class="ch" aria-pressed="false">Osborne Park</button><button type="button" class="ch" aria-pressed="false">Remote within Australia</button></div>
+  <p class="flabel">Work type</p><div class="choices" role="group" aria-label="Work type"><button type="button" class="ch" aria-pressed="true">Full time</button><button type="button" class="ch" aria-pressed="false">Part time</button><button type="button" class="ch" aria-pressed="false">Contract</button></div>
+  <button class="btn red" type="submit">Search roles</button>
+ </form>
+ <div class="pins"><article class="icard tilt" data-spec="Software engineering" data-arr="Hybrid" data-lvl="Mid" data-i="0" style="--t:-1.2deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2214</p>
+ <h3><a href="#job">Front-end engineer</a></h3>
+ <p class="ln">Retail platform team, software engineering</p>
+ <p class="ln">Perth CBD · Hybrid · Full time</p>
+ <p class="ln small">Posted today</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">Received</span></div>
+</article><article class="icard tilt" data-spec="Data and analytics" data-arr="On site" data-lvl="Mid" data-i="1" style="--t:0.8deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2231</p>
+ <h3><a href="#job">Data analyst</a></h3>
+ <p class="ln">Logistics business, data and analytics</p>
+ <p class="ln">Osborne Park · On site · Full time</p>
+ <p class="ln small">Posted yesterday</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">With a consultant</span></div>
+</article><article class="icard tilt" data-spec="Cloud and infrastructure" data-arr="Hybrid" data-lvl="Senior" data-i="2" style="--t:-0.6deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2240</p>
+ <h3><a href="#job">Cloud engineer</a></h3>
+ <p class="ln">Software business, cloud and infrastructure</p>
+ <p class="ln">Subiaco · Hybrid · Full time</p>
+ <p class="ln small">Posted 2 days ago</p>
+ <div class="crow"><span class="skill">Senior</span><span class="echo">Interview</span></div>
+</article></div>
+</section>
+<section class="sec" id="latest">
+ <div class="sec-h"><svg class="mini" viewBox="0 0 36 24" aria-hidden="true"><rect x="2" y="2" width="32" height="20"/><rect x="6" y="6" width="24" height="12"/></svg><h2>Latest roles</h2></div>
+ <div class="grid3"><article class="icard tilt" data-spec="Cyber security" data-arr="Remote" data-lvl="Mid" data-i="1" style="--t:0.8deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2252</p>
+ <h3><a href="#job">Security analyst</a></h3>
+ <p class="ln">Services business, cyber security</p>
+ <p class="ln">Remote within Australia · Remote · Contract</p>
+ <p class="ln small">Posted 3 days ago</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">Open</span></div>
+</article><article class="icard tilt" data-spec="Product and project" data-arr="Hybrid" data-lvl="Mid" data-i="2" style="--t:-0.6deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2267</p>
+ <h3><a href="#job">Project coordinator</a></h3>
+ <p class="ln">Health services business, product and project</p>
+ <p class="ln">Fremantle · Hybrid · Full time</p>
+ <p class="ln small">Posted this week</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">Open</span></div>
+</article><article class="icard tilt" data-spec="IT support" data-arr="On site" data-lvl="Graduate" data-i="3" style="--t:1deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2273</p>
+ <h3><a href="#job">IT support analyst</a></h3>
+ <p class="ln">Education business, it support</p>
+ <p class="ln">Joondalup · On site · Full time</p>
+ <p class="ln small">Posted this week</p>
+ <div class="crow"><span class="skill">Graduate</span><span class="echo">Shortlisting</span></div>
+</article><article class="icard tilt" data-spec="Design and UX" data-arr="Hybrid" data-lvl="Senior" data-i="4" style="--t:-0.9deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2288</p>
+ <h3><a href="#job">Product designer</a></h3>
+ <p class="ln">Retail platform team, design and ux</p>
+ <p class="ln">Perth CBD · Hybrid · Full time</p>
+ <p class="ln small">Posted this week</p>
+ <div class="crow"><span class="skill">Senior</span><span class="echo">Open</span></div>
+</article><article class="icard tilt" data-spec="Cloud and infrastructure" data-arr="Remote" data-lvl="Lead" data-i="5" style="--t:0.5deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2295</p>
+ <h3><a href="#job">Platform engineer</a></h3>
+ <p class="ln">Logistics business, cloud and infrastructure</p>
+ <p class="ln">Remote within Australia · Remote · Contract</p>
+ <p class="ln small">Posted last week</p>
+ <div class="crow"><span class="skill">Lead</span><span class="echo">Interviewing</span></div>
+</article><article class="icard tilt" data-spec="Data and analytics" data-arr="Remote" data-lvl="Senior" data-i="6" style="--t:-1.2deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2302</p>
+ <h3><a href="#job">Data engineer</a></h3>
+ <p class="ln">Software business, data and analytics</p>
+ <p class="ln">Subiaco · Remote · Full time</p>
+ <p class="ln small">Posted last week</p>
+ <div class="crow"><span class="skill">Senior</span><span class="echo">Open</span></div>
+</article></div>
+ <p style="margin-top:56px"><a class="btn line-ink" href="#jobs">See every role</a></p>
+</section>
+<section class="paths" aria-label="Two paths">
+ <div class="path red"><h2>Looking for a role</h2><p>Apply in a few minutes, then watch each step with the date it changed. Withdraw any time.</p><a class="btn white" href="#jobs">Search roles</a></div>
+ <div class="path ink"><h2>Hiring</h2><p>Send a short brief. A consultant calls to understand the role before anyone is put forward.</p><a class="btn red" href="#brief">Brief us on a role</a></div>
+</section>
+<section class="emp on-ink" aria-label="For employers">
+ <div><h2>How a role brief works</h2>
+  <ol><li><b>1</b><span>Send a short brief: the role, the team and what good looks like.</span></li><li><b>2</b><span>A consultant calls to talk it through. Fees are agreed on the brief call.</span></li><li><b>3</b><span>The role goes live, and every applicant is read by a person.</span></li><li><b>4</b><span>You see a shortlist with reasons, on your own applicant board.</span></li></ol>
+  <a class="btn red" href="#brief">Brief us on a role</a></div>
+ <div class="emp-ph"><img decoding="async" fetchpriority="low" src="images/recruitment-desk.webp" alt="A desk lamp lighting a notepad beside an open laptop" width="1152" height="864">
+  <article class="icard" style="left:58%;top:6%;--t:-2deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><p class="ref mono">FR-2240</p><h3>Cloud engineer</h3><p class="ln">Subiaco · Hybrid</p></article>
+  <article class="icard" style="left:74%;top:22%"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><p class="ref mono">FR-2267</p><h3>Project coordinator</h3><p class="ln">Fremantle</p></article>
+  <article class="icard" style="left:60%;top:40%"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><p class="ref mono">FR-2288</p><h3>Product designer</h3><p class="ln">Perth CBD</p></article>
+ </div>
+</section>
+<section class="sec" id="how">
+ <div class="sec-h"><svg class="mini" viewBox="0 0 36 24" aria-hidden="true"><rect x="2" y="2" width="32" height="20"/><rect x="6" y="6" width="24" height="12"/></svg><h2>Four steps for candidates</h2></div>
+ <div class="steps">
+  <div class="step"><span class="d">1</span><div><h3>Find a role</h3><p>Search by skill, suburb or work type.</p></div></div>
+  <div class="step"><span class="d">2</span><div><h3>Apply</h3><p>Sign in with an emailed code. No passwords.</p></div></div>
+  <div class="step"><span class="d">3</span><div><h3>A person reads it</h3><p>Your application is stamped received the moment it lands.</p></div></div>
+  <div class="step"><span class="d">4</span><div><h3>Track every change</h3><p>Each status shows the date it last changed.</p></div></div>
+ </div>
+</section>
+<section class="sec" id="guides" style="padding-top:24px">
+ <div class="sec-h"><svg class="mini" viewBox="0 0 36 24" aria-hidden="true"><rect x="2" y="2" width="32" height="20"/><rect x="6" y="6" width="24" height="12"/></svg><h2>Guides</h2></div>
+ <div class="guides"><article><h3><a href="#guides">Writing a CV for a technology role</a></h3><p>What to put first, and what to leave out.</p></article><article><h3><a href="#guides">What a recruiter does with your application</a></h3><p>Who reads it, and what each status means.</p></article><article><h3><a href="#guides">Preparing for a technical interview</a></h3><p>How to talk through work you have done.</p></article><article><h3><a href="#guides">Asking about the pay range</a></h3><p>When to ask, and how to put it.</p></article><article><h3><a href="#guides">Writing a role brief that finds the right people</a></h3><p>What a consultant needs from you on the first call.</p></article><article><h3><a href="#guides">Work rights and notice periods, plainly</a></h3><p>What to say about both when you apply.</p></article></div>
+</section>
+<section class="sec" id="faq" style="padding-top:24px">
+ <div class="sec-h"><svg class="mini" viewBox="0 0 36 24" aria-hidden="true"><rect x="2" y="2" width="32" height="20"/><rect x="6" y="6" width="24" height="12"/></svg><h2>Questions</h2></div>
+ <div class="faq">
+  <details><summary>Who reads my application?</summary><p>A consultant who works in that specialism. The tracker shows when they picked it up.</p></details>
+  <details><summary>When is my contact detail shared?</summary><p>Contact details are shared once a consultant puts a candidate forward, and not before.</p></details>
+  <details><summary>Can I withdraw?</summary><p>Yes. Withdraw from the tracker at any stage and the role is closed on your side.</p></details>
+  <details><summary>What does the role pay?</summary><p>The range is shared at the first conversation, so it fits the role and you.</p></details>
+ </div>
+</section></main><footer class="foot"><p class="close">The look and the features can all change to suit you.</p>
+<nav aria-label="Footer"><a href="#jobs">Jobs</a><a href="#applied">Your tracker</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy and terms</a><a href="#board">Desk</a></nav>
+<p style="margin-top:28px">Fremantle Recruitment, Australia. Technology and digital roles.</p></footer></div>
+
+<section id="jobs" class="screen" hidden aria-label="Jobs"><header class="hdr"><div class="hdr-in"><a class="word" href="#top">Fremantle Recruitment</a>
+<nav class="nav" aria-label="Main"><a href="#jobs">Jobs</a><a href="#applied">Candidates</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#brief" class="brief">Brief us on a role</a></nav>
+<a class="btn red signin" href="#signin">Sign in</a>
+<button type="button" class="sq theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+ <div class="band-red jobs-h"><div class="t"><h2>Roles</h2><p>Technology and digital roles across Perth and remote within Australia. Every one read by a person.</p></div><img decoding="async" fetchpriority="low" src="images/recruitment-meeting.webp" alt="A meeting table with a water jug and two glasses" width="1280" height="720"><div class="grain"></div></div>
+ <div class="jobs-b">
+  <aside class="fpanel" id="fpanel" aria-label="Filters">
+   <h3>Filter roles</h3>
+   <p class="flabel">Specialism</p><div class="choices" role="group" aria-label="Specialism"><button type="button" class="ch" aria-pressed="false">Software engineering</button><button type="button" class="ch" aria-pressed="false">Data and analytics</button><button type="button" class="ch" aria-pressed="false">Cloud and infrastructure</button><button type="button" class="ch" aria-pressed="false">Cyber security</button><button type="button" class="ch" aria-pressed="false">Product and project</button><button type="button" class="ch" aria-pressed="false">IT support</button><button type="button" class="ch" aria-pressed="false">Design and UX</button></div>
+   <p class="flabel">Arrangement</p><div class="choices" role="group" aria-label="Arrangement"><button type="button" class="ch" aria-pressed="false">On site</button><button type="button" class="ch" aria-pressed="false">Hybrid</button><button type="button" class="ch" aria-pressed="false">Remote</button></div>
+   <p class="flabel">Level</p><div class="choices" role="group" aria-label="Level"><button type="button" class="ch" aria-pressed="false">Graduate</button><button type="button" class="ch" aria-pressed="false">Mid</button><button type="button" class="ch" aria-pressed="false">Senior</button><button type="button" class="ch" aria-pressed="false">Lead</button></div>
+   <p class="flabel">Posted within</p><div class="choices" role="group" aria-label="Posted within"><button type="button" class="ch" aria-pressed="false">Today</button><button type="button" class="ch" aria-pressed="false">This week</button><button type="button" class="ch" aria-pressed="false">Two weeks</button></div>
+   <button type="button" class="btn ink fclose" style="width:100%">Show roles</button>
+  </aside>
+  <div>
+   <div class="fbar"><span class="count" id="count" aria-live="polite">12 roles</span><span id="chips"></span><button type="button" class="btn line-ink fsheet-btn" style="height:44px">Filters</button>
+    <div class="sort" role="group" aria-label="Sort"><span class="small">Sort</span><button type="button" class="ch" aria-pressed="true" data-sort="new">Newest</button><button type="button" class="ch" aria-pressed="false" data-sort="az">A to Z</button></div></div>
+   <button type="button" class="ticket" id="alert"><span>Create an alert from this search</span><span class="mono">FR alert</span></button>
+   <div class="grid2" id="rolegrid"><article class="icard" data-spec="Software engineering" data-arr="Hybrid" data-lvl="Mid" data-i="0"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2214</p>
+ <h3><a href="#job">Front-end engineer</a></h3>
+ <p class="ln">Retail platform team, software engineering</p>
+ <p class="ln">Perth CBD · Hybrid · Full time</p>
+ <p class="ln small">Posted today</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">Received</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Front-end engineer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Data and analytics" data-arr="On site" data-lvl="Mid" data-i="1"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2231</p>
+ <h3><a href="#job">Data analyst</a></h3>
+ <p class="ln">Logistics business, data and analytics</p>
+ <p class="ln">Osborne Park · On site · Full time</p>
+ <p class="ln small">Posted yesterday</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">With a consultant</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Data analyst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Cloud and infrastructure" data-arr="Hybrid" data-lvl="Senior" data-i="2"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2240</p>
+ <h3><a href="#job">Cloud engineer</a></h3>
+ <p class="ln">Software business, cloud and infrastructure</p>
+ <p class="ln">Subiaco · Hybrid · Full time</p>
+ <p class="ln small">Posted 2 days ago</p>
+ <div class="crow"><span class="skill">Senior</span><span class="echo">Interview</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Cloud engineer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Cyber security" data-arr="Remote" data-lvl="Mid" data-i="3"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2252</p>
+ <h3><a href="#job">Security analyst</a></h3>
+ <p class="ln">Services business, cyber security</p>
+ <p class="ln">Remote within Australia · Remote · Contract</p>
+ <p class="ln small">Posted 3 days ago</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">Open</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Security analyst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Product and project" data-arr="Hybrid" data-lvl="Mid" data-i="4"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2267</p>
+ <h3><a href="#job">Project coordinator</a></h3>
+ <p class="ln">Health services business, product and project</p>
+ <p class="ln">Fremantle · Hybrid · Full time</p>
+ <p class="ln small">Posted this week</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">Open</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Project coordinator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="IT support" data-arr="On site" data-lvl="Graduate" data-i="5"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2273</p>
+ <h3><a href="#job">IT support analyst</a></h3>
+ <p class="ln">Education business, it support</p>
+ <p class="ln">Joondalup · On site · Full time</p>
+ <p class="ln small">Posted this week</p>
+ <div class="crow"><span class="skill">Graduate</span><span class="echo">Shortlisting</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save IT support analyst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Design and UX" data-arr="Hybrid" data-lvl="Senior" data-i="6"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2288</p>
+ <h3><a href="#job">Product designer</a></h3>
+ <p class="ln">Retail platform team, design and ux</p>
+ <p class="ln">Perth CBD · Hybrid · Full time</p>
+ <p class="ln small">Posted this week</p>
+ <div class="crow"><span class="skill">Senior</span><span class="echo">Open</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Product designer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Cloud and infrastructure" data-arr="Remote" data-lvl="Lead" data-i="7"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2295</p>
+ <h3><a href="#job">Platform engineer</a></h3>
+ <p class="ln">Logistics business, cloud and infrastructure</p>
+ <p class="ln">Remote within Australia · Remote · Contract</p>
+ <p class="ln small">Posted last week</p>
+ <div class="crow"><span class="skill">Lead</span><span class="echo">Interviewing</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Platform engineer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Data and analytics" data-arr="Remote" data-lvl="Senior" data-i="8"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2302</p>
+ <h3><a href="#job">Data engineer</a></h3>
+ <p class="ln">Software business, data and analytics</p>
+ <p class="ln">Subiaco · Remote · Full time</p>
+ <p class="ln small">Posted last week</p>
+ <div class="crow"><span class="skill">Senior</span><span class="echo">Open</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Data engineer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Software engineering" data-arr="On site" data-lvl="Graduate" data-i="9"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2316</p>
+ <h3><a href="#job">Graduate software engineer</a></h3>
+ <p class="ln">Software business, software engineering</p>
+ <p class="ln">Fremantle · On site · Full time</p>
+ <p class="ln small">Posted last week</p>
+ <div class="crow"><span class="skill">Graduate</span><span class="echo">Open</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Graduate software engineer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="Design and UX" data-arr="Hybrid" data-lvl="Mid" data-i="10"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2324</p>
+ <h3><a href="#job">UX researcher</a></h3>
+ <p class="ln">Health services business, design and ux</p>
+ <p class="ln">Perth CBD · Hybrid · Part time</p>
+ <p class="ln small">Posted last week</p>
+ <div class="crow"><span class="skill">Mid</span><span class="echo">Shortlisting</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save UX researcher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article><article class="icard" data-spec="IT support" data-arr="On site" data-lvl="Lead" data-i="11"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg>
+ <p class="ref mono">FR-2339</p>
+ <h3><a href="#job">Service desk lead</a></h3>
+ <p class="ln">Services business, it support</p>
+ <p class="ln">Osborne Park · On site · Full time</p>
+ <p class="ln small">Posted last week</p>
+ <div class="crow"><span class="skill">Lead</span><span class="echo">Open</span><button type="button" class="save sq-s" aria-pressed="false" aria-label="Save Service desk lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+</article></div>
+  </div>
+ </div><footer class="foot"><p class="close">The look and the features can all change to suit you.</p>
+<nav aria-label="Footer"><a href="#jobs">Jobs</a><a href="#applied">Your tracker</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy and terms</a><a href="#board">Desk</a></nav>
+<p style="margin-top:28px">Fremantle Recruitment, Australia. Technology and digital roles.</p></footer>
+</section>
+<section id="job" class="screen" hidden aria-label="Job detail"><header class="hdr"><div class="hdr-in"><a class="word" href="#top">Fremantle Recruitment</a>
+<nav class="nav" aria-label="Main"><a href="#jobs">Jobs</a><a href="#applied">Candidates</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#brief" class="brief">Brief us on a role</a></nav>
+<a class="btn red signin" href="#signin">Sign in</a>
+<button type="button" class="sq theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+ <div class="band-red detail-h"><p class="mono ref">FR-2214 · Posted today</p><h2>Front-end engineer</h2><div class="grain"></div></div>
+ <div class="detail-b">
+  <div>
+   <div class="facts"><div><b>Where</b>Perth CBD, hybrid</div><div><b>Work type</b>Full time</div><div><b>Team</b>Retail platform team</div><div><b>Pay</b>Range shared at first conversation</div></div>
+   <h3>The role</h3><p>Build and look after the customer-facing web app for a retail platform team. You will work with two designers and a product lead, shipping small changes often.</p>
+   <h3>What you will do</h3><ul><li>Build interface pieces in React and TypeScript.</li><li>Review pull requests and keep the component library tidy.</li><li>Pair with design on accessibility and performance.</li></ul>
+   <h3>Listed skills</h3><p>React, TypeScript, CSS, testing, accessibility, performance, design systems, Git, REST APIs.</p>
+   <h3>Your consultant</h3><p>Sarah Mitchell reads every application for this role.</p>
+  </div>
+  <aside class="match on-ink" aria-label="Skill match"><h3>You match 7 of 9 listed skills</h3><p class="small">A count of the skill tags on your profile against the role's list. It is not a score.</p>
+   <ul><li>■ React</li><li>■ TypeScript</li><li>■ CSS</li><li>■ Testing</li><li>■ Accessibility</li><li>■ Git</li><li>■ REST APIs</li><li class="no">□ Performance</li><li class="no">□ Design systems</li></ul>
+   <a class="btn red" href="#applied">Apply</a></aside>
+ </div><footer class="foot"><p class="close">The look and the features can all change to suit you.</p>
+<nav aria-label="Footer"><a href="#jobs">Jobs</a><a href="#applied">Your tracker</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy and terms</a><a href="#board">Desk</a></nav>
+<p style="margin-top:28px">Fremantle Recruitment, Australia. Technology and digital roles.</p></footer>
+</section>
+<section id="applied" class="screen" hidden aria-label="Application confirmation"><header class="hdr"><div class="hdr-in"><a class="word" href="#top">Fremantle Recruitment</a>
+<nav class="nav" aria-label="Main"><a href="#jobs">Jobs</a><a href="#applied">Candidates</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#brief" class="brief">Brief us on a role</a></nav>
+<a class="btn red signin" href="#signin">Sign in</a>
+<button type="button" class="sq theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+ <div class="band-red"><div class="grain"></div>
+  <div class="conf"><img decoding="async" fetchpriority="low" class="conf-ph" src="images/recruitment-hero.webp" alt="The lit window and open laptop in the office after hours" width="864" height="1152">
+   <div class="conf-card"><div class="target" aria-hidden="true"></div><span class="stamp recv"><span class="st">RECEIVED</span></span><svg class="splat" viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="14" r="6"/><circle cx="26" cy="10" r="3"/><circle cx="22" cy="26" r="4"/><circle cx="34" cy="22" r="2"/></svg>
+    <div class="top"><p class="mono" style="color:var(--wine)">FR-2214</p></div>
+    <h3>Front-end engineer</h3><p>Software engineering · Retail platform team</p><p>Perth CBD · Hybrid · Full time</p></div></div>
+  <div class="next"><div><h3>Where it stands</h3><ol class="track "><li class="on" data-st="0"><i class="mk" aria-hidden="true"></i><span>Received</span><span class="mono when">15 Dec</span></li><li class="" data-st="1"><i class="mk" aria-hidden="true"></i><span>With a consultant</span><span class="mono when">Not yet</span></li><li class="" data-st="2"><i class="mk" aria-hidden="true"></i><span>Put to the client</span><span class="mono when">Not yet</span></li><li class="" data-st="3"><i class="mk" aria-hidden="true"></i><span>Interview</span><span class="mono when">Not yet</span></li><li class="" data-st="4"><i class="mk" aria-hidden="true"></i><span>Outcome</span><span class="mono when">Not yet</span></li><li class="" data-st="5"><i class="mk" aria-hidden="true"></i><span>Closed</span><span class="mono when">Not yet</span></li></ol></div>
+   <div><h3>What happens next</h3><p>A consultant reads your application and moves it on, or tells you why not. Each change shows here with its date. Contact details are shared once a consultant puts a candidate forward.</p><button type="button" class="btn line" id="withdraw">Withdraw application</button><p id="wd" class="small" hidden style="margin-top:12px">Withdrawn. The role is closed on your side.</p></div></div>
+ </div><footer class="foot"><p class="close">The look and the features can all change to suit you.</p>
+<nav aria-label="Footer"><a href="#jobs">Jobs</a><a href="#applied">Your tracker</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy and terms</a><a href="#board">Desk</a></nav>
+<p style="margin-top:28px">Fremantle Recruitment, Australia. Technology and digital roles.</p></footer>
+</section>
+<section id="employers" class="screen" hidden aria-label="Employers"><header class="hdr"><div class="hdr-in"><a class="word" href="#top">Fremantle Recruitment</a>
+<nav class="nav" aria-label="Main"><a href="#jobs">Jobs</a><a href="#applied">Candidates</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#brief" class="brief">Brief us on a role</a></nav>
+<a class="btn red signin" href="#signin">Sign in</a>
+<button type="button" class="sq theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+ <div class="band-red emp-hero"><div class="t"><h2>Brief us on a role</h2><p>Tell us about the role and the team. A consultant calls to understand it before anyone is put forward.</p><div class="btns"><a class="btn white" href="#brief">Brief us on a role</a><a class="btn line" href="#board">Employer sign-in</a></div></div><img decoding="async" fetchpriority="low" src="images/recruitment-desk.webp" alt="A lamp-lit notepad on a desk after hours" width="1152" height="864"><div class="grain"></div></div>
+ <div class="diag">
+  <article class="icard" style="--t:-1deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><span class="num">1</span><h3>Send a brief</h3><p class="ln">The role, the team and what good looks like.</p></article>
+  <article class="icard"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><span class="num">2</span><h3>The brief call</h3><p class="ln">We talk it through. Fees are agreed on the brief call.</p></article>
+  <article class="icard" style="--t:1deg"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><span class="num">3</span><h3>Role goes live</h3><p class="ln">Every applicant is read by a person.</p></article>
+  <article class="icard"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><span class="num">4</span><h3>Your board</h3><p class="ln">A shortlist with reasons, stage by stage.</p></article>
+ </div>
+ <div class="provide"><h2>What the employer provides</h2><ul><li>The role title, team and reporting line</li><li>The skills that matter most, and the ones that can be learned</li><li>Work arrangement and location</li><li>The pay range, shared with candidates at first conversation</li><li>Who makes the decision, and when</li></ul></div>
+ <div class="sec" id="consultants" style="padding-top:0"><div class="sec-h"><svg class="mini" viewBox="0 0 36 24" aria-hidden="true"><rect x="2" y="2" width="32" height="20"/><rect x="6" y="6" width="24" height="12"/></svg><h2>Consultants</h2></div>
+  <div class="team"><article class="icard"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Sarah Mitchell</h3><p class="ln">Software engineering</p></article><article class="icard"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Tom Nguyen</h3><p class="ln">Data and analytics</p></article><article class="icard"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Priya Raman</h3><p class="ln">Cloud and infrastructure</p></article><article class="icard"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Jess O'Brien</h3><p class="ln">Cyber security and IT support</p></article><article class="icard"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Mark Kelly</h3><p class="ln">Product, project and design</p></article></div></div>
+ <div class="sec" id="brief" style="padding-top:0"><div class="sec-h"><svg class="mini" viewBox="0 0 36 24" aria-hidden="true"><rect x="2" y="2" width="32" height="20"/><rect x="6" y="6" width="24" height="12"/></svg><h2>Your brief</h2></div>
+  <form class="briefform" id="bform"><div class="field"><label for="b1">Role title</label><input id="b1"></div><div class="field"><label for="b2">Your name</label><input id="b2"></div><div class="field"><label for="b3">Work email</label><input id="b3" type="email"></div><div class="field"><label for="b4">Location or remote</label><input id="b4"></div><div class="field full"><label for="b5">What good looks like in this role</label><textarea id="b5"></textarea></div><div class="full"><button class="btn red" type="submit">Send the brief</button><p id="bsent" hidden style="margin-top:12px">Brief received. A consultant will be in touch to book the brief call.</p></div></form></div>
+ <footer class="foot"><p class="close">The look and the features can all change to suit you.</p>
+<nav aria-label="Footer"><a href="#jobs">Jobs</a><a href="#applied">Your tracker</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy and terms</a><a href="#board">Desk</a></nav>
+<p style="margin-top:28px">Fremantle Recruitment, Australia. Technology and digital roles.</p></footer>
+</section>
+<section id="board" class="screen" hidden aria-label="Employer area"><header class="hdr"><div class="hdr-in"><a class="word" href="#top">Fremantle Recruitment</a>
+<nav class="nav" aria-label="Main"><a href="#jobs">Jobs</a><a href="#applied">Candidates</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#brief" class="brief">Brief us on a role</a></nav>
+<a class="btn red signin" href="#signin">Sign in</a>
+<button type="button" class="sq theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+ <div class="board-w on-ink">
+  <div class="board-top"><h2>Front-end engineer</h2><span class="live">Live</span><span class="mono">FR-2214</span></div>
+  <div class="cols" data-board="main">
+   <div class="col" data-col="0"><h3>New</h3><div class="ccard lift" draggable="true" data-cand="0412"><p class="mono cid">Candidate 0412</p><p>Six years in front-end work, React and TypeScript</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div><div class="ccard" draggable="true" data-cand="0418"><p class="mono cid">Candidate 0418</p><p>Four years in web apps, Vue and TypeScript</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div><div class="ccard" draggable="true" data-cand="0425"><p class="mono cid">Candidate 0425</p><p>Graduate, strong accessibility portfolio</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div></div>
+   <div class="col" data-col="1"><h3>Shortlisted</h3><div class="ccard" draggable="true" data-cand="0391"><p class="mono cid">Candidate 0391</p><p>Eight years, design systems lead</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div><div class="ccard" draggable="true" data-cand="0403"><p class="mono cid">Candidate 0403</p><p>Five years, performance and testing</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div></div>
+   <div class="col" data-col="3"><h3>Interview</h3><div class="ccard" draggable="true" data-cand="0377"><p class="mono cid">Candidate 0377</p><p>Seven years, React and Node</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div></div>
+   <div class="col" data-col="4"><h3>Offer</h3><div class="dropzone">Drop a candidate here</div></div>
+   <div class="col" data-col="5"><h3>Closed</h3><div class="ccard" draggable="true" data-cand="0362"><p class="mono cid">Candidate 0362</p><p>Three years, Angular</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div></div>
+  </div>
+  <aside class="tpanel" aria-label="Candidate tracker"><h3>Candidate tracker</h3><p class="mono" id="tcid">Candidate 0412</p><ol class="track live-track"><li class="on" data-st="0"><i class="mk" aria-hidden="true"></i><span>Received</span><span class="mono when">3 Dec</span></li><li class="" data-st="1"><i class="mk" aria-hidden="true"></i><span>With a consultant</span><span class="mono when">4 Dec</span></li><li class="" data-st="2"><i class="mk" aria-hidden="true"></i><span>Put to the client</span><span class="mono when">Not yet</span></li><li class="" data-st="3"><i class="mk" aria-hidden="true"></i><span>Interview</span><span class="mono when">Not yet</span></li><li class="" data-st="4"><i class="mk" aria-hidden="true"></i><span>Outcome</span><span class="mono when">Not yet</span></li><li class="" data-st="5"><i class="mk" aria-hidden="true"></i><span>Closed</span><span class="mono when">Not yet</span></li></ol><p class="small">Contact details are shared once a consultant puts a candidate forward.</p><img decoding="async" fetchpriority="low" src="images/recruitment-desk.webp" alt="" width="1152" height="864"></aside>
+ </div>
+</section>
+<section id="signin" class="screen" hidden aria-label="Sign in"><header class="hdr"><div class="hdr-in"><a class="word" href="#top">Fremantle Recruitment</a>
+<nav class="nav" aria-label="Main"><a href="#jobs">Jobs</a><a href="#applied">Candidates</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#brief" class="brief">Brief us on a role</a></nav>
+<a class="btn red signin" href="#signin">Sign in</a>
+<button type="button" class="sq theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+ <div class="signin-w"><h2>Sign in</h2><p style="margin:18px 0 28px">We email you a code. No passwords to remember.</p><form id="siform"><div class="field"><label for="si">Email</label><input id="si" type="email"></div><button class="btn red" type="submit" style="margin-top:20px">Email me a code</button><p id="sisent" hidden style="margin-top:12px">Code sent. Check your inbox.</p></form></div><footer class="foot"><p class="close">The look and the features can all change to suit you.</p>
+<nav aria-label="Footer"><a href="#jobs">Jobs</a><a href="#applied">Your tracker</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy and terms</a><a href="#board">Desk</a></nav>
+<p style="margin-top:28px">Fremantle Recruitment, Australia. Technology and digital roles.</p></footer>
+</section>
+<section id="potential-a" class="screen pot" hidden aria-label="Potential: the stamp wall"><header class="hdr"><div class="hdr-in"><a class="word" href="#top">Fremantle Recruitment</a>
+<nav class="nav" aria-label="Main"><a href="#jobs">Jobs</a><a href="#applied">Candidates</a><a href="#employers">Employers</a><a href="#consultants">Consultants</a><a href="#guides">Guides</a></nav>
+<a class="btn red signin" href="#signin">Sign in</a>
+
+<button type="button" class="sq menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+ <div class="wall"><div class="grain"></div>
+  <img decoding="async" fetchpriority="low" class="side" src="images/recruitment-hero.webp" alt="" width="864" height="1152">
+  <div class="copy"><h2>Stamped on arrival</h2><p>Every application gets a tracker, and a person reads it.</p><div class="btns"><a class="btn white" href="#jobs">Search roles</a><a class="btn line" href="#brief">Brief us on a role</a></div></div>
+  <div class="depth d1"><article class="icard deal" style="--t:-1.5deg;animation-delay:900ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Front-end engineer</h3><p class="ln">Retail platform team</p><p class="ln">Perth CBD, hybrid</p><span class="skill">Software engineering</span></article><article class="icard deal" style="--t:1deg;animation-delay:990ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Data analyst</h3><p class="ln">Logistics business</p><p class="ln">Osborne Park, on site</p><span class="skill">Data and analytics</span></article><article class="icard deal" style="--t:-0.8deg;animation-delay:1080ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Cloud engineer</h3><p class="ln">Software business</p><p class="ln">Subiaco, hybrid</p><span class="skill">Cloud and infrastructure</span></article></div>
+  <div class="depth d2"><article class="icard deal" style="--t:1.2deg;animation-delay:500ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Project coordinator</h3><p class="ln">Health services business</p><p class="ln">Fremantle</p></article><article class="icard deal" style="--t:-1deg;animation-delay:590ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>IT support analyst</h3><p class="ln">Education business</p><p class="ln">Joondalup</p></article><article class="icard deal" style="--t:0.6deg;animation-delay:680ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Product designer</h3><p class="ln">Retail platform team</p><p class="ln">Perth CBD</p></article></div>
+  <div class="depth d3"><article class="icard deal" style="--t:-1deg;animation-delay:200ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Platform engineer</h3><p class="ln">Remote within Australia</p></article><article class="icard deal" style="--t:1.4deg;animation-delay:290ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Data engineer</h3><p class="ln">Subiaco</p></article><article class="icard deal" style="--t:-0.5deg;animation-delay:380ms"><svg class="clip" viewBox="0 0 28 44" aria-hidden="true"><path d="M8 40V8a6 6 0 0 1 12 0v26a3 3 0 0 1-6 0V12"/></svg><h3>Security analyst</h3><p class="ln">Remote within Australia</p></article></div>
+  <span class="stamp bigstamp"><span class="st">RECEIVED</span></span>
+ </div>
+</section>
+<section id="potential-b" class="screen pot" hidden aria-label="Potential: employer pipeline">
+ <div class="pipe on-ink">
+  <div><div class="board-top"><h2>Front-end engineer</h2><span class="live">Live</span></div>
+   <div class="cols" data-board="pot" style="margin-top:28px">
+    <div class="col" data-col="0"><h3>New</h3><div class="ccard" draggable="true" data-cand="0412"><p class="mono cid">Candidate 0412</p><p>Six years in front-end work, React and TypeScript</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div><div class="ccard" draggable="true" data-cand="0418"><p class="mono cid">Candidate 0418</p><p>Four years in web apps, Vue and TypeScript</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div><div class="ccard" draggable="true" data-cand="0425"><p class="mono cid">Candidate 0425</p><p>Graduate, strong accessibility portfolio</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div></div>
+    <div class="col" data-col="1"><h3>Shortlisted</h3><div class="ccard" draggable="true" data-cand="0391"><p class="mono cid">Candidate 0391</p><p>Eight years, design systems lead</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div><div class="ccard lift" draggable="true" data-cand="0403"><p class="mono cid">Candidate 0403</p><p>Five years, performance and testing</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div></div>
+    <div class="col" data-col="3"><h3>Interview</h3><div class="ccard" draggable="true" data-cand="0377"><p class="mono cid">Candidate 0377</p><p>Seven years, React and Node</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div></div>
+    <div class="col" data-col="4"><h3>Offer</h3><div class="dropzone">Drop a candidate here</div></div>
+    <div class="col" data-col="5"><h3>Closed</h3><div class="ccard" draggable="true" data-cand="0362"><p class="mono cid">Candidate 0362</p><p>Three years, Angular</p><p>Full work rights</p><p>Four weeks notice</p><p class="m">Matches 7 of 9 listed skills</p></div></div>
+   </div></div>
+  <aside class="tpanel" aria-label="Candidate tracker"><h3>Candidate tracker</h3><p class="mono" id="tcid2">Candidate 0412</p><ol class="track live-track2"><li class="on" data-st="0"><i class="mk" aria-hidden="true"></i><span>Received</span><span class="mono when">3 Dec</span></li><li class="" data-st="1"><i class="mk" aria-hidden="true"></i><span>With a consultant</span><span class="mono when">4 Dec</span></li><li class="" data-st="2"><i class="mk" aria-hidden="true"></i><span>Put to the client</span><span class="mono when">Not yet</span></li><li class="" data-st="3"><i class="mk" aria-hidden="true"></i><span>Interview</span><span class="mono when">Not yet</span></li><li class="" data-st="4"><i class="mk" aria-hidden="true"></i><span>Outcome</span><span class="mono when">Not yet</span></li><li class="" data-st="5"><i class="mk" aria-hidden="true"></i><span>Closed</span><span class="mono when">Not yet</span></li></ol><p class="small">Contact details are shared once a consultant puts a candidate forward.</p><img decoding="async" fetchpriority="low" src="images/recruitment-desk.webp" alt="" width="1152" height="864" style="margin-top:auto"></aside>
+ </div>
+</section>
+<script>
+(function(){
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var TITLES=["Front-end engineer","Data analyst","Cloud engineer","Security analyst","Project coordinator","IT support analyst","Product designer","Platform engineer","Data engineer","Graduate software engineer","UX researcher","Service desk lead","Software engineering","Data and analytics","Cloud and infrastructure","Cyber security","Product and project","IT support","Design and UX"];
+/* menu + theme */
+$$('.menu').forEach(function(b){b.addEventListener('click',function(){var n=b.parentElement.querySelector('.nav');var o=!n.classList.contains('show');n.classList.toggle('show',o);b.setAttribute('aria-expanded',o)})});
+$$('.theme').forEach(function(b){b.addEventListener('click',function(){var h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'})});
+/* choices */
+$$('.ch').forEach(function(c){if(c.dataset.sort)return;c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');if(c.closest('#fpanel'))applyF()})});
+/* type-ahead */
+var kw=$('#kw'),kl=$('#kwlist');
+kw.addEventListener('input',function(){var q=kw.value.trim().toLowerCase();if(!q){kl.hidden=true;kw.setAttribute('aria-expanded','false');return}
+ var m=TITLES.filter(function(t){return t.toLowerCase().indexOf(q)>-1}).slice(0,6);kl.innerHTML=m.map(function(t,i){return '<li role="option" id="kw'+i+'">'+t+'</li>'}).join('');kl.hidden=!m.length;kw.setAttribute('aria-expanded',m.length?'true':'false')});
+kl.addEventListener('click',function(e){if(e.target.tagName==='LI'){kw.value=e.target.textContent;kl.hidden=true;kw.setAttribute('aria-expanded','false')}});
+$('#sform').addEventListener('submit',function(e){e.preventDefault();location.hash='#jobs'});
+/* jobs filters */
+function applyF(){var on=$$('#fpanel .ch[aria-pressed=true]').map(function(c){return c.textContent});var n=0;
+ $$('#rolegrid .icard').forEach(function(card){var ok=true;var groups={};$$('#fpanel .choices').forEach(function(g){var sel=$$('.ch[aria-pressed=true]',g).map(function(c){return c.textContent});var lab=g.getAttribute('aria-label');if(!sel.length||lab==='Posted within')return;var v=lab==='Specialism'?card.dataset.spec:lab==='Arrangement'?card.dataset.arr:card.dataset.lvl;if(sel.indexOf(v)<0)ok=false});card.hidden=!ok;if(ok)n++});
+ $('#count').textContent=n+(n===1?' role':' roles');
+ $('#chips').innerHTML=on.map(function(t){return '<button type="button" class="rm" data-t="'+t+'" aria-label="Remove '+t+'">'+t+'</button> '}).join('')}
+$('#chips').addEventListener('click',function(e){var b=e.target.closest('.rm');if(!b)return;$$('#fpanel .ch').forEach(function(c){if(c.textContent===b.dataset.t)c.setAttribute('aria-pressed','false')});applyF()});
+$$('.fsheet-btn').forEach(function(b){b.addEventListener('click',function(){$('#fpanel').classList.add('open')})});
+$('.fclose').addEventListener('click',function(){$('#fpanel').classList.remove('open')});
+$$('[data-sort]').forEach(function(b){b.addEventListener('click',function(){$$('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var g=$('#rolegrid');var cs=$$('.icard',g);cs.sort(function(a,c){return b.dataset.sort==='az'?a.querySelector('h3').textContent.localeCompare(c.querySelector('h3').textContent):a.dataset.i-c.dataset.i});cs.forEach(function(c){g.appendChild(c)})})});
+$$('.save').forEach(function(s){s.addEventListener('click',function(){s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true')})});
+$('#alert').addEventListener('click',function(){this.firstElementChild.textContent='Alert created. New roles that match arrive by email.'});
+$('#withdraw').addEventListener('click',function(){$('#wd').hidden=false;this.hidden=true});
+[['#bform','#bsent'],['#siform','#sisent']].forEach(function(p){$(p[0]).addEventListener('submit',function(e){e.preventDefault();$(p[1]).hidden=false})});
+/* routes */
+var SCR={'#jobs':'jobs','#job':'job','#applied':'applied','#employers':'employers','#consultants':'employers','#brief':'employers','#board':'board','#signin':'signin','#potential-a':'potential-a','#potential-b':'potential-b'};
+function route(){var id=SCR[location.hash];$('#main-view').hidden=!!id;$$('.screen').forEach(function(s){s.hidden=s.id!==id});$$('.nav.show').forEach(function(n){n.classList.remove('show')});
+ if(id){var t=(location.hash==='#consultants'||location.hash==='#brief')?$(location.hash):null;if(t)t.scrollIntoView();else window.scrollTo(0,0);if(id==='applied')land()}}
+window.addEventListener('hashchange',route);route();
+/* the stamp lands */
+function land(){if(RM)return;var st=$('#applied .recv .st'),tg=$('#applied .target'),sp=$('#applied .splat');tg.style.display='block';
+ st.animate([{transform:'scale(1.18)',opacity:0,boxShadow:'0 30px 0 rgba(42,10,13,.35)'},{transform:'scale(1.18)',opacity:1,boxShadow:'0 30px 0 rgba(42,10,13,.35)',offset:.55},{transform:'scale(.98)',opacity:1,boxShadow:'0 0 0 rgba(42,10,13,0)',offset:.85},{transform:'scale(1)',opacity:1}],{duration:700,delay:500,easing:'cubic-bezier(.5,0,.6,1)',fill:'backwards'}).onfinish=function(){tg.style.display=''};
+ sp.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:200,delay:1100,fill:'backwards'});
+ $('#applied .next .track').animate([{transform:'translateX(-40px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:1150,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})}
+/* boards: drag a candidate, the tracker updates */
+function today(){var d=new Date();return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}
+$$('.cols').forEach(function(cols){var panel=cols.closest('.board-w,.pipe').querySelector('.tpanel');var drag=null;
+ function show(card){$$('.ccard',cols).forEach(function(c){c.classList.toggle('sel',c===card)});panel.querySelector('.mono').textContent='Candidate '+card.dataset.cand;var st=+card.closest('.col').dataset.col;$$('.track li',panel).forEach(function(li,i){li.classList.toggle('on',i<=st)})}
+ function move(card,col){var z=col.querySelector('.dropzone');if(z)z.remove();if(RM){col.appendChild(card)}else{var a=card.getBoundingClientRect();col.appendChild(card);var b=card.getBoundingClientRect();card.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})}
+  card.classList.remove('lift');show(card);var li=$$('.track li',panel)[+col.dataset.col];if(li)li.querySelector('.when').textContent=today()}
+ $$('.ccard',cols).forEach(function(c){c.addEventListener('dragstart',function(e){drag=c;e.dataTransfer.setData('text/plain',c.dataset.cand)});c.addEventListener('click',function(){show(c)})});
+ $$('.col',cols).forEach(function(col){col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});col.addEventListener('dragleave',function(){col.classList.remove('over')});col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');if(drag)move(drag,col);drag=null})})});
+/* potential A: pointer parallax, near cards most */
+var wall=$('#potential-a .wall');if(wall&&!RM){wall.addEventListener('pointermove',function(e){var r=wall.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;[['.d1',18],['.d2',10],['.d3',5]].forEach(function(p){$(p[0],wall).style.translate=(x*p[1])+'px '+(y*p[1])+'px'})})}
+})();</script>
+</body>
+</html>
