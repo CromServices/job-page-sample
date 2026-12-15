@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="lilac-haze" data-library-palette="lilac-haze">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merrowby Counselling — Quiet, unhurried online booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* Crom wireframe motion + texture module (Production upgrade, 5 Dec 2026).
+ * Values inspired by MIT-licensed community skills — not vendored wholesale:
+ * - https://github.com/jakubkrehel/skills (MIT)
+ * - https://github.com/emilkowalski/skills (MIT)
+ */
+
+:root {
+  --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --crom-btn-pad: 14px 28px;
+  --crom-btn-radius: 6px;
+  --crom-btn-radius-outer: calc(var(--crom-btn-radius) + 4px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.11;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+body[data-surface="light"]::before {
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.04;
+  background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+}
+
+.btn,
+button.btn,
+a.btn,
+a.cta,
+.cta.primary,
+.cta.secondary {
+  display: inline-block;
+  padding: var(--crom-btn-pad);
+  border-radius: var(--crom-btn-radius);
+  text-decoration: none;
+  font-weight: 650;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out), opacity 150ms var(--crom-ease-out);
+}
+
+.btn:hover,
+a.cta:hover,
+.cta.primary:hover,
+.cta.secondary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.btn:active,
+a.cta:active,
+.cta.primary:active,
+.cta.secondary:active {
+  transform: scale(0.96);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.crom-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.crom-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms var(--crom-ease-out), transform 500ms var(--crom-ease-out);
+}
+
+.hero-depth {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.hero-depth .hero-media-layer {
+  transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.hero-depth .hero-media-back {
+  position: absolute;
+  inset: 8% 6% auto 6%;
+  height: 70%;
+  transform: rotateY(-2deg) translateZ(-12px);
+  opacity: 0.45;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  a.cta,
+  .cta.primary,
+  .cta.secondary,
+  .crom-reveal,
+  .crom-reveal.is-visible,
+  .hero-depth .hero-media-layer,
+  .hero-depth .hero-media-back {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  a.cta:hover,
+  a.cta:active {
+    transform: none !important;
+  }
+}
+  </style>
+  <style>
+    :root {
+      --bg: #F6F0FF;
+      --card: #FFFFFF;
+      --edge: #DCC8FF;
+      --chip-bg: #DCC8FF;
+      --chip-text: #0A0A1F;
+      --primary: #3B2E9E;
+      --primary-text: #FFFFFF;
+      --text: #0A0A1F;
+      --muted: #3B2E9E;
+      --mid-accent: #B49CFF;
+      --shadow: 0 8px 24px rgba(10, 10, 31, 0.08);
+      --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px #3B2E9E;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #1A1447;
+      --card: #2B2468;
+      --edge: #B49CFF;
+      --chip-bg: #DCC8FF;
+      --chip-text: #1A1447;
+      --primary: #B49CFF;
+      --primary-text: #1A1447;
+      --text: #F6F0FF;
+      --muted: #DCC8FF;
+      --mid-accent: #B49CFF;
+      --shadow: 0 8px 24px rgba(10, 10, 31, 0.12);
+      --focus-ring: 0 0 0 2px #1A1447, 0 0 0 4px #DCC8FF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Nav */
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+    }
+    .wordmark {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 4px;
+      border-radius: 6px;
+      transition: color 0.25s ease;
+    }
+    .nav-link:hover { color: var(--muted); }
+    .nav-link:active { opacity: 0.8; }
+    .nav-link[aria-current="page"] {
+      color: var(--muted);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--muted);
+      border-color: var(--edge);
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+    .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 8px; }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--edge);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform 150ms var(--crom-ease-out), border-color 150ms var(--crom-ease-out);
+    }
+    .theme-toggle:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .theme-toggle:active { transform: scale(0.96); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+      min-height: 44px;
+    }
+    .chip:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+    .chip:active:not(:disabled) { transform: scale(0.97); }
+    .chip[aria-pressed="true"], .chip.selected {
+      background: var(--primary);
+      color: var(--primary-text);
+      font-weight: 600;
+    }
+    .chip:disabled, .chip.faded {
+      background: rgba(220, 200, 255, 0.4);
+      color: var(--text);
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    html[data-theme="dark"] .chip:disabled,
+    html[data-theme="dark"] .chip.faded {
+      background: rgba(43, 36, 104, 0.5);
+    }
+
+    /* Hero staggered off-centre */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: start;
+      padding: 28px 0 36px;
+    }
+    .hero-copy { padding-top: 8px; }
+    .hero-copy h1 {
+      font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      max-width: 600px;
+    }
+    .hero-copy p {
+      max-width: 560px;
+      margin: 0 0 28px;
+      font-size: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-photo-wrap {
+      margin-top: 72px;
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--edge);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+      max-width: 540px;
+      justify-self: end;
+      width: 100%;
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      display: block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* Card / Folded Panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--edge);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: border-color 150ms var(--crom-ease-out), transform 150ms var(--crom-ease-out);
+    }
+    .panel:hover { border-color: var(--primary); }
+    .panel:active { transform: scale(0.995); }
+    .openings-band {
+      margin-bottom: 56px;
+    }
+    .openings-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .openings-header h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .openings-meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Sections */
+    .section { padding: 48px 0; }
+    .section h2 {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+    .prose-narrow { max-width: 680px; margin: 0 0 28px; }
+
+    /* Practitioners */
+    .prac-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .prac-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .prac-card h3 { font-size: 20px; font-weight: 600; margin: 0; }
+    .prac-title { font-size: 16px; font-weight: 500; color: var(--muted); }
+    .prac-days {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--edge);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Services & 4 steps */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    .fee-meta { display: flex; gap: 18px; align-items: center; font-size: 16px; }
+    .detail-photo {
+      width: 100%;
+      border-radius: 20px;
+      border: 1px solid var(--edge);
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 20px;
+    }
+    .step-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; font-size: 16px; }
+
+    /* Booking Flow */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .field-group { margin-bottom: 20px; }
+    .field-label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .attend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .input, .textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .textarea { min-height: 90px; resize: vertical; }
+    .helper { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .check-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--primary); }
+    .hold-banner {
+      background: var(--bg);
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    .discreet-box {
+      background: var(--bg);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .sms-preview {
+      background: var(--card);
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .error-note {
+      border: 2px solid var(--primary);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .error-note.visible { display: block; }
+
+    /* Confirmation side-by-side */
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--edge);
+      background: var(--card);
+      padding: 36px 0;
+      margin-top: 40px;
+    }
+    .crisis-panel {
+      background: var(--bg);
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .prac-grid, .split-2, .booking-grid, .confirm-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-photo-wrap { margin-top: 12px; justify-self: stretch; max-width: 100%; }
+    }
+
+    @media (max-width: 560px) {
+      body { font-size: 17px; }
+      .container { padding: 0 18px; }
+      .nav-right { gap: 10px; }
+      .nav-link { font-size: 14px; }
+      .openings-band .chip-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .openings-band .chip { padding: 8px 6px; font-size: 13px; text-align: center; }
+      .attend-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-nav">
+      <a href="#book" class="wordmark" data-nav="home">Merrowby Counselling</a>
+      <nav class="nav-right" aria-label="Main navigation">
+        <button class="nav-link" data-nav="home" aria-current="page">Book</button>
+        <button class="nav-link" data-nav="signin">Sign in</button>
+        <button class="nav-link" data-nav="privacy">Privacy</button>
+        <button class="nav-link" data-nav="faq">FAQ</button>
+        <button class="btn btn-secondary btn-sm" id="quickExitBtn" type="button">Quick exit</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- VIEW: HOME / BOOKING -->
+    <main id="view-home" class="view active">
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <h1>A quiet room, and a time that is yours.</h1>
+          <p>Unhurried psychology and counselling sessions in the room, by video, or by phone — booked online without a phone call.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking-panel">See the next openings</a>
+            <button class="btn btn-secondary" type="button" id="freeCallBtn">Free 15-min phone call</button>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="images/counselling-hero.jpg" alt="Two empty armchairs and a low table with a glass of water in a quiet room" />
+        </div>
+      </section>
+
+      <section class="panel openings-band" aria-label="Next openings">
+        <div class="openings-header">
+          <h2>Next openings this week</h2>
+          <p class="openings-meta" style="margin:0;">Slot held ten minutes once chosen</p>
+        </div>
+        <div class="chip-row" id="heroOpenings"></div>
+      </section>
+
+      <section class="section" id="practitioners">
+        <h2>Three practitioners, one quiet practice</h2>
+        <p class="prose-narrow">Choose whoever feels like the right fit. Every practitioner works on a clear weekly schedule with no surprise handoffs.</p>
+        <div class="prac-grid">
+          <article class="panel prac-card">
+            <h3>Hannah Reid</h3>
+            <span class="prac-title">Psychologist</span>
+            <p>Works with adults navigating life transitions, grief, and long-standing worry at an unhurried pace.</p>
+            <span class="prac-days">Works Tue, Wed, Fri</span>
+            <button class="btn btn-secondary btn-sm pick-prac" data-prac="Hannah Reid" type="button">Choose Hannah</button>
+          </article>
+          <article class="panel prac-card">
+            <h3>David Chen</h3>
+            <span class="prac-title">Counsellor</span>
+            <p>Supports individuals and couples looking for practical, steady conversations without judgement.</p>
+            <span class="prac-days">Works Mon, Tue, Thu</span>
+            <button class="btn btn-secondary btn-sm pick-prac" data-prac="David Chen" type="button">Choose David</button>
+          </article>
+          <article class="panel prac-card">
+            <h3>Mei-Ling Tan</h3>
+            <span class="prac-title">Psychologist</span>
+            <p>Sees adults and teenagers (12 to 17) in a calm, collaborative space with room to go at your own pace.</p>
+            <span class="prac-days">Works Wed, Thu, Fri</span>
+            <button class="btn btn-secondary btn-sm pick-prac" data-prac="Mei-Ling Tan" type="button">Choose Mei-Ling</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split-2" id="fees">
+        <div class="panel">
+          <h2>Sessions and fees</h2>
+          <p class="prose-narrow">Session lengths are shown upfront. Fees are shared on request before you confirm anything.</p>
+          <div class="fee-row"><span>First session (longer)</span><span class="fee-meta"><span>60 min</span><strong>Fees on request</strong></span></div>
+          <div class="fee-row"><span>Follow-up session</span><span class="fee-meta"><span>50 min</span><strong>Fees on request</strong></span></div>
+          <div class="fee-row"><span>Couples session</span><span class="fee-meta"><span>60 min</span><strong>Fees on request</strong></span></div>
+          <div class="fee-row"><span>Meet your practitioner phone call</span><span class="fee-meta"><span>15 min</span><strong>Free</strong></span></div>
+          <p class="helper">Medicare rebates may apply for psychology sessions with a current GP Mental Health Treatment Plan. Private health extras may also apply depending on your fund.</p>
+        </div>
+        <div>
+          <img class="detail-photo" src="images/counselling-detail.jpg" alt="Ceramic jug, closed notebook, pen and a small plant on a low table" />
+          <h3 style="font-size:24px;font-weight:500;margin:0 0 8px;">How a first session goes in four plain steps</h3>
+          <ol class="step-list">
+            <li>1. Choose a time online — pick your session type, how you'll attend, and a time without a phone call.</li>
+            <li>2. Arrive and settle — step into our quiet waiting area five minutes early, or join by video or phone.</li>
+            <li>3. Talk at your own pace — a sentence is plenty to start. There is no script.</li>
+            <li>4. Decide what comes next — leave with a clear plan for whether and when you'd like to return.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="booking-panel">
+        <h2>Book a time</h2>
+        <div class="panel" id="bookingFormCard">
+          <div class="error-note" id="bookingError" role="alert"></div>
+          <div class="booking-grid">
+            <div>
+              <div class="field-group">
+                <span class="field-label">1. Session type</span>
+                <div class="chip-row" id="sessionTypeChips">
+                  <button class="chip selected" type="button" data-session="First session (60 min)" aria-pressed="true">First session (60 min)</button>
+                  <button class="chip" type="button" data-session="Follow-up (50 min)" aria-pressed="false">Follow-up (50 min)</button>
+                  <button class="chip" type="button" data-session="Couples session (60 min)" aria-pressed="false">Couples (60 min)</button>
+                  <button class="chip" type="button" data-session="Meet your practitioner (15 min free call)" aria-pressed="false">Meet your practitioner (15 min)</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">2. How you will attend</span>
+                <div class="attend-grid" id="attendChips">
+                  <button class="chip selected" type="button" data-attend="In the room" aria-pressed="true">In the room</button>
+                  <button class="chip" type="button" data-attend="Video" aria-pressed="false">Video</button>
+                  <button class="chip" type="button" data-attend="Phone" aria-pressed="false">Phone</button>
+                </div>
+                <p class="helper" id="attendNote">In the room: quiet ground-floor room, arrive five minutes early.</p>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">3. Practitioner</span>
+                <div class="chip-row" id="pracChips">
+                  <button class="chip selected" type="button" data-prac="Hannah Reid" aria-pressed="true">Hannah Reid</button>
+                  <button class="chip" type="button" data-prac="David Chen" aria-pressed="false">David Chen</button>
+                  <button class="chip" type="button" data-prac="Mei-Ling Tan" aria-pressed="false">Mei-Ling Tan</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">4. Day &amp; time (non-working days faded)</span>
+                <div class="chip-row" id="dayStrip" style="margin-bottom:10px;"></div>
+                <div class="chip-row" id="slotList"></div>
+                <div class="hold-banner" id="holdBanner">Choose a time to hold it for 10 minutes.</div>
+              </div>
+            </div>
+
+            <form id="intakeForm" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="clientName">Your name</label>
+                <input class="input" id="clientName" type="text" required placeholder="First name or preferred name" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="clientEmail">Email for booking confirmation</label>
+                <input class="input" id="clientEmail" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="clientMobile">Mobile for reminders</label>
+                <input class="input" id="clientMobile" type="tel" required placeholder="0400 000 000" />
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="someoneElseToggle" />
+                <span>I am booking for someone else</span>
+              </label>
+              <div class="field-group" id="ageBandWrap" style="display:none;">
+                <span class="field-label">Age band</span>
+                <div class="chip-row" id="ageBandChips">
+                  <button class="chip" type="button" data-age="Under 12" aria-pressed="false">Under 12</button>
+                  <button class="chip" type="button" data-age="12 to 15" aria-pressed="false">12 to 15</button>
+                  <button class="chip" type="button" data-age="16 to 17" aria-pressed="false">16 to 17</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="reasonText">What brings you in (optional)</label>
+                <textarea class="textarea" id="reasonText" maxlength="300"></textarea>
+                <div class="helper"><span id="charCount">0</span> / 300 · A sentence is plenty. You can tell us the rest in the room.</div>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="gpPlanToggle" />
+                <span>I have a GP Mental Health Treatment Plan</span>
+              </label>
+              <div class="field-group" id="gpDateWrap" style="display:none;">
+                <label class="field-label" for="gpDate">Plan issue date</label>
+                <input class="input" id="gpDate" type="date" />
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="consentContact" />
+                <span>You may contact me about this booking</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="consentReminder" />
+                <span>Send me a reminder 24 hours before my session</span>
+              </label>
+
+              <div class="discreet-box">
+                <label class="check-row" style="margin-bottom:0;font-weight:600;">
+                  <input type="checkbox" id="discreetToggle" />
+                  <span>Keep my reminders discreet</span>
+                </label>
+                <div class="sms-preview" id="smsPreview"></div>
+              </div>
+
+              <button class="btn btn-primary" type="submit" style="width:100%;">Confirm booking</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel" id="confirmationCard" style="display:none;margin-top:24px;">
+          <h3 style="margin-top:0;font-size:24px;font-weight:600;">Your time is booked</h3>
+          <p class="prose-narrow" id="confirmSummary"></p>
+          <div class="confirm-grid">
+            <div class="panel" style="background:var(--bg);padding:20px;">
+              <strong>Confirmation email</strong>
+              <p id="confirmEmailBody" style="font-size:15px;margin:10px 0 0;"></p>
+            </div>
+            <div class="panel" style="background:var(--bg);padding:20px;">
+              <strong>24-hour reminder SMS</strong>
+              <p id="confirmSmsBody" style="font-size:15px;margin:10px 0 0;"></p>
+            </div>
+          </div>
+          <p class="helper" style="margin-top:16px;">Cancellation policy: please give 48 hours' notice where possible.</p>
+          <div class="crisis-panel" style="margin-top:16px;margin-bottom:0;">
+            This practice is not an emergency or crisis service. If life is in danger, call Triple Zero (000). For crisis support at any hour, call Lifeline on 13 11 14, available 24/7.
+          </div>
+        </div>
+      </section>
+
+      <section class="section split-2">
+        <img class="detail-photo" src="images/counselling-waiting.jpg" alt="Quiet waiting area with a bench, a wall hook and a water dispenser" style="aspect-ratio:16/11;margin-bottom:0;" />
+        <div>
+          <h2>Visiting in the room</h2>
+          <p class="prose-narrow">The entrance is on a quiet ground-floor corridor with step-free access and a small waiting bench. Please arrive five minutes early so you have time to settle with a glass of water before we begin.</p>
+          <p class="helper">Location: Australia · 48 hours' notice for cancellations · Reminder sent 24 hours before.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW: SIGN IN -->
+    <section id="view-signin" class="view section">
+      <div class="panel" style="max-width:540px;margin:24px auto;">
+        <h1 style="font-size:32px;font-weight:500;margin:0 0 12px;">Returning client sign-in</h1>
+        <p style="margin:0 0 20px;">Enter your email to receive a six-digit code. Sessions time out after 10 minutes of inactivity.</p>
+        <div class="field-group">
+          <label class="field-label" for="signinEmail">Email</label>
+          <input class="input" id="signinEmail" type="email" placeholder="you@example.com" />
+        </div>
+        <button class="btn btn-secondary btn-sm" id="sendCodeBtn" type="button" style="margin-bottom:18px;">Send six-digit code</button>
+        <div class="field-group">
+          <label class="field-label" for="signinCode">Six-digit code</label>
+          <input class="input" id="signinCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" />
+        </div>
+        <button class="btn btn-primary" id="verifyCodeBtn" type="button">Sign in</button>
+        <p class="helper" id="signinStatus" style="margin-top:12px;">Idle time-out: 10 minutes.</p>
+      </div>
+    </section>
+
+    <!-- VIEW: PRIVACY -->
+    <section id="view-privacy" class="view section">
+      <div class="panel prose-narrow" style="margin:24px auto;">
+        <h1 style="font-size:32px;font-weight:500;margin:0 0 14px;">Privacy</h1>
+        <p>Merrowby Counselling collects only the details needed to hold your booking, prepare for your session, and send the reminders you have chosen.</p>
+        <p>You can choose discreet reminders so your text messages read only "Appointment reminder" with no practice or practitioner name.</p>
+        <p>Optional intake notes are read only by the practitioner you book with. You can ask to update or remove your contact details at any time.</p>
+      </div>
+    </section>
+
+    <!-- VIEW: FAQ -->
+    <section id="view-faq" class="view section">
+      <div class="panel prose-narrow" style="margin:24px auto;">
+        <h1 style="font-size:32px;font-weight:500;margin:0 0 18px;">Questions people often ask</h1>
+        <p><strong>Can I book without a phone call?</strong><br />Yes. Every session type, including the free 15-minute meet-your-practitioner call, can be booked online.</p>
+        <p><strong>What do sessions cost?</strong><br />Fees are shared on request before you confirm. If you have a GP Mental Health Treatment Plan, Medicare rebates may apply for psychology sessions.</p>
+        <p><strong>What if I need to cancel or move my time?</strong><br />Please give 48 hours' notice where possible. We send one reminder 24 hours before your session.</p>
+        <p><strong>Can I book for a teenager or child?</strong><br />Yes. Tick "I am booking for someone else" in the form and choose their age band (under 12, 12 to 15, or 16 to 17).</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="crisis-panel">
+        This practice is not an emergency or crisis service. If life is in danger, call Triple Zero (000). For crisis support at any hour, call Lifeline on 13 11 14, available 24/7.
+      </div>
+      <div class="footer-bottom">
+        <span>Merrowby Counselling · Australia</span>
+        <span>The look and the features can all change to suit you.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      let dark = prefersDark;
+      const moonIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const sunIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      const applyTheme = () => {
+        root.setAttribute("data-theme", dark ? "dark" : "light");
+        themeToggle.innerHTML = dark ? sunIcon : moonIcon;
+      };
+      applyTheme();
+      themeToggle.addEventListener("click", () => { dark = !dark; applyTheme(); });
+
+      // Quick exit
+      document.getElementById("quickExitBtn").addEventListener("click", () => {
+        window.location.replace("https://www.abc.net.au/news");
+      });
+
+      // Nav switching
+      const views = {
+        home: document.getElementById("view-home"),
+        signin: document.getElementById("view-signin"),
+        privacy: document.getElementById("view-privacy"),
+        faq: document.getElementById("view-faq")
+      };
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = el.getAttribute("data-nav");
+          Object.entries(views).forEach(([k, v]) => v.classList.toggle("active", k === target));
+          document.querySelectorAll(".nav-link").forEach((n) => {
+            n.setAttribute("aria-current", n.getAttribute("data-nav") === target ? "page" : "false");
+          });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Schedule data
+      const schedules = {
+        "Hannah Reid": { days: ["Tue 17", "Wed 18", "Fri 20"], slots: ["10:00 am", "1:30 pm", "4:00 pm"] },
+        "David Chen": { days: ["Mon 16", "Tue 17", "Thu 19"], slots: ["9:30 am", "11:30 am", "2:30 pm"] },
+        "Mei-Ling Tan": { days: ["Wed 18", "Thu 19", "Fri 20"], slots: ["9:15 am", "1:00 pm", "3:45 pm"] }
+      };
+      const allDays = ["Mon 16", "Tue 17", "Wed 18", "Thu 19", "Fri 20"];
+
+      let state = {
+        session: "First session (60 min)",
+        attend: "In the room",
+        prac: "Hannah Reid",
+        day: "Tue 17",
+        time: "10:00 am",
+        discreet: false,
+        holdSeconds: 599,
+        holdTimer: null
+      };
+
+      const heroOpeningsEl = document.getElementById("heroOpenings");
+      const heroSlots = [
+        { day: "Tue 17", time: "10:00 am", prac: "Hannah Reid", label: "Tue 10:00 am · Hannah" },
+        { day: "Tue 17", time: "2:30 pm", prac: "David Chen", label: "Tue 2:30 pm · David" },
+        { day: "Wed 18", time: "9:15 am", prac: "Mei-Ling Tan", label: "Wed 9:15 am · Mei-Ling" },
+        { day: "Wed 18", time: "4:00 pm", prac: "Hannah Reid", label: "Wed 4:00 pm · Hannah" },
+        { day: "Thu 19", time: "11:30 am", prac: "David Chen", label: "Thu 11:30 am · David" },
+        { day: "Fri 20", time: "1:00 pm", prac: "Mei-Ling Tan", label: "Fri 1:00 pm · Mei-Ling" }
+      ];
+
+      const renderHeroOpenings = () => {
+        heroOpeningsEl.innerHTML = "";
+        heroSlots.forEach((s) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (state.prac === s.prac && state.day === s.day && state.time === s.time ? " selected" : "");
+          b.textContent = s.label;
+          b.addEventListener("click", () => {
+            state.prac = s.prac;
+            state.day = s.day;
+            state.time = s.time;
+            syncBookingUI();
+            startHold();
+            document.getElementById("booking-panel").scrollIntoView({ behavior: "smooth" });
+          });
+          heroOpeningsEl.appendChild(b);
+        });
+      };
+
+      const startHold = () => {
+        clearInterval(state.holdTimer);
+        state.holdSeconds = 599;
+        const update = () => {
+          const m = String(Math.floor(state.holdSeconds / 60)).padStart(2, "0");
+          const s = String(state.holdSeconds % 60).padStart(2, "0");
+          document.getElementById("holdBanner").textContent =
+            `${state.day}, ${state.time} with ${state.prac} held for ${m}:${s}`;
+          if (state.holdSeconds > 0) state.holdSeconds -= 1;
+        };
+        update();
+        state.holdTimer = setInterval(update, 1000);
+      };
+
+      const updateSmsPreview = () => {
+        const box = document.getElementById("smsPreview");
+        box.textContent = state.discreet
+          ? "Appointment reminder"
+          : `Merrowby Counselling: Reminder for your ${state.session.toLowerCase()} with ${state.prac} on ${state.day} at ${state.time}. Reply STOP to opt out.`;
+      };
+
+      const syncBookingUI = () => {
+        document.querySelectorAll("#pracChips .chip").forEach((c) => {
+          const active = c.dataset.prac === state.prac;
+          c.classList.toggle("selected", active);
+          c.setAttribute("aria-pressed", String(active));
+        });
+
+        const pracDays = schedules[state.prac].days;
+        if (!pracDays.includes(state.day)) state.day = pracDays[0];
+
+        const dayStrip = document.getElementById("dayStrip");
+        dayStrip.innerHTML = "";
+        allDays.forEach((d) => {
+          const works = pracDays.includes(d);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (works && d === state.day ? " selected" : "") + (!works ? " faded" : "");
+          b.disabled = !works;
+          b.textContent = d;
+          if (works) {
+            b.addEventListener("click", () => {
+              state.day = d;
+              syncBookingUI();
+              startHold();
+            });
+          }
+          dayStrip.appendChild(b);
+        });
+
+        const slotList = document.getElementById("slotList");
+        slotList.innerHTML = "";
+        schedules[state.prac].slots.forEach((t) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (t === state.time ? " selected" : "");
+          b.textContent = t;
+          b.addEventListener("click", () => {
+            state.time = t;
+            syncBookingUI();
+            startHold();
+          });
+          slotList.appendChild(b);
+        });
+
+        renderHeroOpenings();
+        updateSmsPreview();
+      };
+
+      // Session type chips
+      document.querySelectorAll("#sessionTypeChips .chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          state.session = c.dataset.session;
+          document.querySelectorAll("#sessionTypeChips .chip").forEach((x) => {
+            const on = x === c;
+            x.classList.toggle("selected", on);
+            x.setAttribute("aria-pressed", String(on));
+          });
+          updateSmsPreview();
+        });
+      });
+
+      // Attend chips
+      const attendNotes = {
+        "In the room": "In the room: quiet ground-floor room, arrive five minutes early.",
+        "Video": "Video: a private video link arrives in your confirmation email.",
+        "Phone": "Phone: your practitioner will call your mobile at the booked time."
+      };
+      document.querySelectorAll("#attendChips .chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          state.attend = c.dataset.attend;
+          document.querySelectorAll("#attendChips .chip").forEach((x) => {
+            const on = x === c;
+            x.classList.toggle("selected", on);
+            x.setAttribute("aria-pressed", String(on));
+          });
+          document.getElementById("attendNote").textContent = attendNotes[state.attend];
+        });
+      });
+
+      // Practitioner chips & cards
+      document.querySelectorAll("#pracChips .chip, .pick-prac").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.prac = btn.dataset.prac;
+          state.time = schedules[state.prac].slots[0];
+          syncBookingUI();
+          startHold();
+          if (btn.classList.contains("pick-prac")) {
+            document.getElementById("booking-panel").scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      // Free 15-min call shortcut
+      document.getElementById("freeCallBtn").addEventListener("click", () => {
+        state.session = "Meet your practitioner (15 min free call)";
+        state.attend = "Phone";
+        document.querySelectorAll("#sessionTypeChips .chip").forEach((x) => {
+          const on = x.dataset.session === state.session;
+          x.classList.toggle("selected", on);
+          x.setAttribute("aria-pressed", String(on));
+        });
+        document.querySelectorAll("#attendChips .chip").forEach((x) => {
+          const on = x.dataset.attend === "Phone";
+          x.classList.toggle("selected", on);
+          x.setAttribute("aria-pressed", String(on));
+        });
+        document.getElementById("attendNote").textContent = attendNotes["Phone"];
+        updateSmsPreview();
+        document.getElementById("booking-panel").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Toggles
+      document.getElementById("someoneElseToggle").addEventListener("change", (e) => {
+        document.getElementById("ageBandWrap").style.display = e.target.checked ? "block" : "none";
+      });
+      document.querySelectorAll("#ageBandChips .chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          document.querySelectorAll("#ageBandChips .chip").forEach((x) => {
+            const on = x === c;
+            x.classList.toggle("selected", on);
+            x.setAttribute("aria-pressed", String(on));
+          });
+        });
+      });
+      document.getElementById("gpPlanToggle").addEventListener("change", (e) => {
+        document.getElementById("gpDateWrap").style.display = e.target.checked ? "block" : "none";
+      });
+      document.getElementById("reasonText").addEventListener("input", (e) => {
+        document.getElementById("charCount").textContent = String(e.target.value.length);
+      });
+      document.getElementById("discreetToggle").addEventListener("change", (e) => {
+        state.discreet = e.target.checked;
+        updateSmsPreview();
+      });
+
+      // Form submit
+      document.getElementById("intakeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("clientName").value.trim();
+        const email = document.getElementById("clientEmail").value.trim();
+        const mobile = document.getElementById("clientMobile").value.trim();
+        const err = document.getElementById("bookingError");
+        if (!name || !email || !mobile) {
+          err.textContent = "Please enter your name, email, and mobile number so we can confirm your time.";
+          err.classList.add("visible");
+          return;
+        }
+        err.classList.remove("visible");
+        const conf = document.getElementById("confirmationCard");
+        conf.style.display = "block";
+        document.getElementById("confirmSummary").textContent =
+          `${state.session} (${state.attend}) with ${state.prac} on ${state.day} at ${state.time}.`;
+        document.getElementById("confirmEmailBody").textContent =
+          `Hi ${name}, your ${state.session.toLowerCase()} with ${state.prac} is confirmed for ${state.day} at ${state.time} (${state.attend}). Fees are available on request.`;
+        document.getElementById("confirmSmsBody").textContent =
+          document.getElementById("smsPreview").textContent;
+        conf.scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Returning client sign-in
+      document.getElementById("sendCodeBtn").addEventListener("click", () => {
+        document.getElementById("signinStatus").textContent = "A six-digit code has been sent if that email is on file. Idle time-out: 10 minutes.";
+      });
+      document.getElementById("verifyCodeBtn").addEventListener("click", () => {
+        const code = document.getElementById("signinCode").value.trim();
+        document.getElementById("signinStatus").textContent = code.length === 6
+          ? "Signed in. Your upcoming appointments are shown below (10-minute idle time-out active)."
+          : "Please enter the six-digit code from your email.";
+      });
+
+      syncBookingUI();
+      startHold();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-library-palette="mango-tango / cherry-cola-ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ironwood Reach Solar — Roof &amp; Battery Estimator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --panel: #FFF1B8;
+      --card: #FFFFFF;
+      --ink: #2A0A0D;
+      --accent: #8E1F4A;
+      --accent-ink: #FFFFFF;
+      --gen-curve: #F2545B;
+      --use-curve: #8E1F4A;
+      --fill-amber: #FFC24B;
+      --fill-orange: #FF8A3D;
+      --rule: rgba(255, 194, 75, 0.45);
+      --border: #FFC24B;
+      --focus: #8E1F4A;
+      --grid-line: rgba(255, 194, 75, 0.25);
+    }
+    html[data-theme="dark"] {
+      --bg: #2A0A0D;
+      --panel: #2A0A0D;
+      --card: #2A0A0D;
+      --ink: #FFF1B8;
+      --accent: #FFC24B;
+      --accent-ink: #2A0A0D;
+      --gen-curve: #FF8A3D;
+      --use-curve: #F2545B;
+      --fill-amber: #FFC24B;
+      --fill-orange: #FF8A3D;
+      --rule: #8E1F4A;
+      --border: #8E1F4A;
+      --focus: #FFC24B;
+      --grid-line: rgba(142, 31, 74, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    .mono-num { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .site-nav {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .wordmark {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .nav-btn:hover { background: var(--panel); border-color: var(--border); }
+    .nav-btn[aria-current="page"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 120ms ease, border-color 140ms ease;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .nav-btn:active, .theme-toggle:active, .chip:active, .btn:active { transform: translateY(1px); }
+
+    /* Hero Letterbox */
+    .hero-wrap { padding: 20px 24px; max-width: 1280px; margin: 0 auto; }
+    .hero-letterbox {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 3 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .hero-letterbox img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+
+    /* Warm Instrument Field with 1px Graph Paper Grid */
+    .instrument-field {
+      background-color: var(--panel);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0 48px;
+    }
+    .hero-head { max-width: 980px; margin: 0 0 20px; }
+    .hero-head h1 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero-head p { margin: 0; font-size: 18px; max-width: 780px; }
+
+    .path-switch {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0 24px;
+    }
+
+    /* Chips & Buttons */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip[aria-pressed="true"], .chip.selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 120ms ease, background-color 140ms ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary { background: var(--card); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* Two-Column Estimator Card */
+    .estimator-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .field-block { margin-bottom: 18px; position: relative; }
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .text-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .text-input:focus { border-color: var(--accent); }
+
+    /* Suggest list (replaces native select) */
+    .suggest-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      margin-top: 4px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      z-index: 20;
+      max-height: 220px;
+      overflow-y: auto;
+      display: none;
+    }
+    .suggest-list.open { display: block; }
+    .suggest-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 14px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .suggest-item:hover, .suggest-item:focus-visible { background: var(--panel); }
+
+    /* Sun marker */
+    .sun-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .sun-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--fill-orange);
+      display: inline-block;
+      transition: transform 200ms ease;
+    }
+
+    /* Range & Stepper */
+    .stepper-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .range-slider { width: 100%; accent-color: var(--accent); margin-top: 6px; }
+
+    /* Results & Assumptions */
+    .result-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .result-box h2 { margin: 0 0 14px; font-size: 19px; }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+      gap: 12px;
+    }
+    .metric-row:last-of-type { border-bottom: 0; }
+    .metric-val { font-size: 17px; color: var(--accent); white-space: nowrap; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .assump-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .assump-box h3 { margin: 0 0 6px; font-size: 16px; }
+    .assump-note { font-size: 13px; margin: 0 0 14px; opacity: 0.88; }
+    .assump-grid { display: grid; gap: 10px; margin-bottom: 14px; }
+    .assump-row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .assump-row small { display: block; font-size: 12px; opacity: 0.85; }
+    .assump-input {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+      width: 100%;
+    }
+
+    /* Drawing-sheet cards */
+    .sheet-section { padding: 40px 0; }
+    .two-sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .sheet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      position: relative;
+    }
+    .sheet-card.warm { background: var(--panel); }
+    .title-block {
+      border-top: 1px solid var(--rule);
+      margin-top: 16px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .sheet-card h2, .sheet-card h3 { margin: 0 0 8px; }
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Charts */
+    .month-bars {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 170px;
+      padding-top: 16px;
+    }
+    .m-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .m-bar { width: 100%; border-radius: 3px 3px 0 0; background: var(--fill-amber); transition: height 250ms ease; }
+    .m-bar.winter { background: var(--fill-orange); }
+    .m-lbl { font-size: 12px; font-weight: 600; }
+    .season-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-top: 10px; }
+
+    .day-svg { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); }
+    .gen-path { stroke-dasharray: 900; stroke-dashoffset: 0; animation: draw-curve 900ms ease-out; }
+    @keyframes draw-curve { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; animation: view-in 260ms ease; }
+    @keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* Drawer / Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 10, 13, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(560px, 100%);
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border-left: 2px solid var(--border);
+      padding: 28px;
+      overflow-y: auto;
+    }
+    .workings-step {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: var(--panel);
+      font-size: 15px;
+    }
+
+    /* Install Timeline */
+    .timeline-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+    .timeline-item {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      background: var(--card);
+    }
+    .timeline-item strong { display: block; margin-bottom: 4px; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Mobile 390px stepper & sticky summary */
+    .mobile-step-nav { display: none; gap: 8px; margin-bottom: 16px; }
+    .sticky-mobile-bar { display: none; }
+    .mobile-assump-btn { display: none; margin-top: 12px; width: 100%; }
+
+    @media (max-width: 900px) {
+      .estimator-card, .two-sheets { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 17px; padding-bottom: 68px; }
+      .nav-inner { padding: 12px 16px; }
+      .nav-links { gap: 4px; }
+      .nav-btn { padding: 6px 8px; font-size: 13px; }
+      .hero-wrap { padding: 14px 16px; }
+      .hero-letterbox { aspect-ratio: 16 / 9; }
+      .container { padding: 0 16px; }
+      .estimator-card { padding: 16px; }
+      .mobile-step-nav { display: flex; }
+      .step-pane { display: none; }
+      .step-pane.active-step { display: block; }
+      .assump-box { display: none; }
+      .assump-box.sheet-open {
+        display: block;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 60;
+        max-height: 82vh;
+        overflow-y: auto;
+        border-radius: 12px 12px 0 0;
+        border-top: 2px solid var(--accent);
+      }
+      .mobile-assump-btn { display: inline-flex; }
+      .sticky-mobile-bar {
+        display: flex;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        background: var(--accent);
+        color: var(--accent-ink);
+        padding: 12px 16px;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 40;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      .site-nav, .path-switch, .action-row, .sticky-mobile-bar, .theme-toggle { display: none !important; }
+      .instrument-field { background: #FFFFFF !important; border: 0; }
+      .assump-box { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#estimator" class="wordmark" data-nav="estimator">Ironwood Reach Solar</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button type="button" class="nav-btn" data-nav="estimator" aria-current="page">Estimator</button>
+        <button type="button" class="nav-btn" data-nav="batteries">Batteries</button>
+        <button type="button" class="nav-btn" data-nav="business">Business &amp; Farms</button>
+        <button type="button" class="nav-btn" data-nav="compare">Compare a quote</button>
+        <button type="button" class="nav-btn" data-nav="install">Install day</button>
+        <button type="button" class="nav-btn" data-nav="installer">Installer view</button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VIEW 1: ESTIMATOR -->
+  <main id="view-estimator" class="view-panel active">
+    <div class="hero-wrap">
+      <div class="hero-letterbox">
+        <img src="images/solar-hero.jpg" alt="Suburban tiled roof with a row of solar panels and a ladder at the gutter">
+      </div>
+    </div>
+
+    <section class="instrument-field">
+      <div class="container">
+        <div class="hero-head">
+          <h1>Work out your own solar numbers before you speak to anyone</h1>
+          <p>Enter your roof details and last power bill to see a clear yearly range, what we assumed, and whether a battery changes the picture.</p>
+        </div>
+
+        <div class="path-switch" role="group" aria-label="Choose estimate path">
+          <button type="button" class="chip selected" id="pathHome" aria-pressed="true">Panels and battery</button>
+          <button type="button" class="chip" id="pathBusiness" aria-pressed="false">Business and farms</button>
+        </div>
+
+        <div class="estimator-card" id="estimatorCard">
+          <!-- LEFT COLUMN: INPUTS -->
+          <div>
+            <div class="mobile-step-nav" role="tablist" aria-label="Estimator steps">
+              <button type="button" class="chip selected" data-step="1">1. Roof</button>
+              <button type="button" class="chip" data-step="2">2. Bill &amp; kW</button>
+              <button type="button" class="chip" data-step="3">3. Battery</button>
+            </div>
+
+            <div class="step-pane active-step" data-step-pane="1">
+              <div class="field-block">
+                <label class="field-label" for="suburbInput">1. Suburb or postcode</label>
+                <input id="suburbInput" class="text-input" type="text" value="Fremantle 6160" autocomplete="off" aria-autocomplete="list" aria-controls="suburbList">
+                <div id="suburbList" class="suggest-list" role="listbox" aria-label="Perth suburbs"></div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label">
+                  <span>2. Roof direction</span>
+                  <span class="sun-badge"><span class="sun-dot" id="sunDot"></span> <span id="sunLabel">North (1.00)</span></span>
+                </div>
+                <div class="chip-group" id="dirChips">
+                  <button type="button" class="chip selected" data-val="N" aria-pressed="true">North</button>
+                  <button type="button" class="chip" data-val="NENW" aria-pressed="false">NE or NW</button>
+                  <button type="button" class="chip" data-val="EW" aria-pressed="false">East or West</button>
+                  <button type="button" class="chip" data-val="S" aria-pressed="false">South</button>
+                  <button type="button" class="chip" data-val="FLAT" aria-pressed="false">Flat</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label"><span>3. Roof pitch</span></div>
+                <div class="chip-group" id="pitchChips">
+                  <button type="button" class="chip" data-val="low" aria-pressed="false">Low</button>
+                  <button type="button" class="chip selected" data-val="medium" aria-pressed="true">Medium</button>
+                  <button type="button" class="chip" data-val="steep" aria-pressed="false">Steep</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label"><span>4. Shading</span></div>
+                <div class="chip-group" id="shadeChips">
+                  <button type="button" class="chip selected" data-val="none" aria-pressed="true">None</button>
+                  <button type="button" class="chip" data-val="some" aria-pressed="false">Some in the afternoon</button>
+                  <button type="button" class="chip" data-val="lot" aria-pressed="false">A lot</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-pane" data-step-pane="2">
+              <div class="field-block">
+                <div class="field-label"><span>5. When you use power</span></div>
+                <div class="chip-group" id="usageChips">
+                  <button type="button" class="chip" data-val="out" aria-pressed="false">Out all day</button>
+                  <button type="button" class="chip selected" data-val="mixed" aria-pressed="true">Mixed</button>
+                  <button type="button" class="chip" data-val="home" aria-pressed="false">Home most of the day</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label" for="billInput">6. Last quarterly bill (A$)</label>
+                <input id="billInput" class="text-input" type="number" min="50" max="50000" step="10" value="580">
+              </div>
+
+              <div class="field-block">
+                <div class="field-label">
+                  <label for="kwRange">7. System size (kW)</label>
+                  <button type="button" class="chip" id="autoSizeBtn">Auto-size from bill</button>
+                </div>
+                <div class="stepper-row">
+                  <button type="button" class="chip" id="kwMinus" aria-label="Decrease system size">−</button>
+                  <strong class="mono-num" id="kwDisplay">6.6 kW</strong>
+                  <button type="button" class="chip" id="kwPlus" aria-label="Increase system size">+</button>
+                </div>
+                <input id="kwRange" class="range-slider" type="range" min="3" max="30" step="0.2" value="6.6">
+              </div>
+            </div>
+
+            <div class="step-pane" data-step-pane="3">
+              <div class="field-block">
+                <div class="field-label"><span>8. Battery size</span></div>
+                <div class="chip-group" id="batChips">
+                  <button type="button" class="chip" data-val="0" aria-pressed="false">None</button>
+                  <button type="button" class="chip" data-val="5" aria-pressed="false">5 kWh</button>
+                  <button type="button" class="chip selected" data-val="10" aria-pressed="true">10 kWh</button>
+                  <button type="button" class="chip" data-val="13" aria-pressed="false">13 kWh</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label" for="quotePriceInput">9. Quote price to test payback (optional, A$)</label>
+                <input id="quotePriceInput" class="text-input" type="number" min="0" step="100" placeholder="Leave blank or type a quote total">
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: LIVE RESULT & ALWAYS-OPEN ASSUMPTIONS -->
+          <div>
+            <div class="result-box" aria-live="polite">
+              <h2 id="resultHeading">Estimated range for 6.6 kW + 10 kWh battery</h2>
+              <div class="metric-row">
+                <span>Yearly generation</span>
+                <span class="mono-num metric-val" id="outGen">9,504 – 11,616 kWh</span>
+              </div>
+              <div class="metric-row">
+                <span id="outHomeLabel">Used at home (75%)</span>
+                <span class="mono-num metric-val" id="outHome">7,128 – 8,712 kWh</span>
+              </div>
+              <div class="metric-row">
+                <span id="outExportLabel">Exported to grid (25%)</span>
+                <span class="mono-num metric-val" id="outExport">2,376 – 2,904 kWh</span>
+              </div>
+              <div class="metric-row">
+                <span>Indicative yearly bill offset</span>
+                <span class="mono-num metric-val" id="outOffset">A$2,352 – A$2,875</span>
+              </div>
+              <div class="metric-row" id="paybackRow" style="display:none;">
+                <span>Estimated payback (from typed quote)</span>
+                <span class="mono-num metric-val" id="outPayback"></span>
+              </div>
+              <p id="paybackHint" style="font-size:13px;margin:10px 0 0;">Type a quote total on the left if you want to see an estimated payback range.</p>
+
+              <div class="action-row">
+                <button type="button" class="btn btn-primary" id="openWorkingsBtn">Show my workings</button>
+                <button type="button" class="btn btn-secondary" id="printBtn">Print summary</button>
+                <button type="button" class="btn btn-secondary" id="toggleRoofCheckBtn">Request a roof check</button>
+              </div>
+            </div>
+
+            <div class="assump-box" id="assumpBox">
+              <h3>Starting assumptions you can change</h3>
+              <p class="assump-note">These are plain starting assumptions for a Perth roof, not measured results for your roof.</p>
+              <div class="assump-grid">
+                <label class="assump-row">
+                  <span>Yearly yield per kW (kWh)<small>a round figure for a well-placed Perth roof</small></span>
+                  <input class="assump-input" id="aYield" type="number" value="1600" step="50">
+                </label>
+                <label class="assump-row">
+                  <span>Price paid per kWh (A$)<small>an assumption: put in your own from your bill</small></span>
+                  <input class="assump-input" id="aImport" type="number" value="0.32" step="0.01">
+                </label>
+                <label class="assump-row">
+                  <span>Price received per exported kWh (A$)<small>an assumption: check your plan</small></span>
+                  <input class="assump-input" id="aExport" type="number" value="0.03" step="0.01">
+                </label>
+                <label class="assump-row">
+                  <span>Panel degradation per year (%)<small>panels slowly lose output</small></span>
+                  <input class="assump-input" id="aDeg" type="number" value="0.5" step="0.1">
+                </label>
+              </div>
+              <div class="action-row" style="margin-top:8px;">
+                <button type="button" class="btn btn-secondary" id="resetAssumpBtn">Reset to our starting assumptions</button>
+                <button type="button" class="btn btn-secondary mobile-assump-btn" id="closeAssumpSheet">Done</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary mobile-assump-btn" id="openAssumpSheet">Edit starting assumptions</button>
+          </div>
+        </div>
+
+        <!-- ROOF CHECK REQUEST (shown after user clicks Request a roof check) -->
+        <div class="sheet-card" id="roofCheckCard" style="display:none;margin-top:24px;">
+          <h2>Request a roof check</h2>
+          <p>No phone number required to ask. Tell us what fits your roof and we will reply in writing.</p>
+          <div class="field-block">
+            <div class="field-label"><span>Roof &amp; meter details</span></div>
+            <div class="chip-group" id="roofQualChips">
+              <button type="button" class="chip" data-qual="tile" aria-pressed="false">Tiled roof</button>
+              <button type="button" class="chip" data-qual="tin" aria-pressed="false">Metal / tin roof</button>
+              <button type="button" class="chip" data-qual="single" aria-pressed="false">Single storey</button>
+              <button type="button" class="chip" data-qual="double" aria-pressed="false">Two storey</button>
+              <button type="button" class="chip" data-qual="three-phase" aria-pressed="false">Three-phase power</button>
+            </div>
+          </div>
+          <div class="field-block">
+            <label class="field-label" for="roofEmail">Email address for your written roof check</label>
+            <input id="roofEmail" class="text-input" type="email" placeholder="you@example.com">
+          </div>
+          <div class="field-block">
+            <label class="field-label" for="roofPhoto">Optional switchboard or roof photo</label>
+            <input id="roofPhoto" class="text-input" type="file" accept="image/*">
+          </div>
+          <button type="button" class="btn btn-primary" id="submitRoofCheck">Send roof-check request</button>
+          <p id="roofCheckStatus" style="margin-top:10px;font-weight:600;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="sheet-section">
+      <div class="container">
+        <div class="two-sheets">
+          <article class="sheet-card">
+            <h2>12-month output by southern-hemisphere season</h2>
+            <p>Long summer days (Dec–Feb) lift output; shorter winter days (Jun–Aug) dip.</p>
+            <div class="month-bars" id="monthBars" aria-label="12-month generation bar chart"></div>
+            <div class="season-legend">
+              <span><strong>Summer:</strong> Dec–Feb</span>
+              <span><strong>Autumn:</strong> Mar–May</span>
+              <span><strong>Winter:</strong> Jun–Aug</span>
+              <span><strong>Spring:</strong> Sep–Nov</span>
+            </div>
+            <div class="title-block"><span>SHEET 01 · SEASONAL YIELD</span><span class="mono-num" id="chartYearlyTag">10,560 kWh mid</span></div>
+          </article>
+
+          <article class="sheet-card">
+            <h2>One-day generation and battery fill</h2>
+            <p id="dayChartCaption">Shaded band shows midday solar stored in the 10 kWh battery for evening use.</p>
+            <svg class="day-svg" id="daySvg" viewBox="0 0 560 200" role="img" aria-label="One-day solar generation and household use curve">
+              <path id="batteryBandPath" fill="#FFC24B" fill-opacity="0.55"></path>
+              <path id="usePath" fill="none" stroke="var(--use-curve)" stroke-width="2.5" stroke-dasharray="6 4"></path>
+              <path id="genPath" class="gen-path" fill="none" stroke="var(--gen-curve)" stroke-width="3"></path>
+              <text x="16" y="188" font-size="11" fill="currentColor">6 am</text>
+              <text x="265" y="188" font-size="11" fill="currentColor">12 pm</text>
+              <text x="512" y="188" font-size="11" fill="currentColor">9 pm</text>
+            </svg>
+            <div class="season-legend">
+              <span><strong style="color:var(--gen-curve);">—</strong> Solar generation</span>
+              <span><strong style="color:var(--use-curve);">--</strong> Home use</span>
+              <span><strong style="color:var(--fill-orange);">■</strong> Battery storage fill</span>
+            </div>
+            <div class="title-block"><span>SHEET 02 · 24-HOUR PROFILE</span><span class="mono-num" id="chartBatTag">10 kWh battery</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INCENTIVES PANEL -->
+    <section class="sheet-section" style="padding-top:0;">
+      <div class="container">
+        <div class="sheet-card warm">
+          <h2>Incentives and rebates</h2>
+          <p>Federal Small-scale Technology Certificates (STCs) reduce the upfront cost of eligible panel installations, and Western Australian or federal battery schemes change over time. Check the official Australian Government Clean Energy Regulator and WA Energy Policy pages for current eligibility and rates before you decide.</p>
+          <div class="title-block"><span>SHEET 03 · GENERAL GUIDANCE</span><span>Official government pages govern eligibility</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: BATTERIES -->
+  <section id="view-batteries" class="view-panel">
+    <div class="container sheet-section">
+      <div class="two-sheets">
+        <div class="sheet-card warm">
+          <div class="photo-frame">
+            <img src="images/solar-battery.jpg" alt="White wall-mounted battery next to an open switchboard">
+          </div>
+          <h2>What a battery stores and when it gives back</h2>
+          <p>A home battery captures surplus solar generated between late morning and mid-afternoon and supplies it back during the evening peak from 4 pm to 10 pm.</p>
+          <p>In our estimator, a 5 kWh battery lifts self-consumption by 15 percentage points, 10 kWh by 25 points, and 13 kWh by 30 points.</p>
+        </div>
+        <div class="sheet-card">
+          <h2>Questions to ask any installer</h2>
+          <ul class="timeline-list">
+            <li class="timeline-item"><strong>Usable capacity vs total capacity</strong><span>Ask for the usable kWh figure, not just the nameplate size.</span></li>
+            <li class="timeline-item"><strong>Backup circuits during a blackout</strong><span>Clarify which circuits stay live if the street grid drops out, and whether backup needs extra hardware.</span></li>
+            <li class="timeline-item"><strong>Charge and discharge power (kW)</strong><span>A 5 kW inverter limits how many appliances can run at once from the battery.</span></li>
+            <li class="timeline-item"><strong>Switchboard space and location</strong><span>Confirm where the unit will sit and whether your switchboard needs an upgrade.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: BUSINESS & FARMS -->
+  <section id="view-business" class="view-panel">
+    <div class="container sheet-section">
+      <div class="sheet-card warm">
+        <h2>Business and farms budget estimator</h2>
+        <p>Commercial sheds, workshops, coolrooms, and farm bores usually draw most of their power during daylight hours, which increases the share used on site without needing a large battery.</p>
+        <div class="estimator-card" style="margin-top:20px;">
+          <div>
+            <div class="field-block">
+              <label class="field-label" for="bizKw">Commercial array size (kW)</label>
+              <input id="bizKw" class="text-input" type="number" min="10" max="200" step="5" value="30">
+            </div>
+            <div class="field-block">
+              <label class="field-label" for="bizDayShare">Daytime on-site use (%)</label>
+              <input id="bizDayShare" class="text-input" type="number" min="30" max="95" step="5" value="75">
+            </div>
+          </div>
+          <div class="result-box" style="margin-bottom:0;">
+            <h2>Budget planning range</h2>
+            <div class="metric-row"><span>Yearly generation</span><span class="mono-num metric-val" id="bizGen">43,200 – 52,800 kWh</span></div>
+            <div class="metric-row"><span>Used on site</span><span class="mono-num metric-val" id="bizUse">32,400 – 39,600 kWh</span></div>
+            <div class="metric-row"><span>Indicative yearly offset</span><span class="mono-num metric-val" id="bizOffset">A$10,692 – A$13,068</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: COMPARE A QUOTE -->
+  <section id="view-compare" class="view-panel">
+    <div class="container sheet-section">
+      <div class="sheet-card">
+        <h2>Compare a quote you have received</h2>
+        <p>Enter the figures printed on your quote. We calculate plain unit numbers from what you type and never label a quote good or bad.</p>
+        <div class="estimator-card" style="margin-top:20px;">
+          <div>
+            <div class="field-block">
+              <label class="field-label" for="qcPrice">Quote total (A$)</label>
+              <input id="qcPrice" class="text-input" type="number" value="8900" step="100">
+            </div>
+            <div class="field-block">
+              <label class="field-label" for="qcKw">Solar array size (kW)</label>
+              <input id="qcKw" class="text-input" type="number" value="6.6" step="0.2">
+            </div>
+            <div class="field-block">
+              <div class="field-label"><span>Battery included</span></div>
+              <div class="chip-group" id="qcBatChips">
+                <button type="button" class="chip selected" data-val="0" aria-pressed="true">None</button>
+                <button type="button" class="chip" data-val="5" aria-pressed="false">5 kWh</button>
+                <button type="button" class="chip" data-val="10" aria-pressed="false">10 kWh</button>
+                <button type="button" class="chip" data-val="13" aria-pressed="false">13 kWh</button>
+              </div>
+            </div>
+          </div>
+          <div class="result-box" style="margin-bottom:0;">
+            <h2>Plain unit figures</h2>
+            <div class="metric-row"><span>Price per watt of panels</span><span class="mono-num metric-val" id="qcPerWatt">A$1.35 / W</span></div>
+            <div class="metric-row"><span>Price per kWh of storage</span><span class="mono-num metric-val" id="qcPerKwh">No battery in quote</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: INSTALL DAY -->
+  <section id="view-install" class="view-panel">
+    <div class="container sheet-section">
+      <div class="two-sheets">
+        <div class="sheet-card warm">
+          <div class="photo-frame">
+            <img src="images/solar-rails.jpg" alt="Mounting rails and clamps on a metal roof with a drill and level">
+          </div>
+          <h2>What an install day looks like</h2>
+          <p>Every job follows the same plain sequence from site safety through to handover, with no rushed shortcuts.</p>
+        </div>
+        <div class="sheet-card">
+          <h2>Five-step install sequence</h2>
+          <ol class="timeline-list">
+            <li class="timeline-item"><strong>1. Scaffold or ladder day</strong><span>Edge protection or safe roof access is set up before tools come out.</span></li>
+            <li class="timeline-item"><strong>2. Mounting</strong><span>Roof brackets, rails, and panel clamps are fixed to rafters or purlins and levelled.</span></li>
+            <li class="timeline-item"><strong>3. Inverter</strong><span>The inverter and battery (if included) are mounted and wired to the switchboard.</span></li>
+            <li class="timeline-item"><strong>4. Test</strong><span>Isolation switches, earthing, string voltages, and export settings are tested.</span></li>
+            <li class="timeline-item"><strong>5. Handover walk-through</strong><span>You are shown shut-down switches, monitoring, and paperwork before the crew leaves.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 6: OFFICE INSTALLER VIEW -->
+  <section id="view-installer" class="view-panel">
+    <div class="container sheet-section">
+      <div class="sheet-card">
+        <h2>Office installer view — default starting assumptions</h2>
+        <p>Adjust the office starting defaults used by the estimator in this browser session.</p>
+        <div class="assump-grid" style="max-width:560px;margin-top:16px;">
+          <label class="assump-row"><span>Default yearly yield (kWh/kW)</span><input id="offYield" class="assump-input" type="number" value="1600"></label>
+          <label class="assump-row"><span>Default import rate (A$/kWh)</span><input id="offImport" class="assump-input" type="number" step="0.01" value="0.32"></label>
+          <label class="assump-row"><span>Default export rate (A$/kWh)</span><input id="offExport" class="assump-input" type="number" step="0.01" value="0.03"></label>
+        </div>
+        <button type="button" class="btn btn-primary" id="applyOfficeBtn">Apply office defaults to estimator</button>
+        <p id="officeStatus" style="margin-top:10px;font-weight:600;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKINGS DRAWER -->
+  <div class="drawer-backdrop" id="workingsDrawer" role="dialog" aria-modal="true" aria-labelledby="workingsTitle">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 id="workingsTitle" style="margin:0;">Your workings, line by line</h2>
+        <button type="button" class="chip" id="closeWorkingsBtn">Close</button>
+      </div>
+      <div id="workingsBody"></div>
+    </div>
+  </div>
+
+  <!-- MOBILE STICKY SUMMARY -->
+  <div class="sticky-mobile-bar" id="mobileStickyBar">
+    <span class="mono-num" id="mobileSummaryText">9,504 – 11,616 kWh / yr</span>
+    <button type="button" class="chip" id="mobileWorkingsBtn">Workings</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Ironwood Reach Solar</strong> — Australia</div>
+      <div>The look and the features can all change to suit you.</div>
+    </div>
+  </footer>
+
+  <script>
+    const SUBURBS = [
+      'Fremantle 6160', 'Perth 6000', 'Subiaco 6008', 'Joondalup 6027',
+      'Morley 6062', 'Midland 6056', 'Rockingham 6168', 'Mandurah 6210',
+      'Cannington 6107', 'Wanneroo 6065', 'Busselton 6280', 'Bunbury 6230'
+    ];
+    const DIR_FACTOR = { N: 1.00, NENW: 0.97, EW: 0.88, S: 0.68, FLAT: 0.90 };
+    const DIR_LABEL = { N: 'North (1.00)', NENW: 'NE/NW (0.97)', EW: 'E/W (0.88)', S: 'South (0.68)', FLAT: 'Flat (0.90)' };
+    const DIR_SUN_X = { N: 0, NENW: -4, EW: 5, S: 8, FLAT: -2 };
+    const PITCH_FACTOR = { low: 0.97, medium: 1.00, steep: 0.96 };
+    const SHADE_FACTOR = { none: 1.00, some: 0.90, lot: 0.75 };
+    const USAGE_BASE = { out: 0.35, mixed: 0.50, home: 0.65 };
+    const BAT_LIFT = { 0: 0, 5: 0.15, 10: 0.25, 13: 0.30 };
+    const SEASON_WEIGHTS = [1.26, 1.18, 1.03, 0.85, 0.66, 0.56, 0.60, 0.76, 0.95, 1.12, 1.22, 1.31];
+    const MONTHS = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+
+    const state = {
+      dir: 'N', pitch: 'medium', shade: 'none', usage: 'mixed',
+      kw: 6.6, bat: 10, qcBat: 0,
+      yieldPerKw: 1600, importRate: 0.32, exportRate: 0.03, deg: 0.5
+    };
+
+    // Theme: device default, toggled by sun/moon icon button
+    const rootEl = document.documentElement;
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    function setTheme(t) {
+      rootEl.setAttribute('data-theme', t);
+      const icon = document.getElementById('themeIcon');
+      icon.innerHTML = t === 'dark'
+        ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    }
+    setTheme(prefersDark ? 'dark' : 'light');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      setTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // View Navigation
+    function showView(name) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('view-' + name);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.setAttribute('aria-current', b.dataset.nav === name ? 'page' : 'false');
+      });
+    }
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        showView(el.dataset.nav);
+      });
+    });
+
+    document.getElementById('pathHome').addEventListener('click', () => showView('estimator'));
+    document.getElementById('pathBusiness').addEventListener('click', () => showView('business'));
+
+    // Suburb suggest list
+    const suburbInput = document.getElementById('suburbInput');
+    const suburbList = document.getElementById('suburbList');
+    function renderSuburbs(q) {
+      const matches = SUBURBS.filter(s => s.toLowerCase().includes(q.toLowerCase()));
+      suburbList.innerHTML = matches.map(s => `<button type="button" class="suggest-item" role="option">${s}</button>`).join('');
+      suburbList.classList.toggle('open', matches.length > 0);
+      suburbList.querySelectorAll('.suggest-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          suburbInput.value = btn.textContent;
+          suburbList.classList.remove('open');
+        });
+      });
+    }
+    suburbInput.addEventListener('focus', () => renderSuburbs(''));
+    suburbInput.addEventListener('input', () => renderSuburbs(suburbInput.value));
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.field-block')) suburbList.classList.remove('open');
+    });
+
+    // Chip helpers
+    function bindChips(containerId, key, transform) {
+      const box = document.getElementById(containerId);
+      box.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          box.querySelectorAll('.chip').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('selected');
+          btn.setAttribute('aria-pressed', 'true');
+          state[key] = transform ? transform(btn.dataset.val) : btn.dataset.val;
+          updateAll();
+        });
+      });
+    }
+    bindChips('dirChips', 'dir');
+    bindChips('pitchChips', 'pitch');
+    bindChips('shadeChips', 'shade');
+    bindChips('usageChips', 'usage');
+    bindChips('batChips', 'bat', Number);
+    bindChips('qcBatChips', 'qcBat', Number);
+
+    // Roof qualifying chips
+    document.querySelectorAll('#roofQualChips .chip').forEach(c => {
+      c.addEventListener('click', () => {
+        const on = c.getAttribute('aria-pressed') === 'true';
+        c.setAttribute('aria-pressed', String(!on));
+        c.classList.toggle('selected', !on);
+      });
+    });
+
+    // kW controls
+    const kwRange = document.getElementById('kwRange');
+    function setKw(v) {
+      state.kw = Math.max(3, Math.min(30, Math.round(v * 5) / 5));
+      kwRange.value = state.kw;
+      document.getElementById('kwDisplay').textContent = state.kw.toFixed(1) + ' kW';
+      updateAll();
+    }
+    kwRange.addEventListener('input', () => setKw(Number(kwRange.value)));
+    document.getElementById('kwMinus').addEventListener('click', () => setKw(state.kw - 0.4));
+    document.getElementById('kwPlus').addEventListener('click', () => setKw(state.kw + 0.4));
+    document.getElementById('autoSizeBtn').addEventListener('click', () => {
+      const bill = Number(document.getElementById('billInput').value) || 580;
+      const yearlyKwh = (bill * 4) / state.importRate;
+      const suggested = Math.max(3, Math.min(20, yearlyKwh / state.yieldPerKw));
+      setKw(suggested);
+    });
+
+    // Assumptions inputs
+    ['aYield', 'aImport', 'aExport', 'aDeg'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.yieldPerKw = Number(document.getElementById('aYield').value) || 1600;
+        state.importRate = Number(document.getElementById('aImport').value) || 0.32;
+        state.exportRate = Number(document.getElementById('aExport').value) || 0.03;
+        state.deg = Number(document.getElementById('aDeg').value) || 0.5;
+        updateAll();
+      });
+    });
+    document.getElementById('resetAssumpBtn').addEventListener('click', () => {
+      document.getElementById('aYield').value = 1600;
+      document.getElementById('aImport').value = 0.32;
+      document.getElementById('aExport').value = 0.03;
+      document.getElementById('aDeg').value = 0.5;
+      state.yieldPerKw = 1600; state.importRate = 0.32; state.exportRate = 0.03; state.deg = 0.5;
+      updateAll();
+    });
+
+    document.getElementById('quotePriceInput').addEventListener('input', updateAll);
+
+    function fmt(n) { return Math.round(n).toLocaleString('en-AU'); }
+
+    function updateAll() {
+      const df = DIR_FACTOR[state.dir];
+      const pf = PITCH_FACTOR[state.pitch];
+      const sf = SHADE_FACTOR[state.shade];
+      const midGen = state.kw * state.yieldPerKw * df * pf * sf;
+      const lowGen = midGen * 0.9;
+      const highGen = midGen * 1.1;
+
+      const homeShare = Math.min(0.95, USAGE_BASE[state.usage] + BAT_LIFT[state.bat]);
+      const exportShare = 1 - homeShare;
+      const midOffset = (midGen * homeShare * state.importRate) + (midGen * exportShare * state.exportRate);
+      const lowOffset = midOffset * 0.9;
+      const highOffset = midOffset * 1.1;
+
+      document.getElementById('sunLabel').textContent = DIR_LABEL[state.dir];
+      document.getElementById('sunDot').style.transform = `translateX(${DIR_SUN_X[state.dir]}px)`;
+
+      document.getElementById('resultHeading').textContent =
+        `Estimated range for ${state.kw.toFixed(1)} kW` + (state.bat > 0 ? ` + ${state.bat} kWh battery` : ' (panels only)');
+      document.getElementById('outGen').textContent = `${fmt(lowGen)} – ${fmt(highGen)} kWh`;
+      document.getElementById('outHomeLabel').textContent = `Used at home (${Math.round(homeShare * 100)}%)`;
+      document.getElementById('outHome').textContent = `${fmt(lowGen * homeShare)} – ${fmt(highGen * homeShare)} kWh`;
+      document.getElementById('outExportLabel').textContent = `Exported to grid (${Math.round(exportShare * 100)}%)`;
+      document.getElementById('outExport').textContent = `${fmt(lowGen * exportShare)} – ${fmt(highGen * exportShare)} kWh`;
+      document.getElementById('outOffset').textContent = `A$${fmt(lowOffset)} – A$${fmt(highOffset)}`;
+      document.getElementById('mobileSummaryText').textContent = `${fmt(lowGen)} – ${fmt(highGen)} kWh / yr`;
+      document.getElementById('chartYearlyTag').textContent = `${fmt(midGen)} kWh mid`;
+      document.getElementById('chartBatTag').textContent = state.bat > 0 ? `${state.bat} kWh battery` : 'No battery';
+
+      const quoteVal = Number(document.getElementById('quotePriceInput').value);
+      const paybackRow = document.getElementById('paybackRow');
+      const paybackHint = document.getElementById('paybackHint');
+      if (quoteVal > 0 && midOffset > 0) {
+        paybackRow.style.display = 'flex';
+        paybackHint.style.display = 'none';
+        const pLow = (quoteVal / highOffset).toFixed(1);
+        const pHigh = (quoteVal / lowOffset).toFixed(1);
+        document.getElementById('outPayback').textContent = `${pLow} – ${pHigh} years`;
+      } else {
+        paybackRow.style.display = 'none';
+        paybackHint.style.display = 'block';
+      }
+
+      // 12-month bars
+      const mb = document.getElementById('monthBars');
+      mb.innerHTML = SEASON_WEIGHTS.map((w, i) => {
+        const h = Math.round(w * 95);
+        const winter = (i >= 5 && i <= 7) ? ' winter' : '';
+        return `<div class="m-col"><div class="m-bar${winter}" style="height:${h}px"></div><span class="m-lbl">${MONTHS[i]}</span></div>`;
+      }).join('');
+
+      // 1-day SVG curve
+      const genPts = [];
+      const usePts = [];
+      const batTop = [];
+      const batBot = [];
+      const batScale = state.bat / 13;
+      for (let i = 0; i <= 20; i++) {
+        const x = 20 + i * 26;
+        const t = i / 20;
+        const g = Math.max(0, Math.sin((t - 0.1) * Math.PI * 1.25));
+        const genY = 170 - g * 125;
+        const u = 0.22 + 0.12 * Math.sin(t * Math.PI * 2) + (t > 0.55 ? 0.28 * Math.sin((t - 0.55) * Math.PI * 2.2) : 0);
+        const useY = 170 - Math.max(0.1, u) * 110;
+        genPts.push(`${i === 0 ? 'M' : 'L'}${x},${genY.toFixed(1)}`);
+        usePts.push(`${i === 0 ? 'M' : 'L'}${x},${useY.toFixed(1)}`);
+        if (t >= 0.5 && t <= 0.9 && state.bat > 0) {
+          const fillTop = useY + (170 - useY) * (1 - batScale * 0.85);
+          batTop.push(`${x},${fillTop.toFixed(1)}`);
+          batBot.unshift(`${x},170`);
+        }
+      }
+      document.getElementById('genPath').setAttribute('d', genPts.join(' '));
+      document.getElementById('usePath').setAttribute('d', usePts.join(' '));
+      document.getElementById('batteryBandPath').setAttribute('d', batTop.length ? `M${batTop.join(' L')} L${batBot.join(' L')} Z` : '');
+      document.getElementById('dayChartCaption').textContent = state.bat > 0
+        ? `Shaded band shows midday solar stored in the ${state.bat} kWh battery for evening use.`
+        : 'No battery selected. Select 5, 10, or 13 kWh to see evening load coverage.';
+
+      // Workings drawer
+      document.getElementById('workingsBody').innerHTML = `
+        <div class="workings-step"><strong>1. Base generation</strong><br>${state.kw.toFixed(1)} kW × ${fmt(state.yieldPerKw)} kWh/kW = ${fmt(state.kw * state.yieldPerKw)} kWh before roof factors.</div>
+        <div class="workings-step"><strong>2. Roof &amp; shade factors</strong><br>Direction ${df.toFixed(2)} × pitch ${pf.toFixed(2)} × shading ${sf.toFixed(2)} = <strong>${fmt(midGen)} kWh</strong> mid estimate (${fmt(lowGen)} – ${fmt(highGen)} kWh range at ±10%).</div>
+        <div class="workings-step"><strong>3. Share used at home</strong><br>${Math.round(USAGE_BASE[state.usage]*100)}% base usage + ${Math.round(BAT_LIFT[state.bat]*100)} percentage points for ${state.bat} kWh battery = <strong>${Math.round(homeShare*100)}%</strong> used at home (${fmt(midGen*homeShare)} kWh).</div>
+        <div class="workings-step"><strong>4. Indicative bill offset</strong><br>${fmt(midGen*homeShare)} kWh × A$${state.importRate.toFixed(2)} + ${fmt(midGen*exportShare)} kWh × A$${state.exportRate.toFixed(2)} = <strong>A$${fmt(midOffset)}</strong> mid (A$${fmt(lowOffset)} – A$${fmt(highOffset)} range).</div>
+        <div class="workings-step"><strong>5. Degradation</strong><br>Assumed ${state.deg}% output reduction per year over panel life.</div>
+      `;
+    }
+
+    // Workings drawer & Print
+    const drawer = document.getElementById('workingsDrawer');
+    document.getElementById('openWorkingsBtn').addEventListener('click', () => drawer.classList.add('open'));
+    document.getElementById('mobileWorkingsBtn').addEventListener('click', () => drawer.classList.add('open'));
+    document.getElementById('closeWorkingsBtn').addEventListener('click', () => drawer.classList.remove('open'));
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // Roof check toggle & submit
+    document.getElementById('toggleRoofCheckBtn').addEventListener('click', () => {
+      const card = document.getElementById('roofCheckCard');
+      card.style.display = card.style.display === 'none' ? 'block' : 'none';
+      if (card.style.display === 'block') card.scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('submitRoofCheck').addEventListener('click', () => {
+      document.getElementById('roofCheckStatus').textContent = 'Roof-check request recorded for ' + suburbInput.value + '.';
+    });
+
+    // Mobile stepper & assumptions sheet
+    document.querySelectorAll('[data-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-step]').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.querySelectorAll('[data-step-pane]').forEach(p => p.classList.toggle('active-step', p.dataset.stepPane === btn.dataset.step));
+      });
+    });
+    document.getElementById('openAssumpSheet').addEventListener('click', () => document.getElementById('assumpBox').classList.add('sheet-open'));
+    document.getElementById('closeAssumpSheet').addEventListener('click', () => document.getElementById('assumpBox').classList.remove('sheet-open'));
+
+    // Business & Farms calculator
+    function updateBiz() {
+      const kw = Number(document.getElementById('bizKw').value) || 30;
+      const share = (Number(document.getElementById('bizDayShare').value) || 75) / 100;
+      const gen = kw * state.yieldPerKw;
+      const off = gen * share * state.importRate + gen * (1 - share) * state.exportRate;
+      document.getElementById('bizGen').textContent = `${fmt(gen * 0.9)} – ${fmt(gen * 1.1)} kWh`;
+      document.getElementById('bizUse').textContent = `${fmt(gen * share * 0.9)} – ${fmt(gen * share * 1.1)} kWh`;
+      document.getElementById('bizOffset').textContent = `A$${fmt(off * 0.9)} – A$${fmt(off * 1.1)}`;
+    }
+    document.getElementById('bizKw').addEventListener('input', updateBiz);
+    document.getElementById('bizDayShare').addEventListener('input', updateBiz);
+
+    // Quote compare calculator
+    function updateQuoteCompare() {
+      const price = Number(document.getElementById('qcPrice').value) || 0;
+      const kw = Number(document.getElementById('qcKw').value) || 1;
+      document.getElementById('qcPerWatt').textContent = `A$${(price / (kw * 1000)).toFixed(2)} / W`;
+      document.getElementById('qcPerKwh').textContent = state.qcBat > 0
+        ? `A$${fmt(price / state.qcBat)} / kWh (total quote / ${state.qcBat} kWh)`
+        : 'No battery in quote';
+    }
+    document.getElementById('qcPrice').addEventListener('input', updateQuoteCompare);
+    document.getElementById('qcKw').addEventListener('input', updateQuoteCompare);
+    document.getElementById('qcBatChips').addEventListener('click', updateQuoteCompare);
+
+    // Office installer defaults
+    document.getElementById('applyOfficeBtn').addEventListener('click', () => {
+      document.getElementById('aYield').value = document.getElementById('offYield').value;
+      document.getElementById('aImport').value = document.getElementById('offImport').value;
+      document.getElementById('aExport').value = document.getElementById('offExport').value;
+      state.yieldPerKw = Number(document.getElementById('offYield').value);
+      state.importRate = Number(document.getElementById('offImport').value);
+      state.exportRate = Number(document.getElementById('offExport').value);
+      updateAll();
+      document.getElementById('officeStatus').textContent = 'Office defaults applied to the estimator.';
+    });
+
+    updateAll();
+    updateBiz();
+    updateQuoteCompare();
+  </script>
+</body>
+</html>

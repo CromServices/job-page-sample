@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en" data-library-palette="matcha-latte / neon-citrus-accent" data-palette="matcha-latte / neon-citrus-accent">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corvane Pest Control — Perth Home Pest Control &amp; Termite Inspections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Corvane Pest Control",
+    "areaServed": [
+      "Subiaco", "Fremantle", "Cottesloe", "Victoria Park",
+      "Joondalup", "Morley", "Canning Vale", "Midland", "Perth"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Perth",
+      "addressRegion": "WA",
+      "addressCountry": "AU"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00" }
+    ]
+  }
+  </script>
+  <style>
+/* Crom wireframe motion + texture module (Production upgrade, 5 Dec 2026).
+ * Values inspired by MIT-licensed community skills — not vendored wholesale:
+ * - https://github.com/jakubkrehel/skills (MIT)
+ * - https://github.com/emilkowalski/skills (MIT)
+ */
+
+:root {
+  --crom-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --crom-btn-pad: 14px 28px;
+  --crom-btn-radius: 6px;
+  --crom-btn-radius-outer: calc(var(--crom-btn-radius) + 4px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.11;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+body[data-surface="light"]::before {
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.04;
+  background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+}
+
+.btn,
+button.btn,
+a.btn,
+a.cta,
+.cta.primary,
+.cta.secondary {
+  display: inline-block;
+  padding: var(--crom-btn-pad);
+  border-radius: var(--crom-btn-radius);
+  text-decoration: none;
+  font-weight: 650;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 150ms var(--crom-ease-out), box-shadow 150ms var(--crom-ease-out), opacity 150ms var(--crom-ease-out);
+}
+
+.btn:hover,
+a.cta:hover,
+.cta.primary:hover,
+.cta.secondary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.btn:active,
+a.cta:active,
+.cta.primary:active,
+.cta.secondary:active {
+  transform: scale(0.96);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.crom-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.crom-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms var(--crom-ease-out), transform 500ms var(--crom-ease-out);
+}
+
+.hero-depth {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.hero-depth .hero-media-layer {
+  transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.hero-depth .hero-media-back {
+  position: absolute;
+  inset: 8% 6% auto 6%;
+  height: 70%;
+  transform: rotateY(-2deg) translateZ(-12px);
+  opacity: 0.45;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  a.cta,
+  .cta.primary,
+  .cta.secondary,
+  .crom-reveal,
+  .crom-reveal.is-visible,
+  .hero-depth .hero-media-layer,
+  .hero-depth .hero-media-back {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  a.cta:hover,
+  a.cta:active {
+    transform: none !important;
+  }
+}
+  </style>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --band: #24452C;
+      --text: #24452C;
+      --text-on-band: #FFFFFF;
+      --soft-tint: #DCE6B8;
+      --rule: #A9C97A;
+      --accent: #B8F94A;
+      --accent-text: #24452C;
+      --card-border: 1px solid #A9C97A;
+      --focus-ring: #B8F94A;
+    }
+
+    [data-theme="dark"] {
+      --bg: #24452C;
+      --surface: #24452C;
+      --band: #24452C;
+      --text: #FFFFFF;
+      --text-on-band: #FFFFFF;
+      --soft-tint: #DCE6B8;
+      --rule: #A9C97A;
+      --accent: #B8F94A;
+      --accent-text: #24452C;
+      --card-border: 2px solid #A9C97A;
+      --focus-ring: #B8F94A;
+    }
+
+    * { box-sizing: border-box; }
+    button, input, textarea { font-family: inherit; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (max-width: 640px) {
+      html, body { font-size: 17px; padding-bottom: 72px; }
+    }
+
+    a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+    }
+
+    /* Header */
+    .site-header {
+      background: #24452C;
+      color: #FFFFFF;
+      border-bottom: 1px solid #A9C97A;
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 20px;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      background-color: #24452C;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 180ms ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      border-bottom-color: #B8F94A;
+    }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #A9C97A;
+      background: #24452C;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .theme-toggle:hover {
+      border-color: #B8F94A;
+      transform: translateY(-1px);
+    }
+    .theme-toggle:active {
+      transform: scale(0.96);
+    }
+    @media (max-width: 900px) {
+      .nav-links a { display: none; }
+    }
+
+    /* Hero Band (max 1280px, never full-bleed at 1440) */
+    .hero-wrap {
+      padding: 24px 24px 0;
+    }
+    @media (max-width: 640px) {
+      .hero-wrap { padding: 12px 0 0; }
+    }
+    .hero-band {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #24452C;
+      color: #FFFFFF;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      padding: 32px;
+      border: 1px solid #A9C97A;
+    }
+    @media (max-width: 960px) {
+      .hero-band {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+        gap: 20px;
+      }
+    }
+    .hero-band > * { min-width: 0; }
+    .hero-band h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.18;
+      color: #FFFFFF;
+    }
+    .hero-sub {
+      margin: 0 0 20px;
+      color: #DCE6B8;
+      font-size: 16px;
+    }
+
+    /* 3x3 Pest Picker (2-col on 390px) */
+    .pest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      .pest-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+    .pest-grid > * { min-width: 0; }
+    .pest-card {
+      background: #FFFFFF;
+      color: #24452C;
+      border: 1px solid #A9C97A;
+      border-radius: 6px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    .pest-card:hover {
+      transform: translateY(-1px);
+      background: #DCE6B8;
+    }
+    .pest-card:active {
+      transform: scale(0.98);
+    }
+    .pest-card.selected {
+      background: #DCE6B8;
+      border: 2px solid #B8F94A;
+    }
+    .pest-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .punch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #A9C97A;
+    }
+    .pest-card.selected .punch-dot { background: #24452C; }
+    .pest-name { font-weight: 700; font-size: 16px; }
+    .pest-note { font-size: 14px; line-height: 1.35; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #B8F94A;
+      color: #24452C;
+      border: 2px solid #B8F94A;
+      border-radius: 6px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 160ms ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.96); }
+    .btn-secondary {
+      background: #24452C;
+      color: #FFFFFF;
+      border: 1px solid #A9C97A;
+      border-radius: 6px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .btn-secondary:hover { transform: translateY(-1px); border-color: #B8F94A; }
+    .btn-secondary:active { transform: scale(0.96); }
+
+    .hero-photo-strip {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      overflow: hidden;
+      border-radius: 0;
+    }
+    .hero-photo-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 960px) {
+      .hero-photo-strip {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    /* Chalk Divider & Sections */
+    .section {
+      padding: 40px 0;
+    }
+    .chalk-line {
+      height: 2px;
+      background: #A9C97A;
+      border: 0;
+      margin: 0 0 28px;
+      transform-origin: left;
+      animation: drawLine 220ms ease forwards;
+    }
+    @keyframes drawLine {
+      from { transform: scaleX(0.2); opacity: 0.4; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chalk-line { animation: none; }
+      .pest-card, .btn-primary, .btn-secondary, .theme-toggle, .chip, .card { transition: none; transform: none; }
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    h3 {
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    /* 4-step visit */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .steps-grid > * { min-width: 0; }
+    .card {
+      background: var(--surface);
+      color: var(--text);
+      border: var(--card-border);
+      border-radius: 6px;
+      padding: 20px;
+      min-width: 0;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .card:hover { border-color: #B8F94A; }
+    .card:active { transform: scale(0.995); }
+    .step-card.active {
+      background: var(--soft-tint);
+      color: #24452C;
+      border: 2px solid #B8F94A;
+    }
+    .step-badge {
+      display: inline-block;
+      background: #24452C;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .step-card.active .step-badge {
+      background: #B8F94A;
+      color: #24452C;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .two-col > * { min-width: 0; }
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin: 10px 0 14px;
+    }
+    .chip {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #A9C97A;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+    .chip:hover:not(:disabled) {
+      border-color: #24452C;
+      transform: translateY(-1px);
+    }
+    .chip:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .chip.selected {
+      background: #DCE6B8;
+      color: #24452C;
+      border: 2px solid #24452C;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .chip.selected {
+      border-color: #B8F94A;
+    }
+    .chip:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .framed-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid #A9C97A;
+    }
+    .framed-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      border: 2px solid #A9C97A;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .input-box {
+      background: #24452C;
+      color: #FFFFFF;
+    }
+
+    .soft-box {
+      background: #DCE6B8;
+      color: #24452C;
+      border: 1px solid #A9C97A;
+      border-radius: 6px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    /* Office View */
+    .event-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .event-row {
+      padding: 10px 12px;
+      border: 1px solid #A9C97A;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #24452C;
+      color: #FFFFFF;
+      padding: 36px 0;
+      margin-top: 40px;
+      border-top: 1px solid #A9C97A;
+    }
+    .site-footer a { color: #DCE6B8; }
+
+    /* Mobile sticky bar */
+    .mobile-sticky {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .mobile-sticky {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #24452C;
+        border-top: 1px solid #A9C97A;
+        padding: 10px 16px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        z-index: 40;
+      }
+      .mobile-sticky .btn-secondary,
+      .mobile-sticky .btn-primary {
+        flex: 1;
+        padding: 10px 12px;
+      }
+    }
+
+    /* Callback Sheet Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 69, 44, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      max-width: 440px;
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid #A9C97A;
+      border-radius: 8px;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a href="#top" class="brand">Corvane Pest Control</a>
+      <div class="nav-links">
+        <a href="#pests">Pests</a>
+        <a href="#inspection">Termite inspection</a>
+        <a href="#quote">Quote</a>
+        <a href="#area">Service area</a>
+        <a href="#prepare">Prepare</a>
+        <a href="#office">Office</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero-wrap">
+      <section class="hero-band" aria-labelledby="hero-heading">
+        <div>
+          <h1 id="hero-heading">Tell us what you found and see what happens next.</h1>
+          <p class="hero-sub">Calm, practical pest control and termite inspections across Perth. Pick what you saw below to see what the technician checks and request a quote.</p>
+          <div class="pest-grid" id="pestGrid" role="radiogroup" aria-label="What did you find?"></div>
+          <div class="hero-actions">
+            <a href="#quote" class="btn-primary" id="heroQuoteBtn">Get a quote</a>
+            <button type="button" class="btn-secondary" id="heroCallBtn">Call now</button>
+          </div>
+        </div>
+        <div class="hero-photo-strip">
+          <img src="images/pest-hero.jpg" alt="Brick and iron house with a technician's tool case and torch on the front step">
+        </div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section" aria-labelledby="visit-heading">
+        <hr class="chalk-line">
+        <h2 id="visit-heading">How a visit works</h2>
+        <div class="steps-grid">
+          <div class="card step-card active">
+            <span class="step-badge">Step 1</span>
+            <h3>Tell us what you found</h3>
+            <p>Pick the pest or describe the signs you noticed.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-badge">Step 2</span>
+            <h3>Technician inspects on site</h3>
+            <p>We check entry points, roof void, and subfloor.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-badge">Step 3</span>
+            <h3>Clear plan and confirmed quote</h3>
+            <p>Final price confirmed after the technician sees the property.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-badge">Step 4</span>
+            <h3>Treatment and tidy record</h3>
+            <p>Plain written summary for homeowners and property managers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pests" aria-labelledby="pest-detail-heading">
+        <div class="two-col">
+          <div class="card">
+            <h2 id="pest-detail-heading"><span id="detailRef">REF-01</span> · <span id="detailTitle">Termites</span> — What the technician will look at</h2>
+            <p id="detailBody">The technician checks skirting boards, door frames, subfloor bearers, roof void timbers, and exterior weep holes using a torch and moisture meter.</p>
+            <p><strong>Final price confirmed after the technician sees the property.</strong></p>
+            <a href="#quote" class="btn-primary" id="detailQuoteBtn">Get a quote</a>
+          </div>
+          <div class="soft-box">
+            <h3>Not sure what you found? Quick 3-question helper</h3>
+            <p><strong>1. Where did you see it?</strong></p>
+            <div class="chip-row" data-helper="where">
+              <button type="button" class="chip selected">Kitchen / cupboard</button>
+              <button type="button" class="chip">Roof void / wall</button>
+              <button type="button" class="chip">Garden / eaves</button>
+            </div>
+            <p><strong>2. What time of day?</strong></p>
+            <div class="chip-row" data-helper="when">
+              <button type="button" class="chip">Night only</button>
+              <button type="button" class="chip selected">Daylight</button>
+            </div>
+            <p><strong>3. Any signs left behind?</strong></p>
+            <div class="chip-row" data-helper="signs">
+              <button type="button" class="chip selected">Droppings or mud</button>
+              <button type="button" class="chip">Webs or nest</button>
+              <button type="button" class="chip">Bites</button>
+            </div>
+            <p id="helperResult"><strong>Likely match:</strong> Check Termites (REF-01) or Rodents (REF-02) depending on mud tubes vs droppings.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="inspection" aria-labelledby="insp-heading">
+        <hr class="chalk-line">
+        <div class="two-col">
+          <div class="framed-photo">
+            <img src="images/pest-inspection.jpg" alt="Torch beam along a skirting board beside a moisture meter and clipboard">
+          </div>
+          <div>
+            <h2 id="insp-heading">Termite inspection</h2>
+            <p>What the inspector checks: accessible roof void, subfloor, interior skirting boards, wet areas, and perimeter fences. The written report covers findings, moisture readings, and practical next steps.</p>
+            <p><strong>Please keep clear access to the roof void manhole and subfloor entry.</strong></p>
+            <div class="day-strip" id="dayStrip" aria-label="Choose inspection day">
+              <button type="button" class="chip" data-day="Mon 15">Mon 15</button>
+              <button type="button" class="chip selected" data-day="Tue 16">Tue 16</button>
+              <button type="button" class="chip" disabled data-day="Wed 17">Wed 17 · Full</button>
+              <button type="button" class="chip" data-day="Thu 18">Thu 18</button>
+              <button type="button" class="chip" data-day="Fri 19">Fri 19</button>
+              <button type="button" class="chip" data-day="Sat 20">Sat 20</button>
+            </div>
+            <div class="chip-row" id="windowStrip" aria-label="Two-hour arrival window">
+              <button type="button" class="chip selected" data-win="7:00 – 9:00 am">7:00 – 9:00 am</button>
+              <button type="button" class="chip" data-win="9:00 – 11:00 am">9:00 – 11:00 am</button>
+              <button type="button" class="chip" data-win="1:00 – 3:00 pm">1:00 – 3:00 pm</button>
+            </div>
+            <button type="button" class="btn-primary" id="bookInspBtn">Book inspection</button>
+            <p id="inspConfirm" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quote" aria-labelledby="quote-heading">
+        <hr class="chalk-line">
+        <div class="two-col">
+          <div class="card">
+            <h2 id="quote-heading">Three-step quote builder</h2>
+            <div class="chip-row" id="stepperChips">
+              <button type="button" class="chip selected" data-step="1">1. Pest (<span id="stepPestName">Termites</span>)</button>
+              <button type="button" class="chip" data-step="2">2. Property</button>
+              <button type="button" class="chip" data-step="3">3. Contact</button>
+            </div>
+            <p id="quoteContextPrompt"><strong>For termites:</strong> tell us if you have roof void or subfloor access.</p>
+            <div class="chip-row" id="propertyChips">
+              <button type="button" class="chip selected">Brick &amp; iron house</button>
+              <button type="button" class="chip">Unit or townhouse</button>
+              <button type="button" class="chip">Rental property</button>
+            </div>
+            <label for="quoteNotes">Property notes</label>
+            <input id="quoteNotes" class="input-box" type="text" placeholder="Roof void manhole in hallway, timber subfloor">
+            <label for="quoteContact">Your name &amp; preferred reply</label>
+            <input id="quoteContact" class="input-box" type="text" placeholder="First name and email or suburb">
+            <p>Final price confirmed after the technician sees the property.</p>
+            <button type="button" class="btn-primary" id="submitQuoteBtn">Get a quote</button>
+            <p id="quoteConfirm" aria-live="polite"></p>
+          </div>
+
+          <div class="card" id="area">
+            <h2>Service area check</h2>
+            <p>Enter a 4-digit Perth postcode or pick a suburb:</p>
+            <input id="postcodeInput" class="input-box" type="text" maxlength="4" value="6008" aria-label="4-digit Perth postcode">
+            <div class="chip-row" id="suburbChips">
+              <button type="button" class="chip selected" data-code="6008" data-suburb="Subiaco">Subiaco</button>
+              <button type="button" class="chip" data-code="6160" data-suburb="Fremantle">Fremantle</button>
+              <button type="button" class="chip" data-code="6100" data-suburb="Victoria Park">Victoria Park</button>
+              <button type="button" class="chip" data-code="6027" data-suburb="Joondalup">Joondalup</button>
+              <button type="button" class="chip" data-code="6062" data-suburb="Morley">Morley</button>
+              <button type="button" class="chip" data-code="6155" data-suburb="Canning Vale">Canning Vale</button>
+            </div>
+            <p id="areaResult"><strong>6008 — Subiaco:</strong> In Perth metro service area.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="prepare" aria-labelledby="prep-heading">
+        <hr class="chalk-line">
+        <div class="two-col">
+          <div>
+            <h2 id="prep-heading">Prepare for your visit</h2>
+            <div class="card" style="margin-bottom: 12px;">
+              <strong>Cockroaches:</strong> clear under the sink and wipe bench edges.
+            </div>
+            <div class="card" style="margin-bottom: 12px;">
+              <strong>Termites:</strong> clear access to the roof void manhole and subfloor entry.
+            </div>
+            <div class="card" style="margin-bottom: 16px;">
+              <strong>Rodents:</strong> note where droppings were seen and keep pets indoors during inspection.
+            </div>
+            <button type="button" class="btn-secondary" onclick="window.print()">Print preparation sheet</button>
+          </div>
+          <div class="framed-photo">
+            <img src="images/pest-kitchen.jpg" alt="Tidy kitchen bench with a cloth over the tap and a clipboard">
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="office" aria-labelledby="office-heading">
+        <hr class="chalk-line">
+        <div class="card">
+          <h2 id="office-heading">Office view — enquiries &amp; live tracking</h2>
+          <p>Enquiries arrive here in real time as visitors request a quote, book an inspection, or check a suburb.</p>
+          <div class="chip-row" id="statusFilter">
+            <button type="button" class="chip selected" data-status="all">All</button>
+            <button type="button" class="chip" data-status="new">new</button>
+            <button type="button" class="chip" data-status="called">called</button>
+            <button type="button" class="chip" data-status="booked">booked</button>
+            <button type="button" class="chip" data-status="lost">lost</button>
+          </div>
+          <div class="event-list" id="enquiryList"></div>
+          <h3 style="margin-top:20px;">Live tracking events (dataLayer)</h3>
+          <div class="event-list" id="trackingLog"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="font-weight:700; font-size:20px; margin:0 0 8px;">Corvane Pest Control</p>
+      <p style="color:#DCE6B8; margin:0 0 8px;">Perth, Australia · Mon–Fri 7:00 am – 6:00 pm · Sat 8:00 am – 2:00 pm · Sun Closed</p>
+      <p style="margin:0 0 16px;">Suburbs:
+        <a href="#area">Subiaco</a> · <a href="#area">Fremantle</a> · <a href="#area">Cottesloe</a> ·
+        <a href="#area">Victoria Park</a> · <a href="#area">Joondalup</a> · <a href="#area">Morley</a> ·
+        <a href="#area">Canning Vale</a> · <a href="#area">Midland</a>
+      </p>
+      <hr class="chalk-line" style="margin-bottom:16px;">
+      <p style="color:#DCE6B8; margin:0;">The look and the features can all change to suit you.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky">
+    <button type="button" class="btn-secondary" id="stickyCallBtn">Call</button>
+    <a href="#quote" class="btn-primary">Get a quote</a>
+  </div>
+
+  <div class="sheet-backdrop" id="callSheet" role="dialog" aria-modal="true" aria-labelledby="callSheetTitle">
+    <div class="sheet">
+      <h2 id="callSheetTitle">Request a callback</h2>
+      <p>Leave your suburb and what you found, and a technician will call you back during opening hours.</p>
+      <input id="callSuburb" class="input-box" type="text" placeholder="Your suburb or 4-digit postcode">
+      <div class="chip-row">
+        <button type="button" class="btn-primary" id="confirmCallBtn">Log callback request</button>
+        <button type="button" class="btn-secondary" id="closeCallBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    const PESTS = [
+      { id: "termites", ref: "REF-01", name: "Termites", note: "Mud tubes, hollow timber", check: "The technician checks skirting boards, door frames, subfloor bearers, roof void timbers, and exterior weep holes using a torch and moisture meter.", prompt: "For termites: tell us if you have roof void or subfloor access." },
+      { id: "rodents", ref: "REF-02", name: "Rodents", note: "Droppings, roof noises", check: "The technician inspects roof void insulation, pantry kickboards, garage roller-door seals, and external entry gaps.", prompt: "For rodents: tell us whether you hear movement in the roof void or see droppings in cupboards." },
+      { id: "cockroaches", ref: "REF-03", name: "Cockroaches", note: "Kitchen, bathroom, drains", check: "The technician checks under the kitchen sink, behind the fridge motor, bathroom vanity wastes, and laundry drains.", prompt: "For cockroaches: tell us if you see them in the kitchen, bathroom, or both." },
+      { id: "ants", ref: "REF-04", name: "Ants", note: "Trails along skirting", check: "The technician traces indoor trails back to wall cracks, window frames, and external garden pavers.", prompt: "For ants: tell us which rooms have trails and whether they are near paving outside." },
+      { id: "spiders", ref: "REF-05", name: "Spiders", note: "Eaves, sheds, indoors", check: "The technician inspects exterior eaves, window frames, garden furniture, meter boxes, and shed doorways.", prompt: "For spiders: tell us if they are mainly under eaves, in the shed, or indoors." },
+      { id: "bedbugs", ref: "REF-06", name: "Bed bugs", note: "Mattress seams, bites", check: "The technician checks mattress seams, bed-frame joints, headboard fixings, and nearby skirting boards.", prompt: "For bed bugs: tell us how many bedrooms are affected." },
+      { id: "wasps", ref: "REF-07", name: "Wasps & bees", note: "Nests under eaves", check: "The technician locates the nest height and entry point under eaves, pergolas, or brickwork cavities.", prompt: "For wasps & bees: tell us roughly how high the nest is and where it sits." },
+      { id: "fleas", ref: "REF-08", name: "Fleas", note: "Carpets, pet bedding", check: "The technician checks carpeted rooms, pet bedding zones, and shaded outdoor sand or lawn areas.", prompt: "For fleas: tell us if this is an end-of-lease treatment or an occupied home with pets." },
+      { id: "notsure", ref: "REF-09", name: "Not sure", note: "3-question helper", check: "Use the 3-question helper beside this panel, or describe what you saw and the technician will identify it on arrival.", prompt: "Not sure what it is: describe where you saw it and any signs left behind." }
+    ];
+
+    let selectedPest = PESTS[0];
+    const enquiries = [
+      { id: "ENQ-104", pest: "Termites", suburb: "Subiaco (6008)", status: "new" },
+      { id: "ENQ-103", pest: "Cockroaches", suburb: "Victoria Park (6100)", status: "booked" }
+    ];
+    let currentFilter = "all";
+
+    function pushTrack(eventName, detail) {
+      const entry = { event: eventName, detail, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) };
+      window.dataLayer.push(entry);
+      const log = document.getElementById("trackingLog");
+      const row = document.createElement("div");
+      row.className = "event-row";
+      row.innerHTML = "<strong>" + eventName + "</strong><span>" + detail + "</span><span>" + entry.time + "</span>";
+      log.prepend(row);
+    }
+
+    function renderPests() {
+      const grid = document.getElementById("pestGrid");
+      grid.innerHTML = "";
+      PESTS.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pest-card" + (p.id === selectedPest.id ? " selected" : "");
+        btn.setAttribute("data-track", "pest_select_" + p.id);
+        btn.innerHTML = "<div class='pest-card-top'><span>" + p.ref + "</span><span class='punch-dot'></span></div><span class='pest-name'>" + p.name + "</span><span class='pest-note'>" + p.note + "</span>";
+        btn.addEventListener("click", () => {
+          selectedPest = p;
+          document.getElementById("detailRef").textContent = p.ref;
+          document.getElementById("detailTitle").textContent = p.name;
+          document.getElementById("detailBody").textContent = p.check;
+          document.getElementById("stepPestName").textContent = p.name;
+          document.getElementById("quoteContextPrompt").innerHTML = "<strong>" + p.prompt.split(":")[0] + ":</strong>" + (p.prompt.split(":")[1] || "");
+          renderPests();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderEnquiries() {
+      const list = document.getElementById("enquiryList");
+      list.innerHTML = "";
+      enquiries.filter(e => currentFilter === "all" || e.status === currentFilter).forEach(e => {
+        const row = document.createElement("div");
+        row.className = "event-row";
+        row.innerHTML = "<span><strong>" + e.id + "</strong> · " + e.pest + " · " + e.suburb + "</span><span>Status: <strong>" + e.status + "</strong></span>";
+        list.appendChild(row);
+      });
+    }
+
+    // Theme toggle (device default, sun/moon button only)
+    const root = document.documentElement;
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", prefersDark ? "dark" : "light");
+    const themeBtn = document.getElementById("themeToggle");
+    const SUN_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const MOON_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    themeBtn.innerHTML = prefersDark ? MOON_ICON : SUN_ICON;
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeBtn.innerHTML = next === "dark" ? MOON_ICON : SUN_ICON;
+    });
+
+    // Helper chips
+    document.querySelectorAll("[data-helper]").forEach(group => {
+      group.querySelectorAll(".chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          group.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+          ch.classList.add("selected");
+        });
+      });
+    });
+
+    // Day & window strips
+    document.querySelectorAll("#dayStrip .chip, #windowStrip .chip, #propertyChips .chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        if (ch.disabled) return;
+        ch.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+        ch.classList.add("selected");
+      });
+    });
+
+    document.getElementById("bookInspBtn").addEventListener("click", () => {
+      const day = document.querySelector("#dayStrip .chip.selected")?.dataset.day || "Tue 16";
+      const win = document.querySelector("#windowStrip .chip.selected")?.dataset.win || "7:00 – 9:00 am";
+      document.getElementById("inspConfirm").textContent = "Inspection slot held for " + day + " (" + win + ").";
+      pushTrack("inspection_book", day + " · " + win);
+    });
+
+    // Quote submit
+    document.getElementById("heroQuoteBtn").addEventListener("click", () => pushTrack("quote_start", selectedPest.name));
+    document.getElementById("submitQuoteBtn").addEventListener("click", () => {
+      const pc = document.getElementById("postcodeInput").value.trim() || "6008";
+      const newId = "ENQ-" + (105 + enquiries.length);
+      enquiries.unshift({ id: newId, pest: selectedPest.name, suburb: "Postcode " + pc, status: "new" });
+      renderEnquiries();
+      document.getElementById("quoteConfirm").textContent = "Quote request sent (" + newId + "). Final price confirmed after the technician sees the property.";
+      pushTrack("quote_submit", selectedPest.name + " · " + pc);
+    });
+
+    // Service area check
+    function checkPostcode(val) {
+      const res = document.getElementById("areaResult");
+      if (/^6[0-9]{3}$/.test(val)) {
+        res.innerHTML = "<strong>" + val + ":</strong> In Perth metro service area.";
+        pushTrack("suburb_check", val + " (in area)");
+      } else if (val.length === 4) {
+        res.innerHTML = "<strong>" + val + ":</strong> Outside our regular Perth metro area — we will let you know upfront before booking.";
+        pushTrack("suburb_check", val + " (out of area)");
+      }
+    }
+    document.getElementById("postcodeInput").addEventListener("input", e => checkPostcode(e.target.value.trim()));
+    document.querySelectorAll("#suburbChips .chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll("#suburbChips .chip").forEach(c => c.classList.remove("selected"));
+        ch.classList.add("selected");
+        document.getElementById("postcodeInput").value = ch.dataset.code;
+        document.getElementById("areaResult").innerHTML = "<strong>" + ch.dataset.code + " — " + ch.dataset.suburb + ":</strong> In Perth metro service area.";
+        pushTrack("suburb_check", ch.dataset.code + " " + ch.dataset.suburb);
+      });
+    });
+
+    // Call sheet
+    const callSheet = document.getElementById("callSheet");
+    function openCall() {
+      callSheet.classList.add("open");
+      pushTrack("call_click", "opened callback sheet");
+    }
+    document.getElementById("heroCallBtn").addEventListener("click", openCall);
+    document.getElementById("stickyCallBtn").addEventListener("click", openCall);
+    document.getElementById("closeCallBtn").addEventListener("click", () => callSheet.classList.remove("open"));
+    document.getElementById("confirmCallBtn").addEventListener("click", () => {
+      const sub = document.getElementById("callSuburb").value.trim() || "Perth";
+      enquiries.unshift({ id: "ENQ-" + (105 + enquiries.length), pest: selectedPest.name + " (Callback)", suburb: sub, status: "new" });
+      renderEnquiries();
+      callSheet.classList.remove("open");
+    });
+
+    // Office filter
+    document.querySelectorAll("#statusFilter .chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll("#statusFilter .chip").forEach(c => c.classList.remove("selected"));
+        ch.classList.add("selected");
+        currentFilter = ch.dataset.status;
+        renderEnquiries();
+      });
+    });
+
+    renderPests();
+    renderEnquiries();
+    pushTrack("quote_start", "Termites (initial view)");
+  </script>
+</body>
+</html>
