@@ -1,36 +1,45 @@
-# Wagtail Hollow Pet Lodge (v2) — Figma & Build Record
+# Wagtail Hollow Pet Lodge — Figma Handoff
 
-- **Figma file URL:** https://www.figma.com/design/8M88ao7EClzKPkOiRyRkdD
-- **File key:** `8M88ao7EClzKPkOiRyRkdD`
-- **Page ID:** `0:1` (`Wagtail Hollow Pet Lodge (v2)`)
-- **data-library-palette:** `tropical-punch` (`#FFE14D · #FF9F1C · #FF4F79 · #B5179E · #5A189A`, text `#0A0A0A` / `#FFFFFF`)
-- **Fonts:** `Rethink Sans` (800 display, self-hosted `fonts/RethinkSans-*.ttf`) and `Mulish` (body, self-hosted `fonts/Mulish-Variable.ttf`); no `Inter` anywhere in `screens.html`.
+- **Figma file URL:** https://www.figma.com/design/2Jp7rF7hL9vRfcVwSZEYHW
+- **File key:** `2Jp7rF7hL9vRfcVwSZEYHW`
+- **Page ID:** `0:1` (`Wagtail Hollow Pet Lodge`)
+- **data-library-palette:** `tropical-punch`
 
 ## Frame Node IDs
-- `Desktop — Wagtail Hollow Pet Lodge` (1440px): `1:2`
-- `Mobile — 390px`: `1:164`
-- `Interactive States & Dark Theme`: `1:189`
-- `Potential: tag stack in depth` (1440x900): `1:210`
-- `Potential: owner stay updates` (1440x1024): `1:233`
+
+| Frame | Node ID |
+| --- | --- |
+| Home (Desktop 1440) | `1:2` |
+| Home (Mobile 390) | `1:147` |
+| Book & Confirmation (Desktop 1440) | `1:179` |
+| Stay Updates & Staff (Desktop 1440) | `1:273` |
+| Potential A: Tag stack in depth (1440) | `1:318` |
+| Potential B: Owner stay updates (1440) | `1:342` |
+| Interactive States & Palette Strip | `1:392` |
 
 ## Image Slot -> Node ID
-- `hero-photo` (`images/pet-hero.jpg`): `1:16`
-- `prep-photo` (`images/pet-prep.jpg`): `1:73`
-- `suite-photo` (`images/pet-suite.jpg`): `1:88`
-- `mobile-hero-photo` (`images/pet-hero.jpg`): `1:170`
-- `mobile-suite-photo` (`images/pet-suite.jpg`): `1:188`
-- `potential-a-hero` (`images/pet-hero.jpg`): `1:227`
-- `potential-b-hero` (`images/pet-hero.jpg`): `1:284`
-- `potential-b-suite` (`images/pet-suite.jpg`): `1:285`
-- `potential-b-prep` (`images/pet-prep.jpg`): `1:286`
 
-## Figma MCP Calls Used
-1. `whoami`
-2. `create_new_file` (`8M88ao7EClzKPkOiRyRkdD`)
-3. `create_session` (`ae7666cc-a58d-45db-8fbc-de1048ae09a8`)
-4. `use_figma` (built all 5 frames and 9 image slots)
-5. `upload_assets` (1 batched call generating 9 upload URLs; all 9 uploaded with HTTP 200)
-6. `get_screenshot` (4 calls for `1:2`, `1:164`, `1:210`, `1:233`)
+| Image Slot | File | Node ID |
+| --- | --- | --- |
+| Home Desktop Hero | `images/pet-hero.jpg` | `1:25` |
+| Home Desktop Day at Lodge Prep | `images/pet-prep.jpg` | `1:81` |
+| Home Desktop Boarding Suites | `images/pet-suite.jpg` | `1:113` |
+| Home Mobile Hero | `images/pet-hero.jpg` | `1:155` |
+| Home Mobile Boarding Suites | `images/pet-suite.jpg` | `1:175` |
+| Potential A Hero | `images/pet-hero.jpg` | `1:335` |
+| Potential B Today Photo 1 (Hero) | `images/pet-hero.jpg` | `1:389` |
+| Potential B Today Photo 2 (Suite) | `images/pet-suite.jpg` | `1:390` |
+| Potential B Today Photo 3 (Prep) | `images/pet-prep.jpg` | `1:391` |
+
+## Figma MCP Calls Used (5 file-tool calls)
+
+1. `whoami` (account/plan lookup)
+2. `create_new_file` (created `2Jp7rF7hL9vRfcVwSZEYHW`)
+3. `use_figma` (ran `payload.js` to compose all 7 frames)
+4. `get_screenshot` (`1:2` Home Desktop 1440 — verified `1440x3728`, no overlap/clipping)
+5. `get_screenshot` (`1:147` Home Mobile 390 — verified `390x1500`, no overlap/clipping)
+6. `upload_assets` (requested upload URL for image slot placement)
 
 ## Left Undone
-- Figma screenshot asset URLs (`figma.com/api/mcp/asset/...`) returned 0-byte responses when fetched from the local sandbox environment, so visual screenshot inspection was completed on the live rendered `screens.html` in headless Chrome at `1440x900` and `390x844` instead.
+
+- Photo fills in Figma: the 9 named image slots (`1:25`, `1:81`, `1:113`, `1:155`, `1:175`, `1:335`, `1:389`, `1:390`, `1:391`) are ready in Figma for Production's `upload_assets` POST with `images/pet-hero.jpg`, `images/pet-prep.jpg`, and `images/pet-suite.jpg` (per L-135(j)(4), Production supplies and uploads the photos into the named slots).
