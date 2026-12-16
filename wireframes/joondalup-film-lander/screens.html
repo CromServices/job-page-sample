@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joondalup Film Co: sample film and video lander</title>
+<meta name="description" content="Commercials, brand films, events and weddings, made in Perth. Build your shoot and get an exact quote.">
+<link rel="preload" as="image" type="image/webp" media="(max-width:760px)" imagesrcset="images/hero-phone-420.webp 420w, images/hero-phone-720.webp 720w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(min-width:761px)" imagesrcset="images/hero-960.webp 960w, images/hero-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" href="fonts/geologica-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/karla-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Geologica";src:url(fonts/geologica-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Karla";src:url(fonts/karla-var.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/spacemono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/spacemono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--deep:#0B1033;--vio:#3B1E8A;--blue:#2E8BC0;--mint:#4FF0B4;--pale:#D6FFE9;--w:#FFFFFF;--k:#0A0A0A;
+--disp:"Geologica",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--body:"Karla",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.2,.7,.2,1);--grain:url(images/grain.svg)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.55;color:var(--pale);background:var(--deep);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:900;margin:0;letter-spacing:.01em;line-height:.92}
+h2{font-size:72px}
+h2.sm{font-size:36px;line-height:1}
+h3{font-size:24px;line-height:1.1;letter-spacing:0}
+p{margin:0 0 12px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn.pri:focus-visible{outline-color:var(--pale)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 64px;position:relative;z-index:1}
+.rl,.qlab,.mends,.lo-list dt,.fl{font-family:var(--mono);font-size:15px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:var(--pale)}
+.intro{font-size:20px;max-width:640px;margin:0 0 48px}
+.band{position:relative;padding:120px 0}
+.deep{background:var(--deep)}.vio{background:var(--vio)}.blue{background:var(--blue);color:var(--deep)}
+.grainy::before,.deep::before{content:"";position:absolute;inset:0;background:var(--grain) 0 0/160px 160px;opacity:.06;pointer-events:none}
+.grainy::before{opacity:.1}
+/* marks */
+.mk{position:relative;display:inline-block;width:26px;height:26px;flex:none}
+.mk i{position:absolute;width:10px;height:10px;border:2px solid var(--mint)}
+.mk i:first-child{left:0;top:0;border-right:0;border-bottom:0}.mk i:last-child{right:0;bottom:0;border-left:0;border-top:0}
+.blue .mk i{border-color:var(--deep)}
+.ttl{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.brk{position:absolute;pointer-events:none}
+.brk i{position:absolute;width:18px;height:18px;border:2px solid var(--mint)}
+.brk i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.brk i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.brk i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.brk i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:6px;font-family:var(--body);font-weight:700;font-size:18px;line-height:1;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;overflow:hidden;isolation:isolate}
+.btn.pri{background:var(--mint);color:var(--deep)}
+.btn.dark{background:var(--deep);color:var(--pale)}
+.btn.pri::before,.btn.dark::before{content:"";position:absolute;inset:0;background:var(--grain) 0 0/160px 160px;opacity:.18;mix-blend-mode:multiply;z-index:-1}
+.btn.dark::before{mix-blend-mode:screen;opacity:.08}
+.btn.pri::after,.btn.dark::after{content:"";position:absolute;top:2px;left:8px;right:8px;height:1.5px;border-radius:1px;background:var(--w);opacity:.55;transition:opacity .2s;z-index:-1}
+.btn:hover::after{opacity:1}
+.btn:active{transform:translateY(1px)}
+.btn.out{border-color:var(--pale);color:var(--pale);background:transparent}
+.btn.out:hover{background:var(--vio)}
+.btn.sm{min-height:48px;padding:0 20px;font-size:17px}
+.btn.big{min-height:64px;width:100%;font-size:20px}
+.tl{font-weight:700;color:var(--mint);text-decoration-thickness:2px;text-underline-offset:5px;background:none;border:0;padding:0;cursor:pointer;font-size:17px}
+.blue .tl{color:var(--deep)}
+/* header */
+.top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:28px;height:88px;padding:0 48px}
+.top.solid{position:relative;background:var(--deep);border-bottom:1px solid var(--vio)}
+.brand{font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:.02em;text-decoration:none;color:var(--pale);display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.nav{display:flex;gap:28px;margin-left:auto;align-items:center}
+.nav a:not(.btn){text-decoration:none;font-size:17px;font-weight:600}
+.nav a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--mint);text-decoration-thickness:2px;text-underline-offset:6px}
+.menu{display:none}
+/* hero */
+.hero{position:relative;height:clamp(700px,100vh,900px);background:var(--deep);overflow:clip}
+.hero-photo{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:20% 50%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:var(--grain) 0 0/160px 160px;opacity:.09;pointer-events:none}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,16,51,.85) 0%,rgba(11,16,51,.55) 38%,rgba(11,16,51,0) 58%),linear-gradient(0deg,rgba(11,16,51,.7),rgba(11,16,51,0) 30%);pointer-events:none}
+.beam{position:absolute;right:6%;top:0;width:44%;height:80%;background:linear-gradient(200deg,rgba(79,240,180,.16),rgba(79,240,180,0) 70%);clip-path:polygon(78% 0,88% 0,60% 100%,18% 100%);pointer-events:none;mix-blend-mode:screen}
+.hb{right:64px;bottom:72px;width:150px;height:96px}
+.hero-copy{position:absolute;left:0;right:0;bottom:120px;z-index:2}
+.hero h1{font-size:clamp(60px,6.1vw,88px);line-height:.9;letter-spacing:.005em;margin:0 0 28px;color:var(--pale)}
+.hero h1 .line{display:block;padding:.04em .1em .06em 0;margin-bottom:-.06em}
+.hero h1 .line>span{display:inline-block}
+.hero .lede{font-size:21px;max-width:520px;margin:0 0 28px}
+.hero .acts,.acts2{display:flex;gap:14px;flex-wrap:wrap}
+/* select screen */
+.sel-scr{position:relative;padding:120px 0 120px;background:var(--deep);overflow:clip}
+.sel-scr::before{content:"";position:absolute;inset:0;background:var(--grain) 0 0/160px 160px;opacity:.06;pointer-events:none}
+.wrap.wide{max-width:1360px;padding:0 40px}
+.presets{display:flex;align-items:center;gap:10px;margin:0 0 28px;flex-wrap:wrap}
+.presets .rl{margin-right:8px}
+.pre{min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid var(--vio);background:transparent;font-weight:700;cursor:pointer;color:var(--pale)}
+.pre:hover{border-color:var(--blue)}
+.pre[aria-pressed="true"]{background:var(--vio);border-color:var(--mint)}
+.tabs{display:none}
+.zones{display:grid;grid-template-columns:432px minmax(0,1fr) 300px;gap:32px;align-items:start}
+.rail{padding:14px 0;border-top:1px solid var(--vio)}
+.rail:last-child{border-bottom:1px solid var(--vio)}
+.rl{margin:0 0 10px}
+.tiles{--tw:136px;--g:12px;position:relative;display:flex;gap:var(--g)}
+.tile{position:relative;width:var(--tw);min-height:92px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px;border-radius:6px;border:1.5px solid transparent;background:var(--vio);color:var(--pale);font-size:16px;line-height:1.2;text-align:left;cursor:pointer;font-weight:600}
+.tile:hover{border-color:var(--blue)}
+.tile[aria-checked="true"]{color:var(--w)}
+.ic{width:30px;height:30px;fill:none;stroke:var(--pale);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile[aria-checked="true"] .ic{stroke:var(--mint)}
+.sel{left:-6px;top:-6px;width:calc(var(--tw) + 12px);height:calc(100% + 12px);z-index:2;transform:translateX(calc(var(--i,1) * (var(--tw) + var(--g))))}
+.sel i{width:14px;height:14px}
+.preview{min-width:0;position:sticky;top:24px}
+.pv-frame{position:relative;padding:10px}
+.pvb{inset:0}
+.pvb i{width:26px;height:26px;border-width:3px}
+.pv-stage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--vio)}
+.pv-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-stage::after{content:"";position:absolute;inset:0;background:var(--grain) 0 0/160px 160px;opacity:.1;pointer-events:none}
+.mood{position:absolute;left:18px;right:18px;bottom:14px;margin:0;font-family:var(--disp);font-weight:900;font-size:30px;line-height:1;color:var(--pale);clip-path:inset(0);z-index:2}
+.mood span{display:inline-block}
+.pv-stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(0deg,rgba(11,16,51,.85),rgba(11,16,51,0));z-index:1}
+.wyg-t{font-family:var(--disp);font-weight:900;font-size:22px;margin:22px 0 8px}
+.wyg{list-style:none;margin:0;padding:0}
+.wyg li{padding:10px 0 10px 28px;border-top:1px solid var(--vio);position:relative}
+.wyg li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:2px;background:var(--mint)}
+.readout{background:var(--vio);border-radius:8px;padding:24px}
+.lo-title{font-family:var(--disp);font-weight:900;font-size:24px;margin-bottom:12px}
+.lo-list{margin:0 0 20px}
+.lo-list div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(214,255,233,.18)}
+.lo-list dt{font-size:15px}
+.lo-list dd{margin:0;text-align:right;font-weight:700;font-size:16px}
+.stats{margin:0 0 18px}
+.stat{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:10px;padding:5px 0;font-size:16px}
+.bar{height:8px;background:var(--blue);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);transform-origin:left;transform:scaleX(var(--v,.5))}
+.qlab{margin:6px 0 8px}
+.meter{margin:0 0 10px;overflow:hidden;padding:8px 0 2px}
+.mtrack{position:relative;height:10px;background:var(--blue);border-radius:2px;margin:10px 9px}
+.mrail{position:absolute;left:0;top:0;width:100%;height:100%;transform:translateX(calc(var(--q,.5) * 100%))}
+.mdot{position:absolute;left:-9px;top:-7px;width:18px;height:24px;background:var(--mint);border-radius:3px;box-shadow:0 0 0 3px var(--deep)}
+.mends{display:flex;justify-content:space-between;font-size:15px}
+.exact{font-weight:700;margin:12px 0}
+/* cursor layer */
+.cur-layer{display:none}
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .cur-layer{display:block;position:absolute;inset:0;pointer-events:none;z-index:0}
+ .sel-scr .wrap{z-index:1}
+ .vf{position:absolute;left:0;top:0;width:var(--cw,64px);height:var(--ch,64px);transform:translate(var(--cx,-200px),var(--cy,-200px));transition:transform .14s linear,width .18s var(--ease),height .18s var(--ease);opacity:.55}
+ .vf i{position:absolute;width:12px;height:12px;border:1.5px solid var(--mint)}
+ .vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+ .vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+ .tick{position:absolute;width:56px;height:1px;background:var(--pale);opacity:.35;transform:rotate(var(--rot,0deg));transition:transform .2s linear}
+ .t1{left:24px;top:40px;transform-origin:left}.t2{right:24px;top:40px;transform-origin:right}.t3{left:24px;bottom:40px;transform-origin:left}.t4{right:24px;bottom:40px;transform-origin:right}
+}
+/* work */
+.wfs{display:flex;flex-direction:column;gap:88px}
+.wf{width:82%}
+.wf.r{align-self:flex-end}
+.wf-ph{position:relative;aspect-ratio:2.39/1;overflow:hidden;border-radius:4px;margin-bottom:16px}
+.wf-ph img{width:100%;height:100%;object-fit:cover}
+.wf-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,16,51,.75),rgba(11,16,51,0) 50%);pointer-events:none}
+.wf-ph::before{content:"";position:absolute;inset:0;background:var(--grain) 0 0/160px 160px;opacity:.1;pointer-events:none;z-index:1}
+.wf-t{position:absolute;left:28px;bottom:22px;z-index:1;font-size:64px;color:var(--pale)}
+.wf.r .wf-t{left:auto;right:28px}
+.wf.r>p,.wf.r>.tl{text-align:right;display:block}
+.wf>p{font-size:19px;margin:0 0 6px}
+.vio .tl{color:var(--mint)}
+/* steps */
+.steps{list-style:none;margin:56px 0 48px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--vio)}
+.steps li{position:relative}
+.digit{display:inline-block;font-family:var(--disp);font-weight:900;font-size:104px;line-height:1;color:var(--mint);background:var(--deep);padding-right:18px;margin-bottom:14px;position:relative}
+.steps h3{margin-bottom:8px}
+/* why */
+.why{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
+.blue h2{color:var(--deep)}
+.stmts{list-style:none;margin:28px 0 0;padding:0}
+.stmts li{display:flex;gap:16px;padding:16px 0;font-size:18px}
+.stmts .mk{margin-top:4px}
+.stmts strong{display:block;font-family:var(--disp);font-weight:900;font-size:26px;line-height:1.1;margin-bottom:6px}
+.why-ph{border-radius:4px 0 0 4px;overflow:hidden;margin-right:calc(-64px - max(0px,(100vw - 1280px)/2))}
+.why-ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
+/* brief */
+.brief .fpanel{background:var(--vio);border-radius:8px;padding:40px;max-width:900px}
+.bform fieldset{border:0;margin:0 0 24px;padding:0}
+.fl{display:block;margin:0 0 10px;padding:0}
+.kinds,.whens{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:0 18px;border-radius:6px;border:1.5px solid rgba(214,255,233,.45);background:var(--deep);color:var(--pale);font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--mint);color:var(--deep);border-color:var(--mint)}
+.carry-h{display:flex;justify-content:space-between;align-items:baseline}
+.carry{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.carry li{padding:8px 0;border-top:1px solid rgba(214,255,233,.2);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bform input{width:100%;min-height:56px;border:1.5px solid rgba(214,255,233,.55);border-radius:6px;background:var(--deep);color:var(--pale);padding:12px 16px;font-size:18px;margin:0 0 24px}
+.bform input::placeholder{color:rgba(214,255,233,.6)}
+.note{margin:14px 0 0;font-size:17px}
+.done{margin:10px 0 0;font-weight:700;color:var(--mint)}
+/* footer */
+.foot{position:relative;background:var(--deep);border-top:1px solid var(--vio);padding:72px 0}
+.foot-in{display:flex;align-items:center;gap:48px;flex-wrap:wrap}
+.foot-in>div{flex:1;min-width:260px}
+.foot-in p{margin:12px 0 0}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot nav a{text-decoration:none}
+.bbar{display:none}
+/* pages */
+.ptitle{padding:72px 0 64px;position:relative}
+.ptitle h1{font-size:96px}
+.ptitle p{font-size:20px;max-width:640px;margin:18px 0 0}
+.pa{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+#potential-a h1,#potential-b h1{font-size:96px}
+.pa-row{display:grid;grid-template-columns:170px 1fr auto;gap:16px;align-items:center;padding:18px 20px;background:var(--vio);border-radius:6px;margin-bottom:10px}
+.pa-row .rl{margin:0}
+.pa-row strong{font-size:19px}
+.pa-panel{position:relative;background:var(--vio);border-radius:8px;padding:14px}
+.pab{inset:-8px}
+.pab i{width:26px;height:26px;border-width:3px}
+.lbox{aspect-ratio:2.39/1;overflow:hidden;border-radius:4px}
+.lbox img{width:100%;height:100%;object-fit:cover}
+.pa-in{padding:20px 18px 14px}
+.pp{padding:12px 0;border-top:1px solid rgba(214,255,233,.2)}
+.pp h3{font-size:20px;margin-bottom:6px;color:var(--mint)}
+.pp ul{list-style:none;margin:0;padding:0;clip-path:inset(0)}
+.pp li{padding:2px 0}
+.pb-hero{position:relative}
+.pb-hero img{width:100%;aspect-ratio:2.39/1;object-fit:cover;max-height:620px}
+.pb-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,16,51,.85),rgba(11,16,51,0) 50%);pointer-events:none}
+.pb-cap{position:absolute;left:64px;bottom:48px;z-index:1}
+.pb-cap .rl{color:var(--mint);margin-bottom:10px}
+.pb{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:start}
+.story p{font-size:19px}
+.story h2{margin-bottom:20px}
+.sheet-v{position:relative;background:var(--vio);border-radius:8px;padding:32px}
+.sheet-v h2{margin-bottom:16px}
+.stills{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:72px}
+.stills img{width:100%;aspect-ratio:2.39/1;object-fit:cover;border-radius:4px}
+.pb-cta{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.pb-cta h2{font-size:56px;color:var(--deep)}
+@media (prefers-reduced-motion:no-preference){
+ .tile,.pre{transition:transform .2s var(--ease),border-color .2s}
+ .tile:hover{transform:translateY(-2px)}
+ .sel{transition:transform .18s var(--ease)}
+ .bar i{transition:transform .35s var(--ease) .1s}
+ .mrail{transition:transform .4s var(--ease) .1s}
+ .stills img{transition:transform .25s var(--ease)}
+ .stills img:hover{transform:translateY(-3px)}
+ .hero-photo{animation:lighton .6s var(--ease) both}
+ .beam{animation:beam .55s var(--ease) .1s both}
+ .hero h1 .line{clip-path:inset(0)}
+ .hero h1 .line>span{animation:rise .4s var(--ease) both}
+ .hero h1 .line:nth-child(1)>span{animation-delay:.35s}
+ .hero h1 .line:nth-child(2)>span{animation-delay:.43s}
+ .hero h1 .line:nth-child(3)>span{animation-delay:.51s}
+ .hero .lede,.hero .acts{animation:up .25s var(--ease) .95s backwards}
+ .hb{animation:brk .3s var(--ease) .9s backwards}
+}
+@keyframes lighton{from{clip-path:circle(6% at 82% 6%)}to{clip-path:circle(150% at 82% 6%)}}
+@keyframes beam{from{clip-path:polygon(78% 0,88% 0,85% 8%,80% 8%)}to{clip-path:polygon(78% 0,88% 0,60% 100%,18% 100%)}}
+@keyframes rise{from{transform:translateY(.4em)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+@keyframes brk{from{opacity:0;transform:translate(8px,8px)}}
+@media (max-width:1240px){.zones{grid-template-columns:432px minmax(0,1fr)}.readout{grid-column:1/-1}}
+@media (max-width:1100px){.wrap{padding:0 40px}h2{font-size:56px}.why,.pa,.pb{gap:40px}}
+@media (max-width:760px){
+ body{font-size:17px}
+ body.bar-on{padding-bottom:88px}
+ .wrap,.wrap.wide{padding:0 20px}
+ h2{font-size:40px}
+ .band,.sel-scr{padding:80px 0}
+ .intro{font-size:18px;margin-bottom:32px}
+ .top{height:68px;padding:0 20px}
+ .brand{font-size:17px;gap:10px}
+ .brand .mk{width:20px;height:20px}
+ .menu{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--pale);border-radius:6px;background:rgba(11,16,51,.7);color:var(--pale);font-weight:700;font-size:17px;cursor:pointer}
+ .nav{display:none;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);border:1px solid var(--vio);border-radius:8px;padding:8px 16px 16px}
+ .nav.show{display:flex}
+ .nav a:not(.btn){padding:12px 0;border-bottom:1px solid var(--vio)}
+ .nav .btn{margin-top:12px}
+ .hero{height:auto}
+ .hero-photo{position:relative;aspect-ratio:420/488}
+ .hero-photo img{object-position:50% 50%}
+ .beam{display:none}
+ .hero-scrim{background:linear-gradient(0deg,var(--deep) 0,rgba(11,16,51,0) 30%)}
+ .hb{display:none}
+ .hero-copy{position:relative;bottom:auto;margin-top:-56px;padding-bottom:48px}
+ .hero h1{font-size:40px;margin-bottom:18px}
+ .hero .lede{font-size:18px}
+ .hero .acts{flex-direction:column}.hero .acts .btn{width:100%}
+ .presets{gap:8px}.presets .rl{width:100%}
+ .pre{flex:1;padding:0 8px}
+ .zones{display:flex;flex-direction:column;gap:20px}
+ .preview{position:sticky;top:0;z-index:4;background:var(--deep);padding:8px 0;order:-1;margin:0 -20px;padding:8px 20px}
+ .pv-stage{aspect-ratio:21/9}
+ .pv-frame{padding:6px}
+ .mood{font-size:20px;left:12px;bottom:8px}
+ .wyg-t,.wyg{display:none}
+ .tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 4px;padding:0 20px 6px;scrollbar-width:none}
+ .tab{flex:none;min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--vio);background:transparent;color:var(--pale);font-family:var(--mono);font-size:15px;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+ .tab[aria-selected="true"]{background:var(--vio);border-color:var(--mint)}
+ .rails{order:0}
+ .rail{display:none;border:0;padding:0}
+ .rail.cur{display:block}
+ .rail .rl{display:none}
+ .tiles{--th:72px;flex-direction:column}
+ .tile{width:100%;min-height:var(--th);flex-direction:row;align-items:center;font-size:18px}
+ .sel{left:-6px;top:-6px;width:calc(100% + 12px);height:calc(var(--th) + 12px);transform:translateY(calc(var(--i,1) * (var(--th) + var(--g))))}
+ .readout{padding:20px}
+ .wfs{gap:56px}
+ .wf{width:100%}
+ .wf-t{font-size:28px;left:14px;bottom:10px}.wf.r .wf-t{right:14px}
+ .wf-ph{aspect-ratio:16/9}
+ .steps{grid-template-columns:1fr;gap:0;margin:28px 0}
+ .steps::before{display:none}
+ .steps li{padding:0 0 28px 84px;min-height:104px}
+ .steps li::after{content:"";position:absolute;left:28px;top:84px;bottom:6px;width:1px;background:var(--vio)}
+ .steps li:last-child::after{display:none}
+ .digit{position:absolute;left:0;top:0;font-size:72px;padding:0}
+ .why,.pa,.pb{grid-template-columns:1fr;gap:36px}
+ .stmts strong{font-size:22px}
+ .why-ph{margin:0 -20px 0 0}
+ .brief .fpanel{padding:22px 16px}
+ .carry,.two{grid-template-columns:1fr;gap:0 }
+ .ptitle h1,#potential-a h1,#potential-b h1{font-size:44px}
+ .pa-row{grid-template-columns:1fr auto;padding:14px}
+ .pa-row .rl{grid-column:1/-1}
+ .pb-cap{left:20px;bottom:16px}
+ .pb-hero img{aspect-ratio:16/10}
+ .stills{grid-template-columns:1fr}
+ .pb-cta h2{font-size:34px}
+ .bbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px;background:var(--deep);border-top:1px solid var(--vio)}
+ body.bar-on .bbar{display:block}
+ .bbar .btn{width:100%}
+ .foot-in{flex-direction:column;align-items:flex-start;gap:28px}
+}
+h2,.ttl h1{text-transform:uppercase}
+.hero .top .nav{background:var(--vio);padding:6px 6px 6px 22px;border-radius:8px}
+@media (max-width:760px){.zones{align-items:stretch}.hero .top .nav{padding:8px 16px 16px;background:var(--deep)}}
+@media (max-width:760px){.hero-photo{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}.tile{justify-content:flex-start;gap:14px}}
+</style></head><body data-library-palette="Aurora Night">
+<div id="main-view"><div id="top"></div>
+<section class="hero" aria-label="Joondalup Film Co"><header class="top"><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-h">Menu</button><nav class="nav" id="nav-h" aria-label="Main"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a><a class="btn pri sm" href="#start">Start a brief</a></nav></header>
+<div class="hero-photo"><picture><source media="(max-width:760px)" srcset="images/hero-phone-420.webp 420w, images/hero-phone-720.webp 720w" sizes="100vw"><img src="images/hero-1280.webp" srcset="images/hero-960.webp 960w, images/hero-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="A camera operator behind a cinema camera, lit by a mint key light" fetchpriority="high"></picture></div>
+<div class="beam" aria-hidden="true"></div><div class="hero-scrim" aria-hidden="true"></div><span class="brk hb" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<div class="hero-copy"><div class="wrap"><h1><span class="line"><span>PICK YOUR</span></span><span class="line"><span>CREW.</span></span><span class="line"><span>SEE YOUR FILM.</span></span></h1>
+<p class="lede">Commercials, brand films, events and weddings, made in Perth by a crew that plans the shoot with you.</p>
+<div class="acts"><a class="btn pri" href="#build">Build your shoot</a><a class="btn out" href="#work">See the work</a></div></div></div></section>
+<section class="sel-scr" id="build" aria-labelledby="h-build"><div class="cur-layer" aria-hidden="true"><span class="vf"><i></i><i></i><i></i><i></i></span><span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span><span class="tick t4"></span></div><div class="wrap wide">
+<div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h2 id="h-build">Build your shoot</h2></div><p class="intro">Pick a loadout for your shoot. Every choice changes what you walk out with.</p>
+<div class="presets" role="group" aria-label="Preset loadouts"><span class="rl">Presets</span><button type="button" class="pre" data-p="0" aria-pressed="false">Lean</button><button type="button" class="pre" data-p="1" aria-pressed="true">Balanced</button><button type="button" class="pre" data-p="2" aria-pressed="false">Full production</button></div>
+<div class="tabs" role="tablist" aria-label="Slots"><button type="button" class="tab" role="tab" aria-selected="true" data-slot="crew">Crew</button><button type="button" class="tab" role="tab" aria-selected="false" data-slot="cam">Camera and drone</button><button type="button" class="tab" role="tab" aria-selected="false" data-slot="edit">Edit</button><button type="button" class="tab" role="tab" aria-selected="false" data-slot="col">Colour</button><button type="button" class="tab" role="tab" aria-selected="false" data-slot="snd">Sound</button><button type="button" class="tab" role="tab" aria-selected="false" data-slot="len">Length</button></div>
+<div class="zones"><div class="rails" id="rails"><div class="rail cur" data-slot="crew" role="radiogroup" aria-labelledby="rl-crew"><p class="rl" id="rl-crew">Crew</p><div class="tiles"><span class="brk sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="tile" role="radio" aria-checked="false" data-i="0"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="4"/><path d="M14 30v-6a6 6 0 0 1 12 0v6"/></svg><span>Solo shooter</span></button><button type="button" class="tile" role="radio" aria-checked="true" data-i="1"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="12" r="4"/><path d="M7 30v-6a6 6 0 0 1 12 0v6"/><circle cx="27" cy="12" r="4"/><path d="M21 30v-6a6 6 0 0 1 12 0v6"/></svg><span>Two-person crew</span></button><button type="button" class="tile" role="radio" aria-checked="false" data-i="2"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M2 30v-6a6 6 0 0 1 12 0v6"/><circle cx="20" cy="12" r="4"/><path d="M14 30v-6a6 6 0 0 1 12 0v6"/><circle cx="32" cy="12" r="4"/><path d="M26 30v-6a6 6 0 0 1 12 0v6"/></svg><span>Full crew</span></button></div></div><div class="rail" data-slot="cam" role="radiogroup" aria-labelledby="rl-cam"><p class="rl" id="rl-cam">Camera and drone</p><div class="tiles"><span class="brk sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="tile" role="radio" aria-checked="false" data-i="0"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="14" width="14" height="10" rx="1.5"/><path d="M23 17l5-3v10l-5-3"/><path d="M16 24v8M12 32h8"/></svg><span>One camera</span></button><button type="button" class="tile" role="radio" aria-checked="true" data-i="1"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="10" width="14" height="10" rx="1.5"/><path d="M16 13l5-3v10l-5-3"/><path d="M9 20v8M5 28h8"/><rect x="19" y="16" width="14" height="10" rx="1.5"/><path d="M33 19l5-3v10l-5-3"/><path d="M26 26v8M22 34h8"/></svg><span>Two cameras</span></button><button type="button" class="tile" role="radio" aria-checked="false" data-i="2"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="18" width="14" height="10" rx="1.5"/><path d="M17 21l5-3v10l-5-3"/><path d="M10 28v8M6 36h8"/><path d="M24 8h12M24 16h12M30 8v8"/><circle cx="24" cy="8" r="3"/><circle cx="36" cy="8" r="3"/><circle cx="24" cy="16" r="3"/><circle cx="36" cy="16" r="3"/></svg><span>Camera and drone</span></button></div></div><div class="rail" data-slot="edit" role="radiogroup" aria-labelledby="rl-edit"><p class="rl" id="rl-edit">Edit</p><div class="tiles"><span class="brk sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="tile" role="radio" aria-checked="false" data-i="0"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h16"/><path d="M6 16v8"/></svg><span>Rough cut</span></button><button type="button" class="tile" role="radio" aria-checked="true" data-i="1"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15h28M6 25h20"/><path d="M14 11v18"/></svg><span>Full edit</span></button><button type="button" class="tile" role="radio" aria-checked="false" data-i="2"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 12h28M6 20h22M6 28h16"/><path d="M18 8v24"/></svg><span>Full edit with versions</span></button></div></div><div class="rail" data-slot="col" role="radiogroup" aria-labelledby="rl-col"><p class="rl" id="rl-col">Colour</p><div class="tiles"><span class="brk sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="tile" role="radio" aria-checked="false" data-i="0"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11"/></svg><span>Clean and natural</span></button><button type="button" class="tile" role="radio" aria-checked="true" data-i="1"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11"/><path d="M20 9v22M9 20h22"/></svg><span>Graded look</span></button><button type="button" class="tile" role="radio" aria-checked="false" data-i="2"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="4"/><path d="M20 9v7M20 24v7M9 20h7M24 20h7"/></svg><span>Graded look with a custom look</span></button></div></div><div class="rail" data-slot="snd" role="radiogroup" aria-labelledby="rl-snd"><p class="rl" id="rl-snd">Sound</p><div class="tiles"><span class="brk sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="tile" role="radio" aria-checked="false" data-i="0"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="16" y="7" width="8" height="15" rx="4"/><path d="M12 19a8 8 0 0 0 16 0M20 27v6"/></svg><span>On-camera sound</span></button><button type="button" class="tile" role="radio" aria-checked="true" data-i="1"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="7" width="8" height="15" rx="4"/><path d="M12 22v9"/><path d="M26 28V12l8-2v15"/><circle cx="23" cy="28" r="3"/><circle cx="31" cy="25" r="3"/></svg><span>Sound with music</span></button><button type="button" class="tile" role="radio" aria-checked="false" data-i="2"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-22 4 22 4-14 3 9 4-4h4"/></svg><span>Designed sound and music</span></button></div></div><div class="rail" data-slot="len" role="radiogroup" aria-labelledby="rl-len"><p class="rl" id="rl-len">Length</p><div class="tiles"><span class="brk sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="tile" role="radio" aria-checked="false" data-i="0"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h8"/><path d="M6 15v10"/></svg><span>Short social cut</span></button><button type="button" class="tile" role="radio" aria-checked="true" data-i="1"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h18"/><path d="M6 15v10M24 15v10"/></svg><span>One to three minutes</span></button><button type="button" class="tile" role="radio" aria-checked="false" data-i="2"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h32"/><path d="M4 15v10M36 15v10M20 17v6"/></svg><span>Longer feature</span></button></div></div></div>
+<div class="preview"><div class="pv-frame"><span class="brk pvb" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="pv-stage"><img class="pv-a" src="images/twocam-1280.webp" srcset="images/twocam-720.webp 720w, images/twocam-1280.webp 1280w" sizes="(max-width:760px) 100vw, 520px" width="1280" height="720" alt="Two cameras on tripods aimed at a lit backdrop" loading="lazy" decoding="async"><img class="pv-b" alt="" hidden width="1280" height="720"><p class="mood"><span>TWO ANGLES ON EVERY MOMENT</span></p></div></div>
+<p class="wyg-t">What you get</p><ul class="wyg"><li>A two-person crew on every shoot day</li><li>Two angles on every moment</li><li>A graded look for the whole film</li><li>A one to three minute film</li></ul></div>
+<aside class="readout" aria-label="Your loadout"><div class="lo-title">Your loadout</div><dl class="lo-list"><div><dt>Crew</dt><dd data-s="crew">Two-person crew</dd></div><div><dt>Camera and drone</dt><dd data-s="cam">Two cameras</dd></div><div><dt>Edit</dt><dd data-s="edit">Full edit</dd></div><div><dt>Colour</dt><dd data-s="col">Graded look</dd></div><div><dt>Sound</dt><dd data-s="snd">Sound with music</dd></div><div><dt>Length</dt><dd data-s="len">One to three minutes</dd></div></dl>
+<div class="stats"><div class="stat"><span>Scale</span><div class="bar"><i data-st="Scale"></i></div></div><div class="stat"><span>Coverage</span><div class="bar"><i data-st="Coverage"></i></div></div><div class="stat"><span>Polish</span><div class="bar"><i data-st="Polish"></i></div></div><div class="stat"><span>Sound</span><div class="bar"><i data-st="Sound"></i></div></div><div class="stat"><span>Reach</span><div class="bar"><i data-st="Reach"></i></div></div></div>
+<div class="qlab">Quote band</div><div class="meter"><div class="mtrack"><div class="mrail"><span class="mdot"></span></div></div><div class="mends"><span>Lean</span><span>Full production</span></div></div><p class="exact">Get an exact quote</p><a class="btn pri big" href="#start">Start a brief</a></aside></div></div></section>
+<section class="band vio" id="work-home" aria-labelledby="h-work"><div class="wrap"><div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h2 id="h-work">The work</h2></div><p class="intro">Four kinds of film, each made on a lit set or out in the world.</p><div class="wfs"><article class="wf l"><div class="wf-ph"><img src="images/crew-1280.webp" srcset="images/crew-720.webp 720w, images/crew-1280.webp 1280w" sizes="(max-width:760px) 100vw, 1040px" width="1280" height="720" alt="A lit set with crew at work" loading="lazy" decoding="async"><h3 class="wf-t">COMMERCIALS</h3></div><p>Short, sharp films for brands, shot on a lit set with a full crew.</p><a class="tl" href="#start" data-kind="Commercials">Ask about this kind of film</a></article><article class="wf r"><div class="wf-ph"><img src="images/twocam-1280.webp" srcset="images/twocam-720.webp 720w, images/twocam-1280.webp 1280w" sizes="(max-width:760px) 100vw, 1040px" width="1280" height="720" alt="Two cameras aimed at a lit backdrop" loading="lazy" decoding="async"><h3 class="wf-t">BRAND FILMS</h3></div><p>The story of your business, told by the people in it.</p><a class="tl" href="#start" data-kind="Brand films">Ask about this kind of film</a></article><article class="wf l"><div class="wf-ph"><img src="images/event-1280.webp" srcset="images/event-720.webp 720w, images/event-1280.webp 1280w" sizes="(max-width:760px) 100vw, 1040px" width="1280" height="720" alt="A camera at the back of a conference hall" loading="lazy" decoding="async"><h3 class="wf-t">EVENTS</h3></div><p>Conferences, launches and nights out, covered from every angle.</p><a class="tl" href="#start" data-kind="Events">Ask about this kind of film</a></article><article class="wf r"><div class="wf-ph"><img src="images/wedding-1280.webp" srcset="images/wedding-720.webp 720w, images/wedding-1280.webp 1280w" sizes="(max-width:760px) 100vw, 1040px" width="1280" height="720" alt="A camera operator filming a couple dancing" loading="lazy" decoding="async"><h3 class="wf-t">WEDDINGS</h3></div><p>The whole day, kept, from the first look to the last dance.</p><a class="tl" href="#start" data-kind="Weddings">Ask about this kind of film</a></article></div></div></section>
+<section class="band deep" id="how" aria-labelledby="h-how"><div class="wrap"><div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h2 id="h-how">How a shoot works</h2></div><ol class="steps"><li><span class="digit">1</span><h3>Send your brief</h3><p>Tell us what you want to make and pick a loadout.</p></li><li><span class="digit">2</span><h3>We plan the shoot with you</h3><p>Locations, a shot list and a written plan.</p></li><li><span class="digit">3</span><h3>We film</h3><p>One crew, on time, with the gear you picked.</p></li><li><span class="digit">4</span><h3>We edit, grade and deliver</h3><p>Your cut, your look, and every file handed over.</p></li></ol><a class="btn pri" href="#start">Start a brief</a></div></section>
+<section class="band blue" id="why" aria-labelledby="h-why"><div class="wrap why"><div><div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h2 id="h-why">Why Joondalup Film Co</h2></div><ul class="stmts"><li><span class="mk" aria-hidden="true"><i></i><i></i></span><div><strong>One crew from the first call to the final cut.</strong>The people who plan your shoot are the people who film and edit it.</div></li><li><span class="mk" aria-hidden="true"><i></i><i></i></span><div><strong>A written plan and a written quote before the shoot.</strong>You see what happens on the day, and what it costs, before you say yes.</div></li><li><span class="mk" aria-hidden="true"><i></i><i></i></span><div><strong>Your footage and your final files, handed over to you.</strong>Everything we shoot for you is yours to keep.</div></li></ul></div><div class="why-ph"><img src="images/edit-1280.webp" srcset="images/edit-720.webp 720w, images/edit-1280.webp 1280w" sizes="(max-width:760px) 100vw, 720px" width="1280" height="720" alt="A dark edit suite with a graded frame on the monitor" loading="lazy" decoding="async"></div></div></section>
+<section class="band deep grainy" id="start" aria-labelledby="h-start"><div class="wrap brief"><div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h2 id="h-start">Tell us what you want to make</h2></div><p class="intro">It takes a minute. Your loadout from above is already in.</p><div class="fpanel"><form class="bform" id="f1" novalidate><fieldset><legend class="fl">What do you want to make?</legend><div class="kinds"><button type="button" class="chip kind" aria-pressed="false" data-k="Commercials">Commercials</button><button type="button" class="chip kind" aria-pressed="false" data-k="Brand films">Brand films</button><button type="button" class="chip kind" aria-pressed="false" data-k="Events">Events</button><button type="button" class="chip kind" aria-pressed="false" data-k="Weddings">Weddings</button></div></fieldset>
+<div class="carry-h"><span class="fl">Your loadout</span><a class="tl" href="#build">Change loadout</a></div><ul class="carry"><li data-c="crew">Two-person crew</li><li data-c="cam">Two cameras</li><li data-c="edit">Full edit</li><li data-c="col">Graded look</li><li data-c="snd">Sound with music</li><li data-c="len">One to three minutes</li></ul>
+<fieldset><legend class="fl">Roughly when?</legend><div class="whens"><button type="button" class="chip" aria-pressed="false">Within a month</button><button type="button" class="chip" aria-pressed="false">In one to three months</button><button type="button" class="chip" aria-pressed="false">Later this year</button><button type="button" class="chip" aria-pressed="false">Not sure yet</button></div></fieldset>
+<div class="two"><div><label class="fl" for="f1-n">Your name</label><input id="f1-n" autocomplete="name"></div><div><label class="fl" for="f1-e">Your email</label><input id="f1-e" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
+<button class="btn pri big" type="submit">Start a brief</button><p class="note">We reply with a written plan. Get an exact quote.</p><p class="done" hidden role="status">Thanks. Your brief and loadout are in. We reply with a written plan.</p></form></div></div></section>
+<footer class="foot"><div class="wrap foot-in"><div><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><p>Film and video production in Joondalup, Perth.</p></div><nav aria-label="Footer"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a></nav><a class="btn pri" href="#start">Start a brief</a></div></footer></div><section id="work" class="screen" hidden aria-label="Work"><header class="top solid"><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-w">Menu</button><nav class="nav" id="nav-w" aria-label="Main"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a><a class="btn pri sm" href="#start">Start a brief</a></nav></header><div class="ptitle"><div class="wrap"><div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h1>THE WORK</h1></div><p>Commercials, brand films, events and weddings across Western Australia.</p></div></div><section class="band vio" aria-label="Kinds of film"><div class="wrap"><div class="wfs"><article class="wf l"><div class="wf-ph"><img src="images/crew-1280.webp" srcset="images/crew-720.webp 720w, images/crew-1280.webp 1280w" sizes="(max-width:760px) 100vw, 1040px" width="1280" height="720" alt="A lit set with crew at work" loading="lazy" decoding="async"><h3 class="wf-t">COMMERCIALS</h3></div><p>Short, sharp films for brands, shot on a lit set with a full crew.</p><a class="tl" href="#start" data-kind="Commercials">Ask about this kind of film</a></article><article class="wf r"><div class="wf-ph"><img src="images/twocam-1280.webp" srcset="images/twocam-720.webp 720w, images/twocam-1280.webp 1280w" sizes="(max-width:760px) 100vw, 1040px" width="1280" height="720" alt="Two cameras aimed at a lit backdrop" loading="lazy" decoding="async"><h3 class="wf-t">BRAND FILMS</h3></div><p>The story of your business, told by the people in it.</p><a class="tl" href="#start" data-kind="Brand films">Ask about this kind of film</a></article><article class="wf l"><div class="wf-ph"><img src="images/event-1280.webp" srcset="images/event-720.webp 720w, images/event-1280.webp 1280w" sizes="(max-width:760px) 100vw, 1040px" width="1280" height="720" alt="A camera at the back of a conference hall" loading="lazy" decoding="async"><h3 class="wf-t">EVENTS</h3></div><p>Conferences, launches and nights out, covered from every angle.</p><a class="tl" href="#start" data-kind="Events">Ask about this kind of film</a></article><article class="wf r"><div class="wf-ph"><img src="images/wedding-1280.webp" srcset="images/wedding-720.webp 720w, images/wedding-1280.webp 1280w" sizes="(max-width:760px) 100vw, 1040px" width="1280" height="720" alt="A camera operator filming a couple dancing" loading="lazy" decoding="async"><h3 class="wf-t">WEDDINGS</h3></div><p>The whole day, kept, from the first look to the last dance.</p><a class="tl" href="#start" data-kind="Weddings">Ask about this kind of film</a></article></div></div></section><section class="band deep" aria-label="Start"><div class="wrap"><div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h2>Know what you want to make?</h2></div><p class="intro">Build a loadout, or send a brief straight away.</p><div class="acts2"><a class="btn pri" href="#start">Start a brief</a><a class="btn out" href="#build">Build your shoot</a></div></div></section><footer class="foot"><div class="wrap foot-in"><div><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><p>Film and video production in Joondalup, Perth.</p></div><nav aria-label="Footer"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a></nav><a class="btn pri" href="#start">Start a brief</a></div></footer></section><section id="brief" class="screen" hidden aria-label="Start a brief"><header class="top solid"><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-b">Menu</button><nav class="nav" id="nav-b" aria-label="Main"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a><a class="btn pri sm" href="#start">Start a brief</a></nav></header><div class="ptitle"><div class="wrap"><div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h1>START A BRIEF</h1></div><p>Tell us what you want to make. We reply with a written plan. Get an exact quote.</p></div></div><section class="band deep grainy" aria-label="Brief form"><div class="wrap brief"><div class="fpanel"><form class="bform" id="f2" novalidate><fieldset><legend class="fl">What do you want to make?</legend><div class="kinds"><button type="button" class="chip kind" aria-pressed="false" data-k="Commercials">Commercials</button><button type="button" class="chip kind" aria-pressed="false" data-k="Brand films">Brand films</button><button type="button" class="chip kind" aria-pressed="false" data-k="Events">Events</button><button type="button" class="chip kind" aria-pressed="false" data-k="Weddings">Weddings</button></div></fieldset>
+<div class="carry-h"><span class="fl">Your loadout</span><a class="tl" href="#build">Change loadout</a></div><ul class="carry"><li data-c="crew">Two-person crew</li><li data-c="cam">Two cameras</li><li data-c="edit">Full edit</li><li data-c="col">Graded look</li><li data-c="snd">Sound with music</li><li data-c="len">One to three minutes</li></ul>
+<fieldset><legend class="fl">Roughly when?</legend><div class="whens"><button type="button" class="chip" aria-pressed="false">Within a month</button><button type="button" class="chip" aria-pressed="false">In one to three months</button><button type="button" class="chip" aria-pressed="false">Later this year</button><button type="button" class="chip" aria-pressed="false">Not sure yet</button></div></fieldset>
+<div class="two"><div><label class="fl" for="f2-n">Your name</label><input id="f2-n" autocomplete="name"></div><div><label class="fl" for="f2-e">Your email</label><input id="f2-e" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
+<button class="btn pri big" type="submit">Start a brief</button><p class="note">We reply with a written plan. Get an exact quote.</p><p class="done" hidden role="status">Thanks. Your brief and loadout are in. We reply with a written plan.</p></form></div></div></section><footer class="foot"><div class="wrap foot-in"><div><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><p>Film and video production in Joondalup, Perth.</p></div><nav aria-label="Footer"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a></nav><a class="btn pri" href="#start">Start a brief</a></div></footer></section><section id="potential-a" class="screen" hidden aria-label="Potential A: your shoot plan"><header class="top solid"><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-a">Menu</button><nav class="nav" id="nav-a" aria-label="Main"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a><a class="btn pri sm" href="#start">Start a brief</a></nav></header><div class="band deep" style="padding-top:56px"><div class="wrap"><div class="ttl"><span class="mk" aria-hidden="true"><i></i><i></i></span><h1>YOUR SHOOT PLAN</h1></div><p class="intro">Your loadout, written out as a plan you can check before anything is booked.</p>
+<div class="pa"><div class="pa-rows"><div class="pa-row"><span class="rl">Crew</span><strong data-s="crew">Two-person crew</strong><button type="button" class="tl chg" data-s="crew">Change</button></div><div class="pa-row"><span class="rl">Camera and drone</span><strong data-s="cam">Two cameras</strong><button type="button" class="tl chg" data-s="cam">Change</button></div><div class="pa-row"><span class="rl">Edit</span><strong data-s="edit">Full edit</strong><button type="button" class="tl chg" data-s="edit">Change</button></div><div class="pa-row"><span class="rl">Colour</span><strong data-s="col">Graded look</strong><button type="button" class="tl chg" data-s="col">Change</button></div><div class="pa-row"><span class="rl">Sound</span><strong data-s="snd">Sound with music</strong><button type="button" class="tl chg" data-s="snd">Change</button></div><div class="pa-row"><span class="rl">Length</span><strong data-s="len">One to three minutes</strong><button type="button" class="tl chg" data-s="len">Change</button></div></div>
+<div class="pa-panel"><span class="brk pab" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="lbox"><img src="images/crew-1280.webp" srcset="images/crew-720.webp 720w, images/crew-1280.webp 1280w" sizes="560px" width="1280" height="720" alt="A lit set with a full crew at work" loading="lazy" decoding="async"></div><div class="pa-in"><div class="pp"><h3>Before the shoot</h3><ul data-part="before"></ul></div><div class="pp"><h3>On the day</h3><ul data-part="day"></ul></div><div class="pp"><h3>After the shoot</h3><ul data-part="after"></ul></div><div class="qlab">Quote band</div><div class="meter"><div class="mtrack"><div class="mrail"><span class="mdot"></span></div></div><div class="mends"><span>Lean</span><span>Full production</span></div></div><p class="exact">Get an exact quote</p><a class="btn pri big" href="#start">Start a brief</a></div></div></div></div></div><footer class="foot"><div class="wrap foot-in"><div><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><p>Film and video production in Joondalup, Perth.</p></div><nav aria-label="Footer"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a></nav><a class="btn pri" href="#start">Start a brief</a></div></footer></section><section id="potential-b" class="screen" hidden aria-label="Potential B: a film in full"><header class="top solid"><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-p">Menu</button><nav class="nav" id="nav-p" aria-label="Main"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a><a class="btn pri sm" href="#start">Start a brief</a></nav></header><div class="pb-hero"><img src="images/wedding-1280.webp" srcset="images/wedding-720.webp 720w, images/wedding-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="A camera operator filming a couple dancing" loading="lazy" decoding="async"><div class="pb-cap"><p class="rl">Weddings</p><h1>A WEDDING FILM</h1></div></div>
+<div class="band deep" style="padding-top:80px"><div class="wrap pb"><div class="story"><h2 class="sm">The brief, the shoot, the cut</h2><p>The couple wanted the whole night kept, not a highlights reel: the speeches, the first dance and the friends who stayed until the lights came up.</p><p>Two of us filmed from first look to last song, one camera close on the couple and one wide on the room, with sound taken from the speeches and the band.</p><p>The cut runs as one longer film plus a short version to share, graded low and cool so the room keeps its night-time light.</p></div>
+<aside class="sheet-v"><span class="brk pab" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2 class="sm">How this one was made</h2><dl class="lo-list"><div><dt>Crew</dt><dd>Two-person crew</dd></div><div><dt>Camera and drone</dt><dd>Two cameras</dd></div><div><dt>Edit</dt><dd>Full edit with versions</dd></div><div><dt>Colour</dt><dd>Graded look</dd></div><div><dt>Sound</dt><dd>Sound with music</dd></div><div><dt>Length</dt><dd>Longer feature</dd></div></dl></aside></div>
+<div class="wrap"><div class="stills"><img src="images/twocam-1280.webp" srcset="images/twocam-720.webp 720w, images/twocam-1280.webp 1280w" sizes="(max-width:760px) 100vw, 420px" width="1280" height="720" alt="Two cameras on tripods" loading="lazy" decoding="async"><img src="images/sound-1280.webp" srcset="images/sound-720.webp 720w, images/sound-1280.webp 1280w" sizes="(max-width:760px) 100vw, 420px" width="1280" height="720" alt="Hands on a sound mixer" loading="lazy" decoding="async"><img src="images/edit-1280.webp" srcset="images/edit-720.webp 720w, images/edit-1280.webp 1280w" sizes="(max-width:760px) 100vw, 420px" width="1280" height="720" alt="A graded frame in the edit suite" loading="lazy" decoding="async"></div></div></div>
+<section class="band blue" aria-label="Build a shoot like this"><div class="wrap pb-cta"><h2>Want a film like this?</h2><div class="acts2"><a class="btn dark" href="#build" data-preset="wedding">Build a shoot like this</a><a class="btn pri" href="#start">Start a brief</a></div></div></section><footer class="foot"><div class="wrap foot-in"><div><a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i></span>Joondalup Film Co</a><p>Film and video production in Joondalup, Perth.</p></div><nav aria-label="Footer"><a href="#work">Work</a><a href="#build">Build your shoot</a><a href="#how">How it works</a><a href="#start">Contact</a></nav><a class="btn pri" href="#start">Start a brief</a></div></footer></section><div class="bbar"><a class="btn pri" href="#start">Start a brief</a></div><script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+var SL=['crew','cam','edit','col','snd','len'];
+var OPT={crew:['Solo shooter','Two-person crew','Full crew'],cam:['One camera','Two cameras','Camera and drone'],edit:['Rough cut','Full edit','Full edit with versions'],col:['Clean and natural','Graded look','Graded look with a custom look'],snd:['On-camera sound','Sound with music','Designed sound and music'],len:['Short social cut','One to three minutes','Longer feature']};
+var GET={crew:['One shooter who runs the whole day','A two-person crew on every shoot day','A full crew: camera, lights, sound and a director'],cam:['One camera on the key moments','Two angles on every moment','Aerial shots of the venue'],edit:['A rough cut to choose from','A finished edit, ready to post','A finished edit plus cut-downs for social'],col:['Clean, natural colour','A graded look for the whole film','A custom look built for your brand'],snd:['Clear on-camera sound','Sound mixed with licensed music','Designed sound and a music bed'],len:['A short cut for social','A one to three minute film','A longer feature film']};
+var ALT={drone:'A drone and controller beside a monitor showing a coastal venue',crew:'A lit set with a full crew at work',twocam:'Two cameras on tripods aimed at a lit backdrop',sound:'Hands on a sound mixer beside a boom microphone',wedding:'A camera operator filming a couple dancing',edit:'A graded frame on a monitor in the edit suite',solo:'A videographer walking toward the key light',hero:'A camera operator behind a cinema camera in the key light'};
+var st={crew:1,cam:1,edit:1,col:1,snd:1,len:1};
+var PRE=[[0,0,0,0,0,0],[1,1,1,1,1,1],[2,2,2,2,2,2]],WED=[1,1,2,1,1,2];
+function look(){if(st.cam===2)return['drone','FROM ABOVE THE VENUE'];if(st.crew===2)return['crew','THE WHOLE SET, LIT'];if(st.cam===1)return['twocam','TWO ANGLES ON EVERY MOMENT'];if(st.snd===2)return['sound','EVERY SOUND PLACED'];if(st.len===2)return['wedding','THE WHOLE NIGHT, KEPT'];if(st.col===2)return['edit','A LOOK OF ITS OWN'];if(st.crew===0)return['solo','ONE CAMERA, CLOSE IN'];return['hero','A TIGHT CREW, READY']}
+var cur='twocam';
+function anim(el,k,o){if(!RM.matches&&el.animate)el.animate(k,o)}
+function render(first){
+ SL.forEach(function(s){var r=$('.rail[data-slot="'+s+'"]');if(r){$$('.tile',r).forEach(function(t){t.setAttribute('aria-checked',+t.dataset.i===st[s])});$('.sel',r).style.setProperty('--i',st[s])}
+  $$('[data-s="'+s+'"]').forEach(function(d){if(d.tagName!=='BUTTON')d.textContent=OPT[s][st[s]]});$$('[data-c="'+s+'"]').forEach(function(d){d.textContent=OPT[s][st[s]]})});
+ var v={Scale:(st.crew+st.cam)/4,Coverage:(st.cam+st.len)/4,Polish:(st.edit+st.col)/4,Sound:st.snd/2,Reach:(st.len+st.edit)/4};
+ for(var k in v)$$('[data-st="'+k+'"]').forEach(function(b){b.style.setProperty('--v',(0.15+0.85*v[k]).toFixed(3))});
+ var q=SL.reduce(function(a,s){return a+st[s]},0)/12;$$('.mrail').forEach(function(m){m.style.setProperty('--q',(0.06+0.88*q).toFixed(3))});
+ var L=look(),stage=$('.pv-stage');
+ if(stage&&!first){
+  if(L[0]!==cur){var a=$('.pv-a',stage),b=$('.pv-b',stage);b.src='images/'+L[0]+'-1280.webp';b.srcset='images/'+L[0]+'-720.webp 720w, images/'+L[0]+'-1280.webp 1280w';b.sizes='(max-width:760px) 100vw, 520px';b.alt=ALT[L[0]];b.hidden=false;
+   var done=function(){a.src=b.src;a.srcset=b.srcset;a.alt=b.alt;b.hidden=true};
+   if(!RM.matches&&b.animate){var an=b.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});an.onfinish=done}else done();cur=L[0]}
+  var m=$('.mood span',stage);if(m.textContent!==L[1]){m.textContent=L[1];anim(m,[{transform:'translateY(1.1em)'},{transform:'none'}],{duration:300,delay:120,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})}
+  var w=$('.wyg');w.innerHTML=['crew','cam','col','len'].map(function(s){return '<li>'+GET[s][st[s]]+'</li>'}).join('');
+  $$('li',w).forEach(function(li,i){anim(li,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,delay:160+i*40,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})});
+ }
+ plan(first);
+}
+function plan(first){var P={before:['A call to agree the brief',st.crew===2?'Location scouts and a full shot list':'Locations and a shot list',st.len===2?'A running order for the whole day':'A plan for the key moments'],
+ day:[OPT.crew[st.crew],OPT.cam[st.cam]+(st.cam===2?', with a licensed drone pilot':''),OPT.snd[st.snd]],
+ after:[OPT.edit[st.edit],OPT.col[st.col],OPT.len[st.len]+(st.edit===2?', plus social versions':'')]};
+ $$('[data-part]').forEach(function(u){var h=P[u.dataset.part].map(function(t){return '<li>'+t+'</li>'}).join('');if(u.innerHTML!==h){u.innerHTML=h;if(!first)$$('li',u).forEach(function(li){anim(li,[{transform:'translateY(1.2em)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'})})}})}
+function setAll(arr){SL.forEach(function(s,i){st[s]=arr[i]});$$('.pre').forEach(function(p){p.setAttribute('aria-pressed',PRE[+p.dataset.p].join()===arr.join())});render()}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('.tile');if(t){var s=t.closest('.rail').dataset.slot;st[s]=+t.dataset.i;$$('.pre').forEach(function(p){p.setAttribute('aria-pressed','false')});render();return}
+ var p=e.target.closest('.pre');if(p){setAll(PRE[+p.dataset.p]);return}
+ var c=e.target.closest('.chg');if(c){var s2=c.dataset.s;st[s2]=(st[s2]+1)%3;render();return}
+ var tb=e.target.closest('.tab');if(tb){tab(tb.dataset.slot);return}
+ var ch=e.target.closest('.chip');if(ch){$$('.chip',ch.parentElement).forEach(function(x){x.setAttribute('aria-pressed',x===ch)})}
+ var k=e.target.closest('[data-kind]');if(k){$$('.kind').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k.dataset.kind)})}
+ var pr=e.target.closest('[data-preset]');if(pr){setAll(WED)}
+ var m=e.target.closest('.menu');if(m){var n=m.parentElement.querySelector('.nav'),o=!n.classList.contains('show');n.classList.toggle('show',o);m.setAttribute('aria-expanded',o)}
+});
+function tab(s){$$('.tab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.slot===s);if(x.dataset.slot===s&&x.scrollIntoView&&innerWidth<761)x.parentElement.scrollLeft=x.offsetLeft-20});$$('.rail').forEach(function(r){r.classList.toggle('cur',r.dataset.slot===s)})}
+var rails=$('#rails'),sx=null;if(rails){rails.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});rails.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<50)return;var i=SL.indexOf($('.tab[aria-selected="true"]').dataset.slot);i=Math.max(0,Math.min(5,i+(dx<0?1:-1)));tab(SL[i])})}
+$$('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();$('.done',f).hidden=false})});
+/* geometric cursor layer: one rAF write per frame */
+var scr=$('.sel-scr'),lay=$('.cur-layer');
+if(scr&&lay&&matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches){
+ var px=0,py=0,tgt=null,queued=false;
+ function frame(){queued=false;var r=scr.getBoundingClientRect(),x,y,w=64,h=64;
+  if(tgt){var b=tgt.getBoundingClientRect();x=b.left-r.left-8;y=b.top-r.top-8;w=b.width+16;h=b.height+16}else{x=px-r.left-32;y=py-r.top-32}
+  var rot=((px-r.left)/r.width-.5)*8;
+  lay.style.cssText='--cx:'+x.toFixed(1)+'px;--cy:'+y.toFixed(1)+'px;--cw:'+w.toFixed(1)+'px;--ch:'+h.toFixed(1)+'px;--rot:'+rot.toFixed(2)+'deg'}
+ scr.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;tgt=e.target.closest('.tile,.pre,.btn');if(!queued){queued=true;requestAnimationFrame(frame)}});
+}
+var SCR={'#work':1,'#brief':1,'#potential-a':1,'#potential-b':1};
+var io=null;function watch(){if(io)io.disconnect();var v=$$('.screen').filter(function(s){return !s.hidden})[0]||$('#main-view');var acts=$('.hero .acts',v);
+ if(!acts){document.body.classList.add('bar-on');return}document.body.classList.remove('bar-on');
+ if('IntersectionObserver' in window){io=new IntersectionObserver(function(en){document.body.classList.toggle('bar-on',!en[0].isIntersecting&&en[0].boundingClientRect.top<0)});io.observe(acts)}}
+function route(){var h=location.hash,id=SCR[h]?h:'';$('#main-view').hidden=!!id;$$('.screen').forEach(function(s){s.hidden='#'+s.id!==id});$$('.nav.show').forEach(function(n){n.classList.remove('show')});
+ if(id)scrollTo(0,0);else if(h&&h!=='#top'){var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView()}else scrollTo(0,0);watch()}
+addEventListener('hashchange',route);route();render(true);
+})();
+</script></body></html>
