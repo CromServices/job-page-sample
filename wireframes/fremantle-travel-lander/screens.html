@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fremantle Travel Co: sample holiday lander</title>
+<meta name="description" content="Pool villas, beach houses and coastal stays across Western Australia, planned in Fremantle. Prices on request.">
+<link rel="preload" as="image" type="image/webp" media="(max-width:760px)" imagesrcset="images/hero-phone-400.webp 400w, images/hero-phone-720.webp 720w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(min-width:761px)" imagesrcset="images/hero-960.webp 960w, images/hero-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" href="fonts/jakarta-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmsans-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/jakarta-var.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans-var.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(fonts/dmmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--air:#F2FFF9;--sh:#C7F2E3;--aq:#8FD9C4;--mid:#5BA7A0;--deep:#2F5D62;--w:#FFFFFF;--k:#0A0A0A;
+--disp:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.55;color:var(--k);background:var(--air);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;letter-spacing:-.025em}
+h2{font-size:56px;line-height:1.02}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0 0 12px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.deep :focus-visible{outline-color:var(--sh)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 64px}
+.mono{font-family:var(--mono);font-size:15px;letter-spacing:0;margin:0 0 8px;color:var(--deep)}
+.deep .mono{color:var(--sh)}
+/* bands */
+.band{position:relative;padding:120px 0}
+.air{background:var(--air)}.shal{background:var(--sh)}.aqua{background:var(--aq)}.midw{background:var(--mid)}.deep{background:var(--deep);color:var(--w)}
+.caus{position:absolute;inset:-60px -80px;background:url(images/caustic.svg) 0 0/560px 560px;pointer-events:none;z-index:0}
+.band.has-c{overflow:clip}
+.aqua .caus{opacity:.08}.midw .caus{opacity:.1}.deep .caus{opacity:.13}
+.band>.wrap{position:relative;z-index:1}
+/* waterline */
+.wl{position:absolute;left:0;right:0;top:-23px;height:24px;z-index:3;pointer-events:none}
+.wl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wl .f path{fill:var(--wf)}
+.wl .ln path{fill:none}
+.wl .hi{stroke:#FFFFFF;stroke-width:1.6;opacity:.95}
+.wl .lo{stroke:var(--wlo);stroke-width:1.2}
+/* ripple ring */
+.ttl{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.ring{width:32px;height:32px;flex:none;fill:none;stroke:var(--ring,var(--aq));stroke-width:2}
+.air .ring,.shal .ring{--ring:var(--mid)}.aqua .ring,.midw .ring{--ring:var(--deep)}.deep .ring{--ring:var(--aq)}
+.intro{font-size:20px;max-width:640px;margin:0 0 56px}
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:8px;font-family:var(--body);font-weight:600;font-size:18px;line-height:1;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;overflow:hidden;isolation:isolate}
+.btn.pri,.btn.pale{box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.btn.pri{background:var(--deep);color:var(--w)}
+.btn.pale{background:var(--sh);color:var(--k)}
+.btn.pri::before,.btn.pale::before{content:"";position:absolute;inset:0;background:url(images/grain.svg) 0 0/160px 160px;opacity:.13;mix-blend-mode:overlay;z-index:-1}
+.btn.pale::before{opacity:.22;mix-blend-mode:multiply}
+.btn.pri::after,.btn.pale::after{content:"";position:absolute;top:3px;left:12%;right:12%;height:2px;border-radius:2px;background:url(images/caustic.svg) 0 0/120px 120px,var(--aq);opacity:.75;transform:translateX(-14%);transition:transform .2s var(--ease),opacity .2s;z-index:-1}
+.btn.pale::after{background:url(images/caustic.svg) 0 0/120px 120px,var(--w);opacity:.9}
+.btn:hover::after{transform:translateX(14%);opacity:1}
+.btn:active{transform:translateY(1px)}
+.btn.out{background:transparent;border-color:var(--deep);color:var(--k)}
+.btn.out:hover{background:var(--sh)}
+.btn.sm{min-height:48px;padding:0 20px;font-size:17px}
+.btn.big{min-height:64px;font-size:20px;width:100%}
+/* header */
+.top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:28px;height:88px;padding:0 48px}
+.top.solid{position:relative;background:var(--air)}
+.brand{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--k);white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.brand.light{color:var(--w)}
+.nav{display:flex;gap:28px;margin-left:auto;align-items:center}
+.nav a:not(.btn){text-decoration:none;font-size:17px;font-weight:500}
+.nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--deep)}
+.menu{display:none}
+/* hero */
+.hero{position:relative;height:clamp(700px,100vh,900px);background:linear-gradient(var(--air) 0 55%,var(--aq) 55% 100%);overflow:clip}
+.hero-photo{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,255,249,.78) 0%,rgba(242,255,249,.5) 28%,rgba(242,255,249,0) 46%);pointer-events:none}
+.hero-caus{position:absolute;left:0;right:0;top:57%;bottom:0;background:url(images/caustic.svg) 0 0/480px 480px;opacity:.14;pointer-events:none}
+.hero-copy{position:absolute;left:0;right:0;top:150px;z-index:2}
+.hero-copy .wl{display:none}
+.hero h1{font-size:clamp(64px,7.4vw,112px);line-height:1;letter-spacing:-.04em;margin:0 0 28px}
+.hero h1 .line{display:block;padding:.02em .1em .12em 0;margin-bottom:-.12em}
+.hero h1 .line>span{display:inline-block}
+.hero .lede{font-size:21px;max-width:470px;margin:0 0 28px;font-weight:500}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+/* stays */
+.stays-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:32px}
+.card{background:var(--w);border:1px solid rgba(47,93,98,.22);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .cb{padding:24px 28px 28px}
+.card h3{margin-bottom:10px}
+.por{font-weight:600;color:var(--deep);margin:0 0 8px}
+.tl{font-weight:600;color:var(--deep);text-decoration-thickness:2px;text-underline-offset:5px}
+.card.tall{grid-row:span 2}
+.card.tall .ph{flex:1;min-height:520px}
+.card.tall .ph img{object-position:60% 50%}
+.card.med .ph{aspect-ratio:16/9}
+.card.med.tw .ph img{object-position:50% 85%}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .ph{flex:1.7;aspect-ratio:21/9}
+.card.wide .cb{flex:1;align-self:center}
+/* experiences */
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.rows{list-style:none;margin:40px 0 0;padding:0}
+.rows li{padding:22px 0;border-top:1px solid rgba(47,93,98,.3)}
+.rows li:last-child{border-bottom:1px solid rgba(47,93,98,.3)}
+.rows h3{margin-bottom:6px}
+.rows p{margin:0}
+.exp-ph{border-radius:12px;overflow:hidden}
+.exp-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:54% 50%}
+/* how */
+.steps{list-style:none;margin:56px 0 48px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;position:relative}
+.steps-line{position:absolute;left:0;right:0;top:44px;height:24px;pointer-events:none}
+.steps-line svg{width:100%;height:100%}
+.steps-line path{fill:none;stroke:var(--deep);stroke-width:1.5;opacity:.55}
+.steps li{position:relative}
+.digit{display:inline-block;font-family:var(--disp);font-weight:800;font-size:96px;line-height:1;letter-spacing:-.04em;background:var(--aq);padding-right:16px;margin-bottom:12px}
+.steps h3{margin-bottom:8px}
+/* why */
+.why{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+.stmts{list-style:none;margin:32px 0 0;padding:0}
+.stmts li{display:flex;gap:16px;align-items:flex-start;padding:18px 0}
+.stmts .ring{width:26px;height:26px;margin-top:4px}
+.stmts strong{display:block;font-family:var(--disp);font-weight:800;font-size:26px;line-height:1.2;letter-spacing:-.015em;margin-bottom:4px}
+.why-ph{border-radius:12px 0 0 12px;overflow:hidden;margin-right:calc(-64px - max(0px,(100vw - 1280px)/2))}
+.why-ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
+/* quote */
+.quote{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.quote h2{color:var(--w)}
+.quote .intro{color:var(--w)}
+.sheet{background:var(--air);color:var(--k);border-radius:12px;padding:40px}
+.qform fieldset{border:0;margin:0 0 24px;padding:0}
+.fl{display:block;font-weight:600;font-size:18px;margin:0 0 10px;padding:0}
+.qform textarea,.qform input{width:100%;border:1.5px solid var(--deep);border-radius:8px;background:var(--w);padding:14px 16px;font-size:18px;margin:0 0 24px;min-height:56px}
+.qform textarea{resize:vertical}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.chip{min-height:48px;border:1.5px solid rgba(47,93,98,.45);background:var(--w);border-radius:8px;font-weight:500;font-size:17px;cursor:pointer}
+.chip:hover{background:var(--sh)}
+.chip[aria-pressed="true"]{background:var(--aq);border-color:var(--deep);font-weight:700}
+.whos{display:flex;gap:32px;flex-wrap:wrap}
+.step-q{display:flex;align-items:center;gap:14px}
+.stepper{display:flex;align-items:center;border:1.5px solid rgba(47,93,98,.45);border-radius:8px;background:var(--w)}
+.sb{width:48px;height:48px;border:0;background:transparent;font-size:22px;cursor:pointer;border-radius:8px}
+.sb:hover{background:var(--sh)}
+.stepper output{min-width:32px;text-align:center;font-weight:700}
+.note{font-size:17px;margin:14px 0 0}
+.done{margin:12px 0 0;font-weight:600;color:var(--deep)}
+/* footer */
+.foot{padding:88px 0 72px}
+.foot-in{display:flex;align-items:center;gap:48px;flex-wrap:wrap}
+.foot-in>div{flex:1;min-width:260px}
+.foot-in p{margin:12px 0 0}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot nav a{text-decoration:none}
+.foot nav a:hover{text-decoration:underline;text-underline-offset:5px}
+/* sticky bar */
+.bbar{display:none}
+/* page titles */
+.ptitle{padding:64px 0 96px}
+.ptitle h1{font-size:72px;line-height:1.02;letter-spacing:-.035em}
+.ptitle p{font-size:20px;max-width:640px;margin:16px 0 0}
+.srow{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding:40px 0}
+.srow+.srow{border-top:1px solid rgba(47,93,98,.25)}
+.srow:nth-child(even) .ph{order:2}
+.srow .ph{border-radius:12px;overflow:hidden}
+.srow .ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.srow h2{font-size:40px;margin:0 0 12px}
+.plan-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:72px;align-items:start}
+.next{list-style:none;margin:24px 0 0;padding:0}
+.next li{display:flex;gap:14px;padding:12px 0;align-items:baseline}
+.next b{font-family:var(--disp);font-size:32px;line-height:1}
+/* potential A */
+.pa{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+.qblock{margin:0 0 28px;padding:28px;border-radius:12px;background:var(--w);border:1px solid rgba(47,93,98,.2)}
+.qblock.shal{background:var(--sh);border:0}
+.qblock.midw{background:var(--mid);border:0}
+.qhead{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.qhead b{font-family:var(--disp);font-weight:800;font-size:40px;line-height:1}
+.qhead h2{font-size:28px}
+.feels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feel{position:relative;text-align:left;padding:20px;border:1.5px solid rgba(47,93,98,.35);border-radius:10px;background:var(--air);cursor:pointer;min-height:120px}
+.feel strong{display:block;font-family:var(--disp);font-size:21px;margin-bottom:6px}
+.feel span{font-size:16px}
+.feel:hover{background:var(--sh)}
+.feel[aria-checked="true"]{background:var(--aq);border-color:var(--deep)}
+.feel .tick{position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:6px;background:var(--deep);opacity:0;transform:scale(.6)}
+.feel .tick::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid var(--w);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.feel[aria-checked="true"] .tick{opacity:1;transform:none}
+.xrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(10,10,10,.25);font-weight:500;cursor:pointer}
+.xrow input{width:24px;height:24px;accent-color:var(--deep);margin:0}
+.panel{position:sticky;top:24px;background:var(--deep);color:var(--w);border-radius:12px;overflow:clip}
+.panel>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.panel .pin{position:relative;padding:36px 32px 32px}
+.panel .wl{top:-23px}
+.panel .caus{opacity:.16;inset:0}
+.panel .pin>*{position:relative;z-index:1}
+.panel h2{font-size:32px;margin:0 0 6px}
+.dsum{color:var(--sh);margin:0 0 20px}
+.days{list-style:none;margin:0 0 28px;padding:0}
+.days li{padding:12px 0;border-top:1px solid rgba(199,242,227,.3)}
+.days li b{display:inline-block;min-width:64px;font-family:var(--mono);font-weight:400;font-size:15px;color:var(--aq)}
+/* potential B */
+.pb-hero{position:relative}
+.pb-hero img{width:100%;height:560px;object-fit:cover;object-position:50% 62%}
+.pb{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:start}
+.pb h1{font-size:72px;line-height:1.02;letter-spacing:-.035em}
+.pb .lst{list-style:none;padding:0;margin:24px 0 0}
+.pb .lst li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(47,93,98,.25)}
+.pb .lst .ring{width:22px;height:22px}
+.prow{background:var(--mid);border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.prow img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.scard{position:sticky;top:24px;background:var(--sh);border-radius:12px;padding:32px}
+.scard .months{grid-template-columns:repeat(4,1fr)}
+.scard .whos{flex-direction:column;gap:12px;margin-bottom:24px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.more .card{color:var(--k)}
+.more .card .ph{aspect-ratio:16/10}
+.more h3{font-size:21px}
+@media (prefers-reduced-motion:no-preference){
+ .card .ph img,.prow img{transition:transform .25s var(--ease)}
+ .card:hover .ph img,.prow img:hover{transform:translateY(-3px)}
+ .feel .tick{transition:opacity .2s,transform .2s var(--ease)}
+ .days li.in{animation:rise .35s var(--ease) backwards}
+ /* hero entrance: motion brief */
+ .hero-photo{animation:plunge .6s var(--ease) both}
+ .hero-caus{animation:drift .6s var(--ease) .1s backwards}
+ .hero h1 .line{clip-path:inset(0)}
+ .hero h1 .line>span{animation:rise-l .4s var(--ease) both}
+ .hero h1 .line:nth-child(1)>span{animation-delay:.35s}
+ .hero h1 .line:nth-child(2)>span{animation-delay:.43s}
+ .hero h1 .line:nth-child(3)>span{animation-delay:.51s}
+ .hero .lede,.hero .acts{animation:up .25s var(--ease) .95s backwards}
+ .wl.hero-wl .ln{animation:draw .3s var(--ease) .9s backwards}
+ /* Nate's change: remnants carry through the scroll */
+ @supports (animation-timeline:view()){
+  .wl.sc .ln{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  .band .caus{animation:cdrift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ }
+}
+@keyframes plunge{from{clip-path:inset(54.5% 0 44.5% 0)}to{clip-path:inset(0)}}
+@keyframes drift{from{transform:translateX(-24px);opacity:0}}
+@keyframes rise-l{from{transform:translateY(.4em)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes cdrift{from{transform:translate3d(-40px,-14px,0)}to{transform:translate3d(40px,14px,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:1100px){.wrap{padding:0 40px}.exp,.why,.quote,.plan-grid,.pa,.pb{gap:48px}h2{font-size:46px}}
+@media (max-width:760px){
+ body{font-size:17px;padding-bottom:0}
+ body.bar-on{padding-bottom:88px}
+ .wrap{padding:0 20px}
+ h2{font-size:34px;line-height:1.08}
+ h3{font-size:21px}
+ .band{padding:80px 0}
+ .intro{font-size:18px;margin-bottom:36px}
+ .top{height:68px;padding:0 20px}
+ .brand{font-size:19px}
+ .menu{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--k);border-radius:8px;background:rgba(242,255,249,.85);font-weight:600;font-size:17px;cursor:pointer}
+ .nav{display:none;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;background:var(--air);border:1px solid rgba(47,93,98,.3);border-radius:12px;padding:8px 16px 16px}
+ .nav.show{display:flex}
+ .nav a:not(.btn){padding:12px 0;border-bottom:1px solid rgba(47,93,98,.2)}
+ .nav .btn{margin-top:12px}
+ .hero{height:auto;background:var(--air)}
+ .hero-photo{position:relative;aspect-ratio:1/1}
+ .hero-scrim{display:none}
+ .hero-caus{top:auto;bottom:0;height:42vw;width:100%}
+ .hero-wrapc{position:relative}
+ .hero-copy{position:relative;top:auto;background:var(--air);padding:28px 0 40px}
+ .hero-copy .wl{display:block}
+ .hero h1{font-size:50px;margin-bottom:18px}
+ .hero .lede{font-size:18px;margin-bottom:22px}
+ .hero .acts{flex-direction:column}
+ .hero .acts .btn{width:100%}
+ .stays-grid{grid-template-columns:1fr;gap:24px}
+ .card.tall{grid-row:auto}
+ .card.tall .ph{min-height:0;aspect-ratio:4/5;flex:none}
+ .card.wide{flex-direction:column}
+ .card.wide .ph{aspect-ratio:16/10;flex:none}
+ .card .cb{padding:20px}
+ .exp,.why,.quote,.plan-grid,.pa,.pb{grid-template-columns:1fr;gap:40px}
+ .exp-ph img{aspect-ratio:4/5;object-fit:cover;width:100%}
+ .steps{grid-template-columns:1fr;gap:0;margin:32px 0}
+ .steps-line{display:none}
+ .steps li{padding:0 0 28px 84px;min-height:110px}
+ .steps li::before{content:"";position:absolute;left:30px;top:84px;bottom:6px;width:1.5px;background:var(--deep);opacity:.5}
+ .steps li:last-child::before{display:none}
+ .digit{position:absolute;left:0;top:0;font-size:72px;padding:0}
+ .stmts strong{font-size:22px}
+ .why-ph{margin:0 -20px 0 0}
+ .sheet{padding:24px 18px}
+ .months{grid-template-columns:repeat(4,1fr)}
+ .whos{gap:16px}
+ .ptitle{padding:40px 0 72px}
+ .ptitle h1,.pb h1{font-size:44px}
+ .srow{grid-template-columns:1fr;gap:20px}
+ .srow:nth-child(even) .ph{order:0}
+ .srow h2{font-size:30px}
+ .feels{grid-template-columns:1fr}
+ .qblock{padding:20px}
+ .pb-hero img{height:300px}
+ .prow{grid-template-columns:repeat(2,1fr)}
+ .more{grid-template-columns:1fr}
+ .bbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px;background:var(--air);border-top:1px solid rgba(47,93,98,.3)}
+ body.bar-on .bbar{display:block}
+ .bbar .btn{width:100%}
+ .foot-in{flex-direction:column;align-items:flex-start;gap:28px}
+}
+.hero .top .nav{background:rgba(242,255,249,.82);padding:6px 6px 6px 22px;border-radius:10px}
+#potential-a h1{font-size:72px;line-height:1.02;letter-spacing:-.035em}
+.deep .card .mono{color:var(--deep)}
+.deep .next b{color:var(--aq)}
+.quote .next{margin-top:8px;color:var(--w)}
+@media (max-width:760px){.hero .top .nav{padding:8px 16px 16px;border-radius:12px;background:var(--air)}#potential-a h1{font-size:44px}}
+</style></head><body data-library-palette="Sea Glass">
+<div id="main-view"><div id="top"></div>
+<section class="hero" aria-label="Fremantle Travel Co"><header class="top"><a class="brand" href="#top">Fremantle Travel Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-h">Menu</button><nav class="nav" id="nav-h" aria-label="Main"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="btn pri sm" href="#plan">Plan my holiday</a></nav></header>
+<div class="hero-wrapc"><div class="hero-photo"><picture><source media="(max-width:760px)" srcset="images/hero-phone-400.webp 400w, images/hero-phone-720.webp 720w" sizes="100vw"><img src="images/hero-1280.webp" srcset="images/hero-960.webp 960w, images/hero-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="A swimmer dives into a villa pool, half above and half below the water" fetchpriority="high"></picture></div>
+<div class="hero-caus" aria-hidden="true"></div><div class="hero-scrim" aria-hidden="true"></div></div>
+<div class="hero-copy"><div class="wl" aria-hidden="true" style="--wf:#F2FFF9;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap"><h1><span class="line"><span>Dive in.</span></span><span class="line"><span>The holiday</span></span><span class="line"><span>starts here.</span></span></h1>
+<p class="lede">Pool villas, beach houses and coastal stays across Western Australia, planned by people who live here.</p>
+<div class="acts"><a class="btn pri" href="#plan">Plan my holiday</a><a class="btn out" href="#stays">See the stays</a></div></div></div></section>
+<section class="band air" id="stays-home" aria-labelledby="h-stays"><div class="wl hero-wl" aria-hidden="true" style="--wf:#F2FFF9;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap"><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h2 id="h-stays">Stays with water at the door</h2></div><p class="intro">Pool villas, beach houses and coastal apartments, chosen because we would stay in them ourselves.</p>
+<div class="stays-grid"><article class="card tall"><div class="ph"><img class="" src="images/villa-768.webp" srcset="images/villa-560.webp 560w, images/villa-768.webp 768w" sizes="(max-width:760px) 100vw, 640px" width="864" height="1152" alt="A man walks from an open bedroom to the pool" loading="lazy" decoding="async"></div><div class="cb"><p class="mono">Pool villa, Dunsborough</p><h3>Step from the bedroom into the water.</h3><p class="por">Prices on request</p><a class="tl" href="#plan" data-stay="The pool villa, Dunsborough">Ask about this stay</a></div></article><article class="card med"><div class="ph"><img class="" src="images/family-1000.webp" srcset="images/family-560.webp 560w, images/family-1000.webp 1000w" sizes="(max-width:760px) 100vw, 560px" width="1152" height="864" alt="A family sits on the pool edge, feet in the water" loading="lazy" decoding="async"></div><div class="cb"><p class="mono">Family house, Busselton</p><h3>Room for everyone, a pool the children never leave.</h3><p class="por">Prices on request</p><a class="tl" href="#plan" data-stay="The family house, Busselton">Ask about this stay</a></div></article><article class="card med tw"><div class="ph"><img class="" src="images/terracewide-1000.webp" srcset="images/terracewide-560.webp 560w, images/terracewide-1000.webp 1000w" sizes="(max-width:760px) 100vw, 560px" width="1024" height="768" alt="Two people at breakfast on a terrace by the pool" loading="lazy" decoding="async"></div><div class="cb"><p class="mono">Terrace apartment, Fremantle</p><h3>Breakfast outdoors, every day.</h3><p class="por">Prices on request</p><a class="tl" href="#plan" data-stay="The terrace apartment, Fremantle">Ask about this stay</a></div></article><article class="card wide"><div class="ph"><img class="" src="images/beach-1280.webp" srcset="images/beach-560.webp 560w, images/beach-1280.webp 1280w" sizes="(max-width:760px) 100vw, 800px" width="1280" height="720" alt="A couple walks a limestone path toward the sea" loading="lazy" decoding="async"></div><div class="cb"><p class="mono">Beachfront stay, Yallingup</p><h3>A limestone path to the sea.</h3><p class="por">Prices on request</p><a class="tl" href="#plan" data-stay="The beachfront stay, Yallingup">Ask about this stay</a></div></article></div></div></section>
+<section class="band shal" id="experiences" aria-labelledby="h-exp"><div class="wl sc" aria-hidden="true" style="--wf:#C7F2E3;--wlo:#5BA7A0"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap exp"><div><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h2 id="h-exp">Slow days, planned for you</h2></div><p class="intro" style="margin-bottom:0">We plan the days as well as the stays, so the only thing to decide each morning is when to swim.</p>
+<ul class="rows"><li><h3>Long breakfasts by the pool</h3><p>Nothing booked before ten. Coffee, fruit and the water right there.</p></li><li><h3>Walks to the sea</h3><p>Limestone paths and quiet beaches a few minutes from the door.</p></li><li><h3>Evenings when the water goes still</h3><p>The pool lit from below, and dinner at the villa if you want it.</p></li></ul></div>
+<div class="exp-ph"><img class="" src="images/evening-1000.webp" srcset="images/evening-560.webp 560w, images/evening-1000.webp 1000w" sizes="(max-width:760px) 100vw, 560px" width="1152" height="864" alt="A couple sits at the lit pool's edge at dusk" loading="lazy" decoding="async"></div></div></section>
+<section class="band aqua has-c" id="how" aria-labelledby="h-how"><div class="caus" aria-hidden="true"></div><div class="wl sc" aria-hidden="true" style="--wf:#8FD9C4;--wlo:#5BA7A0"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap"><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h2 id="h-how">How it works</h2></div><p class="intro" style="margin-bottom:0">Four plain steps, one planner the whole way.</p>
+<ol class="steps"><div class="steps-line" aria-hidden="true"><svg viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" vector-effect="non-scaling-stroke"/></svg></div><li><span class="digit">1</span><h3>Tell us what you are dreaming of</h3><p>A few lines is enough: where, roughly when, and who is coming.</p></li><li><span class="digit">2</span><h3>We plan the stays and the days</h3><p>Your planner picks the stays and sketches each day around them.</p></li><li><span class="digit">3</span><h3>Change anything until it is right</h3><p>Swap a stay, add a day, drop the early starts. It is your holiday.</p></li><li><span class="digit">4</span><h3>Pack and go</h3><p>Everything is confirmed in writing before you leave home.</p></li></ol><a class="btn pri" href="#plan">Plan my holiday</a></div></section>
+<section class="band midw has-c" id="why" aria-labelledby="h-why"><div class="caus" aria-hidden="true"></div><div class="wl sc" aria-hidden="true" style="--wf:#5BA7A0;--wlo:#2F5D62"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap why"><div><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h2 id="h-why">Why Fremantle Travel Co</h2></div>
+<ul class="stmts"><li><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><div><strong>One planner from first call to last day.</strong>The same person answers every question, before you go and while you are away.</div></li><li><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><div><strong>We have stayed where we send you.</strong>Every stay on this page is one we have slept in and swum at.</div></li><li><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><div><strong>A written quote before you decide.</strong>You see the whole plan in writing before anything is booked.</div></li></ul></div>
+<div class="why-ph"><img class="" src="images/jump-1200.webp" srcset="images/jump-560.webp 560w, images/jump-1200.webp 1200w" sizes="(max-width:760px) 100vw, 720px" width="1280" height="720" alt="A child jumps into the pool toward a parent waiting in the water" loading="lazy" decoding="async"></div></div></section>
+<section class="band deep has-c" id="contact" aria-labelledby="h-q"><div class="caus" aria-hidden="true"></div><div class="wl sc" aria-hidden="true" style="--wf:#2F5D62;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap quote"><div><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h2 id="h-q">Tell us where you want to wake up</h2></div><p class="intro">Tell us a little and your planner writes back with a plan for the days and the stays to match. No card, no booking, nothing to pay to ask.</p><ol class="next"><li><b>1</b><span>Your planner reads every word.</span></li><li><b>2</b><span>A written plan comes back by email, with prices on request.</span></li><li><b>3</b><span>Change anything until it is right. Nothing is booked until you say so.</span></li></ol></div><div class="sheet"><form class="qform" id="q1" novalidate><label class="fl" for="q1-where">Where are you dreaming of?</label><textarea id="q1-where" class="where" rows="3" placeholder="A pool villa down south, a beach house, somewhere quiet"></textarea><fieldset><legend class="fl">Roughly when?</legend><div class="months" role="group" aria-label="Month"><button type="button" class="chip" aria-pressed="false" data-m="Jan">Jan</button><button type="button" class="chip" aria-pressed="false" data-m="Feb">Feb</button><button type="button" class="chip" aria-pressed="false" data-m="Mar">Mar</button><button type="button" class="chip" aria-pressed="false" data-m="Apr">Apr</button><button type="button" class="chip" aria-pressed="false" data-m="May">May</button><button type="button" class="chip" aria-pressed="false" data-m="Jun">Jun</button><button type="button" class="chip" aria-pressed="false" data-m="Jul">Jul</button><button type="button" class="chip" aria-pressed="false" data-m="Aug">Aug</button><button type="button" class="chip" aria-pressed="false" data-m="Sep">Sep</button><button type="button" class="chip" aria-pressed="false" data-m="Oct">Oct</button><button type="button" class="chip" aria-pressed="false" data-m="Nov">Nov</button><button type="button" class="chip" aria-pressed="false" data-m="Dec">Dec</button></div></fieldset><fieldset><legend class="fl">Who is coming?</legend><div class="whos"><div class="step-q"><span>Adults</span><div class="stepper" data-min="1"><button type="button" class="sb" data-d="-1" aria-label="One fewer adults">−</button><output aria-live="polite">2</output><button type="button" class="sb" data-d="1" aria-label="One more adults">+</button></div></div><div class="step-q"><span>Children</span><div class="stepper" data-min="0"><button type="button" class="sb" data-d="-1" aria-label="One fewer children">−</button><output aria-live="polite">0</output><button type="button" class="sb" data-d="1" aria-label="One more children">+</button></div></div></div></fieldset><label class="fl" for="q1-email">Your email</label><input id="q1-email" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn pri big" type="submit">Get a quote</button><p class="note">We reply with a written plan. Prices on request.</p><p class="done" hidden role="status">Thanks. Your planner will write back with a plan by email.</p></form></div></div></section>
+<footer class="foot band deep"><div class="wl" aria-hidden="true" style="--wf:#2F5D62;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap foot-in"><div><a class="brand light" href="#top"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg>Fremantle Travel Co</a><p>Holidays across Western Australia, planned in Fremantle.</p></div><nav aria-label="Footer"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn pale" href="#plan">Plan my holiday</a></div></footer></div><section id="stays" class="screen" hidden aria-label="Stays"><header class="top solid"><a class="brand" href="#top">Fremantle Travel Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-s">Menu</button><nav class="nav" id="nav-s" aria-label="Main"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="btn pri sm" href="#plan">Plan my holiday</a></nav></header><div class="ptitle air"><div class="wrap"><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h1>Stays with water at the door</h1></div><p>Four stays across Western Australia, each one chosen because we would stay there ourselves. Prices on request for every stay.</p></div></div>
+<section class="band shal" style="padding-top:72px" aria-label="All stays"><div class="wl sc" aria-hidden="true" style="--wf:#C7F2E3;--wlo:#5BA7A0"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap"><article class="srow"><div class="ph"><img class="" src="images/villa-768.webp" srcset="images/villa-560.webp 560w, images/villa-768.webp 768w" sizes="(max-width:760px) 100vw, 680px" width="864" height="1152" alt="A man walks from an open bedroom to the pool" loading="lazy" decoding="async"></div><div><p class="mono">Pool villa, Dunsborough</p><h2>Step from the bedroom into the water.</h2><p>Glass doors open straight onto a pale terrace and the pool. Mornings start with a swim, not an alarm.</p><p class="por">Prices on request</p><a class="btn pri" href="#plan" data-stay="The pool villa, Dunsborough">Ask about this stay</a></div></article><article class="srow"><div class="ph"><img class="" src="images/family-1000.webp" srcset="images/family-560.webp 560w, images/family-1000.webp 1000w" sizes="(max-width:760px) 100vw, 680px" width="1152" height="864" alt="A family sits on the pool edge, feet in the water" loading="lazy" decoding="async"></div><div><p class="mono">Family house, Busselton</p><h2>Room for everyone, a pool the children never leave.</h2><p>Bedrooms for everyone, a shallow end for the little ones and a short walk to the bay.</p><p class="por">Prices on request</p><a class="btn pri" href="#plan" data-stay="The family house, Busselton">Ask about this stay</a></div></article><article class="srow"><div class="ph"><img class="" src="images/terracewide-1000.webp" srcset="images/terracewide-560.webp 560w, images/terracewide-1000.webp 1000w" sizes="(max-width:760px) 100vw, 680px" width="1024" height="768" alt="Two people at breakfast on a terrace by the pool" loading="lazy" decoding="async"></div><div><p class="mono">Terrace apartment, Fremantle</p><h2>Breakfast outdoors, every day.</h2><p>A shaded terrace above the pool, a short walk to the cafes and the harbour.</p><p class="por">Prices on request</p><a class="btn pri" href="#plan" data-stay="The terrace apartment, Fremantle">Ask about this stay</a></div></article><article class="srow"><div class="ph"><img class="" src="images/beach-1280.webp" srcset="images/beach-560.webp 560w, images/beach-1280.webp 1280w" sizes="(max-width:760px) 100vw, 680px" width="1280" height="720" alt="A couple walks a limestone path toward the sea" loading="lazy" decoding="async"></div><div><p class="mono">Beachfront stay, Yallingup</p><h2>A limestone path to the sea.</h2><p>Out the gate, down the path and into the sea. The pool is there for the windy days.</p><p class="por">Prices on request</p><a class="btn pri" href="#plan" data-stay="The beachfront stay, Yallingup">Ask about this stay</a></div></article></div></section>
+<section class="band aqua has-c" aria-label="Not sure yet"><div class="caus" aria-hidden="true"></div><div class="wl sc" aria-hidden="true" style="--wf:#8FD9C4;--wlo:#5BA7A0"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap"><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h2>Not sure which one?</h2></div><p class="intro">Tell us how you like to holiday and your planner suggests the stay.</p><a class="btn pri" href="#plan">Plan my holiday</a></div></section><footer class="foot band deep"><div class="wl" aria-hidden="true" style="--wf:#2F5D62;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap foot-in"><div><a class="brand light" href="#top"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg>Fremantle Travel Co</a><p>Holidays across Western Australia, planned in Fremantle.</p></div><nav aria-label="Footer"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn pale" href="#plan">Plan my holiday</a></div></footer></section><section id="plan" class="screen" hidden aria-label="Plan my holiday"><header class="top solid"><a class="brand" href="#top">Fremantle Travel Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-p">Menu</button><nav class="nav" id="nav-p" aria-label="Main"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="btn pri sm" href="#plan">Plan my holiday</a></nav></header><div class="ptitle air"><div class="wrap"><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h1>Plan my holiday</h1></div><p>Three questions and your email. Your planner writes back with a plan for the days and the stays to match.</p></div></div>
+<section class="band deep has-c" style="padding-top:88px" aria-label="Enquiry"><div class="caus" aria-hidden="true"></div><div class="wl sc" aria-hidden="true" style="--wf:#2F5D62;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap plan-grid"><div><h2 style="color:#fff;font-size:40px">What happens next</h2><ol class="next"><li><b>1</b><span>Your planner reads every word.</span></li><li><b>2</b><span>A written plan comes back by email, with prices on request.</span></li><li><b>3</b><span>Change anything until it is right. Nothing is booked until you say so.</span></li></ol></div><div class="sheet"><form class="qform" id="q2" novalidate><label class="fl" for="q2-where">Where are you dreaming of?</label><textarea id="q2-where" class="where" rows="3" placeholder="A pool villa down south, a beach house, somewhere quiet"></textarea><fieldset><legend class="fl">Roughly when?</legend><div class="months" role="group" aria-label="Month"><button type="button" class="chip" aria-pressed="false" data-m="Jan">Jan</button><button type="button" class="chip" aria-pressed="false" data-m="Feb">Feb</button><button type="button" class="chip" aria-pressed="false" data-m="Mar">Mar</button><button type="button" class="chip" aria-pressed="false" data-m="Apr">Apr</button><button type="button" class="chip" aria-pressed="false" data-m="May">May</button><button type="button" class="chip" aria-pressed="false" data-m="Jun">Jun</button><button type="button" class="chip" aria-pressed="false" data-m="Jul">Jul</button><button type="button" class="chip" aria-pressed="false" data-m="Aug">Aug</button><button type="button" class="chip" aria-pressed="false" data-m="Sep">Sep</button><button type="button" class="chip" aria-pressed="false" data-m="Oct">Oct</button><button type="button" class="chip" aria-pressed="false" data-m="Nov">Nov</button><button type="button" class="chip" aria-pressed="false" data-m="Dec">Dec</button></div></fieldset><fieldset><legend class="fl">Who is coming?</legend><div class="whos"><div class="step-q"><span>Adults</span><div class="stepper" data-min="1"><button type="button" class="sb" data-d="-1" aria-label="One fewer adults">−</button><output aria-live="polite">2</output><button type="button" class="sb" data-d="1" aria-label="One more adults">+</button></div></div><div class="step-q"><span>Children</span><div class="stepper" data-min="0"><button type="button" class="sb" data-d="-1" aria-label="One fewer children">−</button><output aria-live="polite">0</output><button type="button" class="sb" data-d="1" aria-label="One more children">+</button></div></div></div></fieldset><label class="fl" for="q2-email">Your email</label><input id="q2-email" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn pri big" type="submit">Get a quote</button><p class="note">We reply with a written plan. Prices on request.</p><p class="done" hidden role="status">Thanks. Your planner will write back with a plan by email.</p></form></div></div></section><footer class="foot band deep"><div class="wrap foot-in"><div><a class="brand light" href="#top"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg>Fremantle Travel Co</a><p>Holidays across Western Australia, planned in Fremantle.</p></div><nav aria-label="Footer"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn pale" href="#plan">Plan my holiday</a></div></footer></section><section id="potential-a" class="screen" hidden aria-label="Potential A: trip builder"><header class="top solid"><a class="brand" href="#top">Fremantle Travel Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-a">Menu</button><nav class="nav" id="nav-a" aria-label="Main"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="btn pri sm" href="#plan">Plan my holiday</a></nav></header><div class="air" style="padding:48px 0 120px"><div class="wrap"><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h1>Shape your holiday</h1></div><p class="intro">Choose the feel, the month and who is coming. A draft plan builds beside you, and a planner turns it into a written quote.</p>
+<div class="pa"><div id="builder">
+<div class="qblock"><div class="qhead"><b>1</b><h2>The feel</h2></div><div class="feels" role="radiogroup" aria-label="The feel"><button type="button" class="feel" role="radio" aria-checked="true" data-f="pool"><i class="tick" aria-hidden="true"></i><strong>Pool and slow</strong><span>Swims, long lunches, early nights</span></button><button type="button" class="feel" role="radio" aria-checked="false" data-f="beach"><i class="tick" aria-hidden="true"></i><strong>Beach and walks</strong><span>Coast paths and a sea swim a day</span></button><button type="button" class="feel" role="radio" aria-checked="false" data-f="family"><i class="tick" aria-hidden="true"></i><strong>Family and easy</strong><span>Shallow ends and short drives</span></button></div></div>
+<div class="qblock shal"><div class="qhead"><b>2</b><h2>The when</h2></div><div class="months" role="group" aria-label="The when"><button type="button" class="chip" aria-pressed="false" data-m="Jan">Jan</button><button type="button" class="chip" aria-pressed="false" data-m="Feb">Feb</button><button type="button" class="chip" aria-pressed="false" data-m="Mar">Mar</button><button type="button" class="chip" aria-pressed="false" data-m="Apr">Apr</button><button type="button" class="chip" aria-pressed="false" data-m="May">May</button><button type="button" class="chip" aria-pressed="false" data-m="Jun">Jun</button><button type="button" class="chip" aria-pressed="false" data-m="Jul">Jul</button><button type="button" class="chip" aria-pressed="false" data-m="Aug">Aug</button><button type="button" class="chip" aria-pressed="false" data-m="Sep">Sep</button><button type="button" class="chip" aria-pressed="false" data-m="Oct">Oct</button><button type="button" class="chip" aria-pressed="false" data-m="Nov">Nov</button><button type="button" class="chip" aria-pressed="false" data-m="Dec">Dec</button></div></div>
+<div class="qblock shal"><div class="qhead"><b>3</b><h2>Who's coming</h2></div><div class="whos"><div class="step-q"><span>Adults</span><div class="stepper" data-min="1"><button type="button" class="sb" data-d="-1" aria-label="One fewer adults">−</button><output aria-live="polite">2</output><button type="button" class="sb" data-d="1" aria-label="One more adults">+</button></div></div><div class="step-q"><span>Children</span><div class="stepper" data-min="0"><button type="button" class="sb" data-d="-1" aria-label="One fewer children">−</button><output aria-live="polite">0</output><button type="button" class="sb" data-d="1" aria-label="One more children">+</button></div></div></div></div>
+<div class="qblock midw"><div class="qhead"><b>4</b><h2>The extras</h2></div><label class="xrow"><input type="checkbox" data-x="breakfast"> Long breakfasts</label><label class="xrow"><input type="checkbox" data-x="chef"> A private chef one night</label><label class="xrow"><input type="checkbox" data-x="trips"> Day trips</label></div></div>
+<aside class="panel deep" aria-label="Draft plan"><img class="" src="images/jump-1200.webp" srcset="images/jump-560.webp 560w, images/jump-1200.webp 1200w" sizes="520px" width="1280" height="720" alt="A child jumps into the pool toward a parent in the water" loading="lazy" decoding="async"><div class="pin"><div class="caus" aria-hidden="true"></div><div class="wl" aria-hidden="true" style="--wf:#2F5D62;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><h2>Your draft plan</h2><p class="dsum" id="dsum">Pool and slow, for 2 adults</p><ol class="days" id="days" aria-live="polite"></ol><a class="btn pale big" href="#plan">Send this to a planner</a></div></aside></div></div></div><footer class="foot band deep"><div class="wl" aria-hidden="true" style="--wf:#2F5D62;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap foot-in"><div><a class="brand light" href="#top"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg>Fremantle Travel Co</a><p>Holidays across Western Australia, planned in Fremantle.</p></div><nav aria-label="Footer"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn pale" href="#plan">Plan my holiday</a></div></footer></section><section id="potential-b" class="screen" hidden aria-label="Potential B: a stay in full"><header class="top solid"><a class="brand" href="#top">Fremantle Travel Co</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-b">Menu</button><nav class="nav" id="nav-b" aria-label="Main"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="btn pri sm" href="#plan">Plan my holiday</a></nav></header><div class="pb-hero"><img src="images/villa-scene-1280.webp" srcset="images/villa-scene-640.webp 640w, images/villa-scene-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="The villa pool at the waterline, palms and white walls above" loading="lazy" decoding="async"></div>
+<div class="band air" style="padding:72px 0 120px"><div class="wl sc" aria-hidden="true" style="--wf:#F2FFF9;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap pb"><div><p class="mono">Pool villa, Dunsborough</p><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h1>The pool villa</h1></div>
+<p>The bedroom's glass doors slide all the way back, and the pool starts a few steps past the terrace. You will swim before breakfast without meaning to.</p><p>Inside it is white walls, linen and cool stone floors. Outside it is the terrace, two palms and the long line of the water.</p><p>The beach is a short walk down the lane. Your planner can add long breakfasts, a private chef one night or a day down the coast.</p>
+<ul class="lst"><li><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg>Open glass doors to the water</li><li><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg>A shaded terrace</li><li><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg>A short walk to the sea</li></ul>
+<div class="prow"><img class="" src="images/villa-768.webp" srcset="images/villa-560.webp 560w, images/villa-768.webp 768w" sizes="200px" width="864" height="1152" alt="Glass doors open to the pool" loading="lazy" decoding="async"><img class="" src="images/terracewide-1000.webp" srcset="images/terracewide-560.webp 560w, images/terracewide-1000.webp 1000w" sizes="200px" width="1024" height="768" alt="Breakfast on the terrace" loading="lazy" decoding="async"><img class="" src="images/evening-1000.webp" srcset="images/evening-560.webp 560w, images/evening-1000.webp 1000w" sizes="200px" width="1152" height="864" alt="The pool lit at dusk" loading="lazy" decoding="async"><img class="" src="images/family-1000.webp" srcset="images/family-560.webp 560w, images/family-1000.webp 1000w" sizes="200px" width="1152" height="864" alt="A family on the pool edge" loading="lazy" decoding="async"></div></div>
+<aside class="scard" aria-label="Ask about this stay"><p class="por" style="font-size:22px;font-family:var(--disp);font-weight:800">Prices on request</p><p class="fl" style="margin-top:16px">Which month?</p><div class="months" role="group" aria-label="Which month"><button type="button" class="chip" aria-pressed="false" data-m="Jan">Jan</button><button type="button" class="chip" aria-pressed="false" data-m="Feb">Feb</button><button type="button" class="chip" aria-pressed="false" data-m="Mar">Mar</button><button type="button" class="chip" aria-pressed="false" data-m="Apr">Apr</button><button type="button" class="chip" aria-pressed="false" data-m="May">May</button><button type="button" class="chip" aria-pressed="false" data-m="Jun">Jun</button><button type="button" class="chip" aria-pressed="false" data-m="Jul">Jul</button><button type="button" class="chip" aria-pressed="false" data-m="Aug">Aug</button><button type="button" class="chip" aria-pressed="false" data-m="Sep">Sep</button><button type="button" class="chip" aria-pressed="false" data-m="Oct">Oct</button><button type="button" class="chip" aria-pressed="false" data-m="Nov">Nov</button><button type="button" class="chip" aria-pressed="false" data-m="Dec">Dec</button></div><p class="fl" style="margin-top:20px">Who is coming?</p><div class="whos"><div class="step-q"><span>Adults</span><div class="stepper" data-min="1"><button type="button" class="sb" data-d="-1" aria-label="One fewer adults">−</button><output aria-live="polite">2</output><button type="button" class="sb" data-d="1" aria-label="One more adults">+</button></div></div><div class="step-q"><span>Children</span><div class="stepper" data-min="0"><button type="button" class="sb" data-d="-1" aria-label="One fewer children">−</button><output aria-live="polite">0</output><button type="button" class="sb" data-d="1" aria-label="One more children">+</button></div></div></div><a class="btn pri big" href="#plan" data-stay="The pool villa, Dunsborough">Ask about this stay</a><p class="note">We reply with a written quote.</p></aside></div></div>
+<section class="band deep has-c" style="padding-bottom:40px" aria-labelledby="h-more"><div class="caus" aria-hidden="true"></div><div class="wl sc" aria-hidden="true" style="--wf:#2F5D62;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap"><div class="ttl"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg><h2 id="h-more">More stays</h2></div><div class="more"><article class="card "><div class="ph"><img class="" src="images/family-1000.webp" srcset="images/family-560.webp 560w, images/family-1000.webp 1000w" sizes="(max-width:760px) 100vw, 400px" width="1152" height="864" alt="A family sits on the pool edge, feet in the water" loading="lazy" decoding="async"></div><div class="cb"><p class="mono">Family house, Busselton</p><h3>Room for everyone, a pool the children never leave.</h3><p class="por">Prices on request</p><a class="tl" href="#plan" data-stay="The family house, Busselton">Ask about this stay</a></div></article><article class="card "><div class="ph"><img class="" src="images/terracewide-1000.webp" srcset="images/terracewide-560.webp 560w, images/terracewide-1000.webp 1000w" sizes="(max-width:760px) 100vw, 400px" width="1024" height="768" alt="Two people at breakfast on a terrace by the pool" loading="lazy" decoding="async"></div><div class="cb"><p class="mono">Terrace apartment, Fremantle</p><h3>Breakfast outdoors, every day.</h3><p class="por">Prices on request</p><a class="tl" href="#plan" data-stay="The terrace apartment, Fremantle">Ask about this stay</a></div></article><article class="card "><div class="ph"><img class="" src="images/beach-1280.webp" srcset="images/beach-560.webp 560w, images/beach-1280.webp 1280w" sizes="(max-width:760px) 100vw, 400px" width="1280" height="720" alt="A couple walks a limestone path toward the sea" loading="lazy" decoding="async"></div><div class="cb"><p class="mono">Beachfront stay, Yallingup</p><h3>A limestone path to the sea.</h3><p class="por">Prices on request</p><a class="tl" href="#plan" data-stay="The beachfront stay, Yallingup">Ask about this stay</a></div></article></div></div></section><footer class="foot band deep"><div class="wl" aria-hidden="true" style="--wf:#2F5D62;--wlo:#8FD9C4"><svg class="f" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11 V24 H0 Z"/></svg><svg class="ln" viewBox="0 0 1440 24" preserveAspectRatio="none"><path class="hi" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 -1.2)" vector-effect="non-scaling-stroke"/><path class="lo" d="M0 12 C180 5 360 5 540 12 S900 19 1080 12 S1320 6 1440 11" transform="translate(0 1.4)" vector-effect="non-scaling-stroke"/></svg></div><div class="wrap foot-in"><div><a class="brand light" href="#top"><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="13"/></svg>Fremantle Travel Co</a><p>Holidays across Western Australia, planned in Fremantle.</p></div><nav aria-label="Footer"><a href="#stays">Stays</a><a href="#experiences">Experiences</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><a class="btn pale" href="#plan">Plan my holiday</a></div></footer></section><div class="bbar"><a class="btn pri" href="#plan">Plan my holiday</a></div><script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+$$('.menu').forEach(function(b){b.addEventListener('click',function(){var n=b.parentElement.querySelector('.nav');var o=!n.classList.contains('show');n.classList.toggle('show',o);b.setAttribute('aria-expanded',o)})});
+document.addEventListener('click',function(e){
+ var c=e.target.closest('.chip');if(c){$$('.chip',c.parentElement).forEach(function(x){x.setAttribute('aria-pressed',x===c)});if(c.closest('#builder'))plan();}
+ var s=e.target.closest('.sb');if(s){var st=s.parentElement,o=$('output',st),v=Math.max(+st.dataset.min,+o.textContent+(+s.dataset.d));o.textContent=v;if(s.closest('#builder'))plan();}
+ var f=e.target.closest('.feel');if(f){$$('.feel',f.parentElement).forEach(function(x){x.setAttribute('aria-checked',x===f)});plan();}
+ var a=e.target.closest('[data-stay]');if(a){$$('.where').forEach(function(t){t.value='About: '+a.dataset.stay+'. '})}
+});
+document.addEventListener('change',function(e){if(e.target.closest('#builder'))plan()});
+$$('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();$('.done',f).hidden=false})});
+var DAYS={pool:['Arrive, swim, nothing else','A long breakfast, then the pool until lunch','A slow drive down the coast road','The pool again, then dinner at the villa'],
+beach:['Arrive, then a walk to the sea','A coast path in the morning, a swim at noon','A quiet beach a short drive away','One last swim, then home'],
+family:['Arrive and straight into the shallow end','Pool in the morning, a short drive to the bay','A slow day at the house','One more jump in, then home']};
+var X={breakfast:'Long breakfasts every morning',chef:'A private chef one night at the villa',trips:'A day trip down the coast'};
+function plan(){var b=$('#builder');if(!b)return;var f=$('.feel[aria-checked="true"]',b),m=$('.chip[aria-pressed="true"]',b),o=$$('output',b);
+ var who=o[0].textContent+' adult'+(o[0].textContent==='1'?'':'s')+(+o[1].textContent?', '+o[1].textContent+' child'+(o[1].textContent==='1'?'':'ren'):'');
+ $('#dsum').textContent=$('strong',f).textContent+(m?', in '+m.textContent:'')+', for '+who;
+ var L=DAYS[f.dataset.f].map(function(t,i){return '<li class="in" style="animation-delay:'+(i*60)+'ms"><b>Day '+(i+1)+'</b>'+t+'</li>'});
+ $$('input[data-x]',b).forEach(function(x){if(x.checked)L.push('<li class="in" style="animation-delay:'+(L.length*60)+'ms"><b>Extra</b>'+X[x.dataset.x]+'</li>')});
+ $('#days').innerHTML=L.join('');}
+plan();
+var SCR={'#stays':1,'#plan':1,'#potential-a':1,'#potential-b':1},MAP={'#experiences':'','#how':'','#contact':'','#top':''};
+var io=null;function watch(){if(io)io.disconnect();var v=$$('.screen').filter(function(s){return !s.hidden})[0]||$('#main-view');var acts=$('.hero .acts',v);
+ if(!acts){document.body.classList.add('bar-on');return}document.body.classList.remove('bar-on');
+ if('IntersectionObserver' in window){io=new IntersectionObserver(function(en){document.body.classList.toggle('bar-on',!en[0].isIntersecting&&en[0].boundingClientRect.top<0)});io.observe(acts)}}
+function route(){var h=location.hash,id=SCR[h]?h:'';$('#main-view').hidden=!!id;$$('.screen').forEach(function(s){s.hidden='#'+s.id!==id});$$('.nav.show').forEach(function(n){n.classList.remove('show')});
+ if(id)window.scrollTo(0,0);else if(h&&h!=='#top'){var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView()}else window.scrollTo(0,0);watch()}
+window.addEventListener('hashchange',route);route();
+})();
+</script></body></html>
